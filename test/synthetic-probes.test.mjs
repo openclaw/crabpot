@@ -271,6 +271,7 @@ test("synthetic probe CLI refuses isolated execution without opt-in", async (con
     cwd: repoRoot,
     encoding: "utf8",
     timeout: 60_000,
+    killSignal: "SIGKILL",
     env: { ...process.env, CRABPOT_EXECUTE_ISOLATED: "" },
   });
 
@@ -305,6 +306,7 @@ test("synthetic probe CLI honors mock SDK for OpenClaw SDK imports", async (cont
       cwd: repoRoot,
       encoding: "utf8",
       timeout: 60_000,
+      killSignal: "SIGKILL",
       env: { ...process.env, CRABPOT_EXECUTE_ISOLATED: "1" },
     },
   );
@@ -340,6 +342,7 @@ test("synthetic probe CLI keeps HTTP route handlers blocked without route descri
     cwd: repoRoot,
     encoding: "utf8",
     timeout: 60_000,
+    killSignal: "SIGKILL",
     env: { ...process.env, CRABPOT_EXECUTE_ISOLATED: "1" },
   });
 

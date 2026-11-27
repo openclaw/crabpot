@@ -118,6 +118,7 @@ test("generated surface fixture refuses plugin roots outside .crabpot", () => {
       cwd: process.cwd(),
       encoding: "utf8",
       timeout: 60_000,
+      killSignal: "SIGKILL",
     },
   );
 
