@@ -14,6 +14,7 @@ test("ci summary writer emits reviewable json and markdown artifacts", async (co
     mode: "isolated",
     openclawLabel: "openclaw/openclaw@fixture",
     reports: {
+      profileDiff: { summary: { failCount: 2 } },
       execution: {
         summary: {
           passCount: 1,
@@ -25,6 +26,11 @@ test("ci summary writer emits reviewable json and markdown artifacts", async (co
   });
 
   assert.deepEqual(await writeCiSummary(summary, { jsonPath, markdownPath }), { jsonPath, markdownPath });
-  assert.equal(JSON.parse(await readFile(jsonPath, "utf8")).mode, "isolated");
-  assert.match(await readFile(markdownPath, "utf8"), /openclaw\/openclaw@fixture/);
+  const report = JSON.parse(await readFile(jsonPath, "utf8"));
+  assert.equal(report.mode, "isolated");
+  assert.equal(report.status, "fail");
+  assert.equal(report.summary.profileFailures, 2);
+  const markdown = await readFile(markdownPath, "utf8");
+  assert.match(markdown, /openclaw\/openclaw@fixture/);
+  assert.match(markdown, /^\|\s*Profile failures\s*\|\s*2\s*\|$/m);
 });
