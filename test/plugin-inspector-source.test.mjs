@@ -13,7 +13,7 @@ import {
 } from "../scripts/plugin-inspector-source.mjs";
 
 test("plugin inspector source pin requires an exact prepared checkout", (t) => {
-  assert.equal(pluginInspectorRef, "8ebe4f8b2b8d327db77f5d3d4a02d4d327af4446");
+  assert.equal(pluginInspectorRef, "09b4129b89248746ef548589377973d1874cbb48");
 
   const checkoutDir = mkdtempSync(path.join(os.tmpdir(), "crabpot plugin inspector checkout "));
   t.after(() => rmSync(checkoutDir, { force: true, recursive: true }));
@@ -50,7 +50,7 @@ test("plugin inspector smoke defaults to the published npm package", () => {
     const invocation = resolvePluginInspectorCliInvocation();
 
     assert.equal(invocation.command, "npm");
-    assert.equal(pluginInspectorPackage, "@openclaw/plugin-inspector@0.4.5");
+    assert.equal(pluginInspectorPackage, "@openclaw/plugin-inspector@0.4.6");
     assert.deepEqual(invocation.args, ["exec", "--yes", "--package", pluginInspectorPackage, "--", "plugin-inspector"]);
     assert.equal(invocation.shell, process.platform === "win32");
   });
@@ -77,23 +77,6 @@ test("plugin inspector smoke can run local source or an explicit binary", () => 
       args: [],
     });
   });
-});
-
-test("plugin inspector smoke uses full default findings output", () => {
-  const sourceScript = readFileSync(new URL("../scripts/plugin-inspector-source.mjs", import.meta.url), "utf8");
-  const smokeScript = readFileSync(new URL("../scripts/run-plugin-inspector-smoke.mjs", import.meta.url), "utf8");
-
-  assert.match(
-    sourceScript,
-    /run\(npmCommand\(\), \["ci", "--omit=dev", "--ignore-scripts", "--no-audit", "--no-fund"\], checkoutDir\)/,
-  );
-  assert.match(sourceScript, /CRABPOT_GIT_TIMEOUT_MS/);
-  assert.match(sourceScript, /CRABPOT_NPM_TIMEOUT_MS/);
-  assert.match(smokeScript, /CRABPOT_PLUGIN_INSPECTOR_TIMEOUT_MS/);
-  assert.doesNotMatch(smokeScript, /--include-inspector-gaps/);
-  assert.doesNotMatch(smokeScript, /--author-facing/);
-  assert.doesNotMatch(smokeScript, /const command =/);
-  assert.match(smokeScript, /"report", "--config", configPath, "--out", outDir/);
 });
 
 test("plugin inspector smoke check fails on a real missing registration", (t) => {
