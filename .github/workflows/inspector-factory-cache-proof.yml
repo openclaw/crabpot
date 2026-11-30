@@ -1,0 +1,81 @@
+name: Inspector factory cache qualification
+on:
+  push:
+    branches: [test/inspector-factory-cache-20261130]
+    paths: [.github/workflows/inspector-factory-cache-proof.yml, scripts/factory-cache-artifact-proof.mjs]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  regression:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: openclaw/plugin-inspector
+          ref: 9ba304dfb338110c8223baa428153a76c7b76839
+          fetch-depth: 2
+          path: candidate
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.22.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: candidate
+      - name: Prove the old resolver fails the new work-count regression
+        working-directory: candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          saved="$RUNNER_TEMP/candidate-call-targets.js"
+          cp src/sdk-usage/call-targets.js "$saved"
+          trap 'cp "$saved" src/sdk-usage/call-targets.js' EXIT
+          git show e96c2d15e8eee23a565696f8c36d77fb92d7eda9:src/sdk-usage/call-targets.js > src/sdk-usage/call-targets.js
+          if node --test --test-name-pattern 'parameterless factory chains' test/sdk-usage-factory-cache.test.js > "$RUNNER_TEMP/old-regression.log" 2>&1; then
+            cat "$RUNNER_TEMP/old-regression.log"
+            echo 'Old resolver unexpectedly passed.'
+            exit 1
+          fi
+          grep -F 'unexpected repeated work:' "$RUNNER_TEMP/old-regression.log"
+          cat "$RUNNER_TEMP/old-regression.log"
+      - name: Verify candidate work, binding isolation and unchanged budget
+        working-directory: candidate
+        run: node --test test/sdk-usage-factory-cache.test.js test/sdk-usage-repeated-call-targets.test.js test/sdk-usage-work-bound.test.js
+  artifact-screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: openclaw/plugin-inspector
+          ref: 9ba304dfb338110c8223baa428153a76c7b76839
+          path: candidate
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.22.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: candidate
+      - name: Read the immutable historical baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 46360014202 --repo openclaw/crabpot --name prepared-host-results --dir baseline-evidence
+      - name: Screen the same official artifacts
+        env:
+          NODE_OPTIONS: --max-old-space-size=2048
+        run: node scripts/prepared-host-benchmark.mjs --inspector candidate/src/index.js --sha 9ba304dfb338110c8223baa428153a76c7b76839 --work "$RUNNER_TEMP" --out factory-artifact-screen.json --pairs 1
+      - name: Record full-report parity or exact semantic differences
+        run: node scripts/factory-cache-artifact-proof.mjs
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: factory-cache-artifact-proof
+          path: |
+            factory-artifact-screen.json
+            factory-artifact-proof.json
+          if-no-files-found: warn
+          retention-days: 1
+          compression-level: 0

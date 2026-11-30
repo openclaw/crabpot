@@ -1,7 +1,7 @@
 name: Inspector consumer continuation
 on:
   push:
-    branches: [test/inspector-batch-progress-20261130]
+    branches: [test/inspector-factory-cache-20261130]
     paths: [.github/workflows/inspector-consumer-proof.yml, scripts/inspector-consumer-proof.mjs]
 permissions:
   contents: read
@@ -16,12 +16,12 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: openclaw/plugin-inspector
-          ref: a7b04c8f980e1094a171f041b1c2dcdb19b342a8
+          ref: 9ba304dfb338110c8223baa428153a76c7b76839
           path: candidate
       - uses: actions/checkout@v7
         with:
           repository: openclaw/plugin-inspector
-          ref: 80c7d848b275de1f04520b8093cccf8cb316dc4f
+          ref: e96c2d15e8eee23a565696f8c36d77fb92d7eda9
           path: baseline
       - uses: actions/checkout@v7
         with:
