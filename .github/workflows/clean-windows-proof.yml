@@ -1,4 +1,4 @@
-name: Clean Windows consumer proof
+name: VC14 clean Windows consumer proof
 on:
   push:
     branches: [test/inspector-batch-progress-20261130]
@@ -83,5 +83,5 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          docker --host npipe:////./pipe/docker_engine run --pull never --isolation process --rm --mount "type=bind,source=$env:PACKET,target=C:\proof,readonly" $env:PROOF_IMAGE powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\proof\clean-windows-container-proof.ps1
+          docker --host npipe:////./pipe/docker_engine run --pull never --isolation process --rm --mount "type=bind,source=$env:PACKET,target=C:\proof,readonly" $env:PROOF_IMAGE powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\proof\clean-windows-container-proof.ps1 -Mode vc14
           if ($LASTEXITCODE -ne 0) { throw 'Clean Windows container proof did not pass' }

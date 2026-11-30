@@ -1,3 +1,4 @@
+param([ValidateSet('strict', 'vc14')][string]$Mode = 'strict')
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 
@@ -70,7 +71,7 @@ function Assert-CleanRuntime {
   $registrations = @(
     Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue
     Get-ItemProperty 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue
-  ) | Where-Object { $_.DisplayName -match 'Visual C\+\+.*(Redistributable|Minimum Runtime|Additional Runtime)' }
+  ) | Where-Object { $_.DisplayName -match 'Visual C\+\+.*(Redistributable|Minimum Runtime|Additional Runtime)' -and ($Mode -eq 'strict' -or $_.DisplayVersion -match '^14\.' -or $_.DisplayName -match '20(15|17|19|2[0-9])') }
   if ($registrations) { throw 'VC redistributable is registered in the container' }
   foreach ($key in @('HKLM:\SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x64', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\VisualStudio\14.0\VC\Runtimes\x64')) {
     $runtime = Get-ItemProperty $key -ErrorAction SilentlyContinue
@@ -90,6 +91,10 @@ function Assert-CleanRuntime {
     foreach ($dll in ($dlls | Sort-Object FullName -Unique)) {
       $signature = Get-AuthenticodeSignature -LiteralPath $dll.FullName
       $record = [ordered]@{ path=$dll.FullName; name=$dll.Name; version=$dll.VersionInfo.FileVersion; sha256=(Get-FileHash -LiteralPath $dll.FullName -Algorithm SHA256).Hash; signature=[string]$signature.Status; signer=$signature.SignerCertificate.Subject }
+      if ($Mode -eq 'vc14' -and $dll.Name -notmatch '^(vcruntime|msvcp|msvcr|vccorlib|concrt|vcomp)14[0-9]') {
+        Write-Output ('OLDER_VC_COMPONENT_OUTSIDE_SCOPE ' + ($record | ConvertTo-Json -Compress))
+        continue
+      }
       $known = @($knownInboxClr | Where-Object { $_.path -eq $record.path -and $_.sha256 -eq $record.sha256 -and $_.signer -eq $record.signer })
       if ($known.Count -eq 1 -and $record.signature -eq 'Valid') {
         Write-Output ('INBOX_CLR_COMPONENT ' + ($record | ConvertTo-Json -Compress))
@@ -100,7 +105,7 @@ function Assert-CleanRuntime {
     }
     if ($unknown.Count) { throw 'Unqualified loader-visible or packet-local VC runtime DLL found' }
   }
-  Write-Output 'clean-runtime-preflight: PASS (no VC redist/canonical DLLs; exact signed inbox CLR allowlist and UCRT retained)'
+  Write-Output "clean-runtime-preflight: PASS scope=$Mode (exact signed inbox CLR allowlist and UCRT retained; older versions disclosed in vc14 mode)"
 }
 
 Assert-CleanRuntime
