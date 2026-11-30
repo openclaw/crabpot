@@ -109,11 +109,22 @@ function Assert-CleanRuntime {
 }
 
 Assert-CleanRuntime
+$platformProbe = Join-Path $env:TEMP (([Guid]::NewGuid().ToString()) + '.mjs')
+@'
+import assert from 'node:assert/strict';
+assert.equal(process.platform, 'win32');
+assert.equal(process.arch, 'x64');
+console.log(JSON.stringify({ node: process.version, arch: process.arch, platform: process.platform }));
+'@ | Set-Content -LiteralPath $platformProbe -Encoding ASCII
+try {
 foreach ($version in @('22.23.5', '24.22.3')) {
   $node = "C:\proof\node-v$version-win-x64\node.exe"
-  & $node -e 'const a=require("node:assert/strict");a.equal(process.platform,"win32");a.equal(process.arch,"x64");console.log(JSON.stringify({node:process.version,arch:process.arch,platform:process.platform}))'
+  & $node $platformProbe
   if ($LASTEXITCODE -ne 0) { throw 'Portable Node preflight failed' }
   & $node C:\proof\scripts\installed-smoke.mjs 0.8.1 --tarballs C:\proof\root.tgz C:\proof\platform.tgz
   if ($LASTEXITCODE -ne 0) { throw 'Installed package/container API proof failed' }
 }
 Assert-CleanRuntime
+} finally {
+  Remove-Item -LiteralPath $platformProbe -Force
+}
