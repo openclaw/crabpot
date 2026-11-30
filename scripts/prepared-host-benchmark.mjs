@@ -92,7 +92,7 @@ async function child(configPath, output) {
     return result;
   }
   const { openClawTargets, pluginRoot, batch } = await stage('import', () => import(pathToFileURL(config.inspector).href));
-  const events = [], targets = [], reports = {};
+  const events = [], reports = {};
   let invalidEvent = false;
   const onInspectionProgress = event => {
     if (events.length >= 10000 || !Number.isFinite(event.elapsedMs) || event.elapsedMs < 0) { invalidEvent = true; return; }
@@ -102,7 +102,6 @@ async function child(configPath, output) {
     const resolved = await stage('resolve', () => openClawTargets.resolveVersion(version, { fetch: replay.fetch }));
     const target = await stage('prepare', () => openClawTargets.prepare(resolved, { cacheDir: config.cache, fetch: replay.fetch }));
     assert.equal(target.cache.hit, true);
-    targets.push(target);
     return target;
   };
   const common = { openclawPath: false, capture: false, allowExecution: false, mockSdk: true, authorFacing: true, generatedAt: 'deterministic', onInspectionProgress };
@@ -145,7 +144,9 @@ async function child(configPath, output) {
   const prefixes = [[config.corpus, '<corpus>'], [config.outputs, '<outputs>'], [config.cache, '<cache>'], [path.dirname(path.dirname(config.inspector)), '<inspector>']];
   const normalized = canonical(reports, prefixes);
   const resource = process.resourceUsage();
-  await writeFile(output, JSON.stringify({ arm: config.arm, concurrency: config.concurrency, apiWallMs, cpu, resource, peakRssBytes: resource.maxRSS * 1024, stages, events, metadataRequests: replay.count(), targetHashes: targets.map(target => sha256(JSON.stringify(canonical(target, prefixes)))), reports: normalized, digest: sha256(JSON.stringify(normalized)), aggregate: canonical(aggregate, prefixes), outputIdentity: await contentIdentity(config.outputs) }));
+  const reportTargets = Object.values(normalized).map(report => report.targetOpenClaw);
+  const targetHashes = (config.arm === 'separate' ? reportTargets : reportTargets.slice(0, 1)).map(target => sha256(JSON.stringify(target)));
+  await writeFile(output, JSON.stringify({ arm: config.arm, concurrency: config.concurrency, apiWallMs, cpu, resource, peakRssBytes: resource.maxRSS * 1024, stages, events, metadataRequests: replay.count(), targetHashes, reports: normalized, digest: sha256(JSON.stringify(normalized)), aggregate: canonical(aggregate, prefixes), outputIdentity: await contentIdentity(config.outputs) }));
 }
 
 async function parent(values) {
