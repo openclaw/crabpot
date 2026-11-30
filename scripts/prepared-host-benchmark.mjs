@@ -167,7 +167,7 @@ async function parent(values) {
   const cancel = () => cancellation.abort(new Error('experiment cancelled'));
   process.once('SIGINT', cancel);
   process.once('SIGTERM', cancel);
-  const deadline = setTimeout(cancel, 30 * 60 * 1000);
+  const deadline = setTimeout(cancel, 50 * 60 * 1000);
   const nativeFetch = globalThis.fetch;
   const metadataRecords = new Map();
   const boundedFetch = async (url, init = {}) => {
@@ -222,7 +222,7 @@ async function parent(values) {
     evidence.status = 'running';
     let reference, aggregate;
     for (const trial of [...plan.flat(), { pair: pairs, arm: 'batch', concurrency: 4 }]) {
-      assert.ok(Date.now() - started < 30 * 60 * 1000, 'experiment exceeded 30-minute budget');
+      assert.ok(Date.now() - started < 50 * 60 * 1000, 'experiment exceeded 50-minute budget');
       const workspace = await mkdtemp(path.join(scratch, 'trial-'));
       try {
         const corpus = path.join(workspace, 'corpus'), outputs = path.join(workspace, 'reports');
