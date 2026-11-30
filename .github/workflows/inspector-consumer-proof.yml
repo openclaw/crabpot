@@ -69,6 +69,8 @@ jobs:
         if: always()
         with:
           name: inspector-consumer-proof
-          path: inspector-consumer-proof.json
+          path: |
+            inspector-consumer-proof.json
+            reports/*/plugin-inspector-report.json
           if-no-files-found: warn
           retention-days: 1

@@ -5,6 +5,23 @@ import path from 'node:path';
 
 const labels = ['baseline-source', 'candidate-source', 'candidate-packed'];
 const digest = value => createHash('sha256').update(value).digest('hex');
+function differences(before, after) {
+  const changes = [];
+  let count = 0;
+  function visit(left, right, location) {
+    if (JSON.stringify(left) === JSON.stringify(right)) return;
+    if (left && right && typeof left === 'object' && typeof right === 'object' && Array.isArray(left) === Array.isArray(right)) {
+      for (const key of new Set([...Object.keys(left), ...Object.keys(right)])) {
+        visit(left[key], right[key], `${location}.${key}`);
+      }
+    } else {
+      count++;
+      if (changes.length < 100) changes.push({ path: location, before: String(left).slice(0, 250), after: String(right).slice(0, 250) });
+    }
+  }
+  visit(before, after, 'report');
+  return { count, truncated: count > changes.length, changes };
+}
 function normalize(value, output) {
   if (Array.isArray(value)) return value.map(item => normalize(item, output));
   if (value && typeof value === 'object') return Object.fromEntries(Object.keys(value).sort().map(key => [key, key === 'generatedAt' ? '<timestamp>' : normalize(value[key], output)]));
@@ -20,12 +37,16 @@ async function visit(relative) {
 await visit('');
 const result = { statuses: process.argv.slice(2).map(Number), fixtureContentSha256: digest(JSON.stringify(fixtureRows)), fixtureFileCount: fixtureRows.length, reports: {} };
 let reference;
+let candidateSource;
 for (const label of labels) {
   const output = path.join('reports', label);
   const report = normalize(JSON.parse(await readFile(path.join(output, 'plugin-inspector-report.json'), 'utf8')), output);
   result.reports[label] = { sha256: digest(JSON.stringify(report)), status: report.status, summary: report.summary, breakages: report.breakages };
   reference ??= report;
   result.reports[label].matchesBaseline = JSON.stringify(reference) === JSON.stringify(report);
+  result.reports[label].baselineDifferences = differences(reference, report);
+  if (label === 'candidate-source') candidateSource = report;
+  if (label === 'candidate-packed') result.sourcePackedDifferences = differences(candidateSource, report);
 }
 await writeFile('inspector-consumer-proof.json', JSON.stringify(result, null, 2) + '\n');
 console.log(JSON.stringify(result));
