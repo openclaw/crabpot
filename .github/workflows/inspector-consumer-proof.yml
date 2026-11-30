@@ -1,0 +1,74 @@
+name: Inspector consumer continuation
+on:
+  push:
+    branches: [test/inspector-batch-progress-20261130]
+    paths: [.github/workflows/inspector-consumer-proof.yml, scripts/inspector-consumer-proof.mjs]
+permissions:
+  contents: read
+jobs:
+  consumer-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: actions/checkout@v7
+        with:
+          repository: openclaw/plugin-inspector
+          ref: 6578795a00e984390822130960e535bc411f59f9
+          path: candidate
+      - uses: actions/checkout@v7
+        with:
+          repository: openclaw/plugin-inspector
+          ref: 458840f979741c6342c94dd7154a9058b66e704d
+          path: baseline
+      - uses: actions/checkout@v7
+        with:
+          repository: openclaw/openclaw
+          ref: 5f84c5b8a9889ab7035c197bc25bbe0aa8a20765
+          path: openclaw
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.22.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: candidate
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: baseline
+      - name: Materialize the owning fixture contract once
+        timeout-minutes: 20
+        env:
+          CRABPOT_OPENCLAW_TRACK: latest
+          CRABPOT_PLUGIN_TRACK: latest
+        run: |
+          node scripts/sync-fixtures.mjs --materialize --openclaw ./openclaw
+          node scripts/sync-fixtures.mjs --check
+      - name: Source and packed consumer smoke
+        env:
+          NODE_OPTIONS: --max-old-space-size=2048
+        shell: bash
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          unset CRABPOT_PLUGIN_INSPECTOR_BIN
+          inspector_root="$GITHUB_WORKSPACE/candidate"
+          baseline_status=0
+          CRABPOT_PLUGIN_INSPECTOR_CLI=source CRABPOT_PLUGIN_INSPECTOR_DIR="$GITHUB_WORKSPACE/baseline" node scripts/run-plugin-inspector-smoke.mjs --check --runtime --resources --retirements --out reports/baseline-source || baseline_status=$?
+          candidate_status=0
+          CRABPOT_PLUGIN_INSPECTOR_CLI=source CRABPOT_PLUGIN_INSPECTOR_DIR="$inspector_root" node scripts/run-plugin-inspector-smoke.mjs --check --runtime --resources --retirements --out reports/candidate-source || candidate_status=$?
+          packed_root="$(mktemp -d "$RUNNER_TEMP/candidate-pack.XXXXXX")"
+          trap 'rm -rf "$packed_root"' EXIT
+          npm pack "$inspector_root" --ignore-scripts --pack-destination "$packed_root" --json > "$packed_root/pack.json"
+          tarball="$(node --input-type=module -e 'import {readFileSync} from "node:fs"; process.stdout.write(JSON.parse(readFileSync(process.argv[1],"utf8"))[0].filename)' "$packed_root/pack.json")"
+          npm install --prefix "$packed_root/install" --ignore-scripts --no-audit --no-fund "$packed_root/$tarball"
+          packed_status=0
+          CRABPOT_PLUGIN_INSPECTOR_BIN="$packed_root/install/node_modules/.bin/plugin-inspector" CRABPOT_PLUGIN_INSPECTOR_DIR="$packed_root/install/node_modules/@openclaw/plugin-inspector" node scripts/run-plugin-inspector-smoke.mjs --check --runtime --resources --retirements --out reports/candidate-packed || packed_status=$?
+          node scripts/inspector-consumer-proof.mjs "$baseline_status" "$candidate_status" "$packed_status"
+          echo 'Exact candidate source and npm-packed Crabpot smoke passed.' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: inspector-consumer-proof
+          path: inspector-consumer-proof.json
+          if-no-files-found: warn
+          retention-days: 1

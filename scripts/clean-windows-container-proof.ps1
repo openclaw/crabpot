@@ -12,11 +12,12 @@ function Assert-CleanRuntime {
     if ($runtime.Installed -eq 1) { throw 'VC runtime registry flag is present' }
   }
   $dlls = @()
-  $roots = @('C:\Windows\System32', 'C:\Windows\SysWOW64', 'C:\Windows\WinSxS', 'C:\proof') + @($env:PATH -split ';')
+  $roots = @('C:\Windows', 'C:\Windows\System32', 'C:\Windows\SysWOW64', 'C:\Windows\WinSxS', 'C:\proof', (Get-Location).Path) + @($env:PATH -split ';')
   foreach ($directory in ($roots | Where-Object { $_ } | Select-Object -Unique)) {
     if (Test-Path $directory) {
-      Write-Output "runtime-scan-root: $directory"
-      $dlls += Get-ChildItem $directory -Recurse -File -ErrorAction Stop | Where-Object { $_.Name -match '^(vcruntime|msvcp|concrt|vcomp)1[24][0-9].*\.dll$' }
+      $recursive = $directory -eq 'C:\proof' -or $directory -eq 'C:\Windows\WinSxS'
+      Write-Output "runtime-scan-root: $directory recursive=$recursive"
+      $dlls += Get-ChildItem -LiteralPath $directory -Recurse:$recursive -File -Force -ErrorAction Stop | Where-Object { $_.Name -match '^(vcruntime|msvcp|concrt|vcomp)1[24][0-9].*\.dll$' }
     }
   }
   if ($dlls.Count) { throw 'Loader-visible or packet-local VC runtime DLL found' }

@@ -2,7 +2,7 @@ name: Clean Windows consumer proof
 on:
   push:
     branches: [test/inspector-batch-progress-20261130]
-    paths: [.github/workflows/clean-windows-proof.yml]
+    paths: [.github/workflows/clean-windows-proof.yml, scripts/clean-windows-container-proof.ps1]
 permissions:
   contents: read
 jobs:
