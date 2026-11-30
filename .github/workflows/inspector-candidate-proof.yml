@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: openclaw/plugin-inspector
-          ref: 6578795a00e984390822130960e535bc411f59f9
+          ref: a7b04c8f980e1094a171f041b1c2dcdb19b342a8
           path: candidate
       - uses: actions/setup-node@v7
         with:
@@ -23,10 +23,10 @@ jobs:
         working-directory: candidate
       - name: Verify measurement controls
         run: node --test scripts/prepared-host-protocol.test.mjs
-      - name: Measure twenty matched pairs and concurrent parity
+      - name: Screen artifact inputs and concurrent parity
         env:
           NODE_OPTIONS: --max-old-space-size=2048
-        run: node scripts/prepared-host-benchmark.mjs --inspector candidate/src/index.js --sha 6578795a00e984390822130960e535bc411f59f9 --work "$RUNNER_TEMP" --out prepared-host-results.json --pairs 20
+        run: node scripts/prepared-host-benchmark.mjs --inspector candidate/src/index.js --sha a7b04c8f980e1094a171f041b1c2dcdb19b342a8 --work "$RUNNER_TEMP" --out prepared-host-results.json --pairs 1
       - uses: actions/upload-artifact@v7
         if: always()
         with:

@@ -104,7 +104,7 @@ async function child(configPath, output) {
     assert.equal(target.cache.hit, true);
     return target;
   };
-  const common = { openclawPath: false, capture: false, allowExecution: false, mockSdk: true, authorFacing: true, generatedAt: 'deterministic', onInspectionProgress };
+  const common = { openclawPath: false, capture: false, allowExecution: false, mockSdk: true, authorFacing: true, generatedAt: 'deterministic', onInspectionProgress, sdkUsageInputKind: 'artifact' };
   const started = performance.now(), cpuStarted = process.cpuUsage();
   let aggregate = null;
   if (config.arm === 'separate') {
@@ -132,6 +132,9 @@ async function child(configPath, output) {
   const fixtureEnds = events.filter(event => event.phase === 'fixture' && event.event === 'end');
   const sdkEnds = events.filter(event => event.phase === 'sdk' && event.event === 'end');
   for (const [name, report] of Object.entries(reports)) {
+    assert.equal(report.sdkUsage.inputKind, 'artifact', `${name}: artifact option was not honored`);
+    assert.ok(report.sdkUsage.coverage.filesAnalyzed > 2, `${name}: runtime code was not analyzed`);
+    assert.ok(!report.sdkUsage.unknowns.some(item => item.reason.startsWith('Declared plugin entrypoint could not be resolved')), `${name}: unresolved declared runtime entrypoint`);
     const expected = report.fixtures?.map(fixture => fixture.id) ?? [];
     assert.ok(expected.length > 0, `${name}: no inspected fixtures`);
     for (const id of expected) {
@@ -158,7 +161,7 @@ async function parent(values) {
   assert.equal(execFileSync('git', ['-C', sourceRoot, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), values.sha);
   await mkdir(base, { recursive: true });
   const scratch = await mkdtemp(path.join(base, 'prepared-host-'));
-  const evidence = { schema: 1, version, node: process.version, platform: `${process.platform}-${process.arch}`, source: values.sha, protocol: 'fresh-process, warm-disk-cache; 20 balanced AB/BA pairs; no claimed Rust comparison', samples: [], status: 'preparing' };
+  const evidence = { schema: 1, version, inputKind: 'artifact', node: process.version, platform: `${process.platform}-${process.arch}`, source: values.sha, protocol: `fresh-process, warm-disk-cache; ${pairs} alternating AB/BA pairs; no claimed Rust comparison`, samples: [], status: 'preparing' };
   const started = Date.now();
   const cancellation = new AbortController();
   const cancel = () => cancellation.abort(new Error('experiment cancelled'));
