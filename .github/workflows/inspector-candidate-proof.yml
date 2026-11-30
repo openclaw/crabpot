@@ -23,10 +23,10 @@ jobs:
         working-directory: candidate
       - name: Verify measurement controls
         run: node --test scripts/prepared-host-protocol.test.mjs
-      - name: Screen artifact inputs and concurrent parity
+      - name: Measure twenty artifact pairs and concurrent parity
         env:
           NODE_OPTIONS: --max-old-space-size=2048
-        run: node scripts/prepared-host-benchmark.mjs --inspector candidate/src/index.js --sha a7b04c8f980e1094a171f041b1c2dcdb19b342a8 --work "$RUNNER_TEMP" --out prepared-host-results.json --pairs 1
+        run: node scripts/prepared-host-benchmark.mjs --inspector candidate/src/index.js --sha a7b04c8f980e1094a171f041b1c2dcdb19b342a8 --work "$RUNNER_TEMP" --out prepared-host-results.json --pairs 20
       - uses: actions/upload-artifact@v7
         if: always()
         with:
