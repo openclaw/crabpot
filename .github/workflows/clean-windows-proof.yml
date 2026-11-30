@@ -73,7 +73,7 @@ jobs:
             if ("sha512-$digest" -ne $metadata.dist.integrity) { throw 'Package integrity mismatch' }
             $members = @(tar -tf $target)
             if ($LASTEXITCODE -ne 0 -or -not $members.Count) { throw 'Package member inventory failed' }
-            if ($members | Where-Object { $_ -match '(?i)(vcruntime|msvcp|concrt|vcomp)1[24][0-9][^/]*\.dll$' }) { throw 'Package bundles VC runtime DLL' }
+            if ($members | Where-Object { $_ -match '(?i)(vcruntime|msvcp|msvcr|vccorlib|concrt|vcomp)[0-9][^/]*\.dll$' }) { throw 'Package bundles VC runtime DLL' }
             Write-Output "package-member-count: $label $($members.Count)"
             Write-Output "$label 0.8.1 $($metadata.dist.integrity)"
           }
