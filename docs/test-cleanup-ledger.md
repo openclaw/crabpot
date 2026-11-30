@@ -26,3 +26,5 @@ All 59 configured fixture acquisition identities are distinct. Every file under 
 Retained tests protect real selections, exact blocked-failure mappings, source evidence, process ownership, deadlines, artifact writers, current-run failure propagation, protocol assertions, source identity, resource arithmetic and cleanup. Resource/RPC and behavior-runner doubles remain unit contracts and earn no live workload or end-to-end credit. Native process fixtures remain platform-specific CI inputs. Workflow source-text guards are configuration checks, not execution proof.
 
 Inspector-owned copies were compared against immutable source `8ebe4f8b2b8d327db77f5d3d4a02d4d327af4446`; local file-path, command-option and artifact integration tests remain. Detailed AWS run/lease IDs and commands are recorded in the linked PRs.
+
+The retained CI summary writer test checks that strict profile failures appear in both the published JSON count and the Markdown table.
