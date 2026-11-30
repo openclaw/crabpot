@@ -20,7 +20,14 @@ function Assert-CleanRuntime {
       $dlls += Get-ChildItem -LiteralPath $directory -Recurse:$recursive -File -Force -ErrorAction Stop | Where-Object { $_.Name -match '^(vcruntime|msvcp|concrt|vcomp)1[24][0-9].*\.dll$' }
     }
   }
-  if ($dlls.Count) { throw 'Loader-visible or packet-local VC runtime DLL found' }
+  if ($dlls.Count) {
+    foreach ($dll in ($dlls | Sort-Object FullName -Unique)) {
+      $signature = Get-AuthenticodeSignature -LiteralPath $dll.FullName
+      $record = [ordered]@{ path=$dll.FullName; name=$dll.Name; version=$dll.VersionInfo.FileVersion; sha256=(Get-FileHash -LiteralPath $dll.FullName -Algorithm SHA256).Hash; signature=[string]$signature.Status; signer=$signature.SignerCertificate.Subject }
+      Write-Output ('VC_RUNTIME_MATCH ' + ($record | ConvertTo-Json -Compress))
+    }
+    throw 'Loader-visible or packet-local VC runtime DLL found'
+  }
   Write-Output 'clean-runtime-preflight: PASS (UCRT allowed; VC redist/DLLs absent)'
 }
 
