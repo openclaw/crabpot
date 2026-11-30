@@ -2,6 +2,7 @@ name: Inspector candidate proof
 on:
   push:
     branches: [test/inspector-batch-progress-20261130]
+    paths: [scripts/prepared-host-benchmark.mjs, scripts/prepared-host-protocol.test.mjs]
 permissions:
   contents: read
 jobs:
