@@ -1,0 +1,45 @@
+name: Inspector return traversal qualification
+on:
+  push:
+    branches: [test/inspector-return-walks-20261201]
+    paths: [.github/workflows/inspector-return-walk-proof.yml]
+permissions:
+  contents: read
+jobs:
+  regression:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: openclaw/plugin-inspector
+          ref: 48db429dafea706f9e1b425636c0c178dfc6208b
+          fetch-depth: 2
+          path: candidate
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.22.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: candidate
+      - name: Prove the old resolver repeats structural traversal
+        working-directory: candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          saved="$RUNNER_TEMP/candidate-call-targets.js"
+          cp src/sdk-usage/call-targets.js "$saved"
+          trap 'cp "$saved" src/sdk-usage/call-targets.js' EXIT
+          git show 167a115fe90435ebe268fa66f9f9be7a86be296e:src/sdk-usage/call-targets.js > src/sdk-usage/call-targets.js
+          if node --test --test-name-pattern 'factory return statements are indexed once' test/sdk-usage-factory-cache.test.js > "$RUNNER_TEMP/old-regression.log" 2>&1; then
+            cat "$RUNNER_TEMP/old-regression.log"
+            echo 'Old resolver unexpectedly passed.'
+            exit 1
+          fi
+          grep -F 'factory body was revisited:' "$RUNNER_TEMP/old-regression.log"
+          cat "$RUNNER_TEMP/old-regression.log"
+      - name: Verify candidate traversal, bindings and unchanged budget
+        working-directory: candidate
+        run: node --test test/sdk-usage-factory-cache.test.js test/sdk-usage-repeated-call-targets.test.js test/sdk-usage-work-bound.test.js

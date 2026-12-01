@@ -1,7 +1,7 @@
 name: Inspector consumer continuation
 on:
   push:
-    branches: [test/inspector-factory-cache-20261130]
+    branches: [test/inspector-return-walks-20261201]
     paths: [.github/workflows/inspector-consumer-proof.yml, scripts/inspector-consumer-proof.mjs]
 permissions:
   contents: read
@@ -16,12 +16,12 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: openclaw/plugin-inspector
-          ref: 9ba304dfb338110c8223baa428153a76c7b76839
+          ref: 48db429dafea706f9e1b425636c0c178dfc6208b
           path: candidate
       - uses: actions/checkout@v7
         with:
           repository: openclaw/plugin-inspector
-          ref: e96c2d15e8eee23a565696f8c36d77fb92d7eda9
+          ref: 167a115fe90435ebe268fa66f9f9be7a86be296e
           path: baseline
       - uses: actions/checkout@v7
         with:
@@ -63,7 +63,7 @@ jobs:
           npm install --prefix "$packed_root/install" --ignore-scripts --no-audit --no-fund "$packed_root/$tarball"
           packed_status=0
           CRABPOT_PLUGIN_INSPECTOR_BIN="$packed_root/install/node_modules/.bin/plugin-inspector" CRABPOT_PLUGIN_INSPECTOR_DIR="$packed_root/install/node_modules/@openclaw/plugin-inspector" node scripts/run-plugin-inspector-smoke.mjs --check --runtime --resources --retirements --out reports/candidate-packed || packed_status=$?
-          node scripts/inspector-consumer-proof.mjs "$baseline_status" "$candidate_status" "$packed_status"
+          node scripts/inspector-consumer-proof.mjs "$baseline_status" "$candidate_status" "$packed_status" "$GITHUB_WORKSPACE/baseline" "$inspector_root" "$packed_root/install/node_modules/@openclaw/plugin-inspector"
           echo 'Exact candidate source and npm-packed Crabpot smoke passed.' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         if: always()

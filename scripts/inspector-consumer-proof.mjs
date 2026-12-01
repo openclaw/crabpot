@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { lstat, readFile, readdir, readlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fixtureSourceRoot, readManifest } from './manifest-lib.mjs';
 
 const labels = ['baseline-source', 'candidate-source', 'candidate-packed'];
 const digest = value => createHash('sha256').update(value).digest('hex');
@@ -35,12 +37,30 @@ async function visit(relative) {
   else if (info.isFile()) fixtureRows.push([relative, info.size, digest(await readFile(absolute))]);
 }
 await visit('');
-const result = { statuses: process.argv.slice(2).map(Number), fixtureContentSha256: digest(JSON.stringify(fixtureRows)), fixtureFileCount: fixtureRows.length, reports: {} };
+const inspectorRoots = process.argv.slice(5);
+assert.equal(inspectorRoots.length, 3, 'identify all three inspector installations');
+const manifest = await readManifest();
+const configuredFixtures = new Map(manifest.fixtures.map(fixture => [fixture.id, fixture]));
+const libraryPaths = inspectorRoots.map(root => createRequire(path.resolve(root, 'package.json')).resolve('typescript/lib/lib.es5.d.ts'));
+const libraryHashes = await Promise.all(libraryPaths.map(async file => digest(await readFile(file))));
+assert.equal(new Set(libraryHashes).size, 1, 'compared TypeScript standard libraries must have identical bytes');
+const result = { statuses: process.argv.slice(2, 5).map(Number), fixtureContentSha256: digest(JSON.stringify(fixtureRows)), fixtureFileCount: fixtureRows.length, standardLibrarySha256: libraryHashes[0], normalizedStandardLibraryPaths: [], reports: {} };
 let reference;
 let candidateSource;
 for (const label of labels) {
   const output = path.join('reports', label);
   const report = normalize(JSON.parse(await readFile(path.join(output, 'plugin-inspector-report.json'), 'utf8')), output);
+  for (const fixture of report.fixtures) {
+    const configured = configuredFixtures.get(fixture.id);
+    assert.ok(configured, `unknown report fixture: ${fixture.id}`);
+    assert.equal(fixture.path, configured.path);
+    for (const [index, unknown] of (fixture.sdkUsage?.unknowns ?? []).entries()) {
+      if (unknown.reason !== 'SDK provenance analysis exceeded its per-plugin limit of 2,000,000 steps; usage inventory may be incomplete') continue;
+      if (path.resolve(fixtureSourceRoot(configured), unknown.path) !== libraryPaths[labels.indexOf(label)]) continue;
+      result.normalizedStandardLibraryPaths.push({ label, fixture: fixture.id, index, before: unknown.path });
+      unknown.path = '<typescript-lib>/lib.es5.d.ts';
+    }
+  }
   result.reports[label] = { sha256: digest(JSON.stringify(report)), status: report.status, summary: report.summary, breakages: report.breakages };
   reference ??= report;
   result.reports[label].matchesBaseline = JSON.stringify(reference) === JSON.stringify(report);
