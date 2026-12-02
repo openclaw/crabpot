@@ -1,7 +1,7 @@
 name: Inspector consumer continuation
 on:
   push:
-    branches: [test/inspector-return-walks-20261201]
+    branches: [test/inspector-init-155-20261202]
     paths: [.github/workflows/inspector-consumer-proof.yml, scripts/inspector-consumer-proof.mjs]
 permissions:
   contents: read
@@ -15,13 +15,13 @@ jobs:
           submodules: recursive
       - uses: actions/checkout@v7
         with:
-          repository: openclaw/plugin-inspector
-          ref: 48db429dafea706f9e1b425636c0c178dfc6208b
+          repository: KrasimirKralev/plugin-inspector
+          ref: 6fe556172d81e9307bfc2a5f666a20803bf59507
           path: candidate
       - uses: actions/checkout@v7
         with:
           repository: openclaw/plugin-inspector
-          ref: 167a115fe90435ebe268fa66f9f9be7a86be296e
+          ref: f6c3f6ac761992cbf47fd7554d8aa61d93d7dd8e
           path: baseline
       - uses: actions/checkout@v7
         with:

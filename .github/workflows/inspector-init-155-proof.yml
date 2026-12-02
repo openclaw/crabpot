@@ -1,0 +1,49 @@
+name: Inspector init workflow qualification
+on:
+  push:
+    branches: [test/inspector-init-155-20261202]
+    paths: [.github/workflows/inspector-init-155-proof.yml]
+permissions:
+  contents: read
+jobs:
+  regression:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: KrasimirKralev/plugin-inspector
+          ref: 6fe556172d81e9307bfc2a5f666a20803bf59507
+          fetch-depth: 3
+          path: candidate
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.22.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: candidate
+      - name: Prove the old CLI drops the requested workflow
+        working-directory: candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          saved="$RUNNER_TEMP/candidate-cli.js"
+          cp src/cli.js "$saved"
+          trap 'cp "$saved" src/cli.js' EXIT
+          git show f6c3f6ac761992cbf47fd7554d8aa61d93d7dd8e:src/cli.js > src/cli.js
+          if node --test --test-name-pattern '^init command --workflow writes the workflow without --ci$' test/cli.test.js > "$RUNNER_TEMP/old-regression.log" 2>&1; then
+            cat "$RUNNER_TEMP/old-regression.log"
+            echo 'Old CLI unexpectedly passed.'
+            exit 1
+          fi
+          grep -F 'would write' "$RUNNER_TEMP/old-regression.log"
+          cat "$RUNNER_TEMP/old-regression.log"
+      - name: Verify initializer and explicit-path controls
+        working-directory: candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test test/init.test.js
+          node --test --test-name-pattern "^init command --workflow " test/cli.test.js
