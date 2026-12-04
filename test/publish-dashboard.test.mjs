@@ -225,7 +225,8 @@ test("declining the exact retained dashboard unblocks generation without deletin
   pr.state = "closed";
   pr.closed_at = "2026-12-04T00:00:00Z";
   const head = pr.head.sha;
-  await f.run("preflight", { source: f.git("rev-parse", "HEAD") });
+  f.git("checkout", "--detach", f.source);
+  await f.run("preflight");
   assert.equal(f.bare("rev-parse", `refs/heads/${pr.head.ref}`), head);
   assert.equal(f.git("show", `${head}:reports/data.json`), '{"new":true}');
   assert.deepEqual(f.statuses, []);
@@ -233,7 +234,7 @@ test("declining the exact retained dashboard unblocks generation without deletin
 
   pr.head.sha = "f".repeat(40);
   await assert.rejects(
-    f.run("preflight", { source: f.git("rev-parse", "HEAD") }),
+    f.run("preflight"),
     /retained dashboard/,
   );
 });
