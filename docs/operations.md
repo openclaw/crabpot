@@ -101,6 +101,13 @@ prescribing a core compatibility repair.
 
 ## CI model
 
+Main dashboard publication waits for each retained report PR to be resolved.
+Merge a current, qualified report, or close an obsolete report PR to decline its
+exact retained commit. Closing does not delete the report branch or publish its
+contents. If the branch advances beyond the closed PR's head, it blocks again
+until that new payload is reviewed. Fresh generation still requires the current
+source and the normal Default Track checks.
+
 A2A Gateway's empty-request probes assert the exact missing task, webhook URL,
 and peer responses for its three guarded methods. The handlers still execute;
 these rejection contracts do not qualify live peer messaging or webhook delivery.

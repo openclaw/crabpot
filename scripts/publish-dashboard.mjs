@@ -68,7 +68,10 @@ export async function publishDashboard({
       if (branch === ownBranch) continue;
       const candidates = await pulls(branch);
       assert(
-        candidates.some((pr) => pr.merged_at && pr.head.sha === ref.object.sha),
+        candidates.some((pr) =>
+          pr.head.sha === ref.object.sha &&
+          (pr.merged_at || (pr.state === "closed" && pr.closed_at)),
+        ),
         `Resolve retained dashboard https://github.com/${REPOSITORY}/tree/${branch} before publishing another`,
       );
     }
