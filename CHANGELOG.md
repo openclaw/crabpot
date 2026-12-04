@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Allow maintainers to decline an obsolete dashboard PR without permanently blocking fresh reports, retaining the old payload and requiring an exact-head resolution.
+
 - Use the shared Crabbox skill for maintainer proof instead of a vendored workflow copy; document installation and preserve repository approval rules.
 
 - Publish main dashboard updates through verified pull-request merges, retaining blocked reports and reserving the main writer for selected updates.
