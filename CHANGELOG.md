@@ -5,8 +5,7 @@
 - Allow maintainers to decline an obsolete dashboard PR without permanently blocking fresh reports, retaining the old payload and requiring an exact-head resolution.
 - Trace propagated npm audit findings to their source nodes so publisher-bundled vulnerabilities are not misreported as lock-refreshable, while preserving direct, mutable and incomplete findings.
 
-- Patch mutable HAPI tar, minimatch, cross-spawn and WebSocket dependencies and the Codex/Twitch WebSocket locks, retaining qualified host and plugin pins and documenting unresolved npm-bundled advisories.
-- Refresh the LightClawBot fallback to 1.3.4, retaining its existing host range and tracking its published channel and tool contracts. Thanks @dependabot.
+- Patch mutable HAPI tar, minimatch, cross-spawn and WebSocket dependencies and the Twitch WebSocket lock, retaining qualified host and plugin pins and documenting unresolved npm-bundled advisories.
 
 - Use the shared Crabbox skill for maintainer proof instead of a vendored workflow copy; document installation and preserve repository approval rules.
 

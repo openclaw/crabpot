@@ -87,13 +87,18 @@ contains older tar, glob and minimatch releases; overrides cannot replace those
 publisher-bundled copies. npm 12.2.3 also contains tar 7.5.22, glob 13.0.6 and
 minimatch 10.2.5, so a patch bump alone does not clear those advisories.
 HAPI's mutable dependencies use tar 8.1.2, minimatch 11.0.10, cross-spawn 7.1.0
-and ws 8.23.1. Codex and Twitch also use ws 8.23.1. These fixture-lock updates
+and ws 8.23.1. Twitch also uses ws 8.23.1. These fixture-lock updates
 retain the qualified plugin and host versions; they do not qualify the npm
 bundle's vulnerable paths or promote a newer Default Track host.
 The lock-refresh gate follows npm's propagated dependency findings back to their
 source nodes, so an immutable bundled advisory does not become lock-fixable just
 because npm repeats it on the mutable package owner. Direct advisories, mutable
 source copies, missing evidence and cycles retain their blocking behavior.
+Codex's ws refresh and LightClawBot 1.3.4 remain unqualified: the current
+Codex artifact fails mock capture when its state-directory helper returns a
+function, and LightClawBot's `message_received` probe requires the missing
+`getChildLogger` runtime API. Keep these updates held until their isolated
+fixture lanes pass; changing lockfiles does not qualify the runtime contracts.
 Mutable fixture dependencies also pin patched Zod and Undici releases; Microsoft
 Teams pins body-parser 2.4.0 and MSAL Node 7.1.1. Published plugin bundles remain
 publisher-owned and cannot be replaced by npm overrides.
