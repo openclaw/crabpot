@@ -16,15 +16,35 @@ export function lockFixableFindings(audit, lockfile = {}) {
   return Object.entries(audit?.vulnerabilities ?? {})
     .filter(([, vulnerability]) => blockedSeverities.has(vulnerability.severity))
     .filter(([, vulnerability]) => vulnerability.fixAvailable === true)
-    .filter(([, vulnerability]) => {
+    .filter(([name, vulnerability]) => {
       const nodes = vulnerability.nodes ?? [];
-      return nodes.some((node) => !hasImmutableOwner(node, lockfile.packages ?? {}));
+      const packages = lockfile.packages ?? {};
+      return nodes.some((node) => !hasImmutableOwner(node, packages)) &&
+        hasMutableAdvisorySource(vulnerability, audit.vulnerabilities, packages, new Set([name]));
     })
     .map(([name, vulnerability]) => ({
       name,
       severity: vulnerability.severity,
     }))
     .sort((left, right) => left.name.localeCompare(right.name));
+}
+
+function hasMutableAdvisorySource(vulnerability, findings, packages, seen) {
+  const via = vulnerability.via;
+  if (!Array.isArray(via) || via.length === 0) return true;
+  // npm propagates bundled advisories to their mutable package owner.
+  return via.some((source) => {
+    if (typeof source !== "string") {
+      if (!source || typeof source !== "object") return true;
+      const nodes = vulnerability.nodes;
+      return !Array.isArray(nodes) || nodes.length === 0 ||
+        nodes.some((node) => !hasImmutableOwner(node, packages));
+    }
+    if (seen.has(source)) return true;
+    const cause = findings[source];
+    if (!cause) return true;
+    return hasMutableAdvisorySource(cause, findings, packages, new Set([...seen, source]));
+  });
 }
 
 function main() {
