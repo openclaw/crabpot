@@ -77,12 +77,10 @@
     {
       "id": "compatibility-report.inspector-gaps",
       "action": "pass",
-      "message": "164 inspector proof gaps tracked",
+      "message": "161 inspector proof gaps tracked",
       "evidence": [
         "clawmetry:conversation-access-hook",
         "dingtalk-doc:before-tool-call-probe",
-        "discord:sdk-export-missing",
-        "feishu:sdk-export-missing",
         "honcho:conversation-access-hook",
         "kitchen-sink:before-tool-call-probe",
         "kitchen-sink:conversation-access-hook",
@@ -92,7 +90,6 @@
         "memory-lancedb:conversation-access-hook",
         "memory-tencentdb:conversation-access-hook",
         "memos-cloud:conversation-access-hook",
-        "msteams:sdk-export-missing",
         "nemoclaw:before-tool-call-probe",
         "openclaw-telemetry:before-tool-call-probe",
         "openclaw-telemetry:conversation-access-hook",
@@ -248,7 +245,7 @@
     {
       "id": "compatibility-report.p1-issues",
       "action": "pass",
-      "message": "127 P1 issues tracked",
+      "message": "124 P1 issues tracked",
       "evidence": [
         "a2a-gateway:missing-compat-record",
         "agentchat:missing-compat-record",
@@ -281,9 +278,7 @@
         "dingtalk-doc:sdk-export-missing",
         "discord:missing-compat-record",
         "discord:missing-compat-record",
-        "discord:sdk-export-missing",
         "feishu:missing-compat-record",
-        "feishu:sdk-export-missing",
         "google-meet:missing-compat-record",
         "hasdata:missing-compat-record",
         "honcho:conversation-access-hook",
@@ -330,7 +325,6 @@
         "mocrane-wecom:missing-compat-record",
         "mocrane-wecom:sdk-export-missing",
         "msteams:missing-compat-record",
-        "msteams:sdk-export-missing",
         "nemoclaw:before-tool-call-probe",
         "nemoclaw:missing-compat-record",
         "nemoclaw:missing-compat-record",
