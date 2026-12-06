@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Adopt Plugin Inspector 0.5.0 for inspection phase timing callbacks, reliable workflow initialization, batch fixes, and archive extraction/PAX security fixes.
+
 - Allow maintainers to decline an obsolete dashboard PR without permanently blocking fresh reports, retaining the old payload and requiring an exact-head resolution.
 - Trace propagated npm audit findings to their source nodes so publisher-bundled vulnerabilities are not misreported as lock-refreshable, while preserving direct, mutable and incomplete findings.
 
