@@ -5,7 +5,7 @@ import { pathToFileURL } from "node:url";
 import { repoRoot } from "./manifest-lib.mjs";
 import { configuredTimeoutMs, runOwnedCommand } from "./owned-command.mjs";
 
-export const pluginInspectorRef = "c0652398780741ec179fa62d4dcf1ca60d62e0ff";
+export const pluginInspectorRef = "c96fe68f224854831fb8dcc0cd4b7dedf27de879";
 export const pluginInspectorPackage = "@openclaw/plugin-inspector@0.5.0";
 const defaultGitTimeoutMs = 2 * 60 * 1000;
 const defaultNpmTimeoutMs = 2 * 60 * 1000;
