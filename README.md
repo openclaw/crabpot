@@ -184,8 +184,9 @@ explicitly declares the SQLite replacement so applicable notices stay covered.
 ### Inspector profile failure diagnostics
 
 Runtime profiles use reviewed Inspector source
-`c0652398780741ec179fa62d4dcf1ca60d62e0ff`, the same revision as the published
-`@openclaw/plugin-inspector@0.5.0` package. Both preserve
+`c96fe68f224854831fb8dcc0cd4b7dedf27de879`, including required-value CLI validation
+and dependency updates. The published package pin remains
+`@openclaw/plugin-inspector@0.5.0`. Both preserve
 bounded stdout/stderr and explicit truncation metadata for failed process
 samples in JSON artifacts, including errors hidden by a Node version footer.
 Raw output is not automatically redacted; use credential-free
