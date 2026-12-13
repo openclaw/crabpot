@@ -36,7 +36,19 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          revision="$(GIT_TERMINAL_PROMPT=0 git ls-remote --exit-code --refs https://github.com/openclaw/openclaw.git refs/heads/main)"
+          for attempt in 1 2 3; do
+            if revision="$(GIT_TERMINAL_PROMPT=0 git ls-remote --exit-code --refs https://github.com/openclaw/openclaw.git refs/heads/main)"; then
+              break
+            else
+              status=$?
+            fi
+            # Git reports transport failures with 1 or 128 and a missing ref with 2.
+            if (( (status != 1 && status != 128) || attempt == 3 )); then
+              exit "$status"
+            fi
+            echo "::warning::OpenClaw main lookup failed on attempt ${attempt}/3. Retrying in 10 seconds."
+            sleep 10
+          done
           main_ref_pattern=$'^([0-9a-f]{40})\trefs/heads/main$'
           if [[ ! "$revision" =~ $main_ref_pattern ]]; then
             echo "::error::Expected one commit for openclaw/openclaw refs/heads/main"
