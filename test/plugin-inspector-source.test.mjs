@@ -45,6 +45,17 @@ test("plugin inspector source pin requires an exact prepared checkout", (t) => {
   assert.equal(isPinnedCheckoutReady(checkoutDir, fixtureRef), false);
 });
 
+test("checked-in workspace plans use the pinned Inspector helper", () => {
+  for (const format of ["json", "md"]) {
+    const file = new URL(`../reports/crabpot-workspace-plan.${format}`, import.meta.url);
+    const commands = readFileSync(file, "utf8").matchAll(
+      /plugin-inspector\/([^/\s]+)\/src\/link-openclaw-workspace-cli\.js/g,
+    );
+    const refs = new Set(Array.from(commands, ([, ref]) => ref));
+    assert.deepEqual(refs, new Set([pluginInspectorRef]), `Regenerate the ${format} workspace plan`);
+  }
+});
+
 test("plugin inspector smoke defaults to the published npm package", () => {
   withEnv({}, () => {
     const invocation = resolvePluginInspectorCliInvocation();
