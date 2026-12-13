@@ -31,14 +31,18 @@ jobs:
     outputs:
       sha: ${{ steps.openclaw-head.outputs.sha }}
     steps:
-      - uses: actions/checkout@v7
-        with:
-          repository: openclaw/openclaw
-          ref: main
       - name: Record OpenClaw HEAD revision
         id: openclaw-head
         shell: bash
-        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+        run: |
+          set -euo pipefail
+          revision="$(GIT_TERMINAL_PROMPT=0 git ls-remote --exit-code --refs https://github.com/openclaw/openclaw.git refs/heads/main)"
+          main_ref_pattern=$'^([0-9a-f]{40})\trefs/heads/main$'
+          if [[ ! "$revision" =~ $main_ref_pattern ]]; then
+            echo "::error::Expected one commit for openclaw/openclaw refs/heads/main"
+            exit 1
+          fi
+          printf 'sha=%s\n' "${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
 
   head-canary:
     name: HEAD Canary (advisory, ${{ matrix.os }})

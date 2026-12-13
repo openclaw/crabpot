@@ -297,7 +297,9 @@ test("HEAD canary is advisory, runs the Default Track suite on main, and uploads
   assert.match(workflow, /name: HEAD Canary \(advisory, \$\{\{ matrix\.os \}\}\)/);
   assert.match(workflow, /needs: resolve-head/);
   assert.match(workflow, /continue-on-error: true/);
-  assert.match(workflow, /repository: openclaw\/openclaw\n\s+ref: main/);
+  const resolve = workflow.slice(workflow.indexOf("  resolve-head:"), workflow.indexOf("  head-canary:"));
+  assert.match(resolve, /git ls-remote --exit-code --refs https:\/\/github\.com\/openclaw\/openclaw\.git refs\/heads\/main/);
+  assert.doesNotMatch(resolve, /actions\/checkout/);
   assert.match(workflow, /repository: openclaw\/openclaw\n\s+ref: \$\{\{ needs\.resolve-head\.outputs\.sha \}\}/);
   assert.match(workflow, /pnpm --dir openclaw install --frozen-lockfile --ignore-scripts/);
   assert.match(workflow, /Check npm latest metadata[\s\S]*continue-on-error: true[\s\S]*node scripts\/resolve-openclaw-track\.mjs --track latest --warn-missing-tag/);
