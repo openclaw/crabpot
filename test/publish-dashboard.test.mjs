@@ -217,6 +217,28 @@ for (const scenario of ["create-failed", "blocked"]) {
   });
 }
 
+test("declining the exact retained dashboard unblocks generation without deleting its payload", async (t) => {
+  const f = await fixture(t, "blocked");
+  await f.generate();
+  await assert.rejects(f.run("publish"), /not published/);
+  const pr = f.prs[0];
+  pr.state = "closed";
+  pr.closed_at = "2026-12-04T00:00:00Z";
+  const head = pr.head.sha;
+  f.git("checkout", "--detach", f.source);
+  await f.run("preflight");
+  assert.equal(f.bare("rev-parse", `refs/heads/${pr.head.ref}`), head);
+  assert.equal(f.git("show", `${head}:reports/data.json`), '{"new":true}');
+  assert.deepEqual(f.statuses, []);
+  assert(!f.logs.some((line) => line.startsWith("Published dashboard")));
+
+  pr.head.sha = "f".repeat(40);
+  await assert.rejects(
+    f.run("preflight"),
+    /retained dashboard/,
+  );
+});
+
 test("unowned working files stay outside the published payload and staged files are refused", async (t) => {
   const f = await fixture(t);
   await f.run("preflight");
