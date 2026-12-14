@@ -11,9 +11,9 @@ test("fixture inspections satisfy expected hooks and registrations", async () =>
     report.fixtures.map(({ id }) => id).sort(),
     manifest.fixtures.map(({ id }) => id).sort(),
   );
-  assert.equal(report.status, "pass");
-  assert.deepEqual(report.breakages, []);
   for (const inspection of report.fixtures) {
     assert.equal(inspection.status, "ok", `${inspection.id} checkout should be materialized`);
   }
+  assert.deepEqual(report.breakages, []);
+  assert.equal(report.status, "pass");
 });
