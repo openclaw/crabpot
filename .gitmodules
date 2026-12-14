@@ -113,6 +113,7 @@
 [submodule "plugins/nemoclaw"]
 	path = plugins/nemoclaw
 	url = https://github.com/NVIDIA/NemoClaw.git
+	branch = v0
 	shallow = true
 [submodule "plugins/dingtalk-doc"]
 	path = plugins/dingtalk-doc

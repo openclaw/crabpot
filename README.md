@@ -138,6 +138,16 @@ git submodule update --init --recursive
 That command mutates `.gitmodules` and `plugins/*`. Commit those changes when
 you intentionally pin or update fixture revisions.
 
+NemoClaw ships its OpenClaw plugin on the `v0` branch. A shallow clone can
+track only the upstream default branch, `v1`, which lacks the plugin. For a
+manual NemoClaw refresh, fetch `v0` explicitly and review the new pin before
+committing it.
+
+```bash
+git -C plugins/nemoclaw fetch --depth=1 origin +refs/heads/v0:refs/remotes/origin/v0
+git submodule update --remote --no-fetch -- plugins/nemoclaw
+```
+
 ### Gateway probe prerequisites
 
 Fixture `execution.gatewayMethodPrerequisites` entries name the exact Gateway
