@@ -269,9 +269,14 @@ npm run profile -- --check
 node scripts/check-contract-coverage.mjs --openclaw ../openclaw
 ```
 
-Source-backed reports and registration capture use Inspector source commit
-`09b4129b89248746ef548589377973d1874cbb48`. Repeated in-process synthetic runs share one
-exit cleanup listener while retaining mock SDK workspaces until process exit.
+Reports and registration capture use the Inspector commit that
+`pluginInspectorRef` selects in [the source configuration](../scripts/plugin-inspector-source.mjs).
+When you change this pin, regenerate both workspace plans with
+`npm run workspace:plan -- --write`. The commands in each plan include the commit.
+Each SDK scan keeps its own module lookups. A missing file in one plugin cannot
+mask a file in the next scan.
+Repeated synthetic runs in one process share an exit listener and keep mock SDK
+workspaces until the process exits.
 The source also retains SDK discovery inside packaged `.setup` directories,
 composed Zod enums, bundled import classification, target-owned conversation
 contract proof, lazy runtime loading, and method-scoped Gateway prerequisites.
