@@ -297,7 +297,9 @@ test("HEAD canary is advisory, runs the Default Track suite on main, and uploads
   assert.match(workflow, /name: HEAD Canary \(advisory, \$\{\{ matrix\.os \}\}\)/);
   assert.match(workflow, /needs: resolve-head/);
   assert.match(workflow, /continue-on-error: true/);
-  assert.match(workflow, /repository: openclaw\/openclaw\n\s+ref: main/);
+  const resolve = workflow.slice(workflow.indexOf("  resolve-head:"), workflow.indexOf("  head-canary:"));
+  assert.match(resolve, /git ls-remote --exit-code --refs https:\/\/github\.com\/openclaw\/openclaw\.git refs\/heads\/main/);
+  assert.doesNotMatch(resolve, /actions\/checkout/);
   assert.match(workflow, /repository: openclaw\/openclaw\n\s+ref: \$\{\{ needs\.resolve-head\.outputs\.sha \}\}/);
   assert.match(workflow, /pnpm --dir openclaw install --frozen-lockfile --ignore-scripts/);
   assert.match(workflow, /Check npm latest metadata[\s\S]*continue-on-error: true[\s\S]*node scripts\/resolve-openclaw-track\.mjs --track latest --warn-missing-tag/);
@@ -309,6 +311,55 @@ test("HEAD canary is advisory, runs the Default Track suite on main, and uploads
   assert.match(workflow, /ci-report-handoff\.mjs run comparison node scripts\/compare-runtime-profile\.mjs/);
   assert.match(workflow, /Upload HEAD canary reports/);
   assert.match(workflow, /crabpot-openclaw-head-canary-\$\{\{ matrix\.os \}\}/);
+});
+
+test("HEAD canary resolver retries transport failures and publishes only a valid main SHA", async (t) => {
+  const workflow = await readWorkflow(".github/workflows/openclaw-head-canary.yml");
+  const resolver = workflow.split("- name: Record OpenClaw HEAD revision")[1].split("\n  head-canary:")[0];
+  const script = resolver.split("        run: |\n")[1].replace(/^          /gm, "");
+  const dir = await mkdtemp(path.join(tmpdir(), "crabpot-canary-ref-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const outputPath = path.join(dir, "github-output");
+  const sha = "a".repeat(40);
+  const ref = `${sha}\trefs/heads/main`;
+  const stub = `
+    git() {
+      echo lookup >&2
+      [[ "$GIT_TERMINAL_PROMPT" == 0 ]] || return 99
+      local status
+      read -r status || return 99
+      printf '%s\\n' "$REF_LINE"
+      return "$status"
+    }
+    sleep() { echo pause >&2; }
+  `;
+  for (const [name, replies, line, expectedStatus] of [
+    ["valid main", [0], ref, 0],
+    ["transient then success", [128, 0], ref, 0],
+    ["third attempt succeeds", [1, 128, 0], ref, 0],
+    ["repeated transport failure", [128, 128, 128], ref, 128],
+    ["missing ref", [2], "", 2],
+    ["unexpected Git error", [129], ref, 129],
+    ["empty success", [0], "", 1],
+    ["wrong ref", [0], ref.replace("main", "other"), 1],
+    ["malformed SHA", [0], ref.slice(1), 1],
+    ["ambiguous response", [0], [ref, ref].join("\n"), 1],
+  ]) {
+    await t.test(name, async () => {
+      await writeFile(outputPath, "");
+      const result = spawnSync(process.platform === "win32" ? "bash" : "/bin/bash", ["-c", stub + script], {
+        env: { PATH: process.env.PATH, GITHUB_OUTPUT: outputPath, REF_LINE: line },
+        input: replies.join("\n") + "\n",
+        encoding: "utf8",
+        timeout: 10_000,
+      });
+      assert.ifError(result.error);
+      assert.equal(result.status, expectedStatus, result.stderr);
+      assert.equal((result.stderr.match(/^lookup$/gm) ?? []).length, replies.length);
+      assert.equal((result.stderr.match(/^pause$/gm) ?? []).length, replies.length - 1);
+      assert.equal(await readFile(outputPath, "utf8"), expectedStatus === 0 ? `sha=${sha}\n` : "");
+    });
+  }
 });
 
 test("frozen remediation comparisons require manual opt-in and preserve failing verdicts", async () => {
