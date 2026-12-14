@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
@@ -47,12 +47,17 @@ test("plugin inspector source pin requires an exact prepared checkout", (t) => {
 
 test("checked-in workspace plans use the pinned Inspector helper", () => {
   for (const format of ["json", "md"]) {
-    // The report handoff clears working copies before tests. The index still holds the plans under review.
-    const plan = execFileSync("git", ["cat-file", "blob", `:reports/crabpot-workspace-plan.${format}`], {
-      cwd: new URL("../", import.meta.url),
-      encoding: "utf8",
-      maxBuffer: 4 * 1024 * 1024,
-    });
+    const file = `reports/crabpot-workspace-plan.${format}`;
+    const root = new URL("../", import.meta.url);
+    const report = new URL(file, root);
+    // The publishing job clears working copies before tests. Container jobs keep both files.
+    const plan = existsSync(report)
+      ? readFileSync(report, "utf8")
+      : execFileSync("git", ["cat-file", "blob", `:${file}`], {
+          cwd: root,
+          encoding: "utf8",
+          maxBuffer: 4 * 1024 * 1024,
+        });
     const commands = plan.matchAll(
       /plugin-inspector\/([^/\s]+)\/src\/(?:link-openclaw-workspace|prune-workspace-dev-deps)-cli\.js/g,
     );
