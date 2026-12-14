@@ -23,7 +23,7 @@
     "tsLoaderEntrypointCount": 20,
     "jitiAlternativeCount": 20,
     "missingBuildScriptCount": 0,
-    "sdkAliasRequiredCount": 26
+    "sdkAliasRequiredCount": 28
   },
   "fixtures": [
     {
@@ -6511,7 +6511,7 @@
           "packagePath": "plugins/diagnostics-prometheus/.crabpot-package/package.json",
           "packageName": "@openclaw/diagnostics-prometheus",
           "entrypoint": "plugins/diagnostics-prometheus/.crabpot-package/dist/index.js",
-          "status": "review-required",
+          "status": "ready",
           "packageManager": "npm",
           "lockfile": "plugins/diagnostics-prometheus/package-lock.json",
           "loaderStrategy": {
@@ -6522,17 +6522,10 @@
           },
           "requiredCapabilities": [
             "capture-shim",
-            "side-effect-sandbox",
             "synthetic-probes",
             "target-openclaw-link"
           ],
-          "blockers": [
-            {
-              "code": "top-level-side-effect-review",
-              "message": "entrypoint source contains side-effect-prone tokens that cold import must sandbox or review",
-              "evidence": "plugins/diagnostics-prometheus/.crabpot-package/dist/index.js"
-            }
-          ],
+          "blockers": [],
           "steps": [
             {
               "kind": "prepare",
@@ -6590,6 +6583,7 @@
           },
           "requiredCapabilities": [
             "capture-shim",
+            "sdk-alias-compat",
             "synthetic-probes",
             "target-openclaw-link"
           ],
@@ -6598,6 +6592,16 @@
               "code": "missing-entrypoint",
               "message": "entrypoint path is missing in the fixture checkout",
               "evidence": "plugins/google-meet/.crabpot-package/index.ts"
+            },
+            {
+              "code": "sdk-alias-required",
+              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
+              "evidence": "openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/.setup/plugin-registration-p88sLQ2M.mjs:4"
+            },
+            {
+              "code": "sdk-alias-required",
+              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
+              "evidence": "openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/index.js:6"
             }
           ],
           "steps": [
@@ -6641,7 +6645,7 @@
           "packagePath": "plugins/google-meet/.crabpot-package/package.json",
           "packageName": "@openclaw/google-meet",
           "entrypoint": "plugins/google-meet/.crabpot-package/dist/index.js",
-          "status": "dependency-install-required",
+          "status": "sdk-alias-required",
           "packageManager": "npm",
           "lockfile": "plugins/google-meet/package-lock.json",
           "loaderStrategy": {
@@ -6653,6 +6657,7 @@
           "requiredCapabilities": [
             "capture-shim",
             "dependency-install",
+            "sdk-alias-compat",
             "synthetic-probes",
             "target-openclaw-link"
           ],
@@ -6661,6 +6666,16 @@
               "code": "dependency-install-required",
               "message": "package declares runtime dependencies that must be installed before cold import",
               "evidence": "jszip, typebox"
+            },
+            {
+              "code": "sdk-alias-required",
+              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
+              "evidence": "openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/.setup/plugin-registration-p88sLQ2M.mjs:4"
+            },
+            {
+              "code": "sdk-alias-required",
+              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
+              "evidence": "openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/index.js:6"
             }
           ],
           "steps": [
