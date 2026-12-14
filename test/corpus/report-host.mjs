@@ -9,8 +9,6 @@ test("compatibility report classifies current fixture seams", async () => {
   const hasTargetOpenClaw = report.targetOpenClaw.status === "ok";
   const hasSdkExportGap = report.issues.some((issue) => issue.code === "sdk-export-missing");
   const hasConversationContractCoverage = targetHasConversationContractCoverage(report.targetOpenClaw);
-  const agentchatChannelEnvVarsAreSupported =
-    report.targetOpenClaw.manifestFields?.includes("channelEnvVars") === true;
   const p0Issues = report.issues.filter((issue) => issue.severity === "P0");
   const liveIssues = report.issues.filter((issue) => issue.live);
   const liveP0Issues = liveIssues.filter((issue) => issue.severity === "P0");
@@ -36,7 +34,7 @@ test("compatibility report classifies current fixture seams", async () => {
   assert.ok(report.issues.every((issue) => typeof issue.issueClass === "string"));
 
   assertHasFinding(report.warnings, "hasdata", "provider-auth-env-vars");
-  assertHasFinding(report.warnings, "agentchat", "channel-env-vars");
+  assertMissingFixtureFinding(report.warnings, "agentchat", "channel-env-vars");
   if (hasConversationContractCoverage) {
     assertMissingFinding(report.warnings, "conversation-access-hook");
   } else {
@@ -89,21 +87,13 @@ test("compatibility report classifies current fixture seams", async () => {
     assertHasIssueClass(report.issues, "live-issue", "unknown-registration-name");
   }
   if (hasTargetOpenClaw) {
-    if (agentchatChannelEnvVarsAreSupported) {
-      assertMissingFixtureFinding(report.warnings, "agentchat", "manifest-unknown-fields");
-    } else {
-      assertHasFinding(report.warnings, "agentchat", "manifest-unknown-fields");
-    }
+    assertMissingFixtureFinding(report.warnings, "agentchat", "manifest-unknown-fields");
     if (hasSdkExportGap) {
       assertHasIssue(report.issues, "P1", "sdk-export-missing");
       assertHasIssueClass(report.issues, "compat-gap", "sdk-export-missing");
     }
     assertHasIssue(report.issues, "P2", "manifest-unknown-fields");
-    if (agentchatChannelEnvVarsAreSupported) {
-      assertMissingProbePrefix(report.contractProbes, "manifest.schema.top-level-fields:agentchat");
-    } else {
-      assertHasProbe(report.contractProbes, "manifest.schema.top-level-fields:agentchat");
-    }
+    assertMissingProbePrefix(report.contractProbes, "manifest.schema.top-level-fields:agentchat");
     assertHasProbe(report.contractProbes, "manifest.schema.top-level-fields:memos-cloud");
   }
   assertHasProbe(report.contractProbes, "api.capture.runtime-registrars:wecom");
@@ -117,6 +107,7 @@ test("compatibility report classifies current fixture seams", async () => {
     }
   }
   assertHasProbe(report.contractProbes, "package.compat.plugin-api-range:mcp-adapter");
+  assertHasProbe(report.contractProbes, "channel.runtime.envelope-config-metadata:agentchat");
   assertHasProbe(report.contractProbes, "package.entrypoint.build-before-cold-import:agentchat");
   assertHasProbe(report.contractProbes, "package.entrypoint.typescript-loader:a2a-gateway");
   assertHasProbe(report.contractProbes, "package.entrypoint.isolated-dependency-install:wecom");
