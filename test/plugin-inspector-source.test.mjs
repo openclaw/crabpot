@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
-import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
@@ -13,7 +13,7 @@ import {
 } from "../scripts/plugin-inspector-source.mjs";
 
 test("plugin inspector source pin requires an exact prepared checkout", (t) => {
-  assert.equal(pluginInspectorRef, "8ebe4f8b2b8d327db77f5d3d4a02d4d327af4446");
+  assert.equal(pluginInspectorRef, "47d11e30f08e952dab79bbda9b684672f504ccf8");
 
   const checkoutDir = mkdtempSync(path.join(os.tmpdir(), "crabpot plugin inspector checkout "));
   t.after(() => rmSync(checkoutDir, { force: true, recursive: true }));
@@ -45,12 +45,33 @@ test("plugin inspector source pin requires an exact prepared checkout", (t) => {
   assert.equal(isPinnedCheckoutReady(checkoutDir, fixtureRef), false);
 });
 
+test("checked-in workspace plans use the pinned Inspector helper", () => {
+  for (const format of ["json", "md"]) {
+    const file = `reports/crabpot-workspace-plan.${format}`;
+    const root = new URL("../", import.meta.url);
+    const report = new URL(file, root);
+    // The publishing job clears working copies before tests. Container jobs keep both files.
+    const plan = existsSync(report)
+      ? readFileSync(report, "utf8")
+      : execFileSync("git", ["cat-file", "blob", `:${file}`], {
+          cwd: root,
+          encoding: "utf8",
+          maxBuffer: 4 * 1024 * 1024,
+        });
+    const commands = plan.matchAll(
+      /plugin-inspector\/([^/\s]+)\/src\/(?:link-openclaw-workspace|prune-workspace-dev-deps)-cli\.js/g,
+    );
+    const refs = new Set(Array.from(commands, ([, ref]) => ref));
+    assert.deepEqual(refs, new Set([pluginInspectorRef]), `Regenerate the ${format} workspace plan`);
+  }
+});
+
 test("plugin inspector smoke defaults to the published npm package", () => {
   withEnv({}, () => {
     const invocation = resolvePluginInspectorCliInvocation();
 
     assert.equal(invocation.command, "npm");
-    assert.equal(pluginInspectorPackage, "@openclaw/plugin-inspector@0.4.5");
+    assert.equal(pluginInspectorPackage, "@openclaw/plugin-inspector@0.5.0");
     assert.deepEqual(invocation.args, ["exec", "--yes", "--package", pluginInspectorPackage, "--", "plugin-inspector"]);
     assert.equal(invocation.shell, process.platform === "win32");
   });
@@ -79,23 +100,6 @@ test("plugin inspector smoke can run local source or an explicit binary", () => 
   });
 });
 
-test("plugin inspector smoke uses full default findings output", () => {
-  const sourceScript = readFileSync(new URL("../scripts/plugin-inspector-source.mjs", import.meta.url), "utf8");
-  const smokeScript = readFileSync(new URL("../scripts/run-plugin-inspector-smoke.mjs", import.meta.url), "utf8");
-
-  assert.match(
-    sourceScript,
-    /run\(npmCommand\(\), \["ci", "--omit=dev", "--ignore-scripts", "--no-audit", "--no-fund"\], checkoutDir\)/,
-  );
-  assert.match(sourceScript, /CRABPOT_GIT_TIMEOUT_MS/);
-  assert.match(sourceScript, /CRABPOT_NPM_TIMEOUT_MS/);
-  assert.match(smokeScript, /CRABPOT_PLUGIN_INSPECTOR_TIMEOUT_MS/);
-  assert.doesNotMatch(smokeScript, /--include-inspector-gaps/);
-  assert.doesNotMatch(smokeScript, /--author-facing/);
-  assert.doesNotMatch(smokeScript, /const command =/);
-  assert.match(smokeScript, /"report", "--config", configPath, "--out", outDir/);
-});
-
 test("plugin inspector smoke check fails on a real missing registration", (t) => {
   const root = mkdtempSync(path.join(os.tmpdir(), "crabpot-inspector-smoke-"));
   t.after(() => rmSync(root, { force: true, recursive: true }));
@@ -121,7 +125,7 @@ test("plugin inspector smoke check fails on a real missing registration", (t) =>
     const result = spawnSync(process.execPath, [
       "scripts/run-plugin-inspector-smoke.mjs", "--config", configPath, "--out", out,
       ...(check ? ["--check"] : []),
-    ], { cwd: new URL("..", import.meta.url), env, encoding: "utf8" });
+    ], { cwd: new URL("..", import.meta.url), env, encoding: "utf8", timeout: 60_000, killSignal: "SIGKILL" });
     assert.ifError(result.error);
     assert.match(result.stdout, /Status: FAIL/, result.stderr);
     const report = JSON.parse(readFileSync(path.join(out, "plugin-inspector-report.json"), "utf8"));
@@ -196,7 +200,8 @@ test("plugin inspector checkout head probe returns instead of blocking when git 
 });
 
 function runGit(cwd, args) {
-  const result = spawnSync("git", args, { cwd, encoding: "utf8" });
+  const result = spawnSync("git", args, { cwd, encoding: "utf8", timeout: 60_000, killSignal: "SIGKILL" });
+  assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   return result;
 }

@@ -51,12 +51,25 @@ Keep npm fixture source references in the manifest and shim aligned with the
 published artifact. When an official package omits `gitHead`, verify the prepared
 package source SHA in its publication qualification and artifact manifest. The
 release workflow SHA and public release tag can identify different commits.
-The 2026.10.6 fallback refresh uses prepared source
-`fe06181dc5ecc01cf8904abbfc26925925efefbc`, verified against all 22 package
-publication qualifications from run `39773458213`. Its publishing workflow used
-`87d4818b4a03aaf2e0180b65899fd7b5a1279b53`; that is not the package source.
-Brave, Diffs, Google Meet, and Memory LanceDB also advance to this qualified
-release. Moving track selection is unchanged.
+The 2026.10.9 fallback refresh uses prepared source
+`8b18b5578f66eab1501cba4cef2310d88bfb9a41`. The packed-runtime-qualified
+manifest from run `40863636659` identifies all 22 packages; its artifact
+`12892419359` has SHA-256
+`aa7686c555e2582c9755f97022238314f1641ac3f69039838d1cf83380eb3cb8`.
+All 22 individual publication qualification artifacts from run `40890894348`
+were checked against their GitHub SHA-256 digests, package names, versions, and
+prepared source. Registry metadata independently identifies the published
+package versions, tarball URLs, and integrity values. That publication run
+failed overall; its successful per-package qualifications establish these 22
+packages, not success for every package in the upstream release campaign.
+The configured refresh advances 21 fallbacks. Brave retains the reviewed
+2026.10.6 artifact and prepared source
+`fe06181dc5ecc01cf8904abbfc26925925efefbc`. Both integrity-verified archives
+contain the same ten existing non-package files; 2026.10.9 adds a source-module
+map and raises the declared host floor without a demonstrated runtime benefit.
+This preserves the [maintainer impact bar](https://github.com/openclaw/crabpot/pull/528#issuecomment-6262078780).
+Moving track selection and the separately qualified Default Track host pin are
+unchanged; the newer packages' declared host compatibility remains visible.
 Regenerate reports against the pinned Default Track after changing fixture pins.
 The normal Default Track follows npm `latest`, so its observed package versions
 can advance beyond the shim pins used when tag resolution falls back. Treat
@@ -64,9 +77,30 @@ those reports as evidence for the recorded artifact versions, not the fallback p
 TencentDB memory remains explicitly pinned to the reviewed 1.0.1 artifact; its
 moving npm tag is not part of that qualification.
 The HAPI fixture lock uses host-linked OpenClaw 2026.10.6 for patched MCP SDK
-dependencies and Hono 4.13.11. This does not promote the Default Track host pin.
-Its npm dependency is overridden to 12.2.1 to refresh the published bundle's HTTP
-cache, Undici and selector-parser dependencies.
+dependencies. Its mutable Hono dependency is pinned to 4.13.16 and
+`@hono/node-server` to 2.1.6 for request-path, static-file, and routing security
+fixes. This does not promote the Default Track host pin.
+Its npm dependency is overridden to 12.2.2 to refresh the published bundle's HTTP
+cache, Undici and selector-parser dependencies, including Undici 6.29.1 for
+TLS validation, renegotiation and WebSocket buffering fixes. The npm bundle still
+contains older tar, glob and minimatch releases; overrides cannot replace those
+publisher-bundled copies. npm 12.2.3 also contains tar 7.5.22, glob 13.0.6 and
+minimatch 10.2.5, so a patch bump alone does not clear those advisories.
+HAPI's mutable dependencies use tar 8.1.2, minimatch 11.0.10, cross-spawn 7.1.2
+and ws 8.23.1. Twitch also uses ws 8.23.1. These fixture-lock updates
+retain the qualified plugin and host versions; they do not qualify the npm
+bundle's vulnerable paths or promote a newer Default Track host.
+The cross-spawn pin includes the Windows command-injection fix for
+GHSA-w3gc-668g-rf8f; 7.1.0 remains affected (the advisory requires 7.1.1 or newer).
+The lock-refresh gate follows npm's propagated dependency findings back to their
+source nodes, so an immutable bundled advisory does not become lock-fixable just
+because npm repeats it on the mutable package owner. Direct advisories, mutable
+source copies, missing evidence and cycles retain their blocking behavior.
+Codex's ws refresh and LightClawBot 1.3.4 remain unqualified: the current
+Codex artifact fails mock capture when its state-directory helper returns a
+function, and LightClawBot's `message_received` probe requires the missing
+`getChildLogger` runtime API. Keep these updates held until their isolated
+fixture lanes pass; changing lockfiles does not qualify the runtime contracts.
 Mutable fixture dependencies also pin patched Zod and Undici releases; Microsoft
 Teams pins body-parser 2.4.0 and MSAL Node 7.1.1. Published plugin bundles remain
 publisher-owned and cannot be replaced by npm overrides.
@@ -82,6 +116,23 @@ original severity, with an inspector follow-up to recheck an eligible host befor
 prescribing a core compatibility repair.
 
 ## CI model
+
+Main dashboard publication waits for each retained report PR to be resolved.
+Merge a current, qualified report, or close an obsolete report PR to decline its
+exact retained commit. Closing does not delete the report branch or publish its
+contents. If the branch advances beyond the closed PR's head, it blocks again
+until that new payload is reviewed. Fresh generation still requires the current
+source and the normal Default Track checks.
+
+A2A Gateway's empty-request probes assert the exact missing task, webhook URL,
+and peer responses for its three guarded methods. The handlers still execute;
+these rejection contracts do not qualify live peer messaging or webhook delivery.
+
+Diffs now supplies agent guidance through its tool registration in development
+sources, while published artifacts can still use `before_prompt_build`. Its
+fixture therefore requires the shared plugin entry, HTTP route, tool
+registration, and manifest tool contract. Hook observations remain in reports;
+the legacy hook is no longer a requirement for every selected artifact.
 
 Scheduled development-dashboard refreshes keep the active run and only the newest
 pending run. This prevents the 15-minute schedule from repeatedly canceling a
@@ -218,11 +269,17 @@ npm run profile -- --check
 node scripts/check-contract-coverage.mjs --openclaw ../openclaw
 ```
 
-Source-backed reports and registration capture use Inspector source commit
-`23dc5dd913c2105978dc6490c35481a8109af321` (reviewed source after 0.4.4, including current host hook-metadata support),
-with SDK discovery inside packaged `.setup` directories and composed Zod enums,
-including bundled SDK import classification, target-owned conversation contract
-proof, lazy runtime SDK loading, and method-scoped Gateway prerequisites.
+Reports and registration capture use the Inspector commit that
+`pluginInspectorRef` selects in [the source configuration](../scripts/plugin-inspector-source.mjs).
+When you change this pin, regenerate both workspace plans with
+`npm run workspace:plan -- --write`. The commands in each plan include the commit.
+Each SDK scan keeps its own module lookups. A missing file in one plugin cannot
+mask a file in the next scan.
+Repeated synthetic runs in one process share an exit listener and keep mock SDK
+workspaces until the process exits.
+The source also retains SDK discovery inside packaged `.setup` directories,
+composed Zod enums, bundled import classification, target-owned conversation
+contract proof, lazy runtime loading, and method-scoped Gateway prerequisites.
 Both pins preserve entrypoint and referenced host-type resolution on Windows.
 `npm run plugin-inspector:smoke` uses the published
 package pinned by `pluginInspectorPackage` in `scripts/plugin-inspector-source.mjs`

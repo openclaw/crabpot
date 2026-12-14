@@ -7,33 +7,33 @@ Status: PASS
 
 ## Counts
 
-| Metric                      | Value                                                                      |
-| --------------------------- | -------------------------------------------------------------------------- |
-| Breakages                   | 0                                                                          |
-| Warnings                    | 98                                                                         |
-| Suggestions                 | 240                                                                        |
-| Issues                      | 338                                                                        |
-| P0 issues                   | 7                                                                          |
-| P1 issues                   | 123                                                                        |
-| Live issues                 | 7                                                                          |
-| Live P0 issues              | 7                                                                          |
-| Compat gaps                 | 105                                                                        |
-| Deprecation warnings        | 21                                                                         |
-| Inspector gaps              | 160                                                                        |
-| Upstream metadata           | 45                                                                         |
-| Ref diff failures           | 0                                                                          |
-| Ref diff warnings           | 0                                                                          |
-| Policy failures             | 0                                                                          |
-| Policy warnings             | 1                                                                          |
-| Profile failures            | 0                                                                          |
-| Profile warnings            | 2                                                                          |
-| Execution pass              | 0                                                                          |
-| Execution fail              | 0                                                                          |
-| Execution blocked           | 0                                                                          |
-| Windows portability risks   | 17                                                                         |
-| Container portability risks | 17                                                                         |
-| Jiti loader candidates      | 20                                                                         |
-| Import loop                 | p50 409 ms / p95 422 ms / plugin delta RSS 1.3 MB / plugin delta CPU 13 ms |
+| Metric                      | Value                                                                                                                    |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Breakages                   | 0                                                                                                                        |
+| Warnings                    | 103                                                                                                                      |
+| Suggestions                 | 242                                                                                                                      |
+| Issues                      | 345                                                                                                                      |
+| P0 issues                   | 7                                                                                                                        |
+| P1 issues                   | 124                                                                                                                      |
+| Live issues                 | 7                                                                                                                        |
+| Live P0 issues              | 7                                                                                                                        |
+| Compat gaps                 | 105                                                                                                                      |
+| Deprecation warnings        | 21                                                                                                                       |
+| Inspector gaps              | 161                                                                                                                      |
+| Upstream metadata           | 51                                                                                                                       |
+| Ref diff failures           | 0                                                                                                                        |
+| Ref diff warnings           | 0                                                                                                                        |
+| Policy failures             | 0                                                                                                                        |
+| Policy warnings             | 1                                                                                                                        |
+| Profile failures            | 0                                                                                                                        |
+| Profile warnings            | 2                                                                                                                        |
+| Execution pass              | 0                                                                                                                        |
+| Execution fail              | 0                                                                                                                        |
+| Execution blocked           | 0                                                                                                                        |
+| Windows portability risks   | 17                                                                                                                       |
+| Container portability risks | 17                                                                                                                       |
+| Jiti loader candidates      | 20                                                                                                                       |
+| Import loop                 | p50 6611 ms / p95 6670 ms / plugin delta RSS 4.7 MB / plugin delta CPU 61 ms / OpenClaw import 88.3 ms / activate 1.3 ms |
 
 ## Top Issues
 

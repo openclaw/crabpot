@@ -14,3 +14,12 @@
   source ref and generated report/test expectations. After npm publish, update
   the package pin and run both source-mode and package-mode smoke checks.
 - When adding a fixture, explain the unique seam it covers in `why`.
+
+## Shared Maintainer Skills
+
+Before Crabbox work, read [shared skill installation](.agents/skills/AGENTS.md).
+
+## Pull requests
+
+- Keep **Allow edits from maintainers** enabled for pull requests so maintainers
+  can help update the branch when needed.

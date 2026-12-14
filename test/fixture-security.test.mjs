@@ -15,6 +15,40 @@ const auditArgs = ["audit", "--package-lock-only", "--omit=dev", "--json"];
 const successMessage = "crabpot: no lock-refreshable critical/high fixture vulnerabilities\n";
 const MiB = 1024 * 1024;
 
+test("propagated bundle findings do not become mutable at the package owner", () => {
+  const audit = { vulnerabilities: {
+    npm: { severity: "high", fixAvailable: true, nodes: ["node_modules/npm"], via: ["tar"] },
+    tar: { severity: "high", fixAvailable: true, nodes: ["node_modules/npm/node_modules/tar"], via: [{ severity: "high" }] },
+  } };
+  const lock = { packages: { "node_modules/npm/node_modules/tar": { inBundle: true } } };
+  assert.deepEqual(lockFixableFindings(audit, lock), []);
+
+  audit.vulnerabilities.tar.nodes.push("node_modules/tar");
+  assert.deepEqual(lockFixableFindings(audit, lock).map(({ name }) => name), ["npm", "tar"]);
+});
+
+test("propagated finding analysis retains direct, unknown and cyclic owner findings", () => {
+  const owner = { severity: "high", fixAvailable: true, nodes: ["node_modules/owner"] };
+  for (const via of [[{ severity: "high" }], ["missing"], ["owner"]]) {
+    assert.deepEqual(lockFixableFindings({ vulnerabilities: { owner: { ...owner, via } } }), [
+      { name: "owner", severity: "high" },
+    ]);
+  }
+});
+
+test("propagated findings traverse immutable intermediaries before excluding sources", () => {
+  const audit = { vulnerabilities: {
+    owner: { severity: "high", fixAvailable: true, nodes: ["node_modules/owner"], via: ["wrapper"] },
+    wrapper: { severity: "high", fixAvailable: false, nodes: ["node_modules/owner/node_modules/wrapper"], via: ["leaf"] },
+    leaf: { severity: "high", fixAvailable: false, nodes: ["node_modules/leaf"], via: [{ severity: "high" }] },
+  } };
+  const lock = { packages: { "node_modules/owner/node_modules/wrapper": { inBundle: true } } };
+  for (const via of [["leaf"], ["missing"], ["owner"]]) {
+    audit.vulnerabilities.wrapper.via = via;
+    assert.deepEqual(lockFixableFindings(audit, lock), [{ name: "owner", severity: "high" }]);
+  }
+});
+
 test("fixture security gate blocks only lock-refreshable critical and high findings", () => {
   assert.deepEqual(
     lockFixableFindings(
