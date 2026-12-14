@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
-import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
@@ -13,7 +13,7 @@ import {
 } from "../scripts/plugin-inspector-source.mjs";
 
 test("plugin inspector source pin requires an exact prepared checkout", (t) => {
-  assert.equal(pluginInspectorRef, "c0652398780741ec179fa62d4dcf1ca60d62e0ff");
+  assert.equal(pluginInspectorRef, "47d11e30f08e952dab79bbda9b684672f504ccf8");
 
   const checkoutDir = mkdtempSync(path.join(os.tmpdir(), "crabpot plugin inspector checkout "));
   t.after(() => rmSync(checkoutDir, { force: true, recursive: true }));
@@ -43,6 +43,27 @@ test("plugin inspector source pin requires an exact prepared checkout", (t) => {
   assert.equal(isPinnedCheckoutReady(checkoutDir, pluginInspectorRef), false);
   rmSync(installMarker);
   assert.equal(isPinnedCheckoutReady(checkoutDir, fixtureRef), false);
+});
+
+test("checked-in workspace plans use the pinned Inspector helper", () => {
+  for (const format of ["json", "md"]) {
+    const file = `reports/crabpot-workspace-plan.${format}`;
+    const root = new URL("../", import.meta.url);
+    const report = new URL(file, root);
+    // The publishing job clears working copies before tests. Container jobs keep both files.
+    const plan = existsSync(report)
+      ? readFileSync(report, "utf8")
+      : execFileSync("git", ["cat-file", "blob", `:${file}`], {
+          cwd: root,
+          encoding: "utf8",
+          maxBuffer: 4 * 1024 * 1024,
+        });
+    const commands = plan.matchAll(
+      /plugin-inspector\/([^/\s]+)\/src\/(?:link-openclaw-workspace|prune-workspace-dev-deps)-cli\.js/g,
+    );
+    const refs = new Set(Array.from(commands, ([, ref]) => ref));
+    assert.deepEqual(refs, new Set([pluginInspectorRef]), `Regenerate the ${format} workspace plan`);
+  }
 });
 
 test("plugin inspector smoke defaults to the published npm package", () => {
