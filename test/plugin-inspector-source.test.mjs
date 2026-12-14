@@ -13,7 +13,7 @@ import {
 } from "../scripts/plugin-inspector-source.mjs";
 
 test("plugin inspector source pin requires an exact prepared checkout", (t) => {
-  assert.equal(pluginInspectorRef, "c96fe68f224854831fb8dcc0cd4b7dedf27de879");
+  assert.equal(pluginInspectorRef, "e8572f39c891c8858093d6509a3a8173616988e5");
 
   const checkoutDir = mkdtempSync(path.join(os.tmpdir(), "crabpot plugin inspector checkout "));
   t.after(() => rmSync(checkoutDir, { force: true, recursive: true }));
@@ -49,7 +49,7 @@ test("checked-in workspace plans use the pinned Inspector helper", () => {
   for (const format of ["json", "md"]) {
     const file = new URL(`../reports/crabpot-workspace-plan.${format}`, import.meta.url);
     const commands = readFileSync(file, "utf8").matchAll(
-      /plugin-inspector\/([^/\s]+)\/src\/link-openclaw-workspace-cli\.js/g,
+      /plugin-inspector\/([^/\s]+)\/src\/(?:link-openclaw-workspace|prune-workspace-dev-deps)-cli\.js/g,
     );
     const refs = new Set(Array.from(commands, ([, ref]) => ref));
     assert.deepEqual(refs, new Set([pluginInspectorRef]), `Regenerate the ${format} workspace plan`);

@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Advance the Plugin Inspector source pin for required-value CLI validation and dependency updates, retaining the published 0.5.0 package pin.
+- Update Plugin Inspector source to isolate module lookups across plugins, bound memory use in corpus scans, and validate required CLI values. The published package remains at 0.5.0.
 
 - Adopt Plugin Inspector 0.5.0 for inspection phase timing callbacks, reliable workflow initialization, batch fixes, and archive extraction/PAX security fixes.
 
