@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { pathToFileURL } from "node:url";
 import { readOptionValue } from "./cli-args.mjs";
-import { runStaticStep } from "./static-step.mjs";
+import { runCommandStep, runStaticStep } from "./static-step.mjs";
 import { buildTestSteps } from "./run-tests.mjs";
 import { executeCiStep, readCiRun, reportKeyForCommand, startCiRun } from "./ci-report-handoff.mjs";
 import { reportSuiteSteps } from "./run-report-suite.mjs";
@@ -33,7 +33,13 @@ function main() {
     writeReports: args.writeReports,
     publicationReports: args.publicationReports,
   });
-  process.exitCode = runStaticSuite(steps, { writeReports: args.writeReports || args.publicationReports });
+  process.exitCode = runStaticSuite(steps, {
+    writeReports: args.writeReports || args.publicationReports,
+    ...(args.publicationReports ? {
+      execute: (command, commandArgs, env, index, total) =>
+        runCommandStep(command, commandArgs, { env, index, total }),
+    } : {}),
+  });
 }
 
 export function runStaticSuite(steps, { writeReports = false, root = process.cwd(), execute = runStaticStep } = {}) {

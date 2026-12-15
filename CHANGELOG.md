@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Reuse one fresh fixture inspection across dashboard publication reports, preserving the six existing producers, failure evidence, and separate profiling runs.
+- Reuse one fresh fixture inspection across dashboard publication reports, preserving the six existing producers, caller-owned resource budget, failure evidence, and separate profiling runs.
 
 - Update Plugin Inspector source to isolate module lookups across plugins, bound memory use in corpus scans, recognize the separate model hook registry, and validate required CLI values. The published package remains at 0.5.0.
 
