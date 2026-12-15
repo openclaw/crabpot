@@ -1,0 +1,53 @@
+name: Dashboard report parity
+
+on:
+  push:
+    branches: [test/dashboard-report-parity-20261215]
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      CRABPOT_PARITY_CANDIDATE: 75db79d230076dc7c02bf666f9f8881e8da549e1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.22.1
+      - name: Verify unchanged candidate source
+        run: |
+          git merge-base --is-ancestor "$CRABPOT_PARITY_CANDIDATE" HEAD
+          git diff --exit-code "$CRABPOT_PARITY_CANDIDATE" HEAD -- . ':!.github/workflows/dashboard-report-parity.yml' ':!.github/scripts/prove-publication-parity.sh'
+      - name: Resolve frozen OpenClaw input
+        id: host
+        run: node scripts/openclaw-pin.mjs --github-output
+      - uses: actions/checkout@v7
+        with:
+          repository: openclaw/openclaw
+          ref: ${{ steps.host.outputs.ref }}
+          path: openclaw
+          persist-credentials: false
+      - name: Compare standalone and shared report bytes
+        env:
+          CRABPOT_FIXTURE_SET: ${{ steps.host.outputs.track == 'development' && 'openclaw-beta' || '' }}
+          CRABPOT_OPENCLAW_TRACK: ${{ steps.host.outputs.track }}
+          CRABPOT_PLUGIN_TRACK: ${{ steps.host.outputs.track == 'development' && 'source-pack' || steps.host.outputs.track }}
+        run: bash .github/scripts/prove-publication-parity.sh
+      - name: Preserve parity receipt and differences
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: dashboard-report-parity-${{ github.run_id }}
+          path: |
+            .crabpot/publication-parity.json
+            .crabpot/parity-differences/
+          if-no-files-found: warn
+          retention-days: 7
