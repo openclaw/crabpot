@@ -14,23 +14,23 @@ Status: PASS
 
 | Metric                     | Value |
 | -------------------------- | ----- |
-| Issue findings             | 345   |
-| Open issue findings        | 345   |
+| Issue findings             | 347   |
+| Open issue findings        | 347   |
 | Runtime-covered findings   | 0     |
 | Runtime-partial findings   | 0     |
 | 🔴 P0                      | 7     |
-| 🟠 P1                      | 124   |
+| 🟠 P1                      | 126   |
 | Open 🔴 P0                 | 7     |
-| Open 🟠 P1                 | 124   |
+| Open 🟠 P1                 | 126   |
 | Live issues                | 7     |
 | Live P0 issues             | 7     |
 | Compat gaps                | 105   |
-| Deprecation warnings       | 21    |
-| Inspector gaps             | 161   |
-| Open inspector gaps        | 161   |
+| Deprecation warnings       | 20    |
+| Inspector gaps             | 164   |
+| Open inspector gaps        | 164   |
 | Runtime coverage artifacts | 0     |
 | Upstream metadata          | 51    |
-| Contract probes            | 238   |
+| Contract probes            | 239   |
 
 ## Triage Overview
 
@@ -38,8 +38,8 @@ Status: PASS
 | ------------------- | ----- | -- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | live-issue          | 7     | 7  | Potential runtime breakage in the target OpenClaw/plugin pair. P0 only when it is not a deprecated compat seam.                                          |
 | compat-gap          | 105   | -  | Compatibility behavior is needed but missing from the target OpenClaw compat registry.                                                                   |
-| deprecation-warning | 21    | -  | Plugin uses a supported but deprecated compatibility seam; keep it wired while migration exists.                                                         |
-| inspector-gap       | 161   | -  | Plugin Inspector needs stronger capture/probe evidence before making contract judgments. Runtime-covered rows are proof-backed and not open report work. |
+| deprecation-warning | 20    | -  | Plugin uses a supported but deprecated compatibility seam; keep it wired while migration exists.                                                         |
+| inspector-gap       | 164   | -  | Plugin Inspector needs stronger capture/probe evidence before making contract judgments. Runtime-covered rows are proof-backed and not open report work. |
 | upstream-metadata   | 51    | -  | Plugin package or manifest metadata should improve upstream; not a target OpenClaw live break by itself.                                                 |
 | fixture-regression  | 0     | -  | Fixture no longer exposes an expected seam; investigate fixture pin or scanner drift.                                                                    |
 
@@ -107,19 +107,13 @@ _none_
   - **missing-compat-record**: agentchat: compat-dependent behavior lacks registry coverage
   - state: open · compat:missing
   - evidence:
-    - channel-env-vars
+    - api.capture.runtime-registrars
 
 - 🟠 P1 **agentchat** `compat-gap` `core-compat-adapter`
   - **missing-compat-record**: agentchat: compat-dependent behavior lacks registry coverage
   - state: open · compat:missing
   - evidence:
     - channel.runtime.envelope-config-metadata
-
-- 🟠 P1 **agentchat** `compat-gap` `core-compat-adapter`
-  - **sdk-export-missing**: agentchat: plugin SDK import aliases are missing from target package exports
-  - state: open · compat:untracked
-  - evidence:
-    - [openclaw/plugin-sdk/channel-lifecycle @ gateway.ts:27](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/src/binding/gateway.ts#L27)
 
 - 🟠 P1 **bluebubbles** `compat-gap` `core-compat-adapter`
   - **missing-compat-record**: bluebubbles: compat-dependent behavior lacks registry coverage
@@ -538,6 +532,12 @@ _none_
   - evidence:
     - hook.before_tool_call.terminal-block-approval
 
+- 🟠 P1 **nemoclaw** `compat-gap` `core-compat-adapter`
+  - **missing-compat-record**: nemoclaw: compat-dependent behavior lacks registry coverage
+  - state: open · compat:missing
+  - evidence:
+    - hook.llm-observer.privacy-payload
+
 - 🟠 P1 **nextcloud-talk** `compat-gap` `core-compat-adapter`
   - **missing-compat-record**: nextcloud-talk: compat-dependent behavior lacks registry coverage
   - state: open · compat:missing
@@ -765,15 +765,6 @@ _none_
 
 ## Deprecation Warnings
 
-- 🟡 P2 **agentchat** `deprecation-warning` `core-compat-adapter`
-  - **channel-env-vars**: agentchat: channelEnvVars legacy manifest metadata must stay covered
-  - state: open · compat:deprecated · deprecated
-  - evidence:
-    - agentchat
-  - author remediation:
-    - Move legacy channel environment variable metadata into the current setup/config metadata while keeping the old field until your supported OpenClaw range no longer needs it.
-    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#channel-env-vars
-
 - 🟡 P2 **connectclaw** `deprecation-warning` `core-compat-adapter`
   - **legacy-before-agent-start**: connectclaw: legacy before_agent_start hook compatibility is still used
   - state: open · compat:deprecated · deprecated
@@ -975,6 +966,15 @@ _none_
   - evidence:
     - [before_tool_call @ index.ts:41](https://github.com/suchasplus/openclaw-dingtalk-doc/blob/3503d688e9beff7cdf10654c1d34037ccf960cb7/index.ts#L41)
 
+- 🟠 P1 **google-meet** `inspector-gap` `inspector-follow-up`
+  - **sdk-export-missing**: google-meet: SDK import coverage requires an eligible host
+  - state: open · compat:untracked
+  - evidence:
+    - openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/.setup/plugin-registration-C_lTrf4D.mjs:5
+    - openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/index.js:7
+    - Host 2026.10.6 does not satisfy the declared plugin API range >=2026.12.12; recheck with an eligible host before assigning a core compatibility repair.
+    - Unassessed SDK compatibility record: plugin-sdk-export-aliases
+
 - 🟠 P1 **honcho** `inspector-gap` `inspector-follow-up`
   - **conversation-access-hook**: honcho: conversation-access hooks need privacy-boundary probes
   - state: open · compat:untracked
@@ -1017,14 +1017,14 @@ _none_
   - evidence:
     - openclaw/plugin-sdk/json-schema-validator @ plugins/lobster/.crabpot-package/dist/.setup/lobster-schema-compiler-T2XZzavY.mjs:1
     - openclaw/plugin-sdk/runtime-profile @ plugins/lobster/.crabpot-package/dist/index.js:74
-    - Host 2026.10.6 does not satisfy the declared plugin API range >=2026.12.4; recheck with an eligible host before assigning a core compatibility repair.
+    - Host 2026.10.6 does not satisfy the declared plugin API range >=2026.12.12; recheck with an eligible host before assigning a core compatibility repair.
     - Unassessed SDK compatibility record: plugin-sdk-export-aliases
 
 - 🟠 P1 **memory-lancedb** `inspector-gap` `inspector-follow-up`
   - **conversation-access-hook**: memory-lancedb: conversation-access hooks need privacy-boundary probes
   - state: open · compat:untracked
   - evidence:
-    - agent_end @ plugins/memory-lancedb/.crabpot-package/dist/index.js:384
+    - agent_end @ plugins/memory-lancedb/.crabpot-package/dist/index.js:385
 
 - 🟠 P1 **memory-tencentdb** `inspector-gap` `inspector-follow-up`
   - **conversation-access-hook**: memory-tencentdb: conversation-access hooks need privacy-boundary probes
@@ -1047,7 +1047,13 @@ _none_
   - **before-tool-call-probe**: nemoclaw: before_tool_call needs terminal/block/approval probes
   - state: open · compat:untracked
   - evidence:
-    - [before_tool_call @ index.ts:359](https://github.com/NVIDIA/NemoClaw/blob/37ca4cb4220265c2a12b9d9b8a120d0d23a338dd/nemoclaw/src/index.ts#L359)
+    - [before_tool_call @ index.ts:417](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/src/index.ts#L417)
+
+- 🟠 P1 **nemoclaw** `inspector-gap` `inspector-follow-up`
+  - **conversation-access-hook**: nemoclaw: conversation-access hooks need privacy-boundary probes
+  - state: open · compat:untracked
+  - evidence:
+    - [agent_end @ index.ts:480](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/src/index.ts#L480)
 
 - 🟠 P1 **openclaw-telemetry** `inspector-gap` `inspector-follow-up`
   - **before-tool-call-probe**: openclaw-telemetry: before_tool_call needs terminal/block/approval probes
@@ -1117,24 +1123,28 @@ _none_
   - **channel-contract-probe**: agentchat: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - [defineChannelPluginEntry @ channel.ts:355](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/src/channel.ts#L355)
+    - [defineChannelPluginEntry @ channel.ts:811](https://github.com/agentchatme/agentchat-openclaw/blob/244a3ee1c260dc9afc919090ce3c4423a9e2f204/src/channel.ts#L811)
 
 - 🟡 P2 **agentchat** `inspector-gap` `inspector-follow-up`
   - **package-build-artifact-entrypoint**: agentchat: cold import requires package build output
   - state: open · compat:none
   - evidence:
-    - [extension:./dist/index.js @ index.js](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/dist/index.js)
-    - [setupEntry:./dist/setup-entry.js @ setup-entry.js](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/dist/setup-entry.js)
+    - [extension:./dist/index.js @ index.js](https://github.com/agentchatme/agentchat-openclaw/blob/244a3ee1c260dc9afc919090ce3c4423a9e2f204/dist/index.js)
+    - [setupEntry:./dist/setup-entry.js @ setup-entry.js](https://github.com/agentchatme/agentchat-openclaw/blob/244a3ee1c260dc9afc919090ce3c4423a9e2f204/dist/setup-entry.js)
 
 - 🟡 P2 **agentchat** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: agentchat: cold import requires dependency installation in an isolated workspace
   - state: open · compat:none
   - evidence:
-    - [@sinclair/typebox @ package.json](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/package.json)
-    - [agentchatme @ package.json](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/package.json)
-    - [pino @ package.json](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/package.json)
-    - [ws @ package.json](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/package.json)
-    - [zod @ package.json](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/package.json)
+    - [agentchatme @ package.json](https://github.com/agentchatme/agentchat-openclaw/blob/244a3ee1c260dc9afc919090ce3c4423a9e2f204/package.json)
+    - [ws @ package.json](https://github.com/agentchatme/agentchat-openclaw/blob/244a3ee1c260dc9afc919090ce3c4423a9e2f204/package.json)
+
+- 🟡 P2 **agentchat** `inspector-gap` `inspector-follow-up`
+  - **registration-capture-gap**: agentchat: runtime registrations need capture evidence before final contract judgment
+  - state: open · compat:untracked
+  - evidence:
+    - [registerGatewayMethod @ release.ts:56](https://github.com/agentchatme/agentchat-openclaw/blob/244a3ee1c260dc9afc919090ce3c4423a9e2f204/src/binding/release.ts#L56)
+    - [registerGatewayMethod @ tools-key.ts:89](https://github.com/agentchatme/agentchat-openclaw/blob/244a3ee1c260dc9afc919090ce3c4423a9e2f204/src/binding/tools-key.ts#L89)
 
 - 🟡 P2 **aiwerk-mcp-bridge** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: aiwerk-mcp-bridge: cold import requires dependency installation in an isolated workspace
@@ -1265,29 +1275,29 @@ _none_
   - **registration-capture-gap**: codex: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - registerAgentHarness @ plugins/codex/.crabpot-package/dist/index.js:4318
-    - registerCommand @ plugins/codex/.crabpot-package/dist/index.js:4369
-    - registerGatewayMethod @ plugins/codex/.crabpot-package/dist/index.js:4192
-    - registerMediaUnderstandingProvider @ plugins/codex/.crabpot-package/dist/index.js:4319
-    - registerMigrationProvider @ plugins/codex/.crabpot-package/dist/index.js:4321
-    - registerNodeHostCommand @ plugins/codex/.crabpot-package/dist/index.js:4284
-    - registerNodeHostCommand @ plugins/codex/.crabpot-package/dist/index.js:4363
-    - registerNodeHostCommand @ plugins/codex/.crabpot-package/dist/index.js:4365
-    - registerNodeHostCommand @ plugins/codex/.crabpot-package/dist/index.js:4367
-    - registerNodeInvokePolicy @ plugins/codex/.crabpot-package/dist/index.js:4286
-    - registerNodeInvokePolicy @ plugins/codex/.crabpot-package/dist/index.js:4364
-    - registerNodeInvokePolicy @ plugins/codex/.crabpot-package/dist/index.js:4366
-    - registerNodeInvokePolicy @ plugins/codex/.crabpot-package/dist/index.js:4368
-    - registerProvider @ plugins/codex/.crabpot-package/dist/index.js:4198
-    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4196
-    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4213
-    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4214
-    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4215
-    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4270
-    - registerSessionCatalog @ plugins/codex/.crabpot-package/dist/index.js:3426
-    - registerToolMetadata @ plugins/codex/.crabpot-package/dist/index.js:4334
-    - registerToolMetadata @ plugins/codex/.crabpot-package/dist/index.js:4352
-    - registerWebSearchProvider @ plugins/codex/.crabpot-package/dist/index.js:4320
+    - registerAgentHarness @ plugins/codex/.crabpot-package/dist/index.js:4393
+    - registerCommand @ plugins/codex/.crabpot-package/dist/index.js:4444
+    - registerGatewayMethod @ plugins/codex/.crabpot-package/dist/index.js:4267
+    - registerMediaUnderstandingProvider @ plugins/codex/.crabpot-package/dist/index.js:4394
+    - registerMigrationProvider @ plugins/codex/.crabpot-package/dist/index.js:4396
+    - registerNodeHostCommand @ plugins/codex/.crabpot-package/dist/index.js:4359
+    - registerNodeHostCommand @ plugins/codex/.crabpot-package/dist/index.js:4438
+    - registerNodeHostCommand @ plugins/codex/.crabpot-package/dist/index.js:4440
+    - registerNodeHostCommand @ plugins/codex/.crabpot-package/dist/index.js:4442
+    - registerNodeInvokePolicy @ plugins/codex/.crabpot-package/dist/index.js:4361
+    - registerNodeInvokePolicy @ plugins/codex/.crabpot-package/dist/index.js:4439
+    - registerNodeInvokePolicy @ plugins/codex/.crabpot-package/dist/index.js:4441
+    - registerNodeInvokePolicy @ plugins/codex/.crabpot-package/dist/index.js:4443
+    - registerProvider @ plugins/codex/.crabpot-package/dist/index.js:4273
+    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4271
+    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4288
+    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4289
+    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4290
+    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4345
+    - registerSessionCatalog @ plugins/codex/.crabpot-package/dist/index.js:3501
+    - registerToolMetadata @ plugins/codex/.crabpot-package/dist/index.js:4409
+    - registerToolMetadata @ plugins/codex/.crabpot-package/dist/index.js:4427
+    - registerWebSearchProvider @ plugins/codex/.crabpot-package/dist/index.js:4395
 
 - 🟡 P2 **codex-app-server** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: codex-app-server: cold import requires dependency installation in an isolated workspace
@@ -1384,8 +1394,8 @@ _none_
   - **registration-capture-gap**: diagnostics-prometheus: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - registerHttpRoute @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1737
-    - registerService @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1736
+    - registerHttpRoute @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1814
+    - registerService @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1813
 
 - 🟡 P2 **diffs** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: diffs: cold import requires dependency installation in an isolated workspace
@@ -1470,7 +1480,7 @@ _none_
   - **channel-contract-probe**: discord: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/discord/.crabpot-package/dist/.setup/channel-CvlmrWSt.mjs:404
+    - createChatChannelPlugin @ plugins/discord/.crabpot-package/dist/.setup/channel-4g_4rhhu.mjs:408
 
 - 🟡 P2 **discord** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: discord: cold import requires dependency installation in an isolated workspace
@@ -1498,7 +1508,7 @@ _none_
   - **channel-contract-probe**: feishu: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-BBmZFjFM.mjs:2175
+    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-edr10UT3.mjs:2233
 
 - 🟡 P2 **feishu** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: feishu: cold import requires dependency installation in an isolated workspace
@@ -1522,9 +1532,10 @@ _none_
   - **registration-capture-gap**: google-meet: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - registerGatewayMethod @ plugins/google-meet/.crabpot-package/dist/index.js:136
-    - registerNodeHostCommand @ plugins/google-meet/.crabpot-package/dist/index.js:375
-    - registerNodeInvokePolicy @ plugins/google-meet/.crabpot-package/dist/index.js:385
+    - registerGatewayMethod @ plugins/google-meet/.crabpot-package/dist/index.js:142
+    - registerNodeHostCommand @ plugins/google-meet/.crabpot-package/dist/index.js:384
+    - registerNodeInvokePolicy @ plugins/google-meet/.crabpot-package/dist/index.js:394
+    - registerService @ plugins/google-meet/.crabpot-package/dist/index.js:395
 
 - 🟡 P2 **hapi-openclaw** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: hapi-openclaw: cold import requires dependency installation in an isolated workspace
@@ -1831,9 +1842,9 @@ _none_
   - **registration-capture-gap**: memory-lancedb: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - registerMemoryCapability @ plugins/memory-lancedb/.crabpot-package/dist/index.js:163
-    - registerService @ plugins/memory-lancedb/.crabpot-package/dist/index.js:462
-    - registerService @ plugins/memory-lancedb/.crabpot-package/dist/index.js:80
+    - registerMemoryCapability @ plugins/memory-lancedb/.crabpot-package/dist/index.js:164
+    - registerService @ plugins/memory-lancedb/.crabpot-package/dist/index.js:463
+    - registerService @ plugins/memory-lancedb/.crabpot-package/dist/index.js:81
 
 - 🟡 P2 **memory-tencentdb** `inspector-gap` `inspector-follow-up`
   - **package-build-artifact-entrypoint**: memory-tencentdb: cold import requires package build output
@@ -1915,7 +1926,7 @@ _none_
   - **channel-contract-probe**: msteams: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/msteams/.crabpot-package/dist/.setup/channel-BlmDzV_L.cjs:896
+    - createChatChannelPlugin @ plugins/msteams/.crabpot-package/dist/.setup/channel-CYyJnrPd.cjs:919
 
 - 🟡 P2 **msteams** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: msteams: cold import requires dependency installation in an isolated workspace
@@ -1932,29 +1943,29 @@ _none_
   - **package-build-artifact-entrypoint**: nemoclaw: cold import requires package build output
   - state: open · compat:none
   - evidence:
-    - [extension:./dist/index.js @ index.js](https://github.com/NVIDIA/NemoClaw/blob/37ca4cb4220265c2a12b9d9b8a120d0d23a338dd/nemoclaw/dist/index.js)
+    - [extension:./dist/index.js @ index.js](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/dist/index.js)
 
 - 🟡 P2 **nemoclaw** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: nemoclaw: cold import requires dependency installation in an isolated workspace
   - state: open · compat:none
   - evidence:
-    - [execa @ package.json](https://github.com/NVIDIA/NemoClaw/blob/37ca4cb4220265c2a12b9d9b8a120d0d23a338dd/nemoclaw/package.json)
-    - [json5 @ package.json](https://github.com/NVIDIA/NemoClaw/blob/37ca4cb4220265c2a12b9d9b8a120d0d23a338dd/nemoclaw/package.json)
-    - [tar @ package.json](https://github.com/NVIDIA/NemoClaw/blob/37ca4cb4220265c2a12b9d9b8a120d0d23a338dd/nemoclaw/package.json)
-    - [yaml @ package.json](https://github.com/NVIDIA/NemoClaw/blob/37ca4cb4220265c2a12b9d9b8a120d0d23a338dd/nemoclaw/package.json)
+    - [execa @ package.json](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/package.json)
+    - [json5 @ package.json](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/package.json)
+    - [tar @ package.json](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/package.json)
+    - [yaml @ package.json](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/package.json)
 
 - 🟡 P2 **nemoclaw** `inspector-gap` `inspector-follow-up`
   - **registration-capture-gap**: nemoclaw: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - [registerCommand @ index.ts:322](https://github.com/NVIDIA/NemoClaw/blob/37ca4cb4220265c2a12b9d9b8a120d0d23a338dd/nemoclaw/src/index.ts#L322)
-    - [registerProvider @ index.ts:349](https://github.com/NVIDIA/NemoClaw/blob/37ca4cb4220265c2a12b9d9b8a120d0d23a338dd/nemoclaw/src/index.ts#L349)
+    - [registerCommand @ index.ts:332](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/src/index.ts#L332)
+    - [registerProvider @ index.ts:357](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/src/index.ts#L357)
 
 - 🟡 P2 **nextcloud-talk** `inspector-gap` `inspector-follow-up`
   - **channel-contract-probe**: nextcloud-talk: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/nextcloud-talk/.crabpot-package/dist/.setup/channel-Bi--6_k5.mjs:2837
+    - createChatChannelPlugin @ plugins/nextcloud-talk/.crabpot-package/dist/.setup/channel-BeXgqhyw.mjs:2850
 
 - 🟡 P2 **nextcloud-talk** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: nextcloud-talk: cold import requires dependency installation in an isolated workspace
@@ -1967,7 +1978,7 @@ _none_
   - **channel-contract-probe**: nostr: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/nostr/.crabpot-package/dist/.setup/channel-B4fpUOPw.mjs:1152
+    - createChatChannelPlugin @ plugins/nostr/.crabpot-package/dist/.setup/channel-CyZtWpBg.mjs:1154
 
 - 🟡 P2 **nostr** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: nostr: cold import requires dependency installation in an isolated workspace
@@ -2126,7 +2137,7 @@ _none_
   - **channel-contract-probe**: tlon: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/tlon/.crabpot-package/dist/.setup/channel-CXwKoHzW.mjs:161
+    - createChatChannelPlugin @ plugins/tlon/.crabpot-package/dist/.setup/channel-DCLDZ3Yu.mjs:161
 
 - 🟡 P2 **tlon** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: tlon: cold import requires dependency installation in an isolated workspace
@@ -2142,7 +2153,7 @@ _none_
   - **channel-contract-probe**: twitch: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/twitch/.crabpot-package/dist/.setup/plugin-B2l8TCND.mjs:772
+    - createChatChannelPlugin @ plugins/twitch/.crabpot-package/dist/.setup/plugin-CEMU11Pa.mjs:772
 
 - 🟡 P2 **twitch** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: twitch: cold import requires dependency installation in an isolated workspace
@@ -2165,8 +2176,8 @@ _none_
   - state: open · compat:untracked
   - evidence:
     - registerConfigMigration @ plugins/voice-call/.crabpot-package/dist/setup-api.js:131
-    - registerGatewayMethod @ plugins/voice-call/.crabpot-package/dist/index.js:294
-    - registerService @ plugins/voice-call/.crabpot-package/dist/index.js:502
+    - registerGatewayMethod @ plugins/voice-call/.crabpot-package/dist/index.js:300
+    - registerService @ plugins/voice-call/.crabpot-package/dist/index.js:525
 
 - 🟡 P2 **web-search-plus** `inspector-gap` `inspector-follow-up`
   - **package-typescript-source-entrypoint**: web-search-plus: cold import needs TypeScript source entrypoint support
@@ -2200,7 +2211,7 @@ _none_
   - **channel-contract-probe**: whatsapp: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-BaUdHm5T.mjs:341
+    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-BGPaEOaA.mjs:347
 
 - 🟡 P2 **whatsapp** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: whatsapp: cold import requires dependency installation in an isolated workspace
@@ -2247,7 +2258,7 @@ _none_
   - **channel-contract-probe**: zalo: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/zalo/.crabpot-package/dist/.setup/channel-D_1R3bFK.mjs:157
+    - createChatChannelPlugin @ plugins/zalo/.crabpot-package/dist/.setup/channel-YDKSFqMc.mjs:171
 
 - 🟡 P2 **zalo** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: zalo: cold import requires dependency installation in an isolated workspace
@@ -2259,7 +2270,7 @@ _none_
   - **channel-contract-probe**: zalouser: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/zalouser/.crabpot-package/dist/.setup/channel-B4uMhrLj.mjs:249
+    - createChatChannelPlugin @ plugins/zalouser/.crabpot-package/dist/.setup/channel-1vCrsWNX.mjs:253
 
 - 🟡 P2 **zalouser** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: zalouser: cold import requires dependency installation in an isolated workspace
@@ -2292,15 +2303,6 @@ _none_
   - author remediation:
     - Declare the OpenClaw plugin API range this package supports.
     - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#package-plugin-api-compat-missing
-
-- 🟡 P2 **agentchat** `upstream-metadata` `plugin-upstream-fix`
-  - **manifest-unknown-fields**: agentchat: manifest uses unsupported top-level fields
-  - state: open · compat:none
-  - evidence:
-    - [channelEnvVars @ openclaw.plugin.json](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/openclaw.plugin.json)
-  - author remediation:
-    - Move unsupported top-level manifest fields into supported package metadata or remove them.
-    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
 
 - 🟡 P2 **aiwerk-mcp-bridge** `upstream-metadata` `plugin-upstream-fix`
   - **manifest-unknown-fields**: aiwerk-mcp-bridge: manifest uses unsupported top-level fields
@@ -2357,6 +2359,15 @@ _none_
   - author remediation:
     - Declare the OpenClaw plugin API range this package supports.
     - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#package-plugin-api-compat-missing
+
+- 🟡 P2 **codex** `upstream-metadata` `plugin-upstream-fix`
+  - **manifest-unknown-fields**: codex: manifest uses unsupported top-level fields
+  - state: open · compat:none
+  - evidence:
+    - providerNames @ plugins/codex/.crabpot-package/openclaw.plugin.json
+  - author remediation:
+    - Move unsupported top-level manifest fields into supported package metadata or remove them.
+    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
 
 - 🟡 P2 **composio** `upstream-metadata` `plugin-upstream-fix`
   - **package-plugin-api-compat-missing**: composio: plugin API compatibility range is missing
@@ -2798,19 +2809,13 @@ _none_
   - **missing-compat-record**: agentchat: compat-dependent behavior lacks registry coverage
   - state: open · compat:missing
   - evidence:
-    - channel-env-vars
+    - api.capture.runtime-registrars
 
 - 🟠 P1 **agentchat** `compat-gap` `core-compat-adapter`
   - **missing-compat-record**: agentchat: compat-dependent behavior lacks registry coverage
   - state: open · compat:missing
   - evidence:
     - channel.runtime.envelope-config-metadata
-
-- 🟠 P1 **agentchat** `compat-gap` `core-compat-adapter`
-  - **sdk-export-missing**: agentchat: plugin SDK import aliases are missing from target package exports
-  - state: open · compat:untracked
-  - evidence:
-    - [openclaw/plugin-sdk/channel-lifecycle @ gateway.ts:27](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/src/binding/gateway.ts#L27)
 
 - 🟠 P1 **bluebubbles** `compat-gap` `core-compat-adapter`
   - **missing-compat-record**: bluebubbles: compat-dependent behavior lacks registry coverage
@@ -3011,6 +3016,15 @@ _none_
   - evidence:
     - api.capture.runtime-registrars
 
+- 🟠 P1 **google-meet** `inspector-gap` `inspector-follow-up`
+  - **sdk-export-missing**: google-meet: SDK import coverage requires an eligible host
+  - state: open · compat:untracked
+  - evidence:
+    - openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/.setup/plugin-registration-C_lTrf4D.mjs:5
+    - openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/index.js:7
+    - Host 2026.10.6 does not satisfy the declared plugin API range >=2026.12.12; recheck with an eligible host before assigning a core compatibility repair.
+    - Unassessed SDK compatibility record: plugin-sdk-export-aliases
+
 - 🟠 P1 **hasdata** `compat-gap` `core-compat-adapter`
   - **missing-compat-record**: hasdata: compat-dependent behavior lacks registry coverage
   - state: open · compat:missing
@@ -3146,7 +3160,7 @@ _none_
   - evidence:
     - openclaw/plugin-sdk/json-schema-validator @ plugins/lobster/.crabpot-package/dist/.setup/lobster-schema-compiler-T2XZzavY.mjs:1
     - openclaw/plugin-sdk/runtime-profile @ plugins/lobster/.crabpot-package/dist/index.js:74
-    - Host 2026.10.6 does not satisfy the declared plugin API range >=2026.12.4; recheck with an eligible host before assigning a core compatibility repair.
+    - Host 2026.10.6 does not satisfy the declared plugin API range >=2026.12.12; recheck with an eligible host before assigning a core compatibility repair.
     - Unassessed SDK compatibility record: plugin-sdk-export-aliases
 
 - 🟠 P1 **lossless-claw** `compat-gap` `core-compat-adapter`
@@ -3202,7 +3216,7 @@ _none_
   - **conversation-access-hook**: memory-lancedb: conversation-access hooks need privacy-boundary probes
   - state: open · compat:untracked
   - evidence:
-    - agent_end @ plugins/memory-lancedb/.crabpot-package/dist/index.js:384
+    - agent_end @ plugins/memory-lancedb/.crabpot-package/dist/index.js:385
 
 - 🟠 P1 **memory-lancedb** `compat-gap` `core-compat-adapter`
   - **missing-compat-record**: memory-lancedb: compat-dependent behavior lacks registry coverage
@@ -3310,7 +3324,13 @@ _none_
   - **before-tool-call-probe**: nemoclaw: before_tool_call needs terminal/block/approval probes
   - state: open · compat:untracked
   - evidence:
-    - [before_tool_call @ index.ts:359](https://github.com/NVIDIA/NemoClaw/blob/37ca4cb4220265c2a12b9d9b8a120d0d23a338dd/nemoclaw/src/index.ts#L359)
+    - [before_tool_call @ index.ts:417](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/src/index.ts#L417)
+
+- 🟠 P1 **nemoclaw** `inspector-gap` `inspector-follow-up`
+  - **conversation-access-hook**: nemoclaw: conversation-access hooks need privacy-boundary probes
+  - state: open · compat:untracked
+  - evidence:
+    - [agent_end @ index.ts:480](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/src/index.ts#L480)
 
 - 🟠 P1 **nemoclaw** `compat-gap` `core-compat-adapter`
   - **missing-compat-record**: nemoclaw: compat-dependent behavior lacks registry coverage
@@ -3323,6 +3343,12 @@ _none_
   - state: open · compat:missing
   - evidence:
     - hook.before_tool_call.terminal-block-approval
+
+- 🟠 P1 **nemoclaw** `compat-gap` `core-compat-adapter`
+  - **missing-compat-record**: nemoclaw: compat-dependent behavior lacks registry coverage
+  - state: open · compat:missing
+  - evidence:
+    - hook.llm-observer.privacy-payload
 
 - 🟠 P1 **nextcloud-talk** `compat-gap` `core-compat-adapter`
   - **missing-compat-record**: nextcloud-talk: compat-dependent behavior lacks registry coverage
@@ -3626,42 +3652,28 @@ _none_
   - **channel-contract-probe**: agentchat: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - [defineChannelPluginEntry @ channel.ts:355](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/src/channel.ts#L355)
-
-- 🟡 P2 **agentchat** `deprecation-warning` `core-compat-adapter`
-  - **channel-env-vars**: agentchat: channelEnvVars legacy manifest metadata must stay covered
-  - state: open · compat:deprecated · deprecated
-  - evidence:
-    - agentchat
-  - author remediation:
-    - Move legacy channel environment variable metadata into the current setup/config metadata while keeping the old field until your supported OpenClaw range no longer needs it.
-    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#channel-env-vars
-
-- 🟡 P2 **agentchat** `upstream-metadata` `plugin-upstream-fix`
-  - **manifest-unknown-fields**: agentchat: manifest uses unsupported top-level fields
-  - state: open · compat:none
-  - evidence:
-    - [channelEnvVars @ openclaw.plugin.json](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/openclaw.plugin.json)
-  - author remediation:
-    - Move unsupported top-level manifest fields into supported package metadata or remove them.
-    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
+    - [defineChannelPluginEntry @ channel.ts:811](https://github.com/agentchatme/agentchat-openclaw/blob/244a3ee1c260dc9afc919090ce3c4423a9e2f204/src/channel.ts#L811)
 
 - 🟡 P2 **agentchat** `inspector-gap` `inspector-follow-up`
   - **package-build-artifact-entrypoint**: agentchat: cold import requires package build output
   - state: open · compat:none
   - evidence:
-    - [extension:./dist/index.js @ index.js](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/dist/index.js)
-    - [setupEntry:./dist/setup-entry.js @ setup-entry.js](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/dist/setup-entry.js)
+    - [extension:./dist/index.js @ index.js](https://github.com/agentchatme/agentchat-openclaw/blob/244a3ee1c260dc9afc919090ce3c4423a9e2f204/dist/index.js)
+    - [setupEntry:./dist/setup-entry.js @ setup-entry.js](https://github.com/agentchatme/agentchat-openclaw/blob/244a3ee1c260dc9afc919090ce3c4423a9e2f204/dist/setup-entry.js)
 
 - 🟡 P2 **agentchat** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: agentchat: cold import requires dependency installation in an isolated workspace
   - state: open · compat:none
   - evidence:
-    - [@sinclair/typebox @ package.json](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/package.json)
-    - [agentchatme @ package.json](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/package.json)
-    - [pino @ package.json](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/package.json)
-    - [ws @ package.json](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/package.json)
-    - [zod @ package.json](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/package.json)
+    - [agentchatme @ package.json](https://github.com/agentchatme/agentchat-openclaw/blob/244a3ee1c260dc9afc919090ce3c4423a9e2f204/package.json)
+    - [ws @ package.json](https://github.com/agentchatme/agentchat-openclaw/blob/244a3ee1c260dc9afc919090ce3c4423a9e2f204/package.json)
+
+- 🟡 P2 **agentchat** `inspector-gap` `inspector-follow-up`
+  - **registration-capture-gap**: agentchat: runtime registrations need capture evidence before final contract judgment
+  - state: open · compat:untracked
+  - evidence:
+    - [registerGatewayMethod @ release.ts:56](https://github.com/agentchatme/agentchat-openclaw/blob/244a3ee1c260dc9afc919090ce3c4423a9e2f204/src/binding/release.ts#L56)
+    - [registerGatewayMethod @ tools-key.ts:89](https://github.com/agentchatme/agentchat-openclaw/blob/244a3ee1c260dc9afc919090ce3c4423a9e2f204/src/binding/tools-key.ts#L89)
 
 - 🟡 P2 **aiwerk-mcp-bridge** `upstream-metadata` `plugin-upstream-fix`
   - **manifest-unknown-fields**: aiwerk-mcp-bridge: manifest uses unsupported top-level fields
@@ -3831,6 +3843,15 @@ _none_
     - [registerVideoGenerationProvider @ index.ts:1696](https://github.com/BlockRunAI/ClawRouter/blob/e3187611940d4f59a12b8ea017d001900590f2ff/src/index.ts#L1696)
     - [registerWebSearchProvider @ index.ts:1705](https://github.com/BlockRunAI/ClawRouter/blob/e3187611940d4f59a12b8ea017d001900590f2ff/src/index.ts#L1705)
 
+- 🟡 P2 **codex** `upstream-metadata` `plugin-upstream-fix`
+  - **manifest-unknown-fields**: codex: manifest uses unsupported top-level fields
+  - state: open · compat:none
+  - evidence:
+    - providerNames @ plugins/codex/.crabpot-package/openclaw.plugin.json
+  - author remediation:
+    - Move unsupported top-level manifest fields into supported package metadata or remove them.
+    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
+
 - 🟡 P2 **codex** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: codex: cold import requires dependency installation in an isolated workspace
   - state: open · compat:none
@@ -3848,29 +3869,29 @@ _none_
   - **registration-capture-gap**: codex: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - registerAgentHarness @ plugins/codex/.crabpot-package/dist/index.js:4318
-    - registerCommand @ plugins/codex/.crabpot-package/dist/index.js:4369
-    - registerGatewayMethod @ plugins/codex/.crabpot-package/dist/index.js:4192
-    - registerMediaUnderstandingProvider @ plugins/codex/.crabpot-package/dist/index.js:4319
-    - registerMigrationProvider @ plugins/codex/.crabpot-package/dist/index.js:4321
-    - registerNodeHostCommand @ plugins/codex/.crabpot-package/dist/index.js:4284
-    - registerNodeHostCommand @ plugins/codex/.crabpot-package/dist/index.js:4363
-    - registerNodeHostCommand @ plugins/codex/.crabpot-package/dist/index.js:4365
-    - registerNodeHostCommand @ plugins/codex/.crabpot-package/dist/index.js:4367
-    - registerNodeInvokePolicy @ plugins/codex/.crabpot-package/dist/index.js:4286
-    - registerNodeInvokePolicy @ plugins/codex/.crabpot-package/dist/index.js:4364
-    - registerNodeInvokePolicy @ plugins/codex/.crabpot-package/dist/index.js:4366
-    - registerNodeInvokePolicy @ plugins/codex/.crabpot-package/dist/index.js:4368
-    - registerProvider @ plugins/codex/.crabpot-package/dist/index.js:4198
-    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4196
-    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4213
-    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4214
-    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4215
-    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4270
-    - registerSessionCatalog @ plugins/codex/.crabpot-package/dist/index.js:3426
-    - registerToolMetadata @ plugins/codex/.crabpot-package/dist/index.js:4334
-    - registerToolMetadata @ plugins/codex/.crabpot-package/dist/index.js:4352
-    - registerWebSearchProvider @ plugins/codex/.crabpot-package/dist/index.js:4320
+    - registerAgentHarness @ plugins/codex/.crabpot-package/dist/index.js:4393
+    - registerCommand @ plugins/codex/.crabpot-package/dist/index.js:4444
+    - registerGatewayMethod @ plugins/codex/.crabpot-package/dist/index.js:4267
+    - registerMediaUnderstandingProvider @ plugins/codex/.crabpot-package/dist/index.js:4394
+    - registerMigrationProvider @ plugins/codex/.crabpot-package/dist/index.js:4396
+    - registerNodeHostCommand @ plugins/codex/.crabpot-package/dist/index.js:4359
+    - registerNodeHostCommand @ plugins/codex/.crabpot-package/dist/index.js:4438
+    - registerNodeHostCommand @ plugins/codex/.crabpot-package/dist/index.js:4440
+    - registerNodeHostCommand @ plugins/codex/.crabpot-package/dist/index.js:4442
+    - registerNodeInvokePolicy @ plugins/codex/.crabpot-package/dist/index.js:4361
+    - registerNodeInvokePolicy @ plugins/codex/.crabpot-package/dist/index.js:4439
+    - registerNodeInvokePolicy @ plugins/codex/.crabpot-package/dist/index.js:4441
+    - registerNodeInvokePolicy @ plugins/codex/.crabpot-package/dist/index.js:4443
+    - registerProvider @ plugins/codex/.crabpot-package/dist/index.js:4273
+    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4271
+    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4288
+    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4289
+    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4290
+    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4345
+    - registerSessionCatalog @ plugins/codex/.crabpot-package/dist/index.js:3501
+    - registerToolMetadata @ plugins/codex/.crabpot-package/dist/index.js:4409
+    - registerToolMetadata @ plugins/codex/.crabpot-package/dist/index.js:4427
+    - registerWebSearchProvider @ plugins/codex/.crabpot-package/dist/index.js:4395
 
 - 🟡 P2 **codex-app-server** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: codex-app-server: cold import requires dependency installation in an isolated workspace
@@ -4030,8 +4051,8 @@ _none_
   - **registration-capture-gap**: diagnostics-prometheus: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - registerHttpRoute @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1737
-    - registerService @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1736
+    - registerHttpRoute @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1814
+    - registerService @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1813
 
 - 🟡 P2 **diffs** `upstream-metadata` `plugin-upstream-fix`
   - **manifest-unknown-fields**: diffs: manifest uses unsupported top-level fields
@@ -4171,7 +4192,7 @@ _none_
   - **channel-contract-probe**: discord: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/discord/.crabpot-package/dist/.setup/channel-CvlmrWSt.mjs:404
+    - createChatChannelPlugin @ plugins/discord/.crabpot-package/dist/.setup/channel-4g_4rhhu.mjs:408
 
 - 🟡 P2 **discord** `upstream-metadata` `plugin-upstream-fix`
   - **manifest-unknown-fields**: discord: manifest uses unsupported top-level fields
@@ -4208,7 +4229,7 @@ _none_
   - **channel-contract-probe**: feishu: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-BBmZFjFM.mjs:2175
+    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-edr10UT3.mjs:2233
 
 - 🟡 P2 **feishu** `upstream-metadata` `plugin-upstream-fix`
   - **manifest-unknown-fields**: feishu: manifest uses unsupported top-level fields
@@ -4250,9 +4271,10 @@ _none_
   - **registration-capture-gap**: google-meet: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - registerGatewayMethod @ plugins/google-meet/.crabpot-package/dist/index.js:136
-    - registerNodeHostCommand @ plugins/google-meet/.crabpot-package/dist/index.js:375
-    - registerNodeInvokePolicy @ plugins/google-meet/.crabpot-package/dist/index.js:385
+    - registerGatewayMethod @ plugins/google-meet/.crabpot-package/dist/index.js:142
+    - registerNodeHostCommand @ plugins/google-meet/.crabpot-package/dist/index.js:384
+    - registerNodeInvokePolicy @ plugins/google-meet/.crabpot-package/dist/index.js:394
+    - registerService @ plugins/google-meet/.crabpot-package/dist/index.js:395
 
 - 🟡 P2 **hapi-openclaw** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: hapi-openclaw: cold import requires dependency installation in an isolated workspace
@@ -4701,9 +4723,9 @@ _none_
   - **registration-capture-gap**: memory-lancedb: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - registerMemoryCapability @ plugins/memory-lancedb/.crabpot-package/dist/index.js:163
-    - registerService @ plugins/memory-lancedb/.crabpot-package/dist/index.js:462
-    - registerService @ plugins/memory-lancedb/.crabpot-package/dist/index.js:80
+    - registerMemoryCapability @ plugins/memory-lancedb/.crabpot-package/dist/index.js:164
+    - registerService @ plugins/memory-lancedb/.crabpot-package/dist/index.js:463
+    - registerService @ plugins/memory-lancedb/.crabpot-package/dist/index.js:81
 
 - 🟡 P2 **memory-tencentdb** `deprecation-warning` `core-compat-adapter`
   - **legacy-root-sdk-import**: memory-tencentdb: root plugin SDK barrel is still used by fixtures
@@ -4867,7 +4889,7 @@ _none_
   - **channel-contract-probe**: msteams: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/msteams/.crabpot-package/dist/.setup/channel-BlmDzV_L.cjs:896
+    - createChatChannelPlugin @ plugins/msteams/.crabpot-package/dist/.setup/channel-CYyJnrPd.cjs:919
 
 - 🟡 P2 **msteams** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: msteams: cold import requires dependency installation in an isolated workspace
@@ -4884,29 +4906,29 @@ _none_
   - **package-build-artifact-entrypoint**: nemoclaw: cold import requires package build output
   - state: open · compat:none
   - evidence:
-    - [extension:./dist/index.js @ index.js](https://github.com/NVIDIA/NemoClaw/blob/37ca4cb4220265c2a12b9d9b8a120d0d23a338dd/nemoclaw/dist/index.js)
+    - [extension:./dist/index.js @ index.js](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/dist/index.js)
 
 - 🟡 P2 **nemoclaw** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: nemoclaw: cold import requires dependency installation in an isolated workspace
   - state: open · compat:none
   - evidence:
-    - [execa @ package.json](https://github.com/NVIDIA/NemoClaw/blob/37ca4cb4220265c2a12b9d9b8a120d0d23a338dd/nemoclaw/package.json)
-    - [json5 @ package.json](https://github.com/NVIDIA/NemoClaw/blob/37ca4cb4220265c2a12b9d9b8a120d0d23a338dd/nemoclaw/package.json)
-    - [tar @ package.json](https://github.com/NVIDIA/NemoClaw/blob/37ca4cb4220265c2a12b9d9b8a120d0d23a338dd/nemoclaw/package.json)
-    - [yaml @ package.json](https://github.com/NVIDIA/NemoClaw/blob/37ca4cb4220265c2a12b9d9b8a120d0d23a338dd/nemoclaw/package.json)
+    - [execa @ package.json](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/package.json)
+    - [json5 @ package.json](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/package.json)
+    - [tar @ package.json](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/package.json)
+    - [yaml @ package.json](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/package.json)
 
 - 🟡 P2 **nemoclaw** `inspector-gap` `inspector-follow-up`
   - **registration-capture-gap**: nemoclaw: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - [registerCommand @ index.ts:322](https://github.com/NVIDIA/NemoClaw/blob/37ca4cb4220265c2a12b9d9b8a120d0d23a338dd/nemoclaw/src/index.ts#L322)
-    - [registerProvider @ index.ts:349](https://github.com/NVIDIA/NemoClaw/blob/37ca4cb4220265c2a12b9d9b8a120d0d23a338dd/nemoclaw/src/index.ts#L349)
+    - [registerCommand @ index.ts:332](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/src/index.ts#L332)
+    - [registerProvider @ index.ts:357](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/src/index.ts#L357)
 
 - 🟡 P2 **nextcloud-talk** `inspector-gap` `inspector-follow-up`
   - **channel-contract-probe**: nextcloud-talk: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/nextcloud-talk/.crabpot-package/dist/.setup/channel-Bi--6_k5.mjs:2837
+    - createChatChannelPlugin @ plugins/nextcloud-talk/.crabpot-package/dist/.setup/channel-BeXgqhyw.mjs:2850
 
 - 🟡 P2 **nextcloud-talk** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: nextcloud-talk: cold import requires dependency installation in an isolated workspace
@@ -4919,7 +4941,7 @@ _none_
   - **channel-contract-probe**: nostr: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/nostr/.crabpot-package/dist/.setup/channel-B4fpUOPw.mjs:1152
+    - createChatChannelPlugin @ plugins/nostr/.crabpot-package/dist/.setup/channel-CyZtWpBg.mjs:1154
 
 - 🟡 P2 **nostr** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: nostr: cold import requires dependency installation in an isolated workspace
@@ -5197,7 +5219,7 @@ _none_
   - **channel-contract-probe**: tlon: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/tlon/.crabpot-package/dist/.setup/channel-CXwKoHzW.mjs:161
+    - createChatChannelPlugin @ plugins/tlon/.crabpot-package/dist/.setup/channel-DCLDZ3Yu.mjs:161
 
 - 🟡 P2 **tlon** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: tlon: cold import requires dependency installation in an isolated workspace
@@ -5213,7 +5235,7 @@ _none_
   - **channel-contract-probe**: twitch: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/twitch/.crabpot-package/dist/.setup/plugin-B2l8TCND.mjs:772
+    - createChatChannelPlugin @ plugins/twitch/.crabpot-package/dist/.setup/plugin-CEMU11Pa.mjs:772
 
 - 🟡 P2 **twitch** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: twitch: cold import requires dependency installation in an isolated workspace
@@ -5245,8 +5267,8 @@ _none_
   - state: open · compat:untracked
   - evidence:
     - registerConfigMigration @ plugins/voice-call/.crabpot-package/dist/setup-api.js:131
-    - registerGatewayMethod @ plugins/voice-call/.crabpot-package/dist/index.js:294
-    - registerService @ plugins/voice-call/.crabpot-package/dist/index.js:502
+    - registerGatewayMethod @ plugins/voice-call/.crabpot-package/dist/index.js:300
+    - registerService @ plugins/voice-call/.crabpot-package/dist/index.js:525
 
 - 🟡 P2 **web-search-plus** `inspector-gap` `inspector-follow-up`
   - **package-typescript-source-entrypoint**: web-search-plus: cold import needs TypeScript source entrypoint support
@@ -5289,7 +5311,7 @@ _none_
   - **channel-contract-probe**: whatsapp: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-BaUdHm5T.mjs:341
+    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-BGPaEOaA.mjs:347
 
 - 🟡 P2 **whatsapp** `upstream-metadata` `plugin-upstream-fix`
   - **manifest-unknown-fields**: whatsapp: manifest uses unsupported top-level fields
@@ -5381,7 +5403,7 @@ _none_
   - **channel-contract-probe**: zalo: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/zalo/.crabpot-package/dist/.setup/channel-D_1R3bFK.mjs:157
+    - createChatChannelPlugin @ plugins/zalo/.crabpot-package/dist/.setup/channel-YDKSFqMc.mjs:171
 
 - 🟡 P2 **zalo** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: zalo: cold import requires dependency installation in an isolated workspace
@@ -5393,7 +5415,7 @@ _none_
   - **channel-contract-probe**: zalouser: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/zalouser/.crabpot-package/dist/.setup/channel-B4uMhrLj.mjs:249
+    - createChatChannelPlugin @ plugins/zalouser/.crabpot-package/dist/.setup/channel-1vCrsWNX.mjs:253
 
 - 🟡 P2 **zalouser** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: zalouser: cold import requires dependency installation in an isolated workspace
@@ -5445,7 +5467,7 @@ _none_
   - contract: Hook returns preserve terminal, block, and approval semantics.
   - id: `hook.before_tool_call.terminal-block-approval:nemoclaw`
   - evidence:
-    - [before_tool_call @ index.ts:359](https://github.com/NVIDIA/NemoClaw/blob/37ca4cb4220265c2a12b9d9b8a120d0d23a338dd/nemoclaw/src/index.ts#L359)
+    - [before_tool_call @ index.ts:417](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/src/index.ts#L417)
 
 - 🟠 P1 **openclaw-telemetry** `hook-runner`
   - contract: Hook returns preserve terminal, block, and approval semantics.
@@ -5499,7 +5521,7 @@ _none_
   - contract: LLM observer hooks receive documented prompt/output fields with expected redaction behavior.
   - id: `hook.llm-observer.privacy-payload:memory-lancedb`
   - evidence:
-    - agent_end @ plugins/memory-lancedb/.crabpot-package/dist/index.js:384
+    - agent_end @ plugins/memory-lancedb/.crabpot-package/dist/index.js:385
 
 - 🟠 P1 **memory-tencentdb** `hook-runner`
   - contract: LLM observer hooks receive documented prompt/output fields with expected redaction behavior.
@@ -5518,6 +5540,12 @@ _none_
   - evidence:
     - [agent_end @ index.js:860](https://github.com/MemTensor/MemOS-Cloud-OpenClaw-Plugin/blob/a317661691bda94054d3d35f8c226e8bfe0018f7/index.js#L860)
 
+- 🟠 P1 **nemoclaw** `hook-runner`
+  - contract: LLM observer hooks receive documented prompt/output fields with expected redaction behavior.
+  - id: `hook.llm-observer.privacy-payload:nemoclaw`
+  - evidence:
+    - [agent_end @ index.ts:480](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/src/index.ts#L480)
+
 - 🟠 P1 **openclaw-telemetry** `hook-runner`
   - contract: LLM observer hooks receive documented prompt/output fields with expected redaction behavior.
   - id: `hook.llm-observer.privacy-payload:openclaw-telemetry`
@@ -5531,12 +5559,6 @@ _none_
     - [agent_end @ service.ts:581](https://github.com/comet-ml/opik-openclaw/blob/fac4cc3f0fa96e96b1ee2583a0525f3681b017b5/src/service.ts#L581)
     - [llm_input @ llm.ts:39](https://github.com/comet-ml/opik-openclaw/blob/fac4cc3f0fa96e96b1ee2583a0525f3681b017b5/src/service/hooks/llm.ts#L39)
     - [llm_output @ llm.ts:150](https://github.com/comet-ml/opik-openclaw/blob/fac4cc3f0fa96e96b1ee2583a0525f3681b017b5/src/service/hooks/llm.ts#L150)
-
-- 🟠 P1 **agentchat** `sdk-alias`
-  - contract: Every observed OpenClaw plugin SDK import remains exported by the target OpenClaw package.
-  - id: `sdk.import.package-export-cold-import:agentchat`
-  - evidence:
-    - [openclaw/plugin-sdk/channel-lifecycle @ gateway.ts:27](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/src/binding/gateway.ts#L27)
 
 - 🟠 P1 **bluebubbles** `sdk-alias`
   - contract: Every observed OpenClaw plugin SDK import remains exported by the target OpenClaw package.
@@ -5586,6 +5608,13 @@ _none_
   - id: `sdk.import.package-export-cold-import:dingtalk-doc`
   - evidence:
     - [openclaw/plugin-sdk @ index.ts:11](https://github.com/suchasplus/openclaw-dingtalk-doc/blob/3503d688e9beff7cdf10654c1d34037ccf960cb7/index.ts#L11)
+
+- 🟠 P1 **google-meet** `sdk-alias`
+  - contract: Every observed OpenClaw plugin SDK import remains exported by the target OpenClaw package.
+  - id: `sdk.import.package-export-cold-import:google-meet`
+  - evidence:
+    - openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/.setup/plugin-registration-C_lTrf4D.mjs:5
+    - openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/index.js:7
 
 - 🟠 P1 **lobster** `sdk-alias`
   - contract: Every observed OpenClaw plugin SDK import remains exported by the target OpenClaw package.
@@ -5664,6 +5693,13 @@ _none_
   - id: `api.capture.runtime-registrars:a2a-gateway`
   - evidence:
     - [registerService @ index.ts:897](https://github.com/win4r/openclaw-a2a-gateway/blob/67f88d8fe636a97ee2f5956d3e4b4e46bb2f0f10/index.ts#L897)
+
+- 🟡 P2 **agentchat** `inspector-capture-api`
+  - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
+  - id: `api.capture.runtime-registrars:agentchat`
+  - evidence:
+    - [registerGatewayMethod @ release.ts:56](https://github.com/agentchatme/agentchat-openclaw/blob/244a3ee1c260dc9afc919090ce3c4423a9e2f204/src/binding/release.ts#L56)
+    - [registerGatewayMethod @ tools-key.ts:89](https://github.com/agentchatme/agentchat-openclaw/blob/244a3ee1c260dc9afc919090ce3c4423a9e2f204/src/binding/tools-key.ts#L89)
 
 - 🟡 P2 **connectclaw** `inspector-capture-api`
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
@@ -5827,8 +5863,8 @@ _none_
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
   - id: `api.capture.runtime-registrars:nemoclaw`
   - evidence:
-    - [registerCommand @ index.ts:322](https://github.com/NVIDIA/NemoClaw/blob/37ca4cb4220265c2a12b9d9b8a120d0d23a338dd/nemoclaw/src/index.ts#L322)
-    - [registerProvider @ index.ts:349](https://github.com/NVIDIA/NemoClaw/blob/37ca4cb4220265c2a12b9d9b8a120d0d23a338dd/nemoclaw/src/index.ts#L349)
+    - [registerCommand @ index.ts:332](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/src/index.ts#L332)
+    - [registerProvider @ index.ts:357](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/src/index.ts#L357)
 
 - 🟡 P2 **openclaw-telemetry** `inspector-capture-api`
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
@@ -5874,7 +5910,7 @@ _none_
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
   - id: `channel.runtime.envelope-config-metadata:agentchat`
   - evidence:
-    - [defineChannelPluginEntry @ channel.ts:355](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/src/channel.ts#L355)
+    - [defineChannelPluginEntry @ channel.ts:811](https://github.com/agentchatme/agentchat-openclaw/blob/244a3ee1c260dc9afc919090ce3c4423a9e2f204/src/channel.ts#L811)
 
 - 🟡 P2 **ddingtalk** `channel-runtime`
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
@@ -5938,12 +5974,6 @@ _none_
   - evidence:
     - [before_agent_start @ index.ts:53](https://github.com/knostic/openclaw-telemetry/blob/86c2458a0dfe82d639c208c5220396feb9d53c45/index.ts#L53)
 
-- 🟡 P2 **agentchat** `manifest-loader`
-  - contract: Legacy channel env metadata continues to map into channel setup/help surfaces.
-  - id: `manifest.compat.channel-env-vars:agentchat`
-  - evidence:
-    - agentchat
-
 - 🟡 P2 **ddingtalk** `manifest-loader`
   - contract: Legacy channel env metadata continues to map into channel setup/help surfaces.
   - id: `manifest.compat.channel-env-vars:ddingtalk`
@@ -5991,12 +6021,6 @@ _none_
   - id: `manifest.schema.contract-keys:kitchen-sink`
   - evidence:
     - [embeddedExtensionFactories @ openclaw.plugin.json](https://github.com/openclaw/kitchen-sink/blob/b52b553bc89a23ed6fa0a419aa52eedb8a8ba5b0/openclaw.plugin.json)
-
-- 🟡 P2 **agentchat** `manifest-loader`
-  - contract: Manifest top-level fields are represented in target OpenClaw PluginManifest.
-  - id: `manifest.schema.top-level-fields:agentchat`
-  - evidence:
-    - [channelEnvVars @ openclaw.plugin.json](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/openclaw.plugin.json)
 
 - 🟡 P2 **ddingtalk** `manifest-loader`
   - contract: Manifest top-level fields are represented in target OpenClaw PluginManifest.
@@ -6106,8 +6130,8 @@ _none_
   - contract: Inspector can build or resolve source aliases before cold importing package entrypoints.
   - id: `package.entrypoint.build-before-cold-import:agentchat`
   - evidence:
-    - [extension:./dist/index.js @ index.js](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/dist/index.js)
-    - [setupEntry:./dist/setup-entry.js @ setup-entry.js](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/dist/setup-entry.js)
+    - [extension:./dist/index.js @ index.js](https://github.com/agentchatme/agentchat-openclaw/blob/244a3ee1c260dc9afc919090ce3c4423a9e2f204/dist/index.js)
+    - [setupEntry:./dist/setup-entry.js @ setup-entry.js](https://github.com/agentchatme/agentchat-openclaw/blob/244a3ee1c260dc9afc919090ce3c4423a9e2f204/dist/setup-entry.js)
 
 - 🟡 P2 **ddingtalk** `package-loader`
   - contract: Inspector can build or resolve source aliases before cold importing package entrypoints.
@@ -6149,7 +6173,7 @@ _none_
   - contract: Inspector can build or resolve source aliases before cold importing package entrypoints.
   - id: `package.entrypoint.build-before-cold-import:nemoclaw`
   - evidence:
-    - [extension:./dist/index.js @ index.js](https://github.com/NVIDIA/NemoClaw/blob/37ca4cb4220265c2a12b9d9b8a120d0d23a338dd/nemoclaw/dist/index.js)
+    - [extension:./dist/index.js @ index.js](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/dist/index.js)
 
 - 🟡 P2 **opik-openclaw** `package-loader`
   - contract: Inspector can build or resolve source aliases before cold importing package entrypoints.
@@ -6173,11 +6197,8 @@ _none_
   - contract: Inspector installs package dependencies in an isolated workspace before cold import.
   - id: `package.entrypoint.isolated-dependency-install:agentchat`
   - evidence:
-    - [@sinclair/typebox @ package.json](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/package.json)
-    - [agentchatme @ package.json](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/package.json)
-    - [pino @ package.json](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/package.json)
-    - [ws @ package.json](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/package.json)
-    - [zod @ package.json](https://github.com/agentchatme/agentchat-openclaw/blob/caee25ad8ed7a38cc4281bda397c7e0e7e90ce6a/package.json)
+    - [agentchatme @ package.json](https://github.com/agentchatme/agentchat-openclaw/blob/244a3ee1c260dc9afc919090ce3c4423a9e2f204/package.json)
+    - [ws @ package.json](https://github.com/agentchatme/agentchat-openclaw/blob/244a3ee1c260dc9afc919090ce3c4423a9e2f204/package.json)
 
 - 🟡 P2 **ddingtalk** `package-loader`
   - contract: Inspector installs package dependencies in an isolated workspace before cold import.
@@ -6251,10 +6272,10 @@ _none_
   - contract: Inspector installs package dependencies in an isolated workspace before cold import.
   - id: `package.entrypoint.isolated-dependency-install:nemoclaw`
   - evidence:
-    - [execa @ package.json](https://github.com/NVIDIA/NemoClaw/blob/37ca4cb4220265c2a12b9d9b8a120d0d23a338dd/nemoclaw/package.json)
-    - [json5 @ package.json](https://github.com/NVIDIA/NemoClaw/blob/37ca4cb4220265c2a12b9d9b8a120d0d23a338dd/nemoclaw/package.json)
-    - [tar @ package.json](https://github.com/NVIDIA/NemoClaw/blob/37ca4cb4220265c2a12b9d9b8a120d0d23a338dd/nemoclaw/package.json)
-    - [yaml @ package.json](https://github.com/NVIDIA/NemoClaw/blob/37ca4cb4220265c2a12b9d9b8a120d0d23a338dd/nemoclaw/package.json)
+    - [execa @ package.json](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/package.json)
+    - [json5 @ package.json](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/package.json)
+    - [tar @ package.json](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/package.json)
+    - [yaml @ package.json](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/package.json)
 
 - 🟡 P2 **openclaw-weixin** `package-loader`
   - contract: Inspector installs package dependencies in an isolated workspace before cold import.
@@ -6488,29 +6509,29 @@ _none_
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
   - id: `api.capture.runtime-registrars:codex`
   - evidence:
-    - registerAgentHarness @ plugins/codex/.crabpot-package/dist/index.js:4318
-    - registerCommand @ plugins/codex/.crabpot-package/dist/index.js:4369
-    - registerGatewayMethod @ plugins/codex/.crabpot-package/dist/index.js:4192
-    - registerMediaUnderstandingProvider @ plugins/codex/.crabpot-package/dist/index.js:4319
-    - registerMigrationProvider @ plugins/codex/.crabpot-package/dist/index.js:4321
-    - registerNodeHostCommand @ plugins/codex/.crabpot-package/dist/index.js:4284
-    - registerNodeHostCommand @ plugins/codex/.crabpot-package/dist/index.js:4363
-    - registerNodeHostCommand @ plugins/codex/.crabpot-package/dist/index.js:4365
-    - registerNodeHostCommand @ plugins/codex/.crabpot-package/dist/index.js:4367
-    - registerNodeInvokePolicy @ plugins/codex/.crabpot-package/dist/index.js:4286
-    - registerNodeInvokePolicy @ plugins/codex/.crabpot-package/dist/index.js:4364
-    - registerNodeInvokePolicy @ plugins/codex/.crabpot-package/dist/index.js:4366
-    - registerNodeInvokePolicy @ plugins/codex/.crabpot-package/dist/index.js:4368
-    - registerProvider @ plugins/codex/.crabpot-package/dist/index.js:4198
-    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4196
-    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4213
-    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4214
-    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4215
-    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4270
-    - registerSessionCatalog @ plugins/codex/.crabpot-package/dist/index.js:3426
-    - registerToolMetadata @ plugins/codex/.crabpot-package/dist/index.js:4334
-    - registerToolMetadata @ plugins/codex/.crabpot-package/dist/index.js:4352
-    - registerWebSearchProvider @ plugins/codex/.crabpot-package/dist/index.js:4320
+    - registerAgentHarness @ plugins/codex/.crabpot-package/dist/index.js:4393
+    - registerCommand @ plugins/codex/.crabpot-package/dist/index.js:4444
+    - registerGatewayMethod @ plugins/codex/.crabpot-package/dist/index.js:4267
+    - registerMediaUnderstandingProvider @ plugins/codex/.crabpot-package/dist/index.js:4394
+    - registerMigrationProvider @ plugins/codex/.crabpot-package/dist/index.js:4396
+    - registerNodeHostCommand @ plugins/codex/.crabpot-package/dist/index.js:4359
+    - registerNodeHostCommand @ plugins/codex/.crabpot-package/dist/index.js:4438
+    - registerNodeHostCommand @ plugins/codex/.crabpot-package/dist/index.js:4440
+    - registerNodeHostCommand @ plugins/codex/.crabpot-package/dist/index.js:4442
+    - registerNodeInvokePolicy @ plugins/codex/.crabpot-package/dist/index.js:4361
+    - registerNodeInvokePolicy @ plugins/codex/.crabpot-package/dist/index.js:4439
+    - registerNodeInvokePolicy @ plugins/codex/.crabpot-package/dist/index.js:4441
+    - registerNodeInvokePolicy @ plugins/codex/.crabpot-package/dist/index.js:4443
+    - registerProvider @ plugins/codex/.crabpot-package/dist/index.js:4273
+    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4271
+    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4288
+    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4289
+    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4290
+    - registerService @ plugins/codex/.crabpot-package/dist/index.js:4345
+    - registerSessionCatalog @ plugins/codex/.crabpot-package/dist/index.js:3501
+    - registerToolMetadata @ plugins/codex/.crabpot-package/dist/index.js:4409
+    - registerToolMetadata @ plugins/codex/.crabpot-package/dist/index.js:4427
+    - registerWebSearchProvider @ plugins/codex/.crabpot-package/dist/index.js:4395
 
 - 🟢 P3 **codex-app-server** `inspector-capture-api`
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
@@ -6531,8 +6552,8 @@ _none_
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
   - id: `api.capture.runtime-registrars:diagnostics-prometheus`
   - evidence:
-    - registerHttpRoute @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1737
-    - registerService @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1736
+    - registerHttpRoute @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1814
+    - registerService @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1813
 
 - 🟢 P3 **diffs** `inspector-capture-api`
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
@@ -6553,9 +6574,10 @@ _none_
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
   - id: `api.capture.runtime-registrars:google-meet`
   - evidence:
-    - registerGatewayMethod @ plugins/google-meet/.crabpot-package/dist/index.js:136
-    - registerNodeHostCommand @ plugins/google-meet/.crabpot-package/dist/index.js:375
-    - registerNodeInvokePolicy @ plugins/google-meet/.crabpot-package/dist/index.js:385
+    - registerGatewayMethod @ plugins/google-meet/.crabpot-package/dist/index.js:142
+    - registerNodeHostCommand @ plugins/google-meet/.crabpot-package/dist/index.js:384
+    - registerNodeInvokePolicy @ plugins/google-meet/.crabpot-package/dist/index.js:394
+    - registerService @ plugins/google-meet/.crabpot-package/dist/index.js:395
 
 - 🟢 P3 **inworld-tts** `inspector-capture-api`
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
@@ -6586,9 +6608,9 @@ _none_
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
   - id: `api.capture.runtime-registrars:memory-lancedb`
   - evidence:
-    - registerMemoryCapability @ plugins/memory-lancedb/.crabpot-package/dist/index.js:163
-    - registerService @ plugins/memory-lancedb/.crabpot-package/dist/index.js:462
-    - registerService @ plugins/memory-lancedb/.crabpot-package/dist/index.js:80
+    - registerMemoryCapability @ plugins/memory-lancedb/.crabpot-package/dist/index.js:164
+    - registerService @ plugins/memory-lancedb/.crabpot-package/dist/index.js:463
+    - registerService @ plugins/memory-lancedb/.crabpot-package/dist/index.js:81
 
 - 🟢 P3 **memos-cloud** `inspector-capture-api`
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
@@ -6621,8 +6643,8 @@ _none_
   - id: `api.capture.runtime-registrars:voice-call`
   - evidence:
     - registerConfigMigration @ plugins/voice-call/.crabpot-package/dist/setup-api.js:131
-    - registerGatewayMethod @ plugins/voice-call/.crabpot-package/dist/index.js:294
-    - registerService @ plugins/voice-call/.crabpot-package/dist/index.js:502
+    - registerGatewayMethod @ plugins/voice-call/.crabpot-package/dist/index.js:300
+    - registerService @ plugins/voice-call/.crabpot-package/dist/index.js:525
 
 - 🟢 P3 **bluebubbles** `channel-runtime`
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
@@ -6634,13 +6656,13 @@ _none_
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
   - id: `channel.runtime.envelope-config-metadata:discord`
   - evidence:
-    - createChatChannelPlugin @ plugins/discord/.crabpot-package/dist/.setup/channel-CvlmrWSt.mjs:404
+    - createChatChannelPlugin @ plugins/discord/.crabpot-package/dist/.setup/channel-4g_4rhhu.mjs:408
 
 - 🟢 P3 **feishu** `channel-runtime`
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
   - id: `channel.runtime.envelope-config-metadata:feishu`
   - evidence:
-    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-BBmZFjFM.mjs:2175
+    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-edr10UT3.mjs:2233
 
 - 🟢 P3 **lightclawbot** `channel-runtime`
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
@@ -6659,19 +6681,19 @@ _none_
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
   - id: `channel.runtime.envelope-config-metadata:msteams`
   - evidence:
-    - createChatChannelPlugin @ plugins/msteams/.crabpot-package/dist/.setup/channel-BlmDzV_L.cjs:896
+    - createChatChannelPlugin @ plugins/msteams/.crabpot-package/dist/.setup/channel-CYyJnrPd.cjs:919
 
 - 🟢 P3 **nextcloud-talk** `channel-runtime`
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
   - id: `channel.runtime.envelope-config-metadata:nextcloud-talk`
   - evidence:
-    - createChatChannelPlugin @ plugins/nextcloud-talk/.crabpot-package/dist/.setup/channel-Bi--6_k5.mjs:2837
+    - createChatChannelPlugin @ plugins/nextcloud-talk/.crabpot-package/dist/.setup/channel-BeXgqhyw.mjs:2850
 
 - 🟢 P3 **nostr** `channel-runtime`
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
   - id: `channel.runtime.envelope-config-metadata:nostr`
   - evidence:
-    - createChatChannelPlugin @ plugins/nostr/.crabpot-package/dist/.setup/channel-B4fpUOPw.mjs:1152
+    - createChatChannelPlugin @ plugins/nostr/.crabpot-package/dist/.setup/channel-CyZtWpBg.mjs:1154
 
 - 🟢 P3 **telnyx-sms** `channel-runtime`
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
@@ -6683,31 +6705,31 @@ _none_
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
   - id: `channel.runtime.envelope-config-metadata:tlon`
   - evidence:
-    - createChatChannelPlugin @ plugins/tlon/.crabpot-package/dist/.setup/channel-CXwKoHzW.mjs:161
+    - createChatChannelPlugin @ plugins/tlon/.crabpot-package/dist/.setup/channel-DCLDZ3Yu.mjs:161
 
 - 🟢 P3 **twitch** `channel-runtime`
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
   - id: `channel.runtime.envelope-config-metadata:twitch`
   - evidence:
-    - createChatChannelPlugin @ plugins/twitch/.crabpot-package/dist/.setup/plugin-B2l8TCND.mjs:772
+    - createChatChannelPlugin @ plugins/twitch/.crabpot-package/dist/.setup/plugin-CEMU11Pa.mjs:772
 
 - 🟢 P3 **whatsapp** `channel-runtime`
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
   - id: `channel.runtime.envelope-config-metadata:whatsapp`
   - evidence:
-    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-BaUdHm5T.mjs:341
+    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-BGPaEOaA.mjs:347
 
 - 🟢 P3 **zalo** `channel-runtime`
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
   - id: `channel.runtime.envelope-config-metadata:zalo`
   - evidence:
-    - createChatChannelPlugin @ plugins/zalo/.crabpot-package/dist/.setup/channel-D_1R3bFK.mjs:157
+    - createChatChannelPlugin @ plugins/zalo/.crabpot-package/dist/.setup/channel-YDKSFqMc.mjs:171
 
 - 🟢 P3 **zalouser** `channel-runtime`
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
   - id: `channel.runtime.envelope-config-metadata:zalouser`
   - evidence:
-    - createChatChannelPlugin @ plugins/zalouser/.crabpot-package/dist/.setup/channel-B4uMhrLj.mjs:249
+    - createChatChannelPlugin @ plugins/zalouser/.crabpot-package/dist/.setup/channel-1vCrsWNX.mjs:253
 
 - 🟢 P3 **memos-cloud** `hook-runner`
   - contract: Legacy before_agent_start remains wired until plugins migrate to before_model_resolve and before_prompt_build.
@@ -6745,6 +6767,12 @@ _none_
   - evidence:
     - entryPoint @ plugins/aiwerk-mcp-bridge/.crabpot-package/openclaw.plugin.json
     - required @ plugins/aiwerk-mcp-bridge/.crabpot-package/openclaw.plugin.json
+
+- 🟢 P3 **codex** `manifest-loader`
+  - contract: Manifest top-level fields are represented in target OpenClaw PluginManifest.
+  - id: `manifest.schema.top-level-fields:codex`
+  - evidence:
+    - providerNames @ plugins/codex/.crabpot-package/openclaw.plugin.json
 
 - 🟢 P3 **diffs** `manifest-loader`
   - contract: Manifest top-level fields are represented in target OpenClaw PluginManifest.
