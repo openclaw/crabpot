@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { pathToFileURL } from "node:url";
 import { readOptionValue } from "./cli-args.mjs";
-import { runStaticStep } from "./static-step.mjs";
+import { runCommandStep, runStaticStep } from "./static-step.mjs";
 import { buildTestSteps } from "./run-tests.mjs";
 import { executeCiStep, readCiRun, reportKeyForCommand, startCiRun } from "./ci-report-handoff.mjs";
 import { reportSuiteSteps } from "./run-report-suite.mjs";
@@ -31,8 +31,15 @@ function main() {
     policyArgs: args.policy === "release" ? ["--strict"] : [],
     profileArgs,
     writeReports: args.writeReports,
+    publicationReports: args.publicationReports,
   });
-  process.exitCode = runStaticSuite(steps, { writeReports: args.writeReports });
+  process.exitCode = runStaticSuite(steps, {
+    writeReports: args.writeReports || args.publicationReports,
+    ...(args.publicationReports ? {
+      execute: (command, commandArgs, env, index, total) =>
+        runCommandStep(command, commandArgs, { env, index, total }),
+    } : {}),
+  });
 }
 
 export function runStaticSuite(steps, { writeReports = false, root = process.cwd(), execute = runStaticStep } = {}) {
@@ -77,7 +84,11 @@ export function buildStaticSuiteSteps({
   policyArgs = [],
   profileArgs = [],
   writeReports = false,
+  publicationReports = false,
 } = {}) {
+  if (publicationReports) {
+    return [["node", ["scripts/run-report-suite.mjs", "--publication-reports", "--run-report", ...openclawArgs], fixtureEnv]];
+  }
   const steps = [
     ["node", ["scripts/check-openclaw-plugin-contracts.mjs"]],
     ["node", ["scripts/sync-fixtures.mjs", "--materialize", ...openclawArgs]],
@@ -112,10 +123,15 @@ function parseArgs(argv) {
     policy: "dashboard",
     profileRuns: "",
     writeReports: false,
+    publicationReports: false,
   };
 
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
+    if (arg === "--publication-reports") {
+      args.publicationReports = true;
+      continue;
+    }
     if (arg === "--write-reports") {
       args.writeReports = true;
       continue;
