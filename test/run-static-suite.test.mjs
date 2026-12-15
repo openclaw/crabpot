@@ -113,6 +113,11 @@ test("static suite keeps the dashboard gate broad and target-explicit", () => {
   assert.ok(rendered.some(([, args]) => args === "scripts/check-ci-policy.mjs --check"));
 });
 
+test("publication selects only the supervised writing report suite", () => {
+  const steps = buildStaticSuiteSteps({ publicationReports: true, openclawArgs: ["--openclaw", "./openclaw"] });
+  assert.deepEqual(steps, [["node", ["scripts/run-report-suite.mjs", "--publication-reports", "--run-report", "--openclaw", "./openclaw"], {}]]);
+});
+
 test("static suite checks behavior eval reports only for default committed targets", () => {
   const steps = buildStaticSuiteSteps();
   const rendered = steps.map(([, args]) => args.join(" "));

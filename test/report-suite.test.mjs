@@ -6,9 +6,9 @@ import path from "node:path";
 import { test } from "node:test";
 import { ciReportPaths, collectCiReports, readCiRun } from "../scripts/ci-report-handoff.mjs";
 import { reportSuiteSteps } from "../scripts/run-report-suite.mjs";
-import { runStaticSuite } from "../scripts/run-static-suite.mjs";
+import { buildStaticSuiteSteps, runStaticSuite } from "../scripts/run-static-suite.mjs";
 
-function fixture(t, failure = "") {
+function fixture(t, failure = "", publicationReports = false) {
   const root = mkdtempSync(path.join(os.tmpdir(), "crabpot-report-suite-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   mkdirSync(path.join(root, "scripts"));
@@ -32,6 +32,9 @@ function fixture(t, failure = "") {
       import assert from 'node:assert/strict';
       export async function runReportCommand(_args, options) {
         const name=${JSON.stringify(name)}, failure=${JSON.stringify(failure)};
+        assert.equal(_args.includes('--publication-reports'),false);
+        assert.equal(_args.includes('--run-report'),false);
+        assert.equal(_args.includes('--check'),${!publicationReports});
         if (name==='capture-contracts' && failure==='timeout') await new Promise(resolve=>setTimeout(resolve,10000));
         if (name==='capture-contracts' && failure==='crash') process.exit(23);
         if (name==='capture-contracts' && failure==='false-success') process.exit(0);
@@ -50,8 +53,11 @@ function fixture(t, failure = "") {
       }`);
   }
   writeFileSync(path.join(root, "input"), "1");
-  const args = ["scripts/run-report-suite.mjs", "--check", "--write", "--run-report"];
-  const steps = [["node", args], ["node", ["scripts/check-ci-policy.mjs", "--check", "--write"]]];
+  const args = publicationReports
+    ? buildStaticSuiteSteps({ publicationReports })[0][1]
+    : ["scripts/run-report-suite.mjs", "--check", "--write", "--run-report"];
+  const steps = publicationReports ? [["node", args]]
+    : [["node", args], ["node", ["scripts/check-ci-policy.mjs", "--check", "--write"]]];
   let later = 0;
   const run = () => runStaticSuite(steps, { root, writeReports: true, execute: (_command, commandArgs) => {
     if (commandArgs[0] !== args[0]) {
@@ -86,6 +92,36 @@ test("report producers share only this invocation's inspection and preserve raw 
     assert.equal(result.reports[key].summary.version, 2, key);
   }
 });
+
+test("publication reuses one fresh inspection for exactly the six writing producers", (t) => {
+  const f = fixture(t, "", true);
+  assert.equal(f.run(), 0);
+  const expected = ["generate-report", "capture-contracts", "synthetic-probes", "cold-import-readiness", "workspace-plan", "platform-probes"];
+  assert.deepEqual(readFileSync(path.join(f.root, "producers"), "utf8").trim().split("\n"), expected);
+  assert.equal(readFileSync(path.join(f.root, "inspections"), "utf8"), "1");
+  assert.deepEqual(f.collected().findings, []);
+  assert.equal(f.collected().steps.length, 6);
+  writeFileSync(path.join(f.root, "input"), "2");
+  assert.equal(f.run(), 0);
+  assert.equal(readFileSync(path.join(f.root, "inspections"), "utf8"), "11");
+  for (const key of ["compatibility", "capture", "synthetic", "coldImport", "workspace", "platform"]) {
+    assert.equal(f.collected().reports[key].summary.version, 2, key);
+  }
+});
+
+for (const failure of ["validation", "crash", "timeout", "false-success"]) {
+  test(`publication preserves partial receipts after ${failure}`, (t) => {
+    const f = fixture(t, failure, true);
+    if (failure === "validation") assert.equal(f.run(), 1);
+    else if (failure === "crash") assert.equal(f.run(), 23);
+    else assert.throws(f.run, failure === "timeout" ? /ETIMEDOUT/ : /without completing every selected producer/);
+    const result = f.collected();
+    assert.deepEqual(result.steps.map((step) => step.state), ["passed", failure === "validation" ? "failed" : "running", ...Array(4).fill("pending")]);
+    assert.equal(result.reports.compatibility.summary.version, 1);
+    assert.equal(result.reports.capture?.summary.version, failure === "validation" ? 1 : undefined);
+    assert.equal(result.reports.synthetic, undefined);
+  });
+}
 
 test("awaited validation failure preserves its output and leaves later producers pending", (t) => {
   const f = fixture(t, "validation");

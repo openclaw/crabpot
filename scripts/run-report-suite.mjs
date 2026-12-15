@@ -14,18 +14,26 @@ const producers = [
   ["check-contract-coverage", null],
 ];
 
+function selectedProducers(argv) {
+  return argv.includes("--publication-reports") ? producers.slice(0, -1) : producers;
+}
+
+function producerArgs(argv) {
+  return argv.filter((arg) => !["--run-report", "--publication-reports"].includes(arg));
+}
+
 export function reportSuiteSteps(argv = []) {
-  return producers.map(([name, report]) => ({
+  return selectedProducers(argv).map(([name, report]) => ({
     id: `report-${name}`,
-    command: [`scripts/${name}.mjs`, ...argv.filter((arg) => arg !== "--run-report")].join(" "),
+    command: [`scripts/${name}.mjs`, ...producerArgs(argv)].join(" "),
     report,
   }));
 }
 
 export async function runReportSuite(argv = process.argv.slice(2)) {
-  const args = argv.filter((arg) => arg !== "--run-report");
+  const args = producerArgs(argv);
   const run = argv.includes("--run-report") ? readCiRun() : null;
-  const stages = reportSuiteSteps(args).map((expected) => {
+  const stages = reportSuiteSteps(argv).map((expected) => {
     if (!run) return expected;
     const step = run.steps.find((item) => item.id === expected.id);
     if (!step || step.state !== "pending" || step.command !== expected.command || step.report !== expected.report) {
@@ -36,7 +44,7 @@ export async function runReportSuite(argv = process.argv.slice(2)) {
   const hostIndex = args.indexOf("--openclaw");
   const openclawPath = args.includes("--no-openclaw") ? false : hostIndex < 0 ? undefined : args[hostIndex + 1];
   let input, report, readiness, plan;
-  for (const [index, [name]] of producers.entries()) {
+  for (const [index, [name]] of selectedProducers(argv).entries()) {
     const execute = async () => {
       console.log(`crabpot: report producer: ${name}`);
       if (index === 0) {

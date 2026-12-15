@@ -161,6 +161,8 @@ test("default check workflow uploads policy and summary reports", async () => {
   assert.match(dashboardBlock, /permissions:[\s\S]*contents: write[\s\S]*statuses: write/);
   assert.match(dashboardBlock, /pnpm --dir openclaw install --frozen-lockfile --ignore-scripts/);
   assert.match(dashboardBlock, /^          source scripts\/dashboard-profile-step\.sh$/m);
+  assert.match(dashboardBlock, /node scripts\/run-static-suite\.mjs --publication-reports --openclaw \.\/openclaw/);
+  assert.doesNotMatch(dashboardBlock, /^          node scripts\/(?:generate-report|capture-contracts|synthetic-probes|cold-import-readiness|workspace-plan|platform-probes)\.mjs/m);
   assert.match(dashboardBlock, /run_profile_step 180 "OpenClaw lifecycle import-loop profile failed or timed out; falling back to fixture-only import-loop profile" node scripts\/import-loop-profile\.mjs --openclaw \.\/openclaw --runs 3/);
   assert.match(dashboardBlock, /local profile_json="reports\/crabpot-import-loop-profile\.json"[\s\S]*local profile_markdown="reports\/crabpot-import-loop-profile\.md"[\s\S]*rm -f "\$\{profile_json\}" "\$\{profile_markdown\}"/);
   assert.match(dashboardBlock, /if ! run_profile_step 90 "fixture-only import-loop profile failed or timed out; continuing without refreshed import-loop metrics" node scripts\/import-loop-profile\.mjs --runs 3; then[\s\S]*rm -f "\$\{profile_json\}" "\$\{profile_markdown\}"/);

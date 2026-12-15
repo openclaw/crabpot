@@ -105,12 +105,7 @@ jobs:
               rm -f "${profile_json}" "${profile_markdown}"
             fi
           }
-          node scripts/generate-report.mjs --openclaw ./openclaw
-          node scripts/capture-contracts.mjs --openclaw ./openclaw
-          node scripts/synthetic-probes.mjs --openclaw ./openclaw
-          node scripts/cold-import-readiness.mjs --openclaw ./openclaw
-          node scripts/workspace-plan.mjs --openclaw ./openclaw
-          node scripts/platform-probes.mjs --openclaw ./openclaw
+          node scripts/run-static-suite.mjs --publication-reports --openclaw ./openclaw
           run_openclaw_import_loop_profile
           run_openclaw_runtime_profile
           if [ "${runtime_profile_refreshed}" = 1 ]; then
