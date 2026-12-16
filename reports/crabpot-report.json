@@ -235629,16 +235629,21 @@
       "manifestContracts": [],
       "manifestFiles": [],
       "sourceFiles": [
-        "plugins/clawmetry/.github/scripts/post-visual-diff.mjs",
-        "plugins/clawmetry/.github/scripts/visual-diff.mjs",
+        "plugins/clawmetry/ci-node/visual-diff/post-visual-diff.mjs",
+        "plugins/clawmetry/ci-node/visual-diff/visual-diff.mjs",
         "plugins/clawmetry/clawhub-plugin/index.ts",
         "plugins/clawmetry/clawhub-plugin/src/service.ts",
         "plugins/clawmetry/clawmetry/static/js/activity-live.js",
         "plugins/clawmetry/clawmetry/static/js/alerts.js",
         "plugins/clawmetry/clawmetry/static/js/app.js",
+        "plugins/clawmetry/clawmetry/static/js/application-archive-protocol.js",
+        "plugins/clawmetry/clawmetry/static/js/application-archive-reader.js",
+        "plugins/clawmetry/clawmetry/static/js/application-costs.js",
+        "plugins/clawmetry/clawmetry/static/js/application-history.js",
         "plugins/clawmetry/clawmetry/static/js/asimov.js",
         "plugins/clawmetry/clawmetry/static/js/assistant.js",
         "plugins/clawmetry/clawmetry/static/js/auth-bootstrap.js",
+        "plugins/clawmetry/clawmetry/static/js/bug-report.js",
         "plugins/clawmetry/clawmetry/static/js/cm-e2e.js",
         "plugins/clawmetry/clawmetry/static/js/compliance.js",
         "plugins/clawmetry/clawmetry/static/js/custom-dashboard.js",
@@ -235646,11 +235651,13 @@
         "plugins/clawmetry/clawmetry/static/js/error-groups.js",
         "plugins/clawmetry/clawmetry/static/js/guard-checks.js",
         "plugins/clawmetry/clawmetry/static/js/gw-setup.js",
+        "plugins/clawmetry/clawmetry/static/js/history-protocol.js",
         "plugins/clawmetry/clawmetry/static/js/i18n.js",
         "plugins/clawmetry/clawmetry/static/js/improve.js",
         "plugins/clawmetry/clawmetry/static/js/investigations.js",
         "plugins/clawmetry/clawmetry/static/js/nav-dropdown.js",
         "plugins/clawmetry/clawmetry/static/js/node-activity.js",
+        "plugins/clawmetry/clawmetry/static/js/node-key.js",
         "plugins/clawmetry/clawmetry/static/js/onboarding.js",
         "plugins/clawmetry/clawmetry/static/js/physical_ai.js",
         "plugins/clawmetry/clawmetry/static/js/price-book.js",
@@ -235659,6 +235666,7 @@
         "plugins/clawmetry/clawmetry/static/js/setup.js",
         "plugins/clawmetry/clawmetry/static/js/time-range-picker.js",
         "plugins/clawmetry/clawmetry/static/js/trail.js",
+        "plugins/clawmetry/clawmetry/static/js/trial-offer.js",
         "plugins/clawmetry/clawmetry/static/js/trial-pill.js",
         "plugins/clawmetry/clawmetry/static/vendor/chart.umd.min.js",
         "plugins/clawmetry/clawmetry/static/vendor/chartjs-adapter-date-fns.bundle.min.js",
@@ -235821,7 +235829,7 @@
           "openclaw": null
         },
         {
-          "path": "plugins/clawmetry/.github/ci-node/auth-bootstrap/package.json",
+          "path": "plugins/clawmetry/ci-node/auth-bootstrap/package.json",
           "name": "clawmetry-ci-auth-bootstrap",
           "version": "1.0.0",
           "type": null,
@@ -235841,7 +235849,7 @@
           "openclaw": null
         },
         {
-          "path": "plugins/clawmetry/.github/claude-cli/package.json",
+          "path": "plugins/clawmetry/ci-node/claude-cli/package.json",
           "name": "clawmetry-ci-claude-cli",
           "version": "1.0.0",
           "type": null,
@@ -235859,7 +235867,7 @@
           "openclaw": null
         },
         {
-          "path": "plugins/clawmetry/.github/scripts/package.json",
+          "path": "plugins/clawmetry/ci-node/visual-diff/package.json",
           "name": "clawmetry-pr-screenshots",
           "version": "0.0.0",
           "type": null,
@@ -235958,9 +235966,9 @@
         "inputKind": "source",
         "status": "partial",
         "coverage": {
-          "filesDiscovered": 2777,
-          "filesAnalyzed": 71,
-          "filesExcluded": 2706
+          "filesDiscovered": 2969,
+          "filesAnalyzed": 79,
+          "filesExcluded": 2890
         },
         "entries": [
           {
@@ -236039,8 +236047,8 @@
         "unknowns": [
           {
             "path": "clawmetry/static/js/app.js",
-            "line": 2244,
-            "expression": "visibilitySetInterval",
+            "line": 27739,
+            "expression": "s",
             "reason": "SDK provenance analysis exceeded its per-plugin limit of 2,000,000 steps; usage inventory may be incomplete"
           }
         ]
