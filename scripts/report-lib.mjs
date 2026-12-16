@@ -45,6 +45,7 @@ export async function inspectReport(options = {}) {
     generatedAt,
     executionResults,
     openclawPath: options.openclawPath,
+    onInspectionProgress: options.onInspectionProgress,
   });
   return { inspected, manifest, executionResults, executionResultsPath: options.executionResultsPath, openclawPath: options.openclawPath };
 }

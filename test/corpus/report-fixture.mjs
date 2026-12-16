@@ -6,6 +6,11 @@ import { buildReportFromInspection, inspectReport } from "../../scripts/report-l
 // These immutable fixture inputs live only for this corpus test process.
 const inspections = new Map();
 
+function reportInspectionProgress({ phase, event, fixtureId, elapsedMs }) {
+  const progress = { phase, event, fixtureId, elapsedMs: Math.round(elapsedMs) };
+  console.error(`crabpot: host corpus ${JSON.stringify(progress)}`);
+}
+
 export function testReportOptions() {
   return { generatedAt: "test", openclawPath: process.env.CRABPOT_TEST_OPENCLAW_PATH };
 }
@@ -23,7 +28,14 @@ export async function buildCorpusReport(options = {}) {
   };
   const key = JSON.stringify(input);
   if (!inspections.has(key)) {
-    inspections.set(key, inspectReport(input).then((inspection) => structuredClone(inspection)));
+    const onInspectionProgress =
+      process.platform === "darwin" && process.env.CI === "true" && input.openclawPath
+        ? reportInspectionProgress
+        : undefined;
+    inspections.set(
+      key,
+      inspectReport({ ...input, onInspectionProgress }).then((inspection) => structuredClone(inspection)),
+    );
   }
   // Tests may mutate derived reports; neither the shared input nor other tests
   // should inherit those mutations. Decoration files are read fresh each time.
