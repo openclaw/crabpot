@@ -2,16 +2,69 @@
   "generatedAt": "deterministic",
   "summary": {
     "fixtureCount": 59,
-    "probeCount": 508,
-    "hookProbeCount": 131,
-    "registrationProbeCount": 377,
-    "readyCount": 498,
+    "probeCount": 517,
+    "hookProbeCount": 136,
+    "registrationProbeCount": 381,
+    "readyCount": 507,
     "blockedCount": 10,
-    "directExecutionCount": 179,
-    "optInExecutionCount": 38,
+    "directExecutionCount": 182,
+    "optInExecutionCount": 39,
     "metadataOnlyCount": 160
   },
   "probes": [
+    {
+      "id": "hook.before_prompt_build:agentchat:plugins-agentchat-src-signup-prompt-section-ts-189",
+      "fixture": "agentchat",
+      "kind": "hook",
+      "seam": "before_prompt_build",
+      "status": "ready",
+      "blocker": null,
+      "assertions": [
+        "prompt mutation result is preserved",
+        "agent and conversation metadata are present"
+      ],
+      "syntheticEvent": {
+        "runId": "run-fixture",
+        "agentId": "agent-fixture",
+        "conversationId": "conversation-fixture",
+        "messages": [
+          {
+            "role": "user",
+            "content": "fixture prompt"
+          }
+        ],
+        "metadata": {
+          "source": "plugin-inspector"
+        }
+      },
+      "syntheticContext": {
+        "runId": "run-fixture",
+        "agentId": "agent-fixture",
+        "sessionId": "session-fixture",
+        "channelId": "fixture-channel"
+      },
+      "source": "plugins/agentchat/src/signup/prompt-section.ts:189"
+    },
+    {
+      "id": "hook.model_call_started:agentchat:plugins-agentchat-src-binding-run-observer-ts-18",
+      "fixture": "agentchat",
+      "kind": "hook",
+      "seam": "model_call_started",
+      "status": "ready",
+      "blocker": null,
+      "assertions": [
+        "hook payload and return value are captured"
+      ],
+      "syntheticEvent": {
+        "hook": "model_call_started",
+        "fixture": "agentchat"
+      },
+      "syntheticContext": {
+        "hook": "model_call_started",
+        "fixture": "agentchat"
+      },
+      "source": "plugins/agentchat/src/binding/run-observer.ts:18"
+    },
     {
       "id": "hook.before_prompt_build:wecom:plugins-wecom-index-js-64",
       "fixture": "wecom",
@@ -2106,7 +2159,7 @@
       "source": "plugins/feishu/.crabpot-package/dist/subagent-hooks-api.js:9"
     },
     {
-      "id": "hook.inbound_claim:codex:plugins-codex-crabpot-package-dist-index-js-4411",
+      "id": "hook.inbound_claim:codex:plugins-codex-crabpot-package-dist-index-js-4486",
       "fixture": "codex",
       "kind": "hook",
       "seam": "inbound_claim",
@@ -2131,10 +2184,10 @@
         "channelId": "fixture-channel",
         "accountId": "fixture-account"
       },
-      "source": "plugins/codex/.crabpot-package/dist/index.js:4411"
+      "source": "plugins/codex/.crabpot-package/dist/index.js:4486"
     },
     {
-      "id": "hook.session_end:codex:plugins-codex-crabpot-package-dist-index-js-4421",
+      "id": "hook.session_end:codex:plugins-codex-crabpot-package-dist-index-js-4496",
       "fixture": "codex",
       "kind": "hook",
       "seam": "session_end",
@@ -2151,10 +2204,10 @@
         "hook": "session_end",
         "fixture": "codex"
       },
-      "source": "plugins/codex/.crabpot-package/dist/index.js:4421"
+      "source": "plugins/codex/.crabpot-package/dist/index.js:4496"
     },
     {
-      "id": "hook.agent_end:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-index-js-384",
+      "id": "hook.agent_end:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-index-js-385",
       "fixture": "memory-lancedb",
       "kind": "hook",
       "seam": "agent_end",
@@ -2191,10 +2244,10 @@
         "sessionId": "session-fixture",
         "channelId": "fixture-channel"
       },
-      "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:384"
+      "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:385"
     },
     {
-      "id": "hook.before_prompt_build:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-index-js-334",
+      "id": "hook.before_prompt_build:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-index-js-335",
       "fixture": "memory-lancedb",
       "kind": "hook",
       "seam": "before_prompt_build",
@@ -2224,10 +2277,10 @@
         "sessionId": "session-fixture",
         "channelId": "fixture-channel"
       },
-      "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:334"
+      "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:335"
     },
     {
-      "id": "hook.session_end:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-index-js-445",
+      "id": "hook.session_end:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-index-js-446",
       "fixture": "memory-lancedb",
       "kind": "hook",
       "seam": "session_end",
@@ -2244,10 +2297,70 @@
         "hook": "session_end",
         "fixture": "memory-lancedb"
       },
-      "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:445"
+      "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:446"
     },
     {
-      "id": "hook.before_prompt_build:nemoclaw:plugins-nemoclaw-nemoclaw-src-runtime-context-ts-80",
+      "id": "hook.agent_end:nemoclaw:plugins-nemoclaw-nemoclaw-src-index-ts-480",
+      "fixture": "nemoclaw",
+      "kind": "hook",
+      "seam": "agent_end",
+      "status": "ready",
+      "blocker": null,
+      "assertions": [
+        "final conversation payload is redacted as expected",
+        "agent id and run metadata are present"
+      ],
+      "syntheticEvent": {
+        "runId": "run-fixture",
+        "agentId": "agent-fixture",
+        "conversationId": "conversation-fixture",
+        "success": true,
+        "durationMs": 1,
+        "error": null,
+        "messages": [
+          {
+            "role": "assistant",
+            "content": "[redacted fixture output]"
+          }
+        ],
+        "status": "completed",
+        "transcript": [
+          {
+            "role": "assistant",
+            "content": "[redacted fixture output]"
+          }
+        ]
+      },
+      "syntheticContext": {
+        "runId": "run-fixture",
+        "agentId": "agent-fixture",
+        "sessionId": "session-fixture",
+        "channelId": "fixture-channel"
+      },
+      "source": "plugins/nemoclaw/nemoclaw/src/index.ts:480"
+    },
+    {
+      "id": "hook.before_agent_run:nemoclaw:plugins-nemoclaw-nemoclaw-src-index-ts-362",
+      "fixture": "nemoclaw",
+      "kind": "hook",
+      "seam": "before_agent_run",
+      "status": "ready",
+      "blocker": null,
+      "assertions": [
+        "hook payload and return value are captured"
+      ],
+      "syntheticEvent": {
+        "hook": "before_agent_run",
+        "fixture": "nemoclaw"
+      },
+      "syntheticContext": {
+        "hook": "before_agent_run",
+        "fixture": "nemoclaw"
+      },
+      "source": "plugins/nemoclaw/nemoclaw/src/index.ts:362"
+    },
+    {
+      "id": "hook.before_prompt_build:nemoclaw:plugins-nemoclaw-nemoclaw-src-runtime-context-ts-652",
       "fixture": "nemoclaw",
       "kind": "hook",
       "seam": "before_prompt_build",
@@ -2277,10 +2390,10 @@
         "sessionId": "session-fixture",
         "channelId": "fixture-channel"
       },
-      "source": "plugins/nemoclaw/nemoclaw/src/runtime-context.ts:80"
+      "source": "plugins/nemoclaw/nemoclaw/src/runtime-context.ts:652"
     },
     {
-      "id": "hook.before_tool_call:nemoclaw:plugins-nemoclaw-nemoclaw-src-index-ts-359",
+      "id": "hook.before_tool_call:nemoclaw:plugins-nemoclaw-nemoclaw-src-index-ts-417",
       "fixture": "nemoclaw",
       "kind": "hook",
       "seam": "before_tool_call",
@@ -2302,7 +2415,27 @@
         "sessionId": "session-fixture",
         "toolName": "fixture_tool"
       },
-      "source": "plugins/nemoclaw/nemoclaw/src/index.ts:359"
+      "source": "plugins/nemoclaw/nemoclaw/src/index.ts:417"
+    },
+    {
+      "id": "hook.gateway_stop:nemoclaw:plugins-nemoclaw-nemoclaw-src-index-ts-476",
+      "fixture": "nemoclaw",
+      "kind": "hook",
+      "seam": "gateway_stop",
+      "status": "ready",
+      "blocker": null,
+      "assertions": [
+        "hook payload and return value are captured"
+      ],
+      "syntheticEvent": {
+        "hook": "gateway_stop",
+        "fixture": "nemoclaw"
+      },
+      "syntheticContext": {
+        "hook": "gateway_stop",
+        "fixture": "nemoclaw"
+      },
+      "source": "plugins/nemoclaw/nemoclaw/src/index.ts:476"
     },
     {
       "id": "hook.after_tool_call:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-1094",
@@ -3304,7 +3437,7 @@
       "source": "plugins/codex-app-server/index.ts:25"
     },
     {
-      "id": "registration.defineChannelPluginEntry:agentchat:plugins-agentchat-src-channel-ts-355",
+      "id": "registration.defineChannelPluginEntry:agentchat:plugins-agentchat-src-channel-ts-811",
       "fixture": "agentchat",
       "kind": "registration",
       "seam": "defineChannelPluginEntry",
@@ -3327,7 +3460,101 @@
         "callableProperties": [],
         "reason": "entry wrapper metadata is captured before channel runtime execution"
       },
-      "source": "plugins/agentchat/src/channel.ts:355"
+      "source": "plugins/agentchat/src/channel.ts:811"
+    },
+    {
+      "id": "registration.registerCli:agentchat:plugins-agentchat-src-binding-cli-ts-26",
+      "fixture": "agentchat",
+      "kind": "registration",
+      "seam": "registerCli",
+      "status": "ready",
+      "blocker": null,
+      "assertions": [
+        "command name is stable",
+        "argument schema is captured"
+      ],
+      "syntheticArguments": [
+        {
+          "name": "fixture-command",
+          "args": [
+            {
+              "name": "input",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "execution": {
+        "mode": "direct",
+        "callableProperties": [
+          "handler",
+          "run",
+          "execute"
+        ]
+      },
+      "source": "plugins/agentchat/src/binding/cli.ts:26"
+    },
+    {
+      "id": "registration.registerGatewayMethod:agentchat:plugins-agentchat-src-binding-release-ts-56",
+      "fixture": "agentchat",
+      "kind": "registration",
+      "seam": "registerGatewayMethod",
+      "status": "ready",
+      "blocker": null,
+      "assertions": [
+        "method name is stable",
+        "request and response schema are captured"
+      ],
+      "syntheticArguments": [
+        {
+          "name": "fixture.gateway.method",
+          "inputSchema": {
+            "type": "object"
+          },
+          "handler": "function"
+        }
+      ],
+      "execution": {
+        "mode": "direct",
+        "callableProperties": [
+          "handler",
+          "run",
+          "execute",
+          "invoke"
+        ]
+      },
+      "source": "plugins/agentchat/src/binding/release.ts:56"
+    },
+    {
+      "id": "registration.registerGatewayMethod:agentchat:plugins-agentchat-src-binding-tools-key-ts-89",
+      "fixture": "agentchat",
+      "kind": "registration",
+      "seam": "registerGatewayMethod",
+      "status": "ready",
+      "blocker": null,
+      "assertions": [
+        "method name is stable",
+        "request and response schema are captured"
+      ],
+      "syntheticArguments": [
+        {
+          "name": "fixture.gateway.method",
+          "inputSchema": {
+            "type": "object"
+          },
+          "handler": "function"
+        }
+      ],
+      "execution": {
+        "mode": "direct",
+        "callableProperties": [
+          "handler",
+          "run",
+          "execute",
+          "invoke"
+        ]
+      },
+      "source": "plugins/agentchat/src/binding/tools-key.ts:89"
     },
     {
       "id": "registration.registerChannel:wecom:plugins-wecom-index-js-27",
@@ -6978,7 +7205,7 @@
       "source": "plugins/diagnostics-otel/.crabpot-package/dist/index.js:9"
     },
     {
-      "id": "registration.createChatChannelPlugin:discord:plugins-discord-crabpot-package-dist-setup-channel-CvlmrWSt-mjs-404",
+      "id": "registration.createChatChannelPlugin:discord:plugins-discord-crabpot-package-dist-setup-channel-4g-4rhhu-mjs-408",
       "fixture": "discord",
       "kind": "registration",
       "seam": "createChatChannelPlugin",
@@ -7003,7 +7230,7 @@
         "callableProperties": [],
         "reason": "channel plugin factory metadata is captured before channel runtime execution"
       },
-      "source": "plugins/discord/.crabpot-package/dist/.setup/channel-CvlmrWSt.mjs:404"
+      "source": "plugins/discord/.crabpot-package/dist/.setup/channel-4g_4rhhu.mjs:408"
     },
     {
       "id": "registration.defineBundledChannelEntry:discord:plugins-discord-crabpot-package-dist-index-js-4",
@@ -7258,7 +7485,7 @@
       "source": "plugins/matrix/.crabpot-package/index.ts:24"
     },
     {
-      "id": "registration.createChatChannelPlugin:msteams:plugins-msteams-crabpot-package-dist-setup-channel-BlmDzV-L-cjs-896",
+      "id": "registration.createChatChannelPlugin:msteams:plugins-msteams-crabpot-package-dist-setup-channel-CYyJnrPd-cjs-919",
       "fixture": "msteams",
       "kind": "registration",
       "seam": "createChatChannelPlugin",
@@ -7283,7 +7510,7 @@
         "callableProperties": [],
         "reason": "channel plugin factory metadata is captured before channel runtime execution"
       },
-      "source": "plugins/msteams/.crabpot-package/dist/.setup/channel-BlmDzV_L.cjs:896"
+      "source": "plugins/msteams/.crabpot-package/dist/.setup/channel-CYyJnrPd.cjs:919"
     },
     {
       "id": "registration.defineBundledChannelEntry:msteams:plugins-msteams-crabpot-package-dist-index-cjs-2",
@@ -7306,7 +7533,7 @@
       "source": "plugins/msteams/.crabpot-package/dist/index.cjs:2"
     },
     {
-      "id": "registration.createChatChannelPlugin:nextcloud-talk:plugins-nextcloud-talk-crabpot-package-dist-setup-channel-Bi-6-k5-mjs-2837",
+      "id": "registration.createChatChannelPlugin:nextcloud-talk:plugins-nextcloud-talk-crabpot-package-dist-setup-channel-BeXgqhyw-mjs-2850",
       "fixture": "nextcloud-talk",
       "kind": "registration",
       "seam": "createChatChannelPlugin",
@@ -7331,7 +7558,7 @@
         "callableProperties": [],
         "reason": "channel plugin factory metadata is captured before channel runtime execution"
       },
-      "source": "plugins/nextcloud-talk/.crabpot-package/dist/.setup/channel-Bi--6_k5.mjs:2837"
+      "source": "plugins/nextcloud-talk/.crabpot-package/dist/.setup/channel-BeXgqhyw.mjs:2850"
     },
     {
       "id": "registration.defineBundledChannelEntry:nextcloud-talk:plugins-nextcloud-talk-crabpot-package-dist-index-js-3",
@@ -7354,7 +7581,7 @@
       "source": "plugins/nextcloud-talk/.crabpot-package/dist/index.js:3"
     },
     {
-      "id": "registration.createChatChannelPlugin:nostr:plugins-nostr-crabpot-package-dist-setup-channel-B4fpUOPw-mjs-1152",
+      "id": "registration.createChatChannelPlugin:nostr:plugins-nostr-crabpot-package-dist-setup-channel-CyZtWpBg-mjs-1154",
       "fixture": "nostr",
       "kind": "registration",
       "seam": "createChatChannelPlugin",
@@ -7379,7 +7606,7 @@
         "callableProperties": [],
         "reason": "channel plugin factory metadata is captured before channel runtime execution"
       },
-      "source": "plugins/nostr/.crabpot-package/dist/.setup/channel-B4fpUOPw.mjs:1152"
+      "source": "plugins/nostr/.crabpot-package/dist/.setup/channel-CyZtWpBg.mjs:1154"
     },
     {
       "id": "registration.defineBundledChannelEntry:nostr:plugins-nostr-crabpot-package-dist-index-js-3",
@@ -7455,7 +7682,7 @@
       "source": "plugins/voice-call/.crabpot-package/dist/cli-metadata.js:4"
     },
     {
-      "id": "registration.definePluginEntry:voice-call:plugins-voice-call-crabpot-package-dist-index-js-249",
+      "id": "registration.definePluginEntry:voice-call:plugins-voice-call-crabpot-package-dist-index-js-248",
       "fixture": "voice-call",
       "kind": "registration",
       "seam": "definePluginEntry",
@@ -7476,7 +7703,7 @@
         "callableProperties": [],
         "reason": "entry wrapper metadata is captured before plugin runtime execution"
       },
-      "source": "plugins/voice-call/.crabpot-package/dist/index.js:249"
+      "source": "plugins/voice-call/.crabpot-package/dist/index.js:248"
     },
     {
       "id": "registration.definePluginEntry:voice-call:plugins-voice-call-crabpot-package-dist-setup-api-js-126",
@@ -7535,7 +7762,7 @@
       "source": "plugins/voice-call/.crabpot-package/dist/cli-metadata.js:9"
     },
     {
-      "id": "registration.registerCli:voice-call:plugins-voice-call-crabpot-package-dist-index-js-486",
+      "id": "registration.registerCli:voice-call:plugins-voice-call-crabpot-package-dist-index-js-509",
       "fixture": "voice-call",
       "kind": "registration",
       "seam": "registerCli",
@@ -7564,7 +7791,7 @@
           "execute"
         ]
       },
-      "source": "plugins/voice-call/.crabpot-package/dist/index.js:486"
+      "source": "plugins/voice-call/.crabpot-package/dist/index.js:509"
     },
     {
       "id": "registration.registerConfigMigration:voice-call:plugins-voice-call-crabpot-package-dist-setup-api-js-131",
@@ -7587,7 +7814,7 @@
       "source": "plugins/voice-call/.crabpot-package/dist/setup-api.js:131"
     },
     {
-      "id": "registration.registerGatewayMethod:voice-call:plugins-voice-call-crabpot-package-dist-index-js-294",
+      "id": "registration.registerGatewayMethod:voice-call:plugins-voice-call-crabpot-package-dist-index-js-300",
       "fixture": "voice-call",
       "kind": "registration",
       "seam": "registerGatewayMethod",
@@ -7615,10 +7842,10 @@
           "invoke"
         ]
       },
-      "source": "plugins/voice-call/.crabpot-package/dist/index.js:294"
+      "source": "plugins/voice-call/.crabpot-package/dist/index.js:300"
     },
     {
-      "id": "registration.registerService:voice-call:plugins-voice-call-crabpot-package-dist-index-js-502",
+      "id": "registration.registerService:voice-call:plugins-voice-call-crabpot-package-dist-index-js-525",
       "fixture": "voice-call",
       "kind": "registration",
       "seam": "registerService",
@@ -7644,10 +7871,10 @@
         ],
         "option": "includeLifecycle"
       },
-      "source": "plugins/voice-call/.crabpot-package/dist/index.js:502"
+      "source": "plugins/voice-call/.crabpot-package/dist/index.js:525"
     },
     {
-      "id": "registration.registerTool:voice-call:plugins-voice-call-crabpot-package-dist-index-js-396",
+      "id": "registration.registerTool:voice-call:plugins-voice-call-crabpot-package-dist-index-js-413",
       "fixture": "voice-call",
       "kind": "registration",
       "seam": "registerTool",
@@ -7676,10 +7903,10 @@
           "execute"
         ]
       },
-      "source": "plugins/voice-call/.crabpot-package/dist/index.js:396"
+      "source": "plugins/voice-call/.crabpot-package/dist/index.js:413"
     },
     {
-      "id": "registration.createChatChannelPlugin:zalo:plugins-zalo-crabpot-package-dist-setup-channel-D-1R3bFK-mjs-157",
+      "id": "registration.createChatChannelPlugin:zalo:plugins-zalo-crabpot-package-dist-setup-channel-YDKSFqMc-mjs-171",
       "fixture": "zalo",
       "kind": "registration",
       "seam": "createChatChannelPlugin",
@@ -7704,7 +7931,7 @@
         "callableProperties": [],
         "reason": "channel plugin factory metadata is captured before channel runtime execution"
       },
-      "source": "plugins/zalo/.crabpot-package/dist/.setup/channel-D_1R3bFK.mjs:157"
+      "source": "plugins/zalo/.crabpot-package/dist/.setup/channel-YDKSFqMc.mjs:171"
     },
     {
       "id": "registration.defineBundledChannelEntry:zalo:plugins-zalo-crabpot-package-dist-index-js-3",
@@ -7727,7 +7954,7 @@
       "source": "plugins/zalo/.crabpot-package/dist/index.js:3"
     },
     {
-      "id": "registration.createChatChannelPlugin:zalouser:plugins-zalouser-crabpot-package-dist-setup-channel-B4uMhrLj-mjs-249",
+      "id": "registration.createChatChannelPlugin:zalouser:plugins-zalouser-crabpot-package-dist-setup-channel-1vCrsWNX-mjs-253",
       "fixture": "zalouser",
       "kind": "registration",
       "seam": "createChatChannelPlugin",
@@ -7752,7 +7979,7 @@
         "callableProperties": [],
         "reason": "channel plugin factory metadata is captured before channel runtime execution"
       },
-      "source": "plugins/zalouser/.crabpot-package/dist/.setup/channel-B4uMhrLj.mjs:249"
+      "source": "plugins/zalouser/.crabpot-package/dist/.setup/channel-1vCrsWNX.mjs:253"
     },
     {
       "id": "registration.defineBundledChannelEntry:zalouser:plugins-zalouser-crabpot-package-dist-index-js-10",
@@ -7807,7 +8034,7 @@
       "source": "plugins/zalouser/.crabpot-package/dist/index.js:24"
     },
     {
-      "id": "registration.createChatChannelPlugin:feishu:plugins-feishu-crabpot-package-dist-setup-channel-BBmZFjFM-mjs-2175",
+      "id": "registration.createChatChannelPlugin:feishu:plugins-feishu-crabpot-package-dist-setup-channel-edr10UT3-mjs-2233",
       "fixture": "feishu",
       "kind": "registration",
       "seam": "createChatChannelPlugin",
@@ -7832,7 +8059,7 @@
         "callableProperties": [],
         "reason": "channel plugin factory metadata is captured before channel runtime execution"
       },
-      "source": "plugins/feishu/.crabpot-package/dist/.setup/channel-BBmZFjFM.mjs:2175"
+      "source": "plugins/feishu/.crabpot-package/dist/.setup/channel-edr10UT3.mjs:2233"
     },
     {
       "id": "registration.defineBundledChannelEntry:feishu:plugins-feishu-crabpot-package-dist-channel-entry-js-3",
@@ -7875,7 +8102,7 @@
       "source": "plugins/feishu/.crabpot-package/dist/index.js:4"
     },
     {
-      "id": "registration.registerTool:feishu:plugins-feishu-crabpot-package-dist-setup-reply-delivery-result-t516X8u5-mjs-1180",
+      "id": "registration.registerTool:feishu:plugins-feishu-crabpot-package-dist-setup-chat-DPteIB3C-mjs-1182",
       "fixture": "feishu",
       "kind": "registration",
       "seam": "registerTool",
@@ -7904,10 +8131,10 @@
           "execute"
         ]
       },
-      "source": "plugins/feishu/.crabpot-package/dist/.setup/reply-delivery-result-t516X8u5.mjs:1180"
+      "source": "plugins/feishu/.crabpot-package/dist/.setup/chat-DPteIB3C.mjs:1182"
     },
     {
-      "id": "registration.createChatChannelPlugin:tlon:plugins-tlon-crabpot-package-dist-setup-channel-CXwKoHzW-mjs-161",
+      "id": "registration.createChatChannelPlugin:tlon:plugins-tlon-crabpot-package-dist-setup-channel-DCLDZ3Yu-mjs-161",
       "fixture": "tlon",
       "kind": "registration",
       "seam": "createChatChannelPlugin",
@@ -7932,7 +8159,7 @@
         "callableProperties": [],
         "reason": "channel plugin factory metadata is captured before channel runtime execution"
       },
-      "source": "plugins/tlon/.crabpot-package/dist/.setup/channel-CXwKoHzW.mjs:161"
+      "source": "plugins/tlon/.crabpot-package/dist/.setup/channel-DCLDZ3Yu.mjs:161"
     },
     {
       "id": "registration.defineBundledChannelEntry:tlon:plugins-tlon-crabpot-package-dist-index-js-3",
@@ -7955,7 +8182,7 @@
       "source": "plugins/tlon/.crabpot-package/dist/index.js:3"
     },
     {
-      "id": "registration.createChatChannelPlugin:twitch:plugins-twitch-crabpot-package-dist-setup-plugin-B2l8TCND-mjs-772",
+      "id": "registration.createChatChannelPlugin:twitch:plugins-twitch-crabpot-package-dist-setup-plugin-CEMU11Pa-mjs-772",
       "fixture": "twitch",
       "kind": "registration",
       "seam": "createChatChannelPlugin",
@@ -7980,7 +8207,7 @@
         "callableProperties": [],
         "reason": "channel plugin factory metadata is captured before channel runtime execution"
       },
-      "source": "plugins/twitch/.crabpot-package/dist/.setup/plugin-B2l8TCND.mjs:772"
+      "source": "plugins/twitch/.crabpot-package/dist/.setup/plugin-CEMU11Pa.mjs:772"
     },
     {
       "id": "registration.defineBundledChannelEntry:twitch:plugins-twitch-crabpot-package-dist-index-js-3",
@@ -8168,7 +8395,7 @@
       "source": "plugins/codex/.crabpot-package/dist/cli-metadata.js:13"
     },
     {
-      "id": "registration.definePluginEntry:codex:plugins-codex-crabpot-package-dist-index-js-4186",
+      "id": "registration.definePluginEntry:codex:plugins-codex-crabpot-package-dist-index-js-4261",
       "fixture": "codex",
       "kind": "registration",
       "seam": "definePluginEntry",
@@ -8189,10 +8416,10 @@
         "callableProperties": [],
         "reason": "entry wrapper metadata is captured before plugin runtime execution"
       },
-      "source": "plugins/codex/.crabpot-package/dist/index.js:4186"
+      "source": "plugins/codex/.crabpot-package/dist/index.js:4261"
     },
     {
-      "id": "registration.registerAgentHarness:codex:plugins-codex-crabpot-package-dist-index-js-4318",
+      "id": "registration.registerAgentHarness:codex:plugins-codex-crabpot-package-dist-index-js-4393",
       "fixture": "codex",
       "kind": "registration",
       "seam": "registerAgentHarness",
@@ -8209,7 +8436,7 @@
         "callableProperties": [],
         "reason": "agent harness factories are captured as registration metadata; agent runtime execution remains isolated opt-in"
       },
-      "source": "plugins/codex/.crabpot-package/dist/index.js:4318"
+      "source": "plugins/codex/.crabpot-package/dist/index.js:4393"
     },
     {
       "id": "registration.registerCli:codex:plugins-codex-crabpot-package-dist-cli-metadata-js-4",
@@ -8244,7 +8471,7 @@
       "source": "plugins/codex/.crabpot-package/dist/cli-metadata.js:4"
     },
     {
-      "id": "registration.registerCommand:codex:plugins-codex-crabpot-package-dist-index-js-4369",
+      "id": "registration.registerCommand:codex:plugins-codex-crabpot-package-dist-index-js-4444",
       "fixture": "codex",
       "kind": "registration",
       "seam": "registerCommand",
@@ -8268,10 +8495,10 @@
           "execute"
         ]
       },
-      "source": "plugins/codex/.crabpot-package/dist/index.js:4369"
+      "source": "plugins/codex/.crabpot-package/dist/index.js:4444"
     },
     {
-      "id": "registration.registerGatewayMethod:codex:plugins-codex-crabpot-package-dist-index-js-4192",
+      "id": "registration.registerGatewayMethod:codex:plugins-codex-crabpot-package-dist-index-js-4267",
       "fixture": "codex",
       "kind": "registration",
       "seam": "registerGatewayMethod",
@@ -8299,10 +8526,10 @@
           "invoke"
         ]
       },
-      "source": "plugins/codex/.crabpot-package/dist/index.js:4192"
+      "source": "plugins/codex/.crabpot-package/dist/index.js:4267"
     },
     {
-      "id": "registration.registerMediaUnderstandingProvider:codex:plugins-codex-crabpot-package-dist-index-js-4319",
+      "id": "registration.registerMediaUnderstandingProvider:codex:plugins-codex-crabpot-package-dist-index-js-4394",
       "fixture": "codex",
       "kind": "registration",
       "seam": "registerMediaUnderstandingProvider",
@@ -8319,10 +8546,10 @@
         "callableProperties": [],
         "reason": "media understanding providers are captured as registration metadata before provider runtime execution"
       },
-      "source": "plugins/codex/.crabpot-package/dist/index.js:4319"
+      "source": "plugins/codex/.crabpot-package/dist/index.js:4394"
     },
     {
-      "id": "registration.registerMigrationProvider:codex:plugins-codex-crabpot-package-dist-index-js-4321",
+      "id": "registration.registerMigrationProvider:codex:plugins-codex-crabpot-package-dist-index-js-4396",
       "fixture": "codex",
       "kind": "registration",
       "seam": "registerMigrationProvider",
@@ -8339,10 +8566,10 @@
         "callableProperties": [],
         "reason": "migration providers are captured as registration metadata before migration runtime execution"
       },
-      "source": "plugins/codex/.crabpot-package/dist/index.js:4321"
+      "source": "plugins/codex/.crabpot-package/dist/index.js:4396"
     },
     {
-      "id": "registration.registerNodeHostCommand:codex:plugins-codex-crabpot-package-dist-index-js-4284",
+      "id": "registration.registerNodeHostCommand:codex:plugins-codex-crabpot-package-dist-index-js-4359",
       "fixture": "codex",
       "kind": "registration",
       "seam": "registerNodeHostCommand",
@@ -8359,10 +8586,10 @@
         "callableProperties": [],
         "reason": "node host commands are captured as registration metadata before host process execution"
       },
-      "source": "plugins/codex/.crabpot-package/dist/index.js:4284"
+      "source": "plugins/codex/.crabpot-package/dist/index.js:4359"
     },
     {
-      "id": "registration.registerNodeHostCommand:codex:plugins-codex-crabpot-package-dist-index-js-4363",
+      "id": "registration.registerNodeHostCommand:codex:plugins-codex-crabpot-package-dist-index-js-4438",
       "fixture": "codex",
       "kind": "registration",
       "seam": "registerNodeHostCommand",
@@ -8379,10 +8606,10 @@
         "callableProperties": [],
         "reason": "node host commands are captured as registration metadata before host process execution"
       },
-      "source": "plugins/codex/.crabpot-package/dist/index.js:4363"
+      "source": "plugins/codex/.crabpot-package/dist/index.js:4438"
     },
     {
-      "id": "registration.registerNodeHostCommand:codex:plugins-codex-crabpot-package-dist-index-js-4365",
+      "id": "registration.registerNodeHostCommand:codex:plugins-codex-crabpot-package-dist-index-js-4440",
       "fixture": "codex",
       "kind": "registration",
       "seam": "registerNodeHostCommand",
@@ -8399,10 +8626,10 @@
         "callableProperties": [],
         "reason": "node host commands are captured as registration metadata before host process execution"
       },
-      "source": "plugins/codex/.crabpot-package/dist/index.js:4365"
+      "source": "plugins/codex/.crabpot-package/dist/index.js:4440"
     },
     {
-      "id": "registration.registerNodeHostCommand:codex:plugins-codex-crabpot-package-dist-index-js-4367",
+      "id": "registration.registerNodeHostCommand:codex:plugins-codex-crabpot-package-dist-index-js-4442",
       "fixture": "codex",
       "kind": "registration",
       "seam": "registerNodeHostCommand",
@@ -8419,10 +8646,10 @@
         "callableProperties": [],
         "reason": "node host commands are captured as registration metadata before host process execution"
       },
-      "source": "plugins/codex/.crabpot-package/dist/index.js:4367"
+      "source": "plugins/codex/.crabpot-package/dist/index.js:4442"
     },
     {
-      "id": "registration.registerNodeInvokePolicy:codex:plugins-codex-crabpot-package-dist-index-js-4286",
+      "id": "registration.registerNodeInvokePolicy:codex:plugins-codex-crabpot-package-dist-index-js-4361",
       "fixture": "codex",
       "kind": "registration",
       "seam": "registerNodeInvokePolicy",
@@ -8439,10 +8666,10 @@
         "callableProperties": [],
         "reason": "node invoke policies are captured as registration metadata before host authorization checks"
       },
-      "source": "plugins/codex/.crabpot-package/dist/index.js:4286"
+      "source": "plugins/codex/.crabpot-package/dist/index.js:4361"
     },
     {
-      "id": "registration.registerNodeInvokePolicy:codex:plugins-codex-crabpot-package-dist-index-js-4364",
+      "id": "registration.registerNodeInvokePolicy:codex:plugins-codex-crabpot-package-dist-index-js-4439",
       "fixture": "codex",
       "kind": "registration",
       "seam": "registerNodeInvokePolicy",
@@ -8459,10 +8686,10 @@
         "callableProperties": [],
         "reason": "node invoke policies are captured as registration metadata before host authorization checks"
       },
-      "source": "plugins/codex/.crabpot-package/dist/index.js:4364"
+      "source": "plugins/codex/.crabpot-package/dist/index.js:4439"
     },
     {
-      "id": "registration.registerNodeInvokePolicy:codex:plugins-codex-crabpot-package-dist-index-js-4366",
+      "id": "registration.registerNodeInvokePolicy:codex:plugins-codex-crabpot-package-dist-index-js-4441",
       "fixture": "codex",
       "kind": "registration",
       "seam": "registerNodeInvokePolicy",
@@ -8479,10 +8706,10 @@
         "callableProperties": [],
         "reason": "node invoke policies are captured as registration metadata before host authorization checks"
       },
-      "source": "plugins/codex/.crabpot-package/dist/index.js:4366"
+      "source": "plugins/codex/.crabpot-package/dist/index.js:4441"
     },
     {
-      "id": "registration.registerNodeInvokePolicy:codex:plugins-codex-crabpot-package-dist-index-js-4368",
+      "id": "registration.registerNodeInvokePolicy:codex:plugins-codex-crabpot-package-dist-index-js-4443",
       "fixture": "codex",
       "kind": "registration",
       "seam": "registerNodeInvokePolicy",
@@ -8499,10 +8726,10 @@
         "callableProperties": [],
         "reason": "node invoke policies are captured as registration metadata before host authorization checks"
       },
-      "source": "plugins/codex/.crabpot-package/dist/index.js:4368"
+      "source": "plugins/codex/.crabpot-package/dist/index.js:4443"
     },
     {
-      "id": "registration.registerProvider:codex:plugins-codex-crabpot-package-dist-index-js-4198",
+      "id": "registration.registerProvider:codex:plugins-codex-crabpot-package-dist-index-js-4273",
       "fixture": "codex",
       "kind": "registration",
       "seam": "registerProvider",
@@ -8519,10 +8746,10 @@
         "callableProperties": [],
         "reason": "provider descriptors are captured as registration metadata before provider runtime execution"
       },
-      "source": "plugins/codex/.crabpot-package/dist/index.js:4198"
+      "source": "plugins/codex/.crabpot-package/dist/index.js:4273"
     },
     {
-      "id": "registration.registerService:codex:plugins-codex-crabpot-package-dist-index-js-4196",
+      "id": "registration.registerService:codex:plugins-codex-crabpot-package-dist-index-js-4271",
       "fixture": "codex",
       "kind": "registration",
       "seam": "registerService",
@@ -8548,10 +8775,10 @@
         ],
         "option": "includeLifecycle"
       },
-      "source": "plugins/codex/.crabpot-package/dist/index.js:4196"
+      "source": "plugins/codex/.crabpot-package/dist/index.js:4271"
     },
     {
-      "id": "registration.registerService:codex:plugins-codex-crabpot-package-dist-index-js-4213",
+      "id": "registration.registerService:codex:plugins-codex-crabpot-package-dist-index-js-4288",
       "fixture": "codex",
       "kind": "registration",
       "seam": "registerService",
@@ -8577,10 +8804,10 @@
         ],
         "option": "includeLifecycle"
       },
-      "source": "plugins/codex/.crabpot-package/dist/index.js:4213"
+      "source": "plugins/codex/.crabpot-package/dist/index.js:4288"
     },
     {
-      "id": "registration.registerService:codex:plugins-codex-crabpot-package-dist-index-js-4214",
+      "id": "registration.registerService:codex:plugins-codex-crabpot-package-dist-index-js-4289",
       "fixture": "codex",
       "kind": "registration",
       "seam": "registerService",
@@ -8606,10 +8833,10 @@
         ],
         "option": "includeLifecycle"
       },
-      "source": "plugins/codex/.crabpot-package/dist/index.js:4214"
+      "source": "plugins/codex/.crabpot-package/dist/index.js:4289"
     },
     {
-      "id": "registration.registerService:codex:plugins-codex-crabpot-package-dist-index-js-4215",
+      "id": "registration.registerService:codex:plugins-codex-crabpot-package-dist-index-js-4290",
       "fixture": "codex",
       "kind": "registration",
       "seam": "registerService",
@@ -8635,10 +8862,10 @@
         ],
         "option": "includeLifecycle"
       },
-      "source": "plugins/codex/.crabpot-package/dist/index.js:4215"
+      "source": "plugins/codex/.crabpot-package/dist/index.js:4290"
     },
     {
-      "id": "registration.registerService:codex:plugins-codex-crabpot-package-dist-index-js-4270",
+      "id": "registration.registerService:codex:plugins-codex-crabpot-package-dist-index-js-4345",
       "fixture": "codex",
       "kind": "registration",
       "seam": "registerService",
@@ -8664,10 +8891,10 @@
         ],
         "option": "includeLifecycle"
       },
-      "source": "plugins/codex/.crabpot-package/dist/index.js:4270"
+      "source": "plugins/codex/.crabpot-package/dist/index.js:4345"
     },
     {
-      "id": "registration.registerSessionCatalog:codex:plugins-codex-crabpot-package-dist-index-js-3426",
+      "id": "registration.registerSessionCatalog:codex:plugins-codex-crabpot-package-dist-index-js-3501",
       "fixture": "codex",
       "kind": "registration",
       "seam": "registerSessionCatalog",
@@ -8684,10 +8911,10 @@
         "callableProperties": [],
         "reason": "session catalogs are captured as registration metadata before catalog runtime execution"
       },
-      "source": "plugins/codex/.crabpot-package/dist/index.js:3426"
+      "source": "plugins/codex/.crabpot-package/dist/index.js:3501"
     },
     {
-      "id": "registration.registerTool:codex:plugins-codex-crabpot-package-dist-index-js-4289",
+      "id": "registration.registerTool:codex:plugins-codex-crabpot-package-dist-index-js-4364",
       "fixture": "codex",
       "kind": "registration",
       "seam": "registerTool",
@@ -8716,10 +8943,10 @@
           "execute"
         ]
       },
-      "source": "plugins/codex/.crabpot-package/dist/index.js:4289"
+      "source": "plugins/codex/.crabpot-package/dist/index.js:4364"
     },
     {
-      "id": "registration.registerTool:codex:plugins-codex-crabpot-package-dist-index-js-4322",
+      "id": "registration.registerTool:codex:plugins-codex-crabpot-package-dist-index-js-4397",
       "fixture": "codex",
       "kind": "registration",
       "seam": "registerTool",
@@ -8748,10 +8975,10 @@
           "execute"
         ]
       },
-      "source": "plugins/codex/.crabpot-package/dist/index.js:4322"
+      "source": "plugins/codex/.crabpot-package/dist/index.js:4397"
     },
     {
-      "id": "registration.registerTool:codex:plugins-codex-crabpot-package-dist-index-js-4341",
+      "id": "registration.registerTool:codex:plugins-codex-crabpot-package-dist-index-js-4416",
       "fixture": "codex",
       "kind": "registration",
       "seam": "registerTool",
@@ -8780,10 +9007,10 @@
           "execute"
         ]
       },
-      "source": "plugins/codex/.crabpot-package/dist/index.js:4341"
+      "source": "plugins/codex/.crabpot-package/dist/index.js:4416"
     },
     {
-      "id": "registration.registerToolMetadata:codex:plugins-codex-crabpot-package-dist-index-js-4334",
+      "id": "registration.registerToolMetadata:codex:plugins-codex-crabpot-package-dist-index-js-4409",
       "fixture": "codex",
       "kind": "registration",
       "seam": "registerToolMetadata",
@@ -8800,10 +9027,10 @@
         "callableProperties": [],
         "reason": "tool metadata descriptors are captured as registration metadata before tool runtime execution"
       },
-      "source": "plugins/codex/.crabpot-package/dist/index.js:4334"
+      "source": "plugins/codex/.crabpot-package/dist/index.js:4409"
     },
     {
-      "id": "registration.registerToolMetadata:codex:plugins-codex-crabpot-package-dist-index-js-4352",
+      "id": "registration.registerToolMetadata:codex:plugins-codex-crabpot-package-dist-index-js-4427",
       "fixture": "codex",
       "kind": "registration",
       "seam": "registerToolMetadata",
@@ -8820,10 +9047,10 @@
         "callableProperties": [],
         "reason": "tool metadata descriptors are captured as registration metadata before tool runtime execution"
       },
-      "source": "plugins/codex/.crabpot-package/dist/index.js:4352"
+      "source": "plugins/codex/.crabpot-package/dist/index.js:4427"
     },
     {
-      "id": "registration.registerWebSearchProvider:codex:plugins-codex-crabpot-package-dist-index-js-4320",
+      "id": "registration.registerWebSearchProvider:codex:plugins-codex-crabpot-package-dist-index-js-4395",
       "fixture": "codex",
       "kind": "registration",
       "seam": "registerWebSearchProvider",
@@ -8840,10 +9067,10 @@
         "callableProperties": [],
         "reason": "web search providers are captured as registration metadata before provider runtime execution"
       },
-      "source": "plugins/codex/.crabpot-package/dist/index.js:4320"
+      "source": "plugins/codex/.crabpot-package/dist/index.js:4395"
     },
     {
-      "id": "registration.definePluginEntry:diagnostics-prometheus:plugins-diagnostics-prometheus-crabpot-package-dist-index-js-1731",
+      "id": "registration.definePluginEntry:diagnostics-prometheus:plugins-diagnostics-prometheus-crabpot-package-dist-index-js-1808",
       "fixture": "diagnostics-prometheus",
       "kind": "registration",
       "seam": "definePluginEntry",
@@ -8864,10 +9091,10 @@
         "callableProperties": [],
         "reason": "entry wrapper metadata is captured before plugin runtime execution"
       },
-      "source": "plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1731"
+      "source": "plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1808"
     },
     {
-      "id": "registration.registerHttpRoute:diagnostics-prometheus:plugins-diagnostics-prometheus-crabpot-package-dist-index-js-1737",
+      "id": "registration.registerHttpRoute:diagnostics-prometheus:plugins-diagnostics-prometheus-crabpot-package-dist-index-js-1814",
       "fixture": "diagnostics-prometheus",
       "kind": "registration",
       "seam": "registerHttpRoute",
@@ -8893,10 +9120,10 @@
         ],
         "blockedBy": "http-route-descriptor-input"
       },
-      "source": "plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1737"
+      "source": "plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1814"
     },
     {
-      "id": "registration.registerService:diagnostics-prometheus:plugins-diagnostics-prometheus-crabpot-package-dist-index-js-1736",
+      "id": "registration.registerService:diagnostics-prometheus:plugins-diagnostics-prometheus-crabpot-package-dist-index-js-1813",
       "fixture": "diagnostics-prometheus",
       "kind": "registration",
       "seam": "registerService",
@@ -8922,7 +9149,7 @@
         ],
         "option": "includeLifecycle"
       },
-      "source": "plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1736"
+      "source": "plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1813"
     },
     {
       "id": "registration.definePluginEntry:google-meet:plugins-google-meet-crabpot-package-dist-cli-metadata-js-4",
@@ -8949,7 +9176,7 @@
       "source": "plugins/google-meet/.crabpot-package/dist/cli-metadata.js:4"
     },
     {
-      "id": "registration.definePluginEntry:google-meet:plugins-google-meet-crabpot-package-dist-index-js-117",
+      "id": "registration.definePluginEntry:google-meet:plugins-google-meet-crabpot-package-dist-index-js-118",
       "fixture": "google-meet",
       "kind": "registration",
       "seam": "definePluginEntry",
@@ -8970,7 +9197,7 @@
         "callableProperties": [],
         "reason": "entry wrapper metadata is captured before plugin runtime execution"
       },
-      "source": "plugins/google-meet/.crabpot-package/dist/index.js:117"
+      "source": "plugins/google-meet/.crabpot-package/dist/index.js:118"
     },
     {
       "id": "registration.registerCli:google-meet:plugins-google-meet-crabpot-package-dist-cli-metadata-js-9",
@@ -9005,7 +9232,7 @@
       "source": "plugins/google-meet/.crabpot-package/dist/cli-metadata.js:9"
     },
     {
-      "id": "registration.registerCli:google-meet:plugins-google-meet-crabpot-package-dist-index-js-386",
+      "id": "registration.registerCli:google-meet:plugins-google-meet-crabpot-package-dist-index-js-417",
       "fixture": "google-meet",
       "kind": "registration",
       "seam": "registerCli",
@@ -9034,10 +9261,10 @@
           "execute"
         ]
       },
-      "source": "plugins/google-meet/.crabpot-package/dist/index.js:386"
+      "source": "plugins/google-meet/.crabpot-package/dist/index.js:417"
     },
     {
-      "id": "registration.registerGatewayMethod:google-meet:plugins-google-meet-crabpot-package-dist-index-js-136",
+      "id": "registration.registerGatewayMethod:google-meet:plugins-google-meet-crabpot-package-dist-index-js-142",
       "fixture": "google-meet",
       "kind": "registration",
       "seam": "registerGatewayMethod",
@@ -9065,10 +9292,10 @@
           "invoke"
         ]
       },
-      "source": "plugins/google-meet/.crabpot-package/dist/index.js:136"
+      "source": "plugins/google-meet/.crabpot-package/dist/index.js:142"
     },
     {
-      "id": "registration.registerNodeHostCommand:google-meet:plugins-google-meet-crabpot-package-dist-index-js-375",
+      "id": "registration.registerNodeHostCommand:google-meet:plugins-google-meet-crabpot-package-dist-index-js-384",
       "fixture": "google-meet",
       "kind": "registration",
       "seam": "registerNodeHostCommand",
@@ -9085,10 +9312,10 @@
         "callableProperties": [],
         "reason": "node host commands are captured as registration metadata before host process execution"
       },
-      "source": "plugins/google-meet/.crabpot-package/dist/index.js:375"
+      "source": "plugins/google-meet/.crabpot-package/dist/index.js:384"
     },
     {
-      "id": "registration.registerNodeInvokePolicy:google-meet:plugins-google-meet-crabpot-package-dist-index-js-385",
+      "id": "registration.registerNodeInvokePolicy:google-meet:plugins-google-meet-crabpot-package-dist-index-js-394",
       "fixture": "google-meet",
       "kind": "registration",
       "seam": "registerNodeInvokePolicy",
@@ -9105,10 +9332,39 @@
         "callableProperties": [],
         "reason": "node invoke policies are captured as registration metadata before host authorization checks"
       },
-      "source": "plugins/google-meet/.crabpot-package/dist/index.js:385"
+      "source": "plugins/google-meet/.crabpot-package/dist/index.js:394"
     },
     {
-      "id": "registration.registerTool:google-meet:plugins-google-meet-crabpot-package-dist-index-js-294",
+      "id": "registration.registerService:google-meet:plugins-google-meet-crabpot-package-dist-index-js-395",
+      "fixture": "google-meet",
+      "kind": "registration",
+      "seam": "registerService",
+      "status": "ready",
+      "blocker": null,
+      "assertions": [
+        "service id is stable",
+        "start/stop lifecycle handlers are captured"
+      ],
+      "syntheticArguments": [
+        {
+          "name": "fixture-service",
+          "start": "function",
+          "stop": "function"
+        }
+      ],
+      "execution": {
+        "mode": "lifecycle-opt-in",
+        "callableProperties": [
+          "start",
+          "stop",
+          "dispose"
+        ],
+        "option": "includeLifecycle"
+      },
+      "source": "plugins/google-meet/.crabpot-package/dist/index.js:395"
+    },
+    {
+      "id": "registration.registerTool:google-meet:plugins-google-meet-crabpot-package-dist-index-js-300",
       "fixture": "google-meet",
       "kind": "registration",
       "seam": "registerTool",
@@ -9137,7 +9393,7 @@
           "execute"
         ]
       },
-      "source": "plugins/google-meet/.crabpot-package/dist/index.js:294"
+      "source": "plugins/google-meet/.crabpot-package/dist/index.js:300"
     },
     {
       "id": "registration.definePluginEntry:diffs:plugins-diffs-crabpot-package-dist-index-js-1820",
@@ -9278,7 +9534,7 @@
       "source": "plugins/memory-lancedb/.crabpot-package/dist/cli-metadata.js:4"
     },
     {
-      "id": "registration.definePluginEntry:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-index-js-69",
+      "id": "registration.definePluginEntry:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-index-js-70",
       "fixture": "memory-lancedb",
       "kind": "registration",
       "seam": "definePluginEntry",
@@ -9299,10 +9555,10 @@
         "callableProperties": [],
         "reason": "entry wrapper metadata is captured before plugin runtime execution"
       },
-      "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:69"
+      "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:70"
     },
     {
-      "id": "registration.registerCli:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-setup-memory-cli-ChbK3-Xe-mjs-55",
+      "id": "registration.registerCli:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-setup-memory-cli-JgEPpDJS-mjs-55",
       "fixture": "memory-lancedb",
       "kind": "registration",
       "seam": "registerCli",
@@ -9331,7 +9587,7 @@
           "execute"
         ]
       },
-      "source": "plugins/memory-lancedb/.crabpot-package/dist/.setup/memory-cli-ChbK3-Xe.mjs:55"
+      "source": "plugins/memory-lancedb/.crabpot-package/dist/.setup/memory-cli-JgEPpDJS.mjs:55"
     },
     {
       "id": "registration.registerCli:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-cli-metadata-js-9",
@@ -9366,7 +9622,7 @@
       "source": "plugins/memory-lancedb/.crabpot-package/dist/cli-metadata.js:9"
     },
     {
-      "id": "registration.registerMemoryCapability:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-index-js-163",
+      "id": "registration.registerMemoryCapability:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-index-js-164",
       "fixture": "memory-lancedb",
       "kind": "registration",
       "seam": "registerMemoryCapability",
@@ -9383,10 +9639,10 @@
         "callableProperties": [],
         "reason": "memory capabilities are captured as registration metadata before memory runtime execution"
       },
-      "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:163"
+      "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:164"
     },
     {
-      "id": "registration.registerService:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-index-js-462",
+      "id": "registration.registerService:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-index-js-463",
       "fixture": "memory-lancedb",
       "kind": "registration",
       "seam": "registerService",
@@ -9412,10 +9668,10 @@
         ],
         "option": "includeLifecycle"
       },
-      "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:462"
+      "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:463"
     },
     {
-      "id": "registration.registerService:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-index-js-80",
+      "id": "registration.registerService:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-index-js-81",
       "fixture": "memory-lancedb",
       "kind": "registration",
       "seam": "registerService",
@@ -9441,10 +9697,10 @@
         ],
         "option": "includeLifecycle"
       },
-      "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:80"
+      "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:81"
     },
     {
-      "id": "registration.registerTool:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-index-js-189",
+      "id": "registration.registerTool:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-index-js-190",
       "fixture": "memory-lancedb",
       "kind": "registration",
       "seam": "registerTool",
@@ -9473,10 +9729,10 @@
           "execute"
         ]
       },
-      "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:189"
+      "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:190"
     },
     {
-      "id": "registration.createChatChannelPlugin:whatsapp:plugins-whatsapp-crabpot-package-dist-setup-channel-BaUdHm5T-mjs-341",
+      "id": "registration.createChatChannelPlugin:whatsapp:plugins-whatsapp-crabpot-package-dist-setup-channel-BGPaEOaA-mjs-347",
       "fixture": "whatsapp",
       "kind": "registration",
       "seam": "createChatChannelPlugin",
@@ -9501,7 +9757,7 @@
         "callableProperties": [],
         "reason": "channel plugin factory metadata is captured before channel runtime execution"
       },
-      "source": "plugins/whatsapp/.crabpot-package/dist/.setup/channel-BaUdHm5T.mjs:341"
+      "source": "plugins/whatsapp/.crabpot-package/dist/.setup/channel-BGPaEOaA.mjs:347"
     },
     {
       "id": "registration.defineBundledChannelEntry:whatsapp:plugins-whatsapp-crabpot-package-dist-index-js-9",
@@ -9524,7 +9780,7 @@
       "source": "plugins/whatsapp/.crabpot-package/dist/index.js:9"
     },
     {
-      "id": "registration.registerTool:whatsapp:plugins-whatsapp-crabpot-package-dist-setup-agent-tools-login-ofZHPTt-mjs-75",
+      "id": "registration.registerTool:whatsapp:plugins-whatsapp-crabpot-package-dist-setup-agent-tools-login-BA5U0Z41-mjs-76",
       "fixture": "whatsapp",
       "kind": "registration",
       "seam": "registerTool",
@@ -9553,7 +9809,7 @@
           "execute"
         ]
       },
-      "source": "plugins/whatsapp/.crabpot-package/dist/.setup/agent-tools-login-ofZHPTt-.mjs:75"
+      "source": "plugins/whatsapp/.crabpot-package/dist/.setup/agent-tools-login-BA5U0Z41.mjs:76"
     },
     {
       "id": "registration.registerTool:whatsapp:plugins-whatsapp-crabpot-package-dist-agent-tools-api-js-37",
@@ -9588,7 +9844,7 @@
       "source": "plugins/whatsapp/.crabpot-package/dist/agent-tools-api.js:37"
     },
     {
-      "id": "registration.registerCommand:nemoclaw:plugins-nemoclaw-nemoclaw-src-index-ts-322",
+      "id": "registration.registerCommand:nemoclaw:plugins-nemoclaw-nemoclaw-src-index-ts-332",
       "fixture": "nemoclaw",
       "kind": "registration",
       "seam": "registerCommand",
@@ -9612,10 +9868,10 @@
           "execute"
         ]
       },
-      "source": "plugins/nemoclaw/nemoclaw/src/index.ts:322"
+      "source": "plugins/nemoclaw/nemoclaw/src/index.ts:332"
     },
     {
-      "id": "registration.registerProvider:nemoclaw:plugins-nemoclaw-nemoclaw-src-index-ts-349",
+      "id": "registration.registerProvider:nemoclaw:plugins-nemoclaw-nemoclaw-src-index-ts-357",
       "fixture": "nemoclaw",
       "kind": "registration",
       "seam": "registerProvider",
@@ -9632,7 +9888,7 @@
         "callableProperties": [],
         "reason": "provider descriptors are captured as registration metadata before provider runtime execution"
       },
-      "source": "plugins/nemoclaw/nemoclaw/src/index.ts:349"
+      "source": "plugins/nemoclaw/nemoclaw/src/index.ts:357"
     },
     {
       "id": "registration.registerCli:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-21299",
