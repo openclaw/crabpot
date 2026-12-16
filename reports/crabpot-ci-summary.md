@@ -7,33 +7,33 @@ Status: PASS
 
 ## Counts
 
-| Metric                      | Value                                                                                                                    |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Breakages                   | 0                                                                                                                        |
-| Warnings                    | 103                                                                                                                      |
-| Suggestions                 | 242                                                                                                                      |
-| Issues                      | 345                                                                                                                      |
-| P0 issues                   | 7                                                                                                                        |
-| P1 issues                   | 124                                                                                                                      |
-| Live issues                 | 7                                                                                                                        |
-| Live P0 issues              | 7                                                                                                                        |
-| Compat gaps                 | 105                                                                                                                      |
-| Deprecation warnings        | 21                                                                                                                       |
-| Inspector gaps              | 161                                                                                                                      |
-| Upstream metadata           | 51                                                                                                                       |
-| Ref diff failures           | 0                                                                                                                        |
-| Ref diff warnings           | 0                                                                                                                        |
-| Policy failures             | 0                                                                                                                        |
-| Policy warnings             | 1                                                                                                                        |
-| Profile failures            | 0                                                                                                                        |
-| Profile warnings            | 2                                                                                                                        |
-| Execution pass              | 0                                                                                                                        |
-| Execution fail              | 0                                                                                                                        |
-| Execution blocked           | 0                                                                                                                        |
-| Windows portability risks   | 17                                                                                                                       |
-| Container portability risks | 17                                                                                                                       |
-| Jiti loader candidates      | 20                                                                                                                       |
-| Import loop                 | p50 6611 ms / p95 6670 ms / plugin delta RSS 4.7 MB / plugin delta CPU 61 ms / OpenClaw import 88.3 ms / activate 1.3 ms |
+| Metric                      | Value                                                                                                                   |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Breakages                   | 0                                                                                                                       |
+| Warnings                    | 103                                                                                                                     |
+| Suggestions                 | 244                                                                                                                     |
+| Issues                      | 347                                                                                                                     |
+| P0 issues                   | 7                                                                                                                       |
+| P1 issues                   | 126                                                                                                                     |
+| Live issues                 | 7                                                                                                                       |
+| Live P0 issues              | 7                                                                                                                       |
+| Compat gaps                 | 105                                                                                                                     |
+| Deprecation warnings        | 20                                                                                                                      |
+| Inspector gaps              | 164                                                                                                                     |
+| Upstream metadata           | 51                                                                                                                      |
+| Ref diff failures           | 0                                                                                                                       |
+| Ref diff warnings           | 0                                                                                                                       |
+| Policy failures             | 0                                                                                                                       |
+| Policy warnings             | 1                                                                                                                       |
+| Profile failures            | 0                                                                                                                       |
+| Profile warnings            | 2                                                                                                                       |
+| Execution pass              | 0                                                                                                                       |
+| Execution fail              | 0                                                                                                                       |
+| Execution blocked           | 0                                                                                                                       |
+| Windows portability risks   | 17                                                                                                                      |
+| Container portability risks | 17                                                                                                                      |
+| Jiti loader candidates      | 20                                                                                                                      |
+| Import loop                 | p50 5156 ms / p95 5157 ms / plugin delta RSS 1.4 MB / plugin delta CPU 0 ms / OpenClaw import 69.1 ms / activate 0.9 ms |
 
 ## Top Issues
 
@@ -49,7 +49,6 @@ Status: PASS
 | P1       | compat-gap    | a2a-gateway        | missing-compat-record     | core-compat-adapter | a2a-gateway: compat-dependent behavior lacks registry coverage                 |
 | P1       | compat-gap    | agentchat          | missing-compat-record     | core-compat-adapter | agentchat: compat-dependent behavior lacks registry coverage                   |
 | P1       | compat-gap    | agentchat          | missing-compat-record     | core-compat-adapter | agentchat: compat-dependent behavior lacks registry coverage                   |
-| P1       | compat-gap    | agentchat          | sdk-export-missing        | core-compat-adapter | agentchat: plugin SDK import aliases are missing from target package exports   |
 | P1       | compat-gap    | bluebubbles        | missing-compat-record     | core-compat-adapter | bluebubbles: compat-dependent behavior lacks registry coverage                 |
 | P1       | compat-gap    | bluebubbles        | sdk-export-missing        | core-compat-adapter | bluebubbles: plugin SDK import aliases are missing from target package exports |
 | P1       | compat-gap    | brave-plugin       | missing-compat-record     | core-compat-adapter | brave-plugin: compat-dependent behavior lacks registry coverage                |
@@ -59,6 +58,7 @@ Status: PASS
 | P1       | compat-gap    | clawrouter         | missing-compat-record     | core-compat-adapter | clawrouter: compat-dependent behavior lacks registry coverage                  |
 | P1       | compat-gap    | codex              | missing-compat-record     | core-compat-adapter | codex: compat-dependent behavior lacks registry coverage                       |
 | P1       | compat-gap    | codex-app-server   | missing-compat-record     | core-compat-adapter | codex-app-server: compat-dependent behavior lacks registry coverage            |
+| P1       | compat-gap    | connectclaw        | missing-compat-record     | core-compat-adapter | connectclaw: compat-dependent behavior lacks registry coverage                 |
 
 ## Ref Regressions
 

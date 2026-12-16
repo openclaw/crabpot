@@ -8,8 +8,8 @@
   "summary": {
     "fixtureCount": 59,
     "entrypointCount": 119,
-    "readyCount": 5,
-    "blockedCount": 114,
+    "readyCount": 6,
+    "blockedCount": 113,
     "tsLoaderRequiredCount": 11,
     "buildRequiredCount": 15,
     "dependencyInstallRequiredCount": 64,
@@ -33,16 +33,10 @@
               "code": "build-required",
               "message": "entrypoint points at build output that is absent in the fixture checkout",
               "evidence": "plugins/agentchat/dist/index.js"
-            },
-            {
-              "code": "sdk-alias-required",
-              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
-              "evidence": "openclaw/plugin-sdk/channel-lifecycle @ plugins/agentchat/src/binding/gateway.ts:27"
             }
           ],
           "assertions": [
-            "plugin build or source alias resolution runs before cold import",
-            "target OpenClaw exports the imported SDK alias or provides a migration shim"
+            "plugin build or source alias resolution runs before cold import"
           ]
         },
         {
@@ -58,16 +52,10 @@
               "code": "build-required",
               "message": "entrypoint points at build output that is absent in the fixture checkout",
               "evidence": "plugins/agentchat/dist/setup-entry.js"
-            },
-            {
-              "code": "sdk-alias-required",
-              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
-              "evidence": "openclaw/plugin-sdk/channel-lifecycle @ plugins/agentchat/src/binding/gateway.ts:27"
             }
           ],
           "assertions": [
-            "plugin build or source alias resolution runs before cold import",
-            "target OpenClaw exports the imported SDK alias or provides a migration shim"
+            "plugin build or source alias resolution runs before cold import"
           ]
         }
       ]
@@ -2266,16 +2254,11 @@
           "kind": "runtimeExtension",
           "specifier": "./dist/index.js",
           "path": "plugins/diagnostics-prometheus/.crabpot-package/dist/index.js",
-          "status": "review-required",
-          "blockers": [
-            {
-              "code": "top-level-side-effect-review",
-              "message": "entrypoint source contains side-effect-prone tokens that cold import must sandbox or review",
-              "evidence": "plugins/diagnostics-prometheus/.crabpot-package/dist/index.js"
-            }
-          ],
+          "status": "ready",
+          "blockers": [],
           "assertions": [
-            "cold import sandbox blocks network/process side effects before register capture"
+            "entrypoint can be imported by Node without fixture credentials",
+            "registration capture shim receives plugin registrations"
           ]
         }
       ]
@@ -2297,10 +2280,22 @@
               "code": "missing-entrypoint",
               "message": "entrypoint path is missing in the fixture checkout",
               "evidence": "plugins/google-meet/.crabpot-package/index.ts"
+            },
+            {
+              "code": "sdk-alias-required",
+              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
+              "evidence": "openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/.setup/plugin-registration-C_lTrf4D.mjs:5"
+            },
+            {
+              "code": "sdk-alias-required",
+              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
+              "evidence": "openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/index.js:7"
             }
           ],
           "assertions": [
-            "plugin package metadata points at an existing OpenClaw entrypoint"
+            "plugin package metadata points at an existing OpenClaw entrypoint",
+            "target OpenClaw exports the imported SDK alias or provides a migration shim",
+            "target OpenClaw exports the imported SDK alias or provides a migration shim"
           ]
         },
         {
@@ -2310,16 +2305,28 @@
           "kind": "runtimeExtension",
           "specifier": "./dist/index.js",
           "path": "plugins/google-meet/.crabpot-package/dist/index.js",
-          "status": "dependency-install-required",
+          "status": "sdk-alias-required",
           "blockers": [
             {
               "code": "dependency-install-required",
               "message": "package declares runtime dependencies that must be installed before cold import",
               "evidence": "jszip, typebox"
+            },
+            {
+              "code": "sdk-alias-required",
+              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
+              "evidence": "openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/.setup/plugin-registration-C_lTrf4D.mjs:5"
+            },
+            {
+              "code": "sdk-alias-required",
+              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
+              "evidence": "openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/index.js:7"
             }
           ],
           "assertions": [
-            "fixture dependencies are installed in an isolated workspace before cold import"
+            "fixture dependencies are installed in an isolated workspace before cold import",
+            "target OpenClaw exports the imported SDK alias or provides a migration shim",
+            "target OpenClaw exports the imported SDK alias or provides a migration shim"
           ]
         }
       ]

@@ -7,4 +7,5 @@ coverage/
 dist/
 tmp/
 .crabpot/
+reports/crabpot-ci-run.json
 plugins/*/.crabpot-package/
