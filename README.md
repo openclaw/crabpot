@@ -138,6 +138,14 @@ git submodule update --init --recursive
 That command mutates `.gitmodules` and `plugins/*`. Commit those changes when
 you intentionally pin or update fixture revisions.
 
+Dependabot waits seven days before proposing routine fixture updates. When a
+coordinated OpenClaw release needs fresh fixtures, a maintainer can open one
+PR for the exact artifacts published by the OpenClaw project from that release.
+Record the upstream release and package integrity or source commit for each pin,
+and run the isolated checks for every changed fixture. Apply the routine
+cooldown to newly resolved third-party packages. The normal review and CI
+gates apply to the coordinated PR.
+
 NemoClaw ships its OpenClaw plugin on the `v0` branch. A shallow clone can
 track only the upstream default branch, `v1`, which lacks the plugin. For a
 manual NemoClaw refresh, fetch `v0` explicitly and review the new pin before
