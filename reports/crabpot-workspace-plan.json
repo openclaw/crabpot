@@ -23,7 +23,7 @@
     "tsLoaderEntrypointCount": 20,
     "jitiAlternativeCount": 20,
     "missingBuildScriptCount": 0,
-    "sdkAliasRequiredCount": 26
+    "sdkAliasRequiredCount": 28
   },
   "fixtures": [
     {
@@ -2544,7 +2544,7 @@
             {
               "code": "sdk-alias-required",
               "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
-              "evidence": "openclaw/plugin-sdk/json-schema-validator @ plugins/lobster/.crabpot-package/dist/.setup/lobster-schema-compiler-T2XZzavY.mjs:1"
+              "evidence": "openclaw/plugin-sdk/json-schema-validator @ plugins/lobster/.crabpot-package/dist/.setup/lobster-schema-compiler-C2qiEep1.mjs:1"
             },
             {
               "code": "sdk-alias-required",
@@ -2624,7 +2624,7 @@
             {
               "code": "sdk-alias-required",
               "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
-              "evidence": "openclaw/plugin-sdk/json-schema-validator @ plugins/lobster/.crabpot-package/dist/.setup/lobster-schema-compiler-T2XZzavY.mjs:1"
+              "evidence": "openclaw/plugin-sdk/json-schema-validator @ plugins/lobster/.crabpot-package/dist/.setup/lobster-schema-compiler-C2qiEep1.mjs:1"
             },
             {
               "code": "sdk-alias-required",
@@ -6448,6 +6448,7 @@
           },
           "requiredCapabilities": [
             "capture-shim",
+            "sdk-alias-compat",
             "synthetic-probes",
             "target-openclaw-link"
           ],
@@ -6456,6 +6457,11 @@
               "code": "missing-entrypoint",
               "message": "entrypoint path is missing in the fixture checkout",
               "evidence": "plugins/diagnostics-prometheus/.crabpot-package/index.ts"
+            },
+            {
+              "code": "sdk-alias-required",
+              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
+              "evidence": "openclaw/plugin-sdk/gateway-request-authority @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:4"
             }
           ],
           "steps": [
@@ -6499,7 +6505,7 @@
           "packagePath": "plugins/diagnostics-prometheus/.crabpot-package/package.json",
           "packageName": "@openclaw/diagnostics-prometheus",
           "entrypoint": "plugins/diagnostics-prometheus/.crabpot-package/dist/index.js",
-          "status": "ready",
+          "status": "sdk-alias-required",
           "packageManager": "npm",
           "lockfile": "plugins/diagnostics-prometheus/package-lock.json",
           "loaderStrategy": {
@@ -6510,10 +6516,17 @@
           },
           "requiredCapabilities": [
             "capture-shim",
+            "sdk-alias-compat",
             "synthetic-probes",
             "target-openclaw-link"
           ],
-          "blockers": [],
+          "blockers": [
+            {
+              "code": "sdk-alias-required",
+              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
+              "evidence": "openclaw/plugin-sdk/gateway-request-authority @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:4"
+            }
+          ],
           "steps": [
             {
               "kind": "prepare",
@@ -6584,7 +6597,7 @@
             {
               "code": "sdk-alias-required",
               "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
-              "evidence": "openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/.setup/plugin-registration-DMTWZlqi.mjs:5"
+              "evidence": "openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/.setup/plugin-registration-BzXWKRAd.mjs:5"
             },
             {
               "code": "sdk-alias-required",
@@ -6658,7 +6671,7 @@
             {
               "code": "sdk-alias-required",
               "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
-              "evidence": "openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/.setup/plugin-registration-DMTWZlqi.mjs:5"
+              "evidence": "openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/.setup/plugin-registration-BzXWKRAd.mjs:5"
             },
             {
               "code": "sdk-alias-required",
