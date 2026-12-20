@@ -1,19 +1,14 @@
 #!/usr/bin/env bash
-# Compose the frozen core package/image/host owners; never implement a Gateway here.
 set -euo pipefail
 
 resource_container_absent() {
   local name="$1" names match_status=0
-  # Successful enumeration is a daemon response. An inspect error alone cannot
-  # distinguish absence from a dead daemon, so never use it as closure proof.
   names="$(DOCKER_COMMAND_TIMEOUT=30s docker_e2e_docker_cmd container ls --all --format '{{.Names}}')" || return 2
-  # Consume the entire listing: grep -q can SIGPIPE printf under pipefail and
-  # turn a real early match into false absence when many containers follow it.
   printf '%s\n' "$names" | grep -Fx -- "$name" >/dev/null || match_status="$?"
   case "$match_status" in
     0) return 1 ;;
     1) return 0 ;;
-    *) return 4 ;; # Matcher failure is unknown, distinct from daemon failure.
+    *) return 4 ;;
   esac
 }
 
@@ -22,7 +17,6 @@ resource_close_container() {
   resource_container_absent "$name" || status="$?"
   [ "$status" -ne 0 ] || return 0
   [ "$status" -eq 1 ] || return "$status"
-  # Only this attempt's exact name is owned; no broad pruning or stale-job cleanup.
   DOCKER_COMMAND_TIMEOUT=30s docker_e2e_docker_cmd rm -f "$name" || removal_status="$?"
   status=0
   resource_container_absent "$name" || status="$?"
@@ -38,8 +32,6 @@ resource_reserve_output() {
       return 2
     fi
   done
-  # Atomically claim this attempt before installing any output-writing trap.
-  # Keep the claim on failure so a rerun cannot overwrite earlier evidence.
   mkdir "$out/.resource-campaign-owner"
 }
 
@@ -77,7 +69,6 @@ resource_main() {
   mkdir -p "$2"
   resource_out="$(cd "$2" && pwd)"
   resource_reserve_output "$resource_out"
-  # Unique names make cancellation and native-helper cleanup independently auditable.
   resource_name="crabpot-resource-$(node -e 'console.log(require("node:crypto").randomUUID())')"
   resource_admitted=0
   trap resource_finish EXIT
@@ -98,7 +89,6 @@ resource_main() {
   cd "$host"
   node scripts/generate-plugin-inventory-doc.mts --json --commit "$host_sha" > "$resource_out/inventory.json"
   package_dir="$(mktemp -d "${RUNNER_TEMP:-/tmp}/crabpot-resource-package.XXXXXX")"
-  # The native package owner builds and validates the installable host tarball.
   package_tgz="$(node scripts/package-openclaw-for-docker.mjs --source-dir "$host" \
     --allow-unreleased-changelog --output-dir "$package_dir" --output-name openclaw-current.tgz)"
   export OPENCLAW_CURRENT_PACKAGE_TGZ="$package_tgz"
@@ -116,8 +106,6 @@ writeFileSync(out, JSON.stringify({ schemaVersion: 1, hostCommit, harnessCommit:
   sandbox: { network: "none", cpus: 2, memoryBytes: 4294967296, memorySwapBytes: 4294967296, pids: 512, init: true, deadlineSeconds: 1200 },
 }, null, 2) + "\n");
 NODE
-  # Match the runner UID so exclusive 0600 input pins remain uploadable. The
-  # workload receives a fresh HOME and no host credentials or Docker socket.
   resource_container_absent "$resource_name"
   resource_admitted=1
   docker_e2e_run_with_harness --name "$resource_name" --network none --init \
