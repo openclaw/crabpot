@@ -468,7 +468,7 @@ test("the Dependabot completion workflow merges only verified current heads", as
     '  elif [[ "$1 $2" == "pr view" ]]; then printf "%s\\n" "$CHECK_STATE";',
     '  elif [[ "$2" == */files ]]; then printf "%s\\n" "$FILES";',
     '  elif [[ "$2" == */jobs\\?* ]]; then printf "%s\\n" "$JOBS";',
-    '  elif [[ "$2" == --method ]]; then printf "%s\\n" "$CHECK_RUN";',
+    '  elif [[ "$2" == --method ]]; then printf "%s\\n" "$CHECK_RUNS";',
     '  elif [[ "$2" == */git/ref/heads/* ]]; then printf "%s\\n" "$BASE_SHA";',
     '  elif [[ "${4:-}" == .base.ref ]]; then printf "%s\\n" "$LIVE_BASE_REF";',
     '  elif [[ -f "$GITHUB_OUTPUT.merged" ]]; then printf "%s\\n" "$MERGED";',
@@ -480,7 +480,8 @@ test("the Dependabot completion workflow merges only verified current heads", as
   const baseSha = "d".repeat(40);
   const repo = "openclaw/crabpot";
   const pr = { state: "open", draft: false, user: { login: "dependabot[bot]" }, head: { sha, repo: { full_name: repo } }, base: { ref: "main", repo: { full_name: repo } } };
-  const runRecord = { id: 100, head_sha: sha, head_repository: { full_name: repo }, event: "pull_request", status: "completed", conclusion: "success", pull_requests: [{ number: 123 }] };
+  const runRecord = { id: 100, head_sha: sha, head_repository: { full_name: repo }, event: "pull_request", status: "completed", conclusion: "success", pull_requests: [{ number: 123, base: { ref: "main" } }] };
+  const checkRuns = (...records) => JSON.stringify([{ workflow_runs: records }]);
   const steps = [{ name: "Dependabot target main @ " + baseSha, conclusion: "success" }];
   const jobs = { jobs: ["Default Track (pinned OpenClaw)"].map((name) => ({ name, head_sha: sha, conclusion: "success", steps })) };
   const state = { headRefOid: sha, mergeable: "MERGEABLE", mergeStateStatus: "CLEAN", statusCheckRollup: [{ __typename: "CheckRun", status: "COMPLETED", conclusion: "SUCCESS" }] };
@@ -497,7 +498,7 @@ test("the Dependabot completion workflow merges only verified current heads", as
         PATH: process.env.PATH, GITHUB_OUTPUT: output, GITHUB_REPOSITORY: repo,
         PR_NUMBER: "123", PR_HEAD_SHA: sha, PR_BASE_REF: "main",
         PR: JSON.stringify(pr), BASE_SHA: baseSha, LIVE_BASE_REF: "main",
-        FILES: "plugins/example/package-lock.json", CHECK_RUN: JSON.stringify(runRecord),
+        FILES: "plugins/example/package-lock.json", CHECK_RUNS: checkRuns(runRecord),
         JOBS: JSON.stringify(jobs),
         CHECK_STATE: JSON.stringify(state), MERGED: JSON.stringify({ merged: true, merge_commit_sha: mergeSha, base: { ref: "main" } }),
         ...override,
@@ -511,9 +512,9 @@ test("the Dependabot completion workflow merges only verified current heads", as
     { PR: JSON.stringify({ ...pr, head: { ...pr.head, sha: "c".repeat(40) } }) },
     { PR: JSON.stringify({ ...pr, user: { login: "another-user" } }) },
     { PR_BASE_REF: "crab-beta" },
-    { CHECK_RUN: "" },
-    { CHECK_RUN: JSON.stringify({ ...runRecord, conclusion: "failure" }) },
-    { CHECK_RUN: JSON.stringify({ ...runRecord, head_sha: "c".repeat(40) }) },
+    { CHECK_RUNS: checkRuns() },
+    { CHECK_RUNS: checkRuns({ ...runRecord, conclusion: "failure" }, runRecord) },
+    { CHECK_RUNS: checkRuns({ ...runRecord, head_sha: "c".repeat(40) }) },
     { JOBS: JSON.stringify({ jobs: [] }) },
     { JOBS: JSON.stringify({ jobs: jobs.jobs.map((job) => ({ ...job, steps: [{ ...steps[0], name: "Dependabot target crab-beta @ " + baseSha }] })) }) },
     { BASE_SHA: "e".repeat(40) },
@@ -534,6 +535,16 @@ test("the Dependabot completion workflow merges only verified current heads", as
   assert.equal(merged.status, 0, merged.stderr);
   assert.ok(merged.stdout.includes("--match-head-commit " + sha));
   assert.equal(merged.output, "merged-sha=" + mergeSha + "\nbase-ref=main\n");
+
+  const otherTarget = await run({
+    CHECK_RUNS: checkRuns(
+      { ...runRecord, id: 102, pull_requests: [{ number: 123, base: { ref: "crab-beta" } }] },
+      { ...runRecord, id: 101, pull_requests: [{ number: 124, base: { ref: "main" } }] },
+      runRecord,
+    ),
+  });
+  assert.equal(otherTarget.status, 0, otherTarget.stderr);
+  assert.equal(otherTarget.output, merged.output);
 
   const reconciled = await run({
     CHECK_STATE_FIRST: JSON.stringify({ ...state, mergeable: "UNKNOWN", mergeStateStatus: "UNKNOWN" }),

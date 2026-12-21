@@ -64,10 +64,14 @@ jobs:
           done <<<"$files"
 
           result="$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/check.yml/runs" \
-            -f event=pull_request -f head_sha="$PR_HEAD_SHA" -F per_page=1 --jq '.workflow_runs[0] // empty')"
-          if [[ -z "$result" ]] || ! jq -e --arg repo "$GITHUB_REPOSITORY" --arg sha "$PR_HEAD_SHA" --argjson number "$PR_NUMBER" '
+            -f event=pull_request -f head_sha="$PR_HEAD_SHA" -F per_page=100 --paginate --slurp |
+            jq -c --argjson number "$PR_NUMBER" --arg base "$base_ref" '
+              [.[] | .workflow_runs[] |
+                select(any(.pull_requests[]; .number == $number and .base.ref == $base))][0] // empty
+            ')"
+          if [[ -z "$result" ]] || ! jq -e --arg repo "$GITHUB_REPOSITORY" --arg sha "$PR_HEAD_SHA" '
             .head_sha == $sha and .head_repository.full_name == $repo and .event == "pull_request" and
-            .status == "completed" and .conclusion == "success" and any(.pull_requests[]; .number == $number)
+            .status == "completed" and .conclusion == "success"
           ' <<<"$result" >/dev/null; then
             echo "Waiting for a successful Check run on the current head."
             exit 0
