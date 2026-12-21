@@ -4,7 +4,7 @@
   "private": true,
   "description": "Crabpot npm fixture shim for OpenClaw Matrix channel plugin.",
   "dependencies": {
-    "@openclaw/matrix": "2026.12.10"
+    "@openclaw/matrix": "2026.12.11"
   },
   "crabpot": {
     "fixture": "matrix",
