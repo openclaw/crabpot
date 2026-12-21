@@ -7,18 +7,18 @@
     "runs": 3,
     "entrypoint": ".crabpot/import-loop/baseline-plugin.mjs",
     "reference": {
-      "wallMs": 6616,
-      "peakRssMb": 809.9,
-      "cpuMsEstimate": 9245
+      "wallMs": 6593,
+      "peakRssMb": 803.4,
+      "cpuMsEstimate": 9247
     },
     "max": {
-      "wallMs": 14469,
-      "peakRssMb": 1010.6,
-      "cpuMsEstimate": 12603
+      "wallMs": 14528,
+      "peakRssMb": 1017.9,
+      "cpuMsEstimate": 12745
     },
-    "statSampleCount": 1098,
-    "rssSampleCount": 1098,
-    "cpuSampleCount": 1098,
+    "statSampleCount": 1097,
+    "rssSampleCount": 1097,
+    "cpuSampleCount": 1097,
     "failCount": 0,
     "samples": [
       {
@@ -26,7 +26,7 @@
         "exitCode": 0,
         "timedOut": false,
         "cancelled": false,
-        "pid": 5518,
+        "pid": 5447,
         "signal": null,
         "timeoutMs": 30000,
         "status": "captured",
@@ -36,28 +36,28 @@
           "pluginId": "crabpot-lifecycle-probe",
           "importPhase": "full",
           "activationPhase": "full:register",
-          "importMs": 34.7,
-          "activationMs": 1.3,
+          "importMs": 35.2,
+          "activationMs": 1.2,
           "openclawPath": "./openclaw",
           "phases": [
             {
               "phase": "full",
               "pluginId": "crabpot-lifecycle-probe",
-              "elapsedMs": 34.7,
+              "elapsedMs": 35.2,
               "source": "crabpot-lifecycle-probe/index.mjs"
             },
             {
               "phase": "full:register",
               "pluginId": "crabpot-lifecycle-probe",
-              "elapsedMs": 1.3,
+              "elapsedMs": 1.2,
               "source": "crabpot-lifecycle-probe/index.mjs"
             }
           ]
         },
-        "wallMs": 14469,
-        "peakRssMb": 1010.6,
-        "peakCpuPercent": 152,
-        "cpuMsEstimate": 12603,
+        "wallMs": 14528,
+        "peakRssMb": 1017.9,
+        "peakCpuPercent": 146,
+        "cpuMsEstimate": 12745,
         "statSampleCount": 576,
         "rssSampleCount": 576,
         "cpuSampleCount": 576,
@@ -68,7 +68,7 @@
         "exitCode": 0,
         "timedOut": false,
         "cancelled": false,
-        "pid": 6135,
+        "pid": 6063,
         "signal": null,
         "timeoutMs": 30000,
         "status": "captured",
@@ -78,28 +78,28 @@
           "pluginId": "crabpot-lifecycle-probe",
           "importPhase": "full",
           "activationPhase": "full:register",
-          "importMs": 86.3,
-          "activationMs": 1.3,
+          "importMs": 87.1,
+          "activationMs": 1.2,
           "openclawPath": "./openclaw",
           "phases": [
             {
               "phase": "full",
               "pluginId": "crabpot-lifecycle-probe",
-              "elapsedMs": 86.3,
+              "elapsedMs": 87.1,
               "source": "crabpot-lifecycle-probe/index.mjs"
             },
             {
               "phase": "full:register",
               "pluginId": "crabpot-lifecycle-probe",
-              "elapsedMs": 1.3,
+              "elapsedMs": 1.2,
               "source": "crabpot-lifecycle-probe/index.mjs"
             }
           ]
         },
-        "wallMs": 6559,
-        "peakRssMb": 809.9,
-        "peakCpuPercent": 173,
-        "cpuMsEstimate": 9208,
+        "wallMs": 6593,
+        "peakRssMb": 803.4,
+        "peakCpuPercent": 176,
+        "cpuMsEstimate": 9247,
         "statSampleCount": 260,
         "rssSampleCount": 260,
         "cpuSampleCount": 260,
@@ -110,7 +110,7 @@
         "exitCode": 0,
         "timedOut": false,
         "cancelled": false,
-        "pid": 6416,
+        "pid": 6347,
         "signal": null,
         "timeoutMs": 30000,
         "status": "captured",
@@ -120,31 +120,31 @@
           "pluginId": "crabpot-lifecycle-probe",
           "importPhase": "full",
           "activationPhase": "full:register",
-          "importMs": 85.6,
-          "activationMs": 1.4,
+          "importMs": 89,
+          "activationMs": 1.3,
           "openclawPath": "./openclaw",
           "phases": [
             {
               "phase": "full",
               "pluginId": "crabpot-lifecycle-probe",
-              "elapsedMs": 85.6,
+              "elapsedMs": 89,
               "source": "crabpot-lifecycle-probe/index.mjs"
             },
             {
               "phase": "full:register",
               "pluginId": "crabpot-lifecycle-probe",
-              "elapsedMs": 1.4,
+              "elapsedMs": 1.3,
               "source": "crabpot-lifecycle-probe/index.mjs"
             }
           ]
         },
-        "wallMs": 6616,
-        "peakRssMb": 804,
-        "peakCpuPercent": 184,
-        "cpuMsEstimate": 9245,
-        "statSampleCount": 262,
-        "rssSampleCount": 262,
-        "cpuSampleCount": 262,
+        "wallMs": 6589,
+        "peakRssMb": 800.5,
+        "peakCpuPercent": 176,
+        "cpuMsEstimate": 9204,
+        "statSampleCount": 261,
+        "rssSampleCount": 261,
+        "cpuSampleCount": 261,
         "stderrPreview": ""
       }
     ]
@@ -153,25 +153,25 @@
     "runs": 3,
     "baselineRuns": 3,
     "baselineFailCount": 0,
-    "p50WallMs": 6629,
-    "p95WallMs": 6677,
-    "p50PluginWallDeltaMs": 13,
-    "p95PluginWallDeltaMs": 61,
+    "p50WallMs": 6590,
+    "p95WallMs": 6602,
+    "p50PluginWallDeltaMs": 0,
+    "p95PluginWallDeltaMs": 9,
     "openClawLifecycleCount": 3,
-    "p50OpenClawImportMs": 87.3,
-    "p95OpenClawImportMs": 88.3,
-    "p50OpenClawActivationMs": 1.2,
-    "p95OpenClawActivationMs": 1.4,
-    "maxPeakRssMb": 808.2,
-    "maxCpuMsEstimate": 9255,
-    "maxPluginPeakRssDeltaMb": 0,
-    "maxPluginCpuDeltaMsEstimate": 10,
-    "baselineReferenceWallMs": 6616,
-    "baselineReferencePeakRssMb": 809.9,
-    "baselineReferenceCpuMsEstimate": 9245,
-    "statSampleCount": 790,
-    "rssSampleCount": 790,
-    "cpuSampleCount": 790,
+    "p50OpenClawImportMs": 86.6,
+    "p95OpenClawImportMs": 88.2,
+    "p50OpenClawActivationMs": 1.3,
+    "p95OpenClawActivationMs": 1.9,
+    "maxPeakRssMb": 806.2,
+    "maxCpuMsEstimate": 9269,
+    "maxPluginPeakRssDeltaMb": 2.8,
+    "maxPluginCpuDeltaMsEstimate": 22,
+    "baselineReferenceWallMs": 6593,
+    "baselineReferencePeakRssMb": 803.4,
+    "baselineReferenceCpuMsEstimate": 9247,
+    "statSampleCount": 781,
+    "rssSampleCount": 781,
+    "cpuSampleCount": 781,
     "capturedCount": 6,
     "failCount": 0
   },
@@ -181,7 +181,7 @@
       "exitCode": 0,
       "timedOut": false,
       "cancelled": false,
-      "pid": 6701,
+      "pid": 6636,
       "signal": null,
       "timeoutMs": 30000,
       "status": "captured",
@@ -191,42 +191,42 @@
         "pluginId": "crabpot-lifecycle-probe",
         "importPhase": "full",
         "activationPhase": "full:register",
-        "importMs": 88.3,
-        "activationMs": 1.4,
+        "importMs": 86.6,
+        "activationMs": 1.3,
         "openclawPath": "./openclaw",
         "phases": [
           {
             "phase": "full",
             "pluginId": "crabpot-lifecycle-probe",
-            "elapsedMs": 88.3,
+            "elapsedMs": 86.6,
             "source": "crabpot-lifecycle-probe/index.mjs"
           },
           {
             "phase": "full:register",
             "pluginId": "crabpot-lifecycle-probe",
-            "elapsedMs": 1.4,
+            "elapsedMs": 1.3,
             "source": "crabpot-lifecycle-probe/index.mjs"
           }
         ]
       },
-      "wallMs": 6597,
-      "peakRssMb": 808.2,
-      "peakCpuPercent": 173,
-      "cpuMsEstimate": 9255,
-      "statSampleCount": 262,
-      "rssSampleCount": 262,
-      "cpuSampleCount": 262,
+      "wallMs": 6602,
+      "peakRssMb": 806.2,
+      "peakCpuPercent": 180,
+      "cpuMsEstimate": 9269,
+      "statSampleCount": 261,
+      "rssSampleCount": 261,
+      "cpuSampleCount": 261,
       "stderrPreview": "",
-      "pluginWallDeltaMs": 0,
-      "pluginPeakRssDeltaMb": 0,
-      "pluginCpuDeltaMsEstimate": 10
+      "pluginWallDeltaMs": 9,
+      "pluginPeakRssDeltaMb": 2.8,
+      "pluginCpuDeltaMsEstimate": 22
     },
     {
       "index": 1,
       "exitCode": 0,
       "timedOut": false,
       "cancelled": false,
-      "pid": 6987,
+      "pid": 6919,
       "signal": null,
       "timeoutMs": 30000,
       "status": "captured",
@@ -236,42 +236,42 @@
         "pluginId": "crabpot-lifecycle-probe",
         "importPhase": "full",
         "activationPhase": "full:register",
-        "importMs": 85,
-        "activationMs": 1.2,
+        "importMs": 88.2,
+        "activationMs": 1.3,
         "openclawPath": "./openclaw",
         "phases": [
           {
             "phase": "full",
             "pluginId": "crabpot-lifecycle-probe",
-            "elapsedMs": 85,
+            "elapsedMs": 88.2,
             "source": "crabpot-lifecycle-probe/index.mjs"
           },
           {
             "phase": "full:register",
             "pluginId": "crabpot-lifecycle-probe",
-            "elapsedMs": 1.2,
+            "elapsedMs": 1.3,
             "source": "crabpot-lifecycle-probe/index.mjs"
           }
         ]
       },
-      "wallMs": 6677,
-      "peakRssMb": 802,
-      "peakCpuPercent": 175,
-      "cpuMsEstimate": 9189,
-      "statSampleCount": 265,
-      "rssSampleCount": 265,
-      "cpuSampleCount": 265,
+      "wallMs": 6590,
+      "peakRssMb": 803.8,
+      "peakCpuPercent": 180,
+      "cpuMsEstimate": 9253,
+      "statSampleCount": 260,
+      "rssSampleCount": 260,
+      "cpuSampleCount": 260,
       "stderrPreview": "",
-      "pluginWallDeltaMs": 61,
-      "pluginPeakRssDeltaMb": 0,
-      "pluginCpuDeltaMsEstimate": 0
+      "pluginWallDeltaMs": 0,
+      "pluginPeakRssDeltaMb": 0.4,
+      "pluginCpuDeltaMsEstimate": 6
     },
     {
       "index": 2,
       "exitCode": 0,
       "timedOut": false,
       "cancelled": false,
-      "pid": 7273,
+      "pid": 7203,
       "signal": null,
       "timeoutMs": 30000,
       "status": "captured",
@@ -281,39 +281,39 @@
         "pluginId": "crabpot-lifecycle-probe",
         "importPhase": "full",
         "activationPhase": "full:register",
-        "importMs": 87.3,
-        "activationMs": 1.2,
+        "importMs": 85.9,
+        "activationMs": 1.9,
         "openclawPath": "./openclaw",
         "phases": [
           {
             "phase": "full",
             "pluginId": "crabpot-lifecycle-probe",
-            "elapsedMs": 87.3,
+            "elapsedMs": 85.9,
             "source": "crabpot-lifecycle-probe/index.mjs"
           },
           {
             "phase": "full:register",
             "pluginId": "crabpot-lifecycle-probe",
-            "elapsedMs": 1.2,
+            "elapsedMs": 1.9,
             "source": "crabpot-lifecycle-probe/index.mjs"
           }
         ]
       },
-      "wallMs": 6629,
-      "peakRssMb": 802.5,
+      "wallMs": 6575,
+      "peakRssMb": 794,
       "peakCpuPercent": 176,
-      "cpuMsEstimate": 9223,
-      "statSampleCount": 263,
-      "rssSampleCount": 263,
-      "cpuSampleCount": 263,
+      "cpuMsEstimate": 9231,
+      "statSampleCount": 260,
+      "rssSampleCount": 260,
+      "cpuSampleCount": 260,
       "stderrPreview": "",
-      "pluginWallDeltaMs": 13,
+      "pluginWallDeltaMs": 0,
       "pluginPeakRssDeltaMb": 0,
       "pluginCpuDeltaMsEstimate": 0
     }
   ],
   "captureCleanup": {
     "status": "removed",
-    "directory": "crabpot-lifecycle-capture-wWuWCJ"
+    "directory": "crabpot-lifecycle-capture-3JfCGO"
   }
 }
