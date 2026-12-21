@@ -147,9 +147,10 @@ cooldown to newly resolved third-party packages. The normal review and CI
 gates apply to the coordinated PR.
 
 Dependabot auto-merge uses validation for the current pull request head and
-target commit. If the target moves while checks run, use **Update branch** on
-the pull request to start fresh validation. GitHub requires approval for pull
-request workflows triggered by the repository's own workflow token.
+target commit. Marking a draft ready starts fresh checks. Use **Update branch**
+if GitHub reports that the pull request is behind its target. GitHub requires
+approval for pull request workflows triggered by the repository's own workflow
+token.
 
 NemoClaw ships its OpenClaw plugin on the `v0` branch. A shallow clone can
 track only the upstream default branch, `v1`, which lacks the plugin. For a

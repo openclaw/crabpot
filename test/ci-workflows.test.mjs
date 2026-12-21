@@ -452,9 +452,10 @@ test("the Dependabot completion workflow merges only verified current heads", as
   const check = await readWorkflow(".github/workflows/check.yml");
   assert.ok(check.includes("Dependabot target ${{ github.event.pull_request.base.ref }} @ ${{ github.event.pull_request.base.sha }}"));
   assert.match(workflow, /workflow_run:\n    workflows: \[Check, CodeQL\]/);
-  assert.ok(workflow.includes("group: crabpot-dependabot-automerge-${{ github.event.workflow_run.pull_requests[0].base.ref || github.event.pull_request.base.ref || github.run_id }}"));
-  assert.match(workflow, /pull_request_target:[^\n]*\n    types: \[ready_for_review\]/);
-  assert.ok(workflow.includes("PR_HEAD_SHA: ${{ github.event.workflow_run.head_sha || github.event.pull_request.head.sha }}"));
+  assert.ok(workflow.includes("group: crabpot-dependabot-automerge-${{ github.event.workflow_run.pull_requests[0].base.ref || github.run_id }}"));
+  assert.match(check, /pull_request:\n    types: \[opened, synchronize, reopened, ready_for_review\]/);
+  assert.doesNotMatch(workflow, /pull_request_target:/);
+  assert.ok(workflow.includes("PR_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}"));
   assert.match(workflow, /^  queue: max$/m);
   const script = workflow.split("- name: Merge Dependabot PR")[1]
     .split("        run: |\n")[1].split("\n  dashboard:")[0].replace(/^          /gm, "");

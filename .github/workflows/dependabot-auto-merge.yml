@@ -1,8 +1,6 @@
 name: Dependabot Auto Merge
 
 on:
-  pull_request_target: # zizmor: ignore[dangerous-triggers] Ready events use metadata; the merge job never checks out or executes PR code.
-    types: [ready_for_review]
   workflow_run:
     workflows: [Check, CodeQL]
     types: [completed]
@@ -10,17 +8,15 @@ on:
 permissions: {}
 
 concurrency:
-  group: crabpot-dependabot-automerge-${{ github.event.workflow_run.pull_requests[0].base.ref || github.event.pull_request.base.ref || github.run_id }}
+  group: crabpot-dependabot-automerge-${{ github.event.workflow_run.pull_requests[0].base.ref || github.run_id }}
   queue: max
 
 jobs:
   merge:
     if: >-
-      (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' &&
-       github.event.workflow_run.head_repository.full_name == github.repository &&
-       github.event.workflow_run.pull_requests[0].number != null) ||
-      (github.event_name == 'pull_request_target' && github.event.pull_request.user.login == 'dependabot[bot]' &&
-       github.event.pull_request.head.repo.full_name == github.repository)
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.pull_requests[0].number != null
     runs-on: ubuntu-latest
     permissions:
       actions: read
@@ -35,10 +31,10 @@ jobs:
       - name: Merge Dependabot PR
         id: merge
         env:
-          PR_HEAD_SHA: ${{ github.event.workflow_run.head_sha || github.event.pull_request.head.sha }}
-          PR_BASE_REF: ${{ github.event.workflow_run.pull_requests[0].base.ref || github.event.pull_request.base.ref }}
+          PR_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          PR_BASE_REF: ${{ github.event.workflow_run.pull_requests[0].base.ref }}
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number || github.event.pull_request.number }}
+          PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number }}
         shell: bash
         run: |
           set -euo pipefail
