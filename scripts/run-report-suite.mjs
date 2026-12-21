@@ -2,8 +2,6 @@
 import { pathToFileURL } from "node:url";
 import { executeCiStepAsync, readCiRun } from "./ci-report-handoff.mjs";
 
-// Keep the plan importable before fixture/Inspector preparation. The bounded
-// child loads producers only after recording the first running step.
 const producers = [
   ["generate-report", "compatibility"],
   ["capture-contracts", "capture"],
@@ -52,8 +50,6 @@ export async function runReportSuite(argv = process.argv.slice(2)) {
         input = await inspectReport({ openclawPath });
         report = await buildReportFromInspection(structuredClone(input));
       }
-      // These sources are immutable for this child. Preserve the raw Inspector
-      // inputs for readiness/planning; package overlays belong to Crabpot reports.
       const options = name === "platform-probes" ? { plan: structuredClone(plan) }
         : name === "workspace-plan" ? { report: structuredClone(input.inspected), readiness: structuredClone(readiness) }
         : { report: structuredClone(name === "cold-import-readiness" ? input.inspected : report) };
