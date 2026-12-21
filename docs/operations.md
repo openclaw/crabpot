@@ -250,8 +250,11 @@ Hard breakages should block contract changes. Warnings are old or sensitive
 seams that currently still work but need compat coverage before OpenClaw changes
 the relevant API.
 
-The target OpenClaw checkout is not just context; it is part of the contract
-test. Crabpot compares fixture seams against target hook names, public
+Track metadata requires a Git checkout at the supplied OpenClaw root. When
+packing fixtures from a source archive, Crabpot falls back to the fixture's
+declared source ref. It never borrows the enclosing repository's commit.
+
+Crabpot compares fixture seams against target hook names, public
 registrars, captured-registration support, plugin SDK package exports, compat
 records, and manifest fields.
 
