@@ -455,6 +455,8 @@ test("the Dependabot completion workflow merges only verified current heads", as
   assert.match(workflow, /github\.event\.workflow_run\.pull_requests\[0\]\.base\.ref == github\.event\.repository\.default_branch/);
   assert.ok(workflow.includes("group: crabpot-dependabot-automerge-${{ github.event.workflow_run.pull_requests[0].base.ref || github.run_id }}"));
   assert.match(check, /pull_request:\n    types: \[opened, synchronize, reopened, ready_for_review\]/);
+  const codeqlWorkflow = await readWorkflow(".github/workflows/codeql.yml");
+  assert.match(codeqlWorkflow, /pull_request:\n    branches: \[main\]\n    types: \[opened, synchronize, reopened, ready_for_review\]/);
   assert.doesNotMatch(workflow, /pull_request_target:/);
   assert.ok(workflow.includes("PR_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}"));
   assert.match(workflow, /^  queue: max$/m);
@@ -476,7 +478,11 @@ test("the Dependabot completion workflow merges only verified current heads", as
     '      printf "%s\\n" "$JOBS_FIRST"; else printf "%s\\n" "$JOBS"; fi;',
     '  elif [[ "$2" == --method ]]; then printf "%s\\n" "$CHECK_RUNS";',
     '  elif [[ "$2" == */git/ref/heads/* ]]; then printf "%s\\n" "$BASE_SHA";',
+    '  elif [[ "$2" == */git/commits/"$PR_HEAD_SHA" ]]; then printf "%s\\n" "$HEAD_TREE";',
+    '  elif [[ "$2" == */git/commits/* ]]; then printf "%s\\n" "$MERGE_TREE";',
     '  elif [[ "${4:-}" == .base.ref ]]; then printf "%s\\n" "$LIVE_BASE_REF";',
+    '  elif [[ "${4:-}" == ".merge_commit_sha // empty" ]]; then printf "%s\\n" "$MERGE_REF_SHA";',
+    '  elif [[ "${4:-}" == .merge_commit_sha ]]; then printf "%s\\n" "$LIVE_MERGE_REF_SHA";',
     '  elif [[ -f "$GITHUB_OUTPUT.merged" ]]; then printf "%s\\n" "$MERGED";',
     '  else printf "%s\\n" "$PR"; fi;',
     "};\n",
@@ -510,6 +516,7 @@ test("the Dependabot completion workflow merges only verified current heads", as
         PATH: process.env.PATH, GITHUB_OUTPUT: output, GITHUB_REPOSITORY: repo,
         PR_NUMBER: "123", PR_HEAD_SHA: sha, PR_BASE_REF: "main",
         PR: JSON.stringify(pr), BASE_SHA: baseSha, LIVE_BASE_REF: "main",
+        HEAD_TREE: baseSha, MERGE_TREE: baseSha, MERGE_REF_SHA: mergeRefSha, LIVE_MERGE_REF_SHA: mergeRefSha,
         FILES: "plugins/example/package-lock.json", CHECK_RUNS: checkRuns(runRecord),
         JOBS: JSON.stringify(jobs),
         SCAN: scan(codeqlVerdict),
@@ -536,6 +543,8 @@ test("the Dependabot completion workflow merges only verified current heads", as
     { SCAN: scan({ ...codeqlVerdict, conclusion: "failure" }) },
     { SCAN: scan({ ...codeqlVerdict, app: { slug: "github-actions" } }) },
     { SCAN: scan({ ...codeqlVerdict, head_sha: mergeRefSha, conclusion: null }, codeqlVerdict) },
+    { MERGE_TREE: mergeSha },
+    { LIVE_MERGE_REF_SHA: mergeSha },
     { CHECK_STATE: JSON.stringify({ ...state, statusCheckRollup: codeql.slice(0, 1) }) },
     { CHECK_STATE: JSON.stringify({ ...state, mergeStateStatus: "BEHIND" }) },
     { CHECK_STATE: JSON.stringify({ ...state, statusCheckRollup: [{ __typename: "CheckRun", status: "COMPLETED", conclusion: "FAILURE" }] }) },
@@ -554,7 +563,10 @@ test("the Dependabot completion workflow merges only verified current heads", as
   assert.ok(merged.stdout.includes("--match-head-commit " + sha));
   assert.equal(merged.output, "merged-sha=" + mergeSha + "\nbase-ref=main\n");
 
-  const mergedRefScan = await run({ SCAN: scan({ ...codeqlVerdict, head_sha: mergeRefSha }) });
+  const mergedRefScan = await run({
+    MERGE_TREE: mergeSha,
+    SCAN: scan({ ...codeqlVerdict, head_sha: mergeRefSha }),
+  });
   assert.equal(mergedRefScan.status, 0, mergedRefScan.stderr);
   assert.equal(mergedRefScan.output, merged.output);
 

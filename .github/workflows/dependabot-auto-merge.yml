@@ -50,7 +50,6 @@ jobs:
             exit 0
           fi
           base_ref="$(jq -er '.base.ref' <<<"$metadata")"
-          merge_ref_sha="$(jq -r '.merge_commit_sha // empty' <<<"$metadata")"
           base_sha="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$base_ref" --jq .object.sha)"
           [[ "$base_sha" =~ ^[a-f0-9]{40}$ ]]
           target_step="Dependabot target $base_ref @ $base_sha"
@@ -127,10 +126,19 @@ jobs:
                 else .status == "COMPLETED"
                 end)
             ' <<<"$state" >/dev/null; then
-              # GitHub can attach its verdict to the merge ref or the PR head.
+              # A head verdict can cover the merge only when both trees match.
               scan=""
-              for scan_sha in "$merge_ref_sha" "$PR_HEAD_SHA"; do
-                [[ "$scan_sha" =~ ^[a-f0-9]{40}$ ]] || continue
+              merge_ref_sha="$(gh api "$pr" --jq '.merge_commit_sha // empty')"
+              scan_commits=()
+              if [[ "$merge_ref_sha" =~ ^[a-f0-9]{40}$ ]]; then
+                scan_commits+=("$merge_ref_sha")
+                merge_tree="$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$merge_ref_sha" --jq .tree.sha)"
+                head_tree="$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$PR_HEAD_SHA" --jq .tree.sha)"
+                if [[ "$merge_tree" =~ ^[a-f0-9]{40}$ && "$merge_tree" == "$head_tree" ]]; then
+                  scan_commits+=("$PR_HEAD_SHA")
+                fi
+              fi
+              for scan_sha in "${scan_commits[@]}"; do
                 scan="$(gh api "repos/$GITHUB_REPOSITORY/commits/$scan_sha/check-runs?check_name=CodeQL&filter=latest" |
                   jq -r --arg sha "$scan_sha" '
                     [.check_runs[] | select(.head_sha == $sha and .name == "CodeQL" and
@@ -154,7 +162,9 @@ jobs:
 
           current_base="$(gh api "$pr" --jq .base.ref)"
           current_tip="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$base_ref" --jq .object.sha)"
-          if [[ "$current_base" != "$base_ref" || "$current_tip" != "$base_sha" ]]; then
+          current_merge_ref="$(gh api "$pr" --jq .merge_commit_sha)"
+          if [[ "$current_base" != "$base_ref" || "$current_tip" != "$base_sha" ||
+                "$current_merge_ref" != "$merge_ref_sha" ]]; then
             echo "The target changed after validation."
             exit 0
           fi
