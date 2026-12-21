@@ -5,6 +5,9 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 
+const hostNodeVersion = /^\s+node-version: 24\.24\.0$/m;
+const hostFreeNodeVersion = /^\s+node-version: 22\.24\.0$/m;
+
 async function readWorkflow(path) {
   return (await readFile(path, "utf8")).replace(/\r\n/g, "\n");
 }
@@ -67,7 +70,7 @@ test("manual OpenClaw ref workflow accepts branch tag or SHA inputs", async () =
   const workflow = await readOpenClawRefWorkflows();
   const staticBlock = workflow.slice(workflow.indexOf("  static-contract:"), workflow.indexOf("  ref-diff:"));
 
-  assert.match(staticBlock, /^\s+node-version: 24\.22\.1$/m);
+  assert.match(staticBlock, hostNodeVersion);
   assert.match(workflow, /openclaw_repository:/);
   assert.match(workflow, /openclaw_ref:/);
   assert.match(workflow, /base_openclaw_ref:/);
@@ -86,8 +89,8 @@ test("manual OpenClaw ref workflow keeps isolated fixture execution opt-in", asy
   const planBlock = workflow.slice(workflow.indexOf("  fixture-plan:"), workflow.indexOf("  isolated-fixture:"));
   const isolatedBlock = workflow.slice(workflow.indexOf("  isolated-fixture:"), workflow.indexOf("  cleanup:"));
 
-  assert.match(planBlock, /^\s+node-version: 22\.23\.4$/m);
-  assert.match(isolatedBlock, /^\s+node-version: 24\.22\.1$/m);
+  assert.match(planBlock, hostFreeNodeVersion);
+  assert.match(isolatedBlock, hostNodeVersion);
   assert.match(workflow, /run_isolated_fixture:/);
   assert.match(workflow, /fixture:/);
   assert.match(workflow, /fixture_set:/);
@@ -106,7 +109,7 @@ test("manual OpenClaw ref workflow has diff and profile modes", async () => {
   const workflow = await readOpenClawRefWorkflows();
   const diffBlock = workflow.slice(workflow.indexOf("  ref-diff:"), workflow.indexOf("  fixture-plan:"));
 
-  assert.match(diffBlock, /^\s+node-version: 24\.22\.1$/m);
+  assert.match(diffBlock, hostNodeVersion);
   assert.match(workflow, /mode:/);
   assert.match(workflow, /Compare base and head OpenClaw refs/);
   assert.match(workflow, /node scripts\/compare-openclaw-refs\.mjs/);
@@ -134,7 +137,7 @@ test("manual OpenClaw ref execution uses a branch-scoped cache boundary", async 
   assert.match(stage, /github\.event\.workflow_run\.event == 'workflow_dispatch'/);
   assert.match(stage, /github\.event\.workflow_run\.head_repository\.full_name == github\.repository/);
   assert.match(stage, /gh run download "\$\{SOURCE_RUN_ID\}"/);
-  assert.match(stage, /actions\/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1/);
+  assert.match(stage, /actions\/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc/);
   assert.match(stage, /permission-contents: write/);
   assert.match(stage, /ref: \$\{\{ github\.event\.repository\.default_branch \}\}/);
   assert.match(stage, /token: \$\{\{ steps\.branch-token\.outputs\.token \}\}/);
@@ -156,7 +159,7 @@ test("default check workflow uploads policy and summary reports", async () => {
   assert.match(workflow, /node scripts\/check-ci-policy\.mjs/);
   assert.match(workflow, /node scripts\/write-ci-summary\.mjs/);
   assert.match(workflow, /node scripts\/update-track-metadata\.mjs --default-pin-openclaw \.\/openclaw/);
-  assert.match(dashboardBlock, /^\s+node-version: 24\.22\.1$/m);
+  assert.match(dashboardBlock, hostNodeVersion);
   assert.match(check, /if: \$\{\{ !cancelled\(\) && github\.event_name != 'pull_request'/);
   assert.match(dashboardBlock, /permissions:[\s\S]*contents: write[\s\S]*statuses: write/);
   assert.match(dashboardBlock, /pnpm --dir openclaw install --frozen-lockfile --ignore-scripts/);
@@ -197,7 +200,7 @@ test("default check workflow retests plugin submodule gitlink changes", async ()
 test("track dashboard workflow refreshes branch dashboards by OpenClaw track", async () => {
   const workflow = await readWorkflow(".github/workflows/track-dashboard.yml");
 
-  assert.match(workflow, /^\s+node-version: 24\.22\.1$/m);
+  assert.match(workflow, hostNodeVersion);
   assert.doesNotMatch(workflow, /node-version:\s+22(?:\.|$)/m);
   assert.match(workflow, /schedule:/);
   assert.match(workflow, /cron: "7,22,37,52 \* \* \* \*"/);
@@ -254,8 +257,8 @@ test("default check workflow runs OS and container static lanes", async () => {
   const securityBlock = workflow.slice(workflow.indexOf("  fixture-security:"), workflow.indexOf("  manifest:"));
   const manifestBlock = workflow.slice(workflow.indexOf("  manifest:"), workflow.indexOf("  container-smoke:"));
 
-  assert.match(securityBlock, /^\s+node-version: 22\.23\.4$/m);
-  assert.match(manifestBlock, /^\s+node-version: 24\.22\.1$/m);
+  assert.match(securityBlock, hostFreeNodeVersion);
+  assert.match(manifestBlock, hostNodeVersion);
   assert.match(workflow, /fixture-security:/);
   assert.match(workflow, /id: scope/);
   assert.match(workflow, /steps\.scope\.outputs\.audit == 'true'/);
@@ -268,7 +271,7 @@ test("default check workflow runs OS and container static lanes", async () => {
   assert.match(workflow, /name: Default Track \/ Static checks \(\$\{\{ matrix\.os \}\}\)/);
   assert.match(workflow, /os: \[ubuntu-latest, xcode-27, windows-latest\]/);
   assert.match(workflow, /container-smoke:/);
-  assert.match(workflow, /^\s+image: node:24\.22\.1-bookworm$/m);
+  assert.match(workflow, /^\s+image: node:24\.24\.0-bookworm$/m);
   assert.match(workflow, /node scripts\/openclaw-pin\.mjs --github-output/);
   assert.doesNotMatch(workflow, /node scripts\/resolve-openclaw-track\.mjs --github-output/);
   assert.doesNotMatch(workflow, /node scripts\/update-track-metadata\.mjs\n/);
@@ -388,8 +391,8 @@ test("default check workflow resolves changed submodules into an isolated fixtur
   const planBlock = workflow.slice(workflow.indexOf("  changed-fixture-plan:"), workflow.indexOf("  changed-isolated-fixture:"));
   const isolatedBlock = workflow.slice(workflow.indexOf("  changed-isolated-fixture:"), workflow.indexOf("  default-track:"));
 
-  assert.match(planBlock, /^\s+node-version: 22\.23\.4$/m);
-  assert.match(isolatedBlock, /^\s+node-version: 24\.22\.1$/m);
+  assert.match(planBlock, hostFreeNodeVersion);
+  assert.match(isolatedBlock, hostNodeVersion);
   assert.match(workflow, /changed-fixture-plan:/);
   assert.match(workflow, /set -euo pipefail/);
   assert.match(workflow, /git fetch --no-tags --depth=1 origin "\$\{refs\[@\]\}"/);
