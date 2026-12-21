@@ -112,8 +112,6 @@ export async function buildCiSummary(options = {}) {
     coverage.findings.push(`Prepared summary API unavailable: ${error.message}`);
   }
   if (!api) {
-    // Bootstrap may be the failed step. Publish its incomplete result without
-    // calling any Inspector resolver, installer, or inspection fallback.
     return {
       title: "Crabpot CI Summary", mode: options.mode ?? "local", openclawLabel: options.openclawLabel ?? "",
       status: "fail", incomplete: true, coverage: { steps: coverage.steps, findings: coverage.findings },
