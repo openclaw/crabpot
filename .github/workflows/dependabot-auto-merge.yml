@@ -1,165 +1,147 @@
 name: Dependabot Auto Merge
 
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review]
+  pull_request_target: # zizmor: ignore[dangerous-triggers] Ready events use metadata; the merge job never checks out or executes PR code.
+    types: [ready_for_review]
+  workflow_run:
+    workflows: [Check, CodeQL]
+    types: [completed]
 
-permissions:
-  actions: read
-  checks: read
-  contents: write
-  pull-requests: write
+permissions: {}
 
 concurrency:
-  group: crabpot-dependabot-automerge-${{ github.event.pull_request.base.ref }}
-  cancel-in-progress: false
+  group: crabpot-dependabot-automerge-${{ github.event.workflow_run.pull_requests[0].base.ref || github.event.pull_request.base.ref || github.run_id }}
+  queue: max
 
 jobs:
-  refresh-and-automerge:
-    name: Validate fixtures and merge
-    if: ${{ github.event.pull_request.user.login == 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository }}
+  merge:
+    if: >-
+      (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       github.event.workflow_run.pull_requests[0].number != null) ||
+      (github.event_name == 'pull_request_target' && github.event.pull_request.user.login == 'dependabot[bot]' &&
+       github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: write
+      checks: read
+      statuses: read
     outputs:
       merged-sha: ${{ steps.merge.outputs.merged-sha }}
+      base-ref: ${{ steps.merge.outputs.base-ref }}
     steps:
-      - name: Checkout Dependabot branch
-        uses: actions/checkout@v7
-        with:
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
-          ref: ${{ github.event.pull_request.head.sha }}
-          persist-credentials: false
-          token: ${{ github.token }}
-          submodules: recursive
-          fetch-depth: 0
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24.22.1
-          cache: npm
-          cache-dependency-path: |
-            plugins/**/package-lock.json
-
-      - name: Install Crabpot dependencies
-        run: npm install --no-package-lock
-
-      - name: Resolve pinned OpenClaw Default Track
-        id: openclaw-track
-        run: node scripts/openclaw-pin.mjs --github-output
-
-      - name: Checkout OpenClaw
-        uses: actions/checkout@v7
-        with:
-          repository: openclaw/openclaw
-          ref: ${{ steps.openclaw-track.outputs.ref }}
-          path: openclaw
-
-      - name: Fetch main dashboard baseline
-        if: ${{ github.event.pull_request.base.ref != 'main' }}
-        run: |
-          mkdir -p .crabpot/baseline
-          git fetch --no-tags --depth=1 origin main
-          git show origin/main:reports/crabpot-dashboard-data.json > .crabpot/baseline/main-dashboard-data.json || true
-
-      - name: Verify Dependabot changed only fixture pins and generated reports
+      - name: Merge Dependabot PR
+        id: merge
         env:
+          PR_HEAD_SHA: ${{ github.event.workflow_run.head_sha || github.event.pull_request.head.sha }}
+          PR_BASE_REF: ${{ github.event.workflow_run.pull_requests[0].base.ref || github.event.pull_request.base.ref }}
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number || github.event.pull_request.number }}
         shell: bash
         run: |
           set -euo pipefail
-          gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/files" --paginate --jq '.[].filename' > /tmp/crabpot-dependabot-files.txt
-          if [ ! -s /tmp/crabpot-dependabot-files.txt ]; then
-            echo "::error::Dependabot PR has no changed files"
-            exit 1
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ && "$PR_HEAD_SHA" =~ ^[a-f0-9]{40}$ ]]
+          pr="repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER"
+          metadata="$(gh api "$pr")"
+          if ! jq -e --arg repo "$GITHUB_REPOSITORY" --arg sha "$PR_HEAD_SHA" --arg base "$PR_BASE_REF" '
+            .state == "open" and .draft == false and .user.login == "dependabot[bot]" and
+            .head.repo.full_name == $repo and .head.sha == $sha and .base.repo.full_name == $repo and .base.ref == $base
+          ' <<<"$metadata" >/dev/null; then
+            echo "The event no longer matches a current same-repository Dependabot update."
+            exit 0
           fi
+          base_ref="$(jq -er '.base.ref' <<<"$metadata")"
+          base_sha="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$base_ref" --jq .object.sha)"
+          [[ "$base_sha" =~ ^[a-f0-9]{40}$ ]]
+          target_step="Dependabot target $base_ref @ $base_sha"
+
+          files="$(gh api "$pr/files" --paginate --jq '.[].filename')"
+          test -n "$files"
           while IFS= read -r file; do
             if [[ "$file" == ".gitmodules" || "$file" == "README.md" || "$file" =~ ^reports/ || "$file" =~ ^plugins/[^/]+$ || "$file" =~ ^plugins/[^/]+/package(-lock)?\.json$ ]]; then
               continue
             fi
-            echo "::error file=${file}::Dependabot auto-merge only accepts fixture pin changes and generated report updates"
+            echo "::error::Dependabot auto-merge only accepts fixture pins and generated reports."
             exit 1
-          done < /tmp/crabpot-dependabot-files.txt
+          done <<<"$files"
 
-      - name: Install OpenClaw lifecycle dependencies
-        run: |
-          corepack enable
-          corepack prepare "$(node -p "require('./openclaw/package.json').packageManager.split('+')[0]")" --activate
-          pnpm --dir openclaw install --frozen-lockfile --ignore-scripts
+          result="$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/check.yml/runs" \
+            -f event=pull_request -f head_sha="$PR_HEAD_SHA" -F per_page=1 --jq '.workflow_runs[0] // empty')"
+          if [[ -z "$result" ]] || ! jq -e --arg repo "$GITHUB_REPOSITORY" --arg sha "$PR_HEAD_SHA" --argjson number "$PR_NUMBER" '
+            .head_sha == $sha and .head_repository.full_name == $repo and .event == "pull_request" and
+            .status == "completed" and .conclusion == "success" and any(.pull_requests[]; .number == $number)
+          ' <<<"$result" >/dev/null; then
+            echo "Waiting for a successful Check run on the current head."
+            exit 0
+          fi
+          id="$(jq -r .id <<<"$result")"
+          jobs="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs?filter=latest&per_page=100")"
+          if ! jq -e --arg sha "$PR_HEAD_SHA" --arg step "$target_step" '
+            any(.jobs[];
+              .name == "Default Track (pinned OpenClaw)" and .head_sha == $sha and .conclusion == "success" and
+              any(.steps[]; .name == $step and .conclusion == "success"))
+          ' <<<"$jobs" >/dev/null; then
+            echo "The Default Track has no successful verdict for this head and target. Update the branch to start fresh checks."
+            exit 0
+          fi
 
-      - name: Test fixture pin updates
-        env:
-          CRABPOT_TEST_OPENCLAW_PATH: ./openclaw
-        run: npm test
-
-      - name: Validate fixture compatibility
-        env:
-          CRABPOT_FIXTURE_SET: ${{ steps.openclaw-track.outputs.track == 'development' && 'openclaw-beta' || '' }}
-          CRABPOT_PLUGIN_TRACK: ${{ steps.openclaw-track.outputs.track == 'development' && 'source-pack' || steps.openclaw-track.outputs.track }}
-        run: |
-          node scripts/sync-fixtures.mjs --materialize --openclaw ./openclaw
-          node scripts/sync-fixtures.mjs --check
-          node scripts/run-contract-smoke.mjs --strict --openclaw ./openclaw
-          node scripts/inspect-fixtures.mjs --check
-
-      - name: Merge Dependabot PR
-        id: merge
-        env:
-          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          for attempt in {1..18}; do
-            state="$(gh pr view "${PR_NUMBER}" --json headRefOid,mergeable,mergeStateStatus,statusCheckRollup --jq '
-              [
-                .headRefOid,
-                .mergeable,
-                .mergeStateStatus,
-                ([.statusCheckRollup[]?
-                  | select((.workflowName // "") != "Dependabot Auto Merge")
-                  | select((.status // .state // "") == "IN_PROGRESS" or (.status // .state // "") == "QUEUED" or (.status // .state // "") == "PENDING" or (.status // .state // "") == "EXPECTED")
-                ] | length),
-                ([.statusCheckRollup[]?
-                  | select((.workflowName // "") != "Dependabot Auto Merge")
-                  | select((.conclusion // .state // "") == "FAILURE" or (.conclusion // .state // "") == "ERROR" or (.conclusion // .state // "") == "TIMED_OUT" or (.conclusion // .state // "") == "ACTION_REQUIRED" or (.conclusion // .state // "") == "CANCELLED")
-                ] | length)
-              ] | @tsv
-            ')"
-            read -r current_head mergeable merge_state pending_checks failed_checks <<< "${state}"
-            if [ "${current_head}" != "${PR_HEAD_SHA}" ]; then
-              echo "PR ${PR_NUMBER} moved; its newer workflow owns validation and merge"
+          for attempt in {1..6}; do
+            state="$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
+              --json headRefOid,mergeable,mergeStateStatus,statusCheckRollup)"
+            state="$(jq '.statusCheckRollup |= map(select(.workflowName != "OpenClaw HEAD Canary (Advisory)"))' <<<"$state")"
+            if jq -e --arg sha "$PR_HEAD_SHA" '
+              .headRefOid != $sha or .mergeable == "CONFLICTING" or .mergeStateStatus == "BEHIND" or
+              any(.statusCheckRollup[];
+                .state == "FAILURE" or .state == "ERROR" or
+                (.status == "COMPLETED" and
+                  (.conclusion != "SUCCESS" and .conclusion != "NEUTRAL" and .conclusion != "SKIPPED")))
+            ' <<<"$state" >/dev/null; then
+              echo "This head has moved, needs its base updated, or has a failed check."
               exit 0
             fi
-            if [ "${failed_checks}" != "0" ]; then
-              echo "::error::PR ${PR_NUMBER} has ${failed_checks} failed status check(s); refusing auto-merge"
-              gh pr view "${PR_NUMBER}" --json url,mergeable,mergeStateStatus,statusCheckRollup
-              exit 1
+            if jq -e '
+              .mergeable == "MERGEABLE" and
+              (.mergeStateStatus == "CLEAN" or .mergeStateStatus == "UNSTABLE") and
+              all(.statusCheckRollup[];
+                if .__typename == "StatusContext" then .state == "SUCCESS"
+                else .status == "COMPLETED"
+                end)
+            ' <<<"$state" >/dev/null; then
+              break
             fi
-            if [ "${mergeable}" = "MERGEABLE" ] && [ "${pending_checks}" = "0" ]; then
-              gh pr merge "${PR_NUMBER}" --squash --delete-branch --match-head-commit "${PR_HEAD_SHA}"
-              merge_sha="$(gh pr view "${PR_NUMBER}" --json mergeCommit --jq .mergeCommit.oid)"
-              if ! [[ "${merge_sha}" =~ ^[0-9a-f]{40}$ ]]; then
-                echo "::error::Merged PR ${PR_NUMBER} has no confirmed commit; refusing report publication"
-                exit 1
-              fi
-              echo "merged-sha=${merge_sha}" >> "$GITHUB_OUTPUT"
+            if (( attempt == 6 )); then
+              echo "Waiting for review or checks after the last completion event."
               exit 0
             fi
-            echo "PR ${PR_NUMBER} mergeable=${mergeable} mergeStateStatus=${merge_state} pendingChecks=${pending_checks}; waiting for mergeability and green checks (${attempt}/18)"
-            sleep 10
+            sleep 5
           done
-          gh pr view "${PR_NUMBER}" --json url,mergeable,mergeStateStatus,statusCheckRollup
-          exit 1
+
+          current_base="$(gh api "$pr" --jq .base.ref)"
+          current_tip="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$base_ref" --jq .object.sha)"
+          if [[ "$current_base" != "$base_ref" || "$current_tip" != "$base_sha" ]]; then
+            echo "The target changed after validation."
+            exit 0
+          fi
+          gh pr merge "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --squash --delete-branch --match-head-commit "$PR_HEAD_SHA"
+          merged="$(gh api "$pr")"
+          if ! jq -e '.merged == true and (.merge_commit_sha | type == "string" and test("^[a-f0-9]{40}$"))' <<<"$merged" >/dev/null; then
+            echo "::error::GitHub did not confirm the squash merge."
+            exit 1
+          fi
+          base_ref="$(jq -er '.base.ref' <<<"$merged")"
+          merge_sha="$(jq -r '.merge_commit_sha' <<<"$merged")"
+          printf 'merged-sha=%s\nbase-ref=%s\n' "$merge_sha" "$base_ref" >> "$GITHUB_OUTPUT"
 
   dashboard:
-    needs: refresh-and-automerge
-    if: ${{ needs.refresh-and-automerge.outputs.merged-sha != '' }}
+    needs: merge
+    if: ${{ needs.merge.outputs.merged-sha != '' }}
     permissions:
       contents: write
       statuses: write
       pull-requests: write
     uses: ./.github/workflows/publish-dashboard.yml
     with:
-      source-sha: ${{ needs.refresh-and-automerge.outputs.merged-sha }}
-      target-branch: ${{ github.event.pull_request.base.ref }}
+      source-sha: ${{ needs.merge.outputs.merged-sha }}
+      target-branch: ${{ needs.merge.outputs.base-ref }}
