@@ -965,7 +965,7 @@ _none_
   - state: open · compat:untracked
   - evidence:
     - openclaw/plugin-sdk/gateway-request-authority @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:4
-    - Host 2026.10.6 does not satisfy the declared plugin API range >=2026.12.16; recheck with an eligible host before assigning a core compatibility repair.
+    - Host 2026.10.6 does not satisfy the declared plugin API range >=2026.12.17; recheck with an eligible host before assigning a core compatibility repair.
     - Unassessed SDK compatibility record: plugin-sdk-export-aliases
 
 - 🟠 P1 **dingtalk-doc** `inspector-gap` `inspector-follow-up`
@@ -980,7 +980,7 @@ _none_
   - evidence:
     - openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/.setup/plugin-registration-BzXWKRAd.mjs:5
     - openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/index.js:7
-    - Host 2026.10.6 does not satisfy the declared plugin API range >=2026.12.16; recheck with an eligible host before assigning a core compatibility repair.
+    - Host 2026.10.6 does not satisfy the declared plugin API range >=2026.12.17; recheck with an eligible host before assigning a core compatibility repair.
     - Unassessed SDK compatibility record: plugin-sdk-export-aliases
 
 - 🟠 P1 **honcho** `inspector-gap` `inspector-follow-up`
@@ -1025,7 +1025,7 @@ _none_
   - evidence:
     - openclaw/plugin-sdk/json-schema-validator @ plugins/lobster/.crabpot-package/dist/.setup/lobster-schema-compiler-C2qiEep1.mjs:1
     - openclaw/plugin-sdk/runtime-profile @ plugins/lobster/.crabpot-package/dist/index.js:74
-    - Host 2026.10.6 does not satisfy the declared plugin API range >=2026.12.16; recheck with an eligible host before assigning a core compatibility repair.
+    - Host 2026.10.6 does not satisfy the declared plugin API range >=2026.12.17; recheck with an eligible host before assigning a core compatibility repair.
     - Unassessed SDK compatibility record: plugin-sdk-export-aliases
 
 - 🟠 P1 **memory-lancedb** `inspector-gap` `inspector-follow-up`
@@ -1488,7 +1488,7 @@ _none_
   - **channel-contract-probe**: discord: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/discord/.crabpot-package/dist/.setup/channel-6-hdKxM-.mjs:408
+    - createChatChannelPlugin @ plugins/discord/.crabpot-package/dist/.setup/channel-BDX5Rrh_.mjs:408
 
 - 🟡 P2 **discord** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: discord: cold import requires dependency installation in an isolated workspace
@@ -1516,7 +1516,7 @@ _none_
   - **channel-contract-probe**: feishu: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-DhPV0gb5.mjs:2224
+    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-BBh3rK60.mjs:2224
 
 - 🟡 P2 **feishu** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: feishu: cold import requires dependency installation in an isolated workspace
@@ -1934,7 +1934,7 @@ _none_
   - **channel-contract-probe**: msteams: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/msteams/.crabpot-package/dist/.setup/channel-CnOMD1LC.cjs:908
+    - createChatChannelPlugin @ plugins/msteams/.crabpot-package/dist/.setup/channel-B-XNlNPp.cjs:908
 
 - 🟡 P2 **msteams** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: msteams: cold import requires dependency installation in an isolated workspace
@@ -2145,7 +2145,7 @@ _none_
   - **channel-contract-probe**: tlon: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/tlon/.crabpot-package/dist/.setup/channel-DhcOtUsW.mjs:161
+    - createChatChannelPlugin @ plugins/tlon/.crabpot-package/dist/.setup/channel-BanuFzgO.mjs:161
 
 - 🟡 P2 **tlon** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: tlon: cold import requires dependency installation in an isolated workspace
@@ -2219,7 +2219,7 @@ _none_
   - **channel-contract-probe**: whatsapp: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-BCLfOsWo.mjs:324
+    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-BVYaNgZ6.mjs:324
 
 - 🟡 P2 **whatsapp** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: whatsapp: cold import requires dependency installation in an isolated workspace
@@ -2942,7 +2942,7 @@ _none_
   - state: open · compat:untracked
   - evidence:
     - openclaw/plugin-sdk/gateway-request-authority @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:4
-    - Host 2026.10.6 does not satisfy the declared plugin API range >=2026.12.16; recheck with an eligible host before assigning a core compatibility repair.
+    - Host 2026.10.6 does not satisfy the declared plugin API range >=2026.12.17; recheck with an eligible host before assigning a core compatibility repair.
     - Unassessed SDK compatibility record: plugin-sdk-export-aliases
 
 - 🟠 P1 **diffs** `compat-gap` `core-compat-adapter`
@@ -3038,7 +3038,7 @@ _none_
   - evidence:
     - openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/.setup/plugin-registration-BzXWKRAd.mjs:5
     - openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/index.js:7
-    - Host 2026.10.6 does not satisfy the declared plugin API range >=2026.12.16; recheck with an eligible host before assigning a core compatibility repair.
+    - Host 2026.10.6 does not satisfy the declared plugin API range >=2026.12.17; recheck with an eligible host before assigning a core compatibility repair.
     - Unassessed SDK compatibility record: plugin-sdk-export-aliases
 
 - 🟠 P1 **hasdata** `compat-gap` `core-compat-adapter`
@@ -3176,7 +3176,7 @@ _none_
   - evidence:
     - openclaw/plugin-sdk/json-schema-validator @ plugins/lobster/.crabpot-package/dist/.setup/lobster-schema-compiler-C2qiEep1.mjs:1
     - openclaw/plugin-sdk/runtime-profile @ plugins/lobster/.crabpot-package/dist/index.js:74
-    - Host 2026.10.6 does not satisfy the declared plugin API range >=2026.12.16; recheck with an eligible host before assigning a core compatibility repair.
+    - Host 2026.10.6 does not satisfy the declared plugin API range >=2026.12.17; recheck with an eligible host before assigning a core compatibility repair.
     - Unassessed SDK compatibility record: plugin-sdk-export-aliases
 
 - 🟠 P1 **lossless-claw** `compat-gap` `core-compat-adapter`
@@ -4208,7 +4208,7 @@ _none_
   - **channel-contract-probe**: discord: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/discord/.crabpot-package/dist/.setup/channel-6-hdKxM-.mjs:408
+    - createChatChannelPlugin @ plugins/discord/.crabpot-package/dist/.setup/channel-BDX5Rrh_.mjs:408
 
 - 🟡 P2 **discord** `upstream-metadata` `plugin-upstream-fix`
   - **manifest-unknown-fields**: discord: manifest uses unsupported top-level fields
@@ -4245,7 +4245,7 @@ _none_
   - **channel-contract-probe**: feishu: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-DhPV0gb5.mjs:2224
+    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-BBh3rK60.mjs:2224
 
 - 🟡 P2 **feishu** `upstream-metadata` `plugin-upstream-fix`
   - **manifest-unknown-fields**: feishu: manifest uses unsupported top-level fields
@@ -4905,7 +4905,7 @@ _none_
   - **channel-contract-probe**: msteams: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/msteams/.crabpot-package/dist/.setup/channel-CnOMD1LC.cjs:908
+    - createChatChannelPlugin @ plugins/msteams/.crabpot-package/dist/.setup/channel-B-XNlNPp.cjs:908
 
 - 🟡 P2 **msteams** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: msteams: cold import requires dependency installation in an isolated workspace
@@ -5235,7 +5235,7 @@ _none_
   - **channel-contract-probe**: tlon: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/tlon/.crabpot-package/dist/.setup/channel-DhcOtUsW.mjs:161
+    - createChatChannelPlugin @ plugins/tlon/.crabpot-package/dist/.setup/channel-BanuFzgO.mjs:161
 
 - 🟡 P2 **tlon** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: tlon: cold import requires dependency installation in an isolated workspace
@@ -5327,7 +5327,7 @@ _none_
   - **channel-contract-probe**: whatsapp: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-BCLfOsWo.mjs:324
+    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-BVYaNgZ6.mjs:324
 
 - 🟡 P2 **whatsapp** `upstream-metadata` `plugin-upstream-fix`
   - **manifest-unknown-fields**: whatsapp: manifest uses unsupported top-level fields
@@ -6678,13 +6678,13 @@ _none_
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
   - id: `channel.runtime.envelope-config-metadata:discord`
   - evidence:
-    - createChatChannelPlugin @ plugins/discord/.crabpot-package/dist/.setup/channel-6-hdKxM-.mjs:408
+    - createChatChannelPlugin @ plugins/discord/.crabpot-package/dist/.setup/channel-BDX5Rrh_.mjs:408
 
 - 🟢 P3 **feishu** `channel-runtime`
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
   - id: `channel.runtime.envelope-config-metadata:feishu`
   - evidence:
-    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-DhPV0gb5.mjs:2224
+    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-BBh3rK60.mjs:2224
 
 - 🟢 P3 **lightclawbot** `channel-runtime`
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
@@ -6703,7 +6703,7 @@ _none_
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
   - id: `channel.runtime.envelope-config-metadata:msteams`
   - evidence:
-    - createChatChannelPlugin @ plugins/msteams/.crabpot-package/dist/.setup/channel-CnOMD1LC.cjs:908
+    - createChatChannelPlugin @ plugins/msteams/.crabpot-package/dist/.setup/channel-B-XNlNPp.cjs:908
 
 - 🟢 P3 **nextcloud-talk** `channel-runtime`
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
@@ -6727,7 +6727,7 @@ _none_
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
   - id: `channel.runtime.envelope-config-metadata:tlon`
   - evidence:
-    - createChatChannelPlugin @ plugins/tlon/.crabpot-package/dist/.setup/channel-DhcOtUsW.mjs:161
+    - createChatChannelPlugin @ plugins/tlon/.crabpot-package/dist/.setup/channel-BanuFzgO.mjs:161
 
 - 🟢 P3 **twitch** `channel-runtime`
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
@@ -6739,7 +6739,7 @@ _none_
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
   - id: `channel.runtime.envelope-config-metadata:whatsapp`
   - evidence:
-    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-BCLfOsWo.mjs:324
+    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-BVYaNgZ6.mjs:324
 
 - 🟢 P3 **zalo** `channel-runtime`
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
