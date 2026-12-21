@@ -7205,7 +7205,7 @@
       "source": "plugins/diagnostics-otel/.crabpot-package/dist/index.js:9"
     },
     {
-      "id": "registration.createChatChannelPlugin:discord:plugins-discord-crabpot-package-dist-setup-channel-6-hdKxM-mjs-408",
+      "id": "registration.createChatChannelPlugin:discord:plugins-discord-crabpot-package-dist-setup-channel-BDX5Rrh-mjs-408",
       "fixture": "discord",
       "kind": "registration",
       "seam": "createChatChannelPlugin",
@@ -7230,7 +7230,7 @@
         "callableProperties": [],
         "reason": "channel plugin factory metadata is captured before channel runtime execution"
       },
-      "source": "plugins/discord/.crabpot-package/dist/.setup/channel-6-hdKxM-.mjs:408"
+      "source": "plugins/discord/.crabpot-package/dist/.setup/channel-BDX5Rrh_.mjs:408"
     },
     {
       "id": "registration.defineBundledChannelEntry:discord:plugins-discord-crabpot-package-dist-index-js-4",
@@ -7485,7 +7485,7 @@
       "source": "plugins/matrix/.crabpot-package/index.ts:24"
     },
     {
-      "id": "registration.createChatChannelPlugin:msteams:plugins-msteams-crabpot-package-dist-setup-channel-CnOMD1LC-cjs-908",
+      "id": "registration.createChatChannelPlugin:msteams:plugins-msteams-crabpot-package-dist-setup-channel-B-XNlNPp-cjs-908",
       "fixture": "msteams",
       "kind": "registration",
       "seam": "createChatChannelPlugin",
@@ -7510,7 +7510,7 @@
         "callableProperties": [],
         "reason": "channel plugin factory metadata is captured before channel runtime execution"
       },
-      "source": "plugins/msteams/.crabpot-package/dist/.setup/channel-CnOMD1LC.cjs:908"
+      "source": "plugins/msteams/.crabpot-package/dist/.setup/channel-B-XNlNPp.cjs:908"
     },
     {
       "id": "registration.defineBundledChannelEntry:msteams:plugins-msteams-crabpot-package-dist-index-cjs-2",
@@ -8034,7 +8034,7 @@
       "source": "plugins/zalouser/.crabpot-package/dist/index.js:24"
     },
     {
-      "id": "registration.createChatChannelPlugin:feishu:plugins-feishu-crabpot-package-dist-setup-channel-DhPV0gb5-mjs-2224",
+      "id": "registration.createChatChannelPlugin:feishu:plugins-feishu-crabpot-package-dist-setup-channel-BBh3rK60-mjs-2224",
       "fixture": "feishu",
       "kind": "registration",
       "seam": "createChatChannelPlugin",
@@ -8059,7 +8059,7 @@
         "callableProperties": [],
         "reason": "channel plugin factory metadata is captured before channel runtime execution"
       },
-      "source": "plugins/feishu/.crabpot-package/dist/.setup/channel-DhPV0gb5.mjs:2224"
+      "source": "plugins/feishu/.crabpot-package/dist/.setup/channel-BBh3rK60.mjs:2224"
     },
     {
       "id": "registration.defineBundledChannelEntry:feishu:plugins-feishu-crabpot-package-dist-channel-entry-js-3",
@@ -8102,7 +8102,7 @@
       "source": "plugins/feishu/.crabpot-package/dist/index.js:4"
     },
     {
-      "id": "registration.registerTool:feishu:plugins-feishu-crabpot-package-dist-setup-chat-6sj4PVVR-mjs-1172",
+      "id": "registration.registerTool:feishu:plugins-feishu-crabpot-package-dist-setup-chat-W9rCB-Ka-mjs-1217",
       "fixture": "feishu",
       "kind": "registration",
       "seam": "registerTool",
@@ -8131,10 +8131,10 @@
           "execute"
         ]
       },
-      "source": "plugins/feishu/.crabpot-package/dist/.setup/chat-6sj4PVVR.mjs:1172"
+      "source": "plugins/feishu/.crabpot-package/dist/.setup/chat-W9rCB_Ka.mjs:1217"
     },
     {
-      "id": "registration.createChatChannelPlugin:tlon:plugins-tlon-crabpot-package-dist-setup-channel-DhcOtUsW-mjs-161",
+      "id": "registration.createChatChannelPlugin:tlon:plugins-tlon-crabpot-package-dist-setup-channel-BanuFzgO-mjs-161",
       "fixture": "tlon",
       "kind": "registration",
       "seam": "createChatChannelPlugin",
@@ -8159,7 +8159,7 @@
         "callableProperties": [],
         "reason": "channel plugin factory metadata is captured before channel runtime execution"
       },
-      "source": "plugins/tlon/.crabpot-package/dist/.setup/channel-DhcOtUsW.mjs:161"
+      "source": "plugins/tlon/.crabpot-package/dist/.setup/channel-BanuFzgO.mjs:161"
     },
     {
       "id": "registration.defineBundledChannelEntry:tlon:plugins-tlon-crabpot-package-dist-index-js-3",
@@ -9732,7 +9732,7 @@
       "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:190"
     },
     {
-      "id": "registration.createChatChannelPlugin:whatsapp:plugins-whatsapp-crabpot-package-dist-setup-channel-BCLfOsWo-mjs-324",
+      "id": "registration.createChatChannelPlugin:whatsapp:plugins-whatsapp-crabpot-package-dist-setup-channel-BVYaNgZ6-mjs-324",
       "fixture": "whatsapp",
       "kind": "registration",
       "seam": "createChatChannelPlugin",
@@ -9757,7 +9757,7 @@
         "callableProperties": [],
         "reason": "channel plugin factory metadata is captured before channel runtime execution"
       },
-      "source": "plugins/whatsapp/.crabpot-package/dist/.setup/channel-BCLfOsWo.mjs:324"
+      "source": "plugins/whatsapp/.crabpot-package/dist/.setup/channel-BVYaNgZ6.mjs:324"
     },
     {
       "id": "registration.defineBundledChannelEntry:whatsapp:plugins-whatsapp-crabpot-package-dist-index-js-9",
