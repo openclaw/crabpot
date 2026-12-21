@@ -1506,7 +1506,7 @@
     {
       "fixture": "diagnostics-prometheus",
       "id": "cold-import.runtimeExtension:diagnostics-prometheus:plugins-diagnostics-prometheus-crabpot-package-dist-index-js",
-      "status": "ready",
+      "status": "sdk-alias-required",
       "entrypoint": "plugins/diagnostics-prometheus/.crabpot-package/dist/index.js",
       "packageManager": "npm",
       "loaderSource": "native-node",

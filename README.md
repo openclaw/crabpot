@@ -10,53 +10,53 @@
 ## Reporting Data
 
 `main` follows a promoted green OpenClaw source pin plus npm `latest` plugin artifacts, with bundled fixtures source-packed from that pinned checkout. `crab-beta` follows beta npm dist-tags for externalized packages and source-packs bundled fixtures. `crab-development` checks `openclaw/openclaw` main against source-packed official plugin artifacts from that same OpenClaw checkout.
-- **Last dashboard update:** Dec 17, 2026, 02:02 UTC
+- **Last dashboard update:** Dec 21, 2026, 10:47 UTC
 <!-- crabpot-tracks:start -->
 - **Source:** `github-default-pin`
 - **OpenClaw version:** `2026.10.6`
 - **OpenClaw SHA:** `5f84c5b8a988`
 - **Dashboard target:** `openclaw/openclaw@5f84c5b8a988 + npm latest plugin artifacts`
 - **Plugin artifacts:** `npm latest fixture set plus bundled source-packed fixtures`
-- **GitHub report run:** [49927777127](https://github.com/openclaw/crabpot/actions/runs/49927777127)
+- **GitHub report run:** [50752816341](https://github.com/openclaw/crabpot/actions/runs/50752816341)
 <!-- crabpot-tracks:end -->
 
 <!-- crabpot-summary:start -->
 ## Dashboard
 
-| Metric                 | Result                                                                                                            |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Fixtures               | 59                                                                                                                |
-| Hard breakages         | 0                                                                                                                 |
-| Warnings               | 103                                                                                                               |
-| Suggestions            | 244                                                                                                               |
-| Issues                 | 347                                                                                                               |
-| P0 issues              | [🔴 P0 7](reports/crabpot-issues.md#p0-live-issues)                                                               |
-| P1 issues              | [🟠 P1 126](reports/crabpot-issues.md#triage-summary)                                                             |
-| Live issues            | 7 total / 7 P0                                                                                                    |
-| Compat gaps            | 105                                                                                                               |
-| Deprecation warnings   | 20                                                                                                                |
-| Inspector gaps         | 164                                                                                                               |
-| Upstream metadata      | 51                                                                                                                |
-| Contract probes        | 239                                                                                                               |
-| Policy failures        | 0                                                                                                                 |
-| Policy warnings        | 1                                                                                                                 |
-| Ref diff failures      | 0                                                                                                                 |
-| Profile failures       | 0                                                                                                                 |
-| Execution probes       | 0 pass / 0 fail / 0 blocked                                                                                       |
-| Synthetic probes       | 507 ready / 10 blocked / 517 total                                                                                |
-| Cold import            | 6 ready / 113 blocked / 119 entrypoints                                                                           |
-| Workspace plan         | 119 entrypoints / 79 installs / 15 builds                                                                         |
-| Platform risks         | 17 Windows / 17 container                                                                                         |
-| Jiti loader candidates | 20                                                                                                                |
-| Import loop            | p50 4256ms / p95 4298ms / plugin delta RSS 3.4MB / plugin delta CPU 0ms / OpenClaw import 60.7ms / activate 0.8ms |
-| Runtime profile        | p50 0ms / command p95 0ms / max RSS n/a / 1 sample/command                                                        |
+| Metric                 | Result                                                                                                         |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Fixtures               | 59                                                                                                             |
+| Hard breakages         | 0                                                                                                              |
+| Warnings               | 104                                                                                                            |
+| Suggestions            | 244                                                                                                            |
+| Issues                 | 348                                                                                                            |
+| P0 issues              | [🔴 P0 7](reports/crabpot-issues.md#p0-live-issues)                                                            |
+| P1 issues              | [🟠 P1 127](reports/crabpot-issues.md#triage-summary)                                                          |
+| Live issues            | 7 total / 7 P0                                                                                                 |
+| Compat gaps            | 105                                                                                                            |
+| Deprecation warnings   | 20                                                                                                             |
+| Inspector gaps         | 165                                                                                                            |
+| Upstream metadata      | 51                                                                                                             |
+| Contract probes        | 240                                                                                                            |
+| Policy failures        | 0                                                                                                              |
+| Policy warnings        | 1                                                                                                              |
+| Ref diff failures      | 0                                                                                                              |
+| Profile failures       | 0                                                                                                              |
+| Execution probes       | 0 pass / 0 fail / 0 blocked                                                                                    |
+| Synthetic probes       | 507 ready / 10 blocked / 517 total                                                                             |
+| Cold import            | 5 ready / 114 blocked / 119 entrypoints                                                                        |
+| Workspace plan         | 119 entrypoints / 79 installs / 15 builds                                                                      |
+| Platform risks         | 17 Windows / 17 container                                                                                      |
+| Jiti loader candidates | 20                                                                                                             |
+| Import loop            | p50 3660ms / p95 3726ms / plugin delta RSS 0MB / plugin delta CPU 94ms / OpenClaw import 55ms / activate 0.7ms |
+| Runtime profile        | p50 0ms / command p95 0ms / max RSS n/a / 1 sample/command                                                     |
 
 ### OpenClaw Lifecycle Probe
 
-| Phase                      | p50    | p95   |
-| -------------------------- | ------ | ----- |
-| Import (`full`)            | 60.7ms | 61ms  |
-| Activate (`full:register`) | 0.8ms  | 0.9ms |
+| Phase                      | p50   | p95    |
+| -------------------------- | ----- | ------ |
+| Import (`full`)            | 55ms  | 55.6ms |
+| Activate (`full:register`) | 0.7ms | 0.7ms  |
 
 ### Top Discovered Issues
 
