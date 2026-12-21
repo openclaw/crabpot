@@ -87,8 +87,8 @@ contains older tar, glob and minimatch releases; overrides cannot replace those
 publisher-bundled copies. npm 12.2.3 also contains tar 7.5.22, glob 13.0.6 and
 minimatch 10.2.5, so a patch bump alone does not clear those advisories.
 HAPI's mutable dependencies use tar 8.1.8, minimatch 11.0.13, cross-spawn 7.1.2
-and css-what 8.1.0. HAPI, Twitch and Yuanbao use ws 8.23.2. HAPI, Microsoft
-Teams and Yuanbao select semver 7.8.6. These fixture-lock updates
+and css-what 8.1.0. HAPI, Microsoft Teams and Yuanbao select semver 7.8.6.
+These fixture-lock updates
 retain the qualified plugin and host versions; they do not qualify the npm
 bundle's vulnerable paths or promote a newer Default Track host.
 The cross-spawn pin includes the Windows command-injection fix for
