@@ -88,7 +88,8 @@ jobs:
             exit 0
           fi
 
-          for attempt in {1..6}; do
+          # Required checks can appear in the rollup after the completion event.
+          for attempt in {1..18}; do
             state="$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
               --json headRefOid,mergeable,mergeStateStatus,statusCheckRollup)"
             state="$(jq '.statusCheckRollup |= map(select(.workflowName != "OpenClaw HEAD Canary (Advisory)"))' <<<"$state")"
@@ -112,11 +113,11 @@ jobs:
             ' <<<"$state" >/dev/null; then
               break
             fi
-            if (( attempt == 6 )); then
+            if (( attempt == 18 )); then
               echo "Waiting for review or checks after the last completion event."
               exit 0
             fi
-            sleep 5
+            sleep 10
           done
 
           current_base="$(gh api "$pr" --jq .base.ref)"

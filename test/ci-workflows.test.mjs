@@ -464,9 +464,11 @@ test("the Dependabot completion workflow merges only verified current heads", as
     "sleep() { :; }",
     "gh() {",
     '  if [[ "$1 $2" == "pr merge" ]]; then printf "MERGE %s\\n" "$*"; touch "$GITHUB_OUTPUT.merged";',
-    '  elif [[ "$1 $2" == "pr view" && -n "${CHECK_STATE_FIRST:-}" && ! -f "$GITHUB_OUTPUT.checked" ]]; then',
-    '    touch "$GITHUB_OUTPUT.checked"; printf "%s\\n" "$CHECK_STATE_FIRST";',
-    '  elif [[ "$1 $2" == "pr view" ]]; then printf "%s\\n" "$CHECK_STATE";',
+    '  elif [[ "$1 $2" == "pr view" ]]; then',
+    '    count=0; if [[ -f "$GITHUB_OUTPUT.checked" ]]; then read -r count < "$GITHUB_OUTPUT.checked"; fi;',
+    '    printf "%s\\n" "$((count + 1))" > "$GITHUB_OUTPUT.checked";',
+    '    if [[ -n "${CHECK_STATE_FIRST:-}" ]] && (( count < ${CHECK_STATE_FIRST_POLLS:-1} )); then',
+    '      printf "%s\\n" "$CHECK_STATE_FIRST"; else printf "%s\\n" "$CHECK_STATE"; fi;',
     '  elif [[ "$2" == */files ]]; then printf "%s\\n" "$FILES";',
     '  elif [[ "$2" == */jobs\\?* ]]; then printf "%s\\n" "$JOBS";',
     '  elif [[ "$2" == --method ]]; then printf "%s\\n" "$CHECK_RUNS";',
@@ -552,6 +554,16 @@ test("the Dependabot completion workflow merges only verified current heads", as
   });
   assert.equal(reconciled.status, 0, reconciled.stderr);
   assert.equal(reconciled.output, merged.output);
+
+  const delayedStatus = await run({
+    CHECK_STATE_FIRST: JSON.stringify({ ...state, statusCheckRollup: [
+      ...state.statusCheckRollup,
+      { __typename: "StatusContext", state: "PENDING" },
+    ] }),
+    CHECK_STATE_FIRST_POLLS: "7",
+  });
+  assert.equal(delayedStatus.status, 0, delayedStatus.stderr);
+  assert.equal(delayedStatus.output, merged.output);
 
   const advisoryFailure = await run({
     CHECK_STATE: JSON.stringify({ ...state, statusCheckRollup: [
