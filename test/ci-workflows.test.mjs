@@ -470,6 +470,7 @@ test("the Dependabot completion workflow merges only verified current heads", as
     '    if [[ -n "${CHECK_STATE_FIRST:-}" ]] && (( count < ${CHECK_STATE_FIRST_POLLS:-1} )); then',
     '      printf "%s\\n" "$CHECK_STATE_FIRST"; else printf "%s\\n" "$CHECK_STATE"; fi;',
     '  elif [[ "$2" == */files ]]; then printf "%s\\n" "$FILES";',
+    '  elif [[ "$2" == */check-runs\\?* ]]; then printf "%s\\n" "$SCAN";',
     '  elif [[ "$2" == */jobs\\?* ]]; then',
     '    if [[ -n "${JOBS_FIRST:-}" && ! -f "$GITHUB_OUTPUT.checked" ]]; then',
     '      printf "%s\\n" "$JOBS_FIRST"; else printf "%s\\n" "$JOBS"; fi;',
@@ -493,6 +494,8 @@ test("the Dependabot completion workflow merges only verified current heads", as
     __typename: "CheckRun", name, workflowName: "CodeQL", status: "COMPLETED", conclusion: "SUCCESS",
   }));
   const state = { headRefOid: sha, mergeable: "MERGEABLE", mergeStateStatus: "CLEAN", statusCheckRollup: codeql };
+  const codeqlVerdict = { head_sha: sha, name: "CodeQL", app: { slug: "github-advanced-security" }, conclusion: "success" };
+  const scan = (...checks) => JSON.stringify({ check_runs: checks });
   const dir = await mkdtemp(path.join(tmpdir(), "crabpot-merge-test-"));
   t.after(() => rm(dir, { recursive: true, force: true }));
   let runs = 0;
@@ -508,6 +511,7 @@ test("the Dependabot completion workflow merges only verified current heads", as
         PR: JSON.stringify(pr), BASE_SHA: baseSha, LIVE_BASE_REF: "main",
         FILES: "plugins/example/package-lock.json", CHECK_RUNS: checkRuns(runRecord),
         JOBS: JSON.stringify(jobs),
+        SCAN: scan(codeqlVerdict),
         CHECK_STATE: JSON.stringify(state), MERGED: JSON.stringify({ merged: true, merge_commit_sha: mergeSha, base: { ref: "main" } }),
         ...override,
       },
@@ -527,6 +531,9 @@ test("the Dependabot completion workflow merges only verified current heads", as
     { JOBS: JSON.stringify({ jobs: jobs.jobs.map((job) => ({ ...job, steps: [{ ...steps[0], name: "Dependabot target crab-beta @ " + baseSha }] })) }) },
     { BASE_SHA: "e".repeat(40) },
     { LIVE_BASE_REF: "crab-beta" },
+    { SCAN: scan() },
+    { SCAN: scan({ ...codeqlVerdict, conclusion: "failure" }) },
+    { SCAN: scan({ ...codeqlVerdict, app: { slug: "github-actions" } }) },
     { CHECK_STATE: JSON.stringify({ ...state, statusCheckRollup: codeql.slice(0, 1) }) },
     { CHECK_STATE: JSON.stringify({ ...state, mergeStateStatus: "BEHIND" }) },
     { CHECK_STATE: JSON.stringify({ ...state, statusCheckRollup: [{ __typename: "CheckRun", status: "COMPLETED", conclusion: "FAILURE" }] }) },

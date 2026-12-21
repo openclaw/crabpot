@@ -126,7 +126,16 @@ jobs:
                 else .status == "COMPLETED"
                 end)
             ' <<<"$state" >/dev/null; then
-              break
+              scan="$(gh api "repos/$GITHUB_REPOSITORY/commits/$PR_HEAD_SHA/check-runs?check_name=CodeQL&filter=latest" |
+                jq -r --arg sha "$PR_HEAD_SHA" '
+                  [.check_runs[] | select(.head_sha == $sha and .name == "CodeQL" and
+                    .app.slug == "github-advanced-security")][0].conclusion // empty
+                ')"
+              case "$scan" in
+                success) break ;;
+                "") ;;
+                *) echo "The CodeQL scan did not pass."; exit 0 ;;
+              esac
             fi
             if (( attempt == 18 )); then
               echo "Waiting for review or checks after the last completion event."
