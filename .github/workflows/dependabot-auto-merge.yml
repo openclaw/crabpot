@@ -50,6 +50,7 @@ jobs:
             exit 0
           fi
           base_ref="$(jq -er '.base.ref' <<<"$metadata")"
+          merge_ref_sha="$(jq -r '.merge_commit_sha // empty' <<<"$metadata")"
           base_sha="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$base_ref" --jq .object.sha)"
           [[ "$base_sha" =~ ^[a-f0-9]{40}$ ]]
           target_step="Dependabot target $base_ref @ $base_sha"
@@ -126,14 +127,21 @@ jobs:
                 else .status == "COMPLETED"
                 end)
             ' <<<"$state" >/dev/null; then
-              scan="$(gh api "repos/$GITHUB_REPOSITORY/commits/$PR_HEAD_SHA/check-runs?check_name=CodeQL&filter=latest" |
-                jq -r --arg sha "$PR_HEAD_SHA" '
-                  [.check_runs[] | select(.head_sha == $sha and .name == "CodeQL" and
-                    .app.slug == "github-advanced-security")][0].conclusion // empty
-                ')"
+              # GitHub can attach its verdict to the merge ref or the PR head.
+              scan=""
+              for scan_sha in "$merge_ref_sha" "$PR_HEAD_SHA"; do
+                [[ "$scan_sha" =~ ^[a-f0-9]{40}$ ]] || continue
+                scan="$(gh api "repos/$GITHUB_REPOSITORY/commits/$scan_sha/check-runs?check_name=CodeQL&filter=latest" |
+                  jq -r --arg sha "$scan_sha" '
+                    [.check_runs[] | select(.head_sha == $sha and .name == "CodeQL" and
+                      .app.slug == "github-advanced-security")][0] |
+                    if . == null then empty else .conclusion // "pending" end
+                  ')"
+                [[ -z "$scan" ]] || break
+              done
               case "$scan" in
                 success) break ;;
-                "") ;;
+                ""|pending) ;;
                 *) echo "The CodeQL scan did not pass."; exit 0 ;;
               esac
             fi

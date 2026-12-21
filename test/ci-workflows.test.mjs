@@ -484,8 +484,9 @@ test("the Dependabot completion workflow merges only verified current heads", as
   const sha = "a".repeat(40);
   const mergeSha = "b".repeat(40);
   const baseSha = "d".repeat(40);
+  const mergeRefSha = "f".repeat(40);
   const repo = "openclaw/crabpot";
-  const pr = { state: "open", draft: false, user: { login: "dependabot[bot]" }, head: { sha, repo: { full_name: repo } }, base: { ref: "main", repo: { full_name: repo } } };
+  const pr = { state: "open", draft: false, user: { login: "dependabot[bot]" }, head: { sha, repo: { full_name: repo } }, base: { ref: "main", repo: { full_name: repo } }, merge_commit_sha: mergeRefSha };
   const runRecord = { id: 100, head_sha: sha, head_repository: { full_name: repo }, event: "pull_request", status: "completed", conclusion: "success", pull_requests: [{ number: 123, base: { ref: "main" } }] };
   const checkRuns = (...records) => JSON.stringify([{ workflow_runs: records }]);
   const steps = [{ name: "Dependabot target main @ " + baseSha, conclusion: "success" }];
@@ -534,6 +535,7 @@ test("the Dependabot completion workflow merges only verified current heads", as
     { SCAN: scan() },
     { SCAN: scan({ ...codeqlVerdict, conclusion: "failure" }) },
     { SCAN: scan({ ...codeqlVerdict, app: { slug: "github-actions" } }) },
+    { SCAN: scan({ ...codeqlVerdict, head_sha: mergeRefSha, conclusion: null }, codeqlVerdict) },
     { CHECK_STATE: JSON.stringify({ ...state, statusCheckRollup: codeql.slice(0, 1) }) },
     { CHECK_STATE: JSON.stringify({ ...state, mergeStateStatus: "BEHIND" }) },
     { CHECK_STATE: JSON.stringify({ ...state, statusCheckRollup: [{ __typename: "CheckRun", status: "COMPLETED", conclusion: "FAILURE" }] }) },
@@ -551,6 +553,10 @@ test("the Dependabot completion workflow merges only verified current heads", as
   assert.equal(merged.status, 0, merged.stderr);
   assert.ok(merged.stdout.includes("--match-head-commit " + sha));
   assert.equal(merged.output, "merged-sha=" + mergeSha + "\nbase-ref=main\n");
+
+  const mergedRefScan = await run({ SCAN: scan({ ...codeqlVerdict, head_sha: mergeRefSha }) });
+  assert.equal(mergedRefScan.status, 0, mergedRefScan.stderr);
+  assert.equal(mergedRefScan.output, merged.output);
 
   const otherTarget = await run({
     CHECK_RUNS: checkRuns(
