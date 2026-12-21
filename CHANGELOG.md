@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Report the Prometheus Control UI interaction probe as blocked until its exporter is running with diagnostics enabled. Other Gateway methods still run.
+
 - Apply a seven-day Dependabot cooldown to routine fixture updates and document coordinated OpenClaw release refreshes. Refresh 18 fixtures together from OpenClaw 2026.12.10 using the reviewed Dependabot updates. Thanks @dependabot.
 
 - Reuse one fresh fixture inspection across dashboard publication reports, preserving the six existing producers, caller-owned resource budget, failure evidence, and separate profiling runs.

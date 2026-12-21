@@ -168,6 +168,9 @@ their `.owner` variants also require local-state owner authority. Other Matrix
 methods keep their normal response checks. Voice Call declares its
 ten methods individually: runtime/provider setup, active call input and caller authority, or a pending
 continuation operation must exist before the corresponding probe can run.
+When Prometheus registers `diagnostics.prometheus.controlUi.interactions`,
+recording interactions requires the exporter service to have started with
+`diagnostics.enabled`. The synthetic probe reports that prerequisite as blocked.
 
 Programmatic callers supplying isolated inputs and runtime can pass an explicit
 `gatewayMethodPrerequisites` map to the synthetic runner. Omit satisfied methods

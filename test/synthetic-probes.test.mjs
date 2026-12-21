@@ -86,7 +86,7 @@ test("Google Meet participation probes require session state and preserve config
 });
 
 test("fixture Gateway prerequisites are scoped to the owning fixture and method", async () => {
-  const manifest = await readConfiguredManifest({ fixtureSet: "codex,google-meet,matrix,voice-call" });
+  const manifest = await readConfiguredManifest({ fixtureSet: "codex,diagnostics-prometheus,google-meet,matrix,voice-call" });
   for (const fixture of manifest.fixtures) {
     const api = createCaptureApi({ retainHandlers: true });
     const methods = Object.keys(fixture.execution?.gatewayMethodPrerequisites ?? {});
@@ -111,28 +111,33 @@ test("fixture Gateway prerequisites are scoped to the owning fixture and method"
   }
 });
 
-test("Voice Call steering blocks missing prerequisites but executes explicit probes", async () => {
-  const manifest = await readConfiguredManifest({ fixtureSet: "voice-call" });
-  const api = createCaptureApi({ retainHandlers: true });
-  let calls = 0;
-  api.registerGatewayMethod("voicecall.steer", ({ respond }) => {
-    calls += 1;
-    respond(false, undefined, { code: "UNAVAILABLE", message: "active call required" });
-  });
-  const capture = {
-    entrypoint: path.join(repoRoot, ".crabpot/workspaces/voice-call/index.ts"),
-    status: "captured", captured: api.getCapturedContracts(), retained: api.getRetainedContracts(),
-  };
-  const blocked = await runCapturedSyntheticProbes(capture, { manifest });
-  assert.deepEqual(blocked.summary, { probeCount: 1, passCount: 0, failCount: 0, blockedCount: 1 });
-  assert.equal(calls, 0);
-  assert.equal(blocked.results[0].method, "voicecall.steer");
+for (const [fixture, method, message] of [
+  ["voice-call", "voicecall.steer", "active call required"],
+  ["diagnostics-prometheus", "diagnostics.prometheus.controlUi.interactions", "Diagnostics metrics are off. Enable diagnostics.enabled."],
+]) {
+  test(`${method} blocks missing prerequisites but executes explicit probes`, async () => {
+    const manifest = await readConfiguredManifest({ fixtureSet: fixture });
+    const api = createCaptureApi({ retainHandlers: true });
+    let calls = 0;
+    api.registerGatewayMethod(method, ({ respond }) => {
+      calls += 1;
+      respond(false, undefined, { code: "UNAVAILABLE", message });
+    });
+    const capture = {
+      entrypoint: path.join(repoRoot, ".crabpot/workspaces", fixture, "index.ts"),
+      status: "captured", captured: api.getCapturedContracts(), retained: api.getRetainedContracts(),
+    };
+    const blocked = await runCapturedSyntheticProbes(capture, { manifest });
+    assert.deepEqual(blocked.summary, { probeCount: 1, passCount: 0, failCount: 0, blockedCount: 1 });
+    assert.equal(calls, 0);
+    assert.equal(blocked.results[0].method, method);
 
-  const explicit = await runCapturedSyntheticProbes(capture, { manifest, gatewayMethodPrerequisites: {} });
-  assert.equal(explicit.summary.failCount, 1);
-  assert.equal(calls, 1);
-  assert.match(explicit.results[0].error, /Gateway response error: active call required/);
-});
+    const explicit = await runCapturedSyntheticProbes(capture, { manifest, gatewayMethodPrerequisites: {} });
+    assert.equal(explicit.summary.failCount, 1);
+    assert.equal(calls, 1);
+    assert.equal(explicit.results[0].error, `Gateway response error: ${message}`);
+  });
+}
 
 test("same-name Gateway methods outside the fixture and explicitly configured probes still fail truthfully", async () => {
   const manifest = await readConfiguredManifest({ fixtureSet: "google-meet,matrix,voice-call" });
