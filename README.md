@@ -185,14 +185,14 @@ source and published-package pins both include this API in Inspector 0.4.0.
 
 ### Inspector retirement notice smoke
 
-Source mode and the published 0.5.0 package support retirement notices. Add
+Source mode and the published 0.5.1 package support retirement notices. Add
 `--retirements` with an explicit
 `CRABPOT_PLUGIN_INSPECTOR_DIR` to verify a synthetic deprecated SQLite member
 through the package's public API. Source, packed, and published-package CI smoke assert
 `deprecatedApi`, `replacement`, and `removeAfter: "2026-12-31"`, the final
 compatibility day, in a non-blocking author-facing warning, using both a source
 registry and a ClawHub-style declaration-only OpenClaw target. The default smoke
-uses the published `@openclaw/plugin-inspector@0.5.0` package; set
+uses the published `@openclaw/plugin-inspector@0.5.1` package. Set
 `CRABPOT_PLUGIN_INSPECTOR_CLI=source` to exercise the pinned source instead.
 
 Both pins only prescribe a packed host migration when all replacement
@@ -201,11 +201,12 @@ explicitly declares the SQLite replacement so applicable notices stay covered.
 
 ### Inspector profile failure diagnostics
 
-Runtime profiles use reviewed Inspector source
-`47d11e30f08e952dab79bbda9b684672f504ccf8`. It validates required CLI values and keeps
-module lookups local to each plugin scan. It also reads model hooks from the
-separate registry used by newer OpenClaw hosts. The published package pin remains
-`@openclaw/plugin-inspector@0.5.0`. Both preserve
+Runtime profiles use Inspector source
+`e557dd2b0bcb26f16410010dbaa14d68f5307713`, the commit published as
+`@openclaw/plugin-inspector@0.5.1`. Both modes use a temporary mock SDK state
+directory and clean up mock SDK files after a timeout or cancellation. Both
+validate required CLI values, keep module lookups local to each plugin scan
+and read model hooks from the separate registry used by newer hosts. They preserve
 bounded stdout/stderr and explicit truncation metadata for failed process
 samples in JSON artifacts, including errors hidden by a Node version footer.
 Raw output is not automatically redacted; use credential-free
