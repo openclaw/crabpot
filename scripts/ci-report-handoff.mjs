@@ -53,7 +53,6 @@ export function handoffPath(root = repoRoot) {
 
 export function startCiRun(steps, root = repoRoot) {
   const run = { identity: ciRunIdentity(), steps: steps.map((step) => ({ ...step, state: "pending" })) };
-  // Clear only this invocation's declared reports, never the whole reports tree.
   for (const key of new Set(steps.map((step) => step.report).filter(Boolean))) clearReport(key, root);
   clearCiSummary(root);
   saveCiRun(run, root);
@@ -159,8 +158,6 @@ export function collectCiReports(run, { root = repoRoot, outcomes = {} } = {}) {
   for (const step of steps) {
     if (step.state !== "passed" && step.state !== "not-selected") findings.push(`${step.id}: ${step.state === "running" ? "interrupted" : step.state}`);
   }
-  // Only an actual start can replace earlier bytes. A skipped follow-up keeps
-  // the previous publication; an interrupted start invalidates it.
   const latest = new Map(run.steps.filter((step) => step.report && step.state !== "pending")
     .map((step) => [step.report, step]));
   for (const [key, step] of latest) {

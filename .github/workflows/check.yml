@@ -4,6 +4,7 @@ on:
   # Keep these events path-unfiltered. Plugin submodule gitlink bumps under
   # plugins/** must retest on Dependabot PRs and again after merge to main.
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main, crab-beta, crab-development]
 
@@ -86,6 +87,17 @@ jobs:
           repository: openclaw/openclaw
           ref: ${{ steps.openclaw-track.outputs.ref }}
           path: openclaw
+      - name: Install pinned OpenClaw lifecycle dependencies
+        if: >-
+          matrix.os == 'ubuntu-latest' &&
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.user.login == 'dependabot[bot]' &&
+          github.event.pull_request.head.repo.full_name == github.repository
+        shell: bash
+        run: |
+          corepack enable
+          corepack prepare "$(node -p "require('./openclaw/package.json').packageManager.split('+')[0]")" --activate
+          pnpm --dir openclaw install --frozen-lockfile --ignore-scripts
       - id: suite
         shell: bash
         # Leave time for Inspector smoke and artifacts after the full-corpus suite.
@@ -336,6 +348,9 @@ jobs:
     needs: [fixture-security, manifest, container-smoke, changed-fixture-plan, changed-isolated-fixture]
     if: always()
     steps:
+      - name: Dependabot target ${{ github.event.pull_request.base.ref }} @ ${{ github.event.pull_request.base.sha }}
+        if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+        run: echo "Recorded the target for this Default Track run."
       - name: Require every pinned lane
         env:
           FIXTURE_SECURITY_RESULT: ${{ needs.fixture-security.result }}
