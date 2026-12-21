@@ -104,8 +104,7 @@ fixture lanes pass; changing lockfiles does not qualify the runtime contracts.
 Mutable fixture dependencies also pin patched Zod and Undici releases; Microsoft
 Teams pins body-parser 2.4.0 and MSAL Node 7.1.1. Published plugin bundles remain
 publisher-owned and cannot be replaced by npm overrides.
-Installing that locked host requires Node 24.22.1 or a supported newer line;
-the host-backed workflows already select Node 24.22.1.
+Installing that locked host requires Node 24.22.1 or a supported newer line.
 HAPI's credential-free synthetic probe remains blocked on its required
 `hapiBaseUrl` operator configuration. Its diagnostic contract accepts Node's
 exact `stripTypeScriptTypes` warning preamble while rejecting unrelated output.
@@ -144,12 +143,13 @@ before resolving the OpenClaw host. Report generation uses the same plugin
 track as required CI: latest, beta, or source-packed development fixtures.
 Unit tests run separately against the complete manifest before that selection.
 
-Host-running jobs use Node 24 for the selected OpenClaw 2026.10.6 source pin,
+Host-running jobs use Node 24.24.0 for the selected OpenClaw 2026.10.6 source pin,
 which requires Node `>=24.22.1 <25 || >=26.12.1`. This includes Default Track
 static/container/isolated execution, dashboard tracks, Dependabot report
 refreshes, and manual ref static/diff/isolated execution. Host-free security
-and fixture-selection jobs remain on Node 22; Crabpot's private package engine
-remains `>=22`.
+and fixture-selection jobs use Node 22.24.0. Crabpot's private package engine
+remains `>=22`. Manual remediation comparisons retain their original runtime
+versions and container digest so their results stay comparable.
 
 The Default Track source `5f84c5b8a9889ab7035c197bc25bbe0aa8a20765` passed
 the Linux, Xcode 27, and Windows HEAD canary jobs in run `40058232725` before
