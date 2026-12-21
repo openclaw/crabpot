@@ -77,8 +77,8 @@ those reports as evidence for the recorded artifact versions, not the fallback p
 TencentDB memory remains explicitly pinned to the reviewed 1.0.1 artifact; its
 moving npm tag is not part of that qualification.
 The HAPI fixture lock uses host-linked OpenClaw 2026.10.6 for patched MCP SDK
-dependencies. Its mutable Hono dependency is pinned to 4.13.16 and
-`@hono/node-server` to 2.1.6 for request-path, static-file, and routing security
+dependencies. Its mutable Hono dependency is pinned to 4.13.26 and
+`@hono/node-server` to 2.1.11 for request-path, static-file, and routing security
 fixes. This does not promote the Default Track host pin.
 Its npm dependency is overridden to 12.2.2 to refresh the published bundle's HTTP
 cache, Undici and selector-parser dependencies, including Undici 6.29.1 for
@@ -86,8 +86,9 @@ TLS validation, renegotiation and WebSocket buffering fixes. The npm bundle stil
 contains older tar, glob and minimatch releases; overrides cannot replace those
 publisher-bundled copies. npm 12.2.3 also contains tar 7.5.22, glob 13.0.6 and
 minimatch 10.2.5, so a patch bump alone does not clear those advisories.
-HAPI's mutable dependencies use tar 8.1.2, minimatch 11.0.10, cross-spawn 7.1.2
-and ws 8.23.1. Twitch also uses ws 8.23.1. These fixture-lock updates
+HAPI's mutable dependencies use tar 8.1.8, minimatch 11.0.13, cross-spawn 7.1.2
+and css-what 8.1.0. HAPI, Twitch and Yuanbao use ws 8.23.2. HAPI, Microsoft
+Teams and Yuanbao select semver 7.8.6. These fixture-lock updates
 retain the qualified plugin and host versions; they do not qualify the npm
 bundle's vulnerable paths or promote a newer Default Track host.
 The cross-spawn pin includes the Windows command-injection fix for
@@ -102,7 +103,7 @@ function, and LightClawBot's `message_received` probe requires the missing
 `getChildLogger` runtime API. Keep these updates held until their isolated
 fixture lanes pass; changing lockfiles does not qualify the runtime contracts.
 Mutable fixture dependencies also pin patched Zod and Undici releases; Microsoft
-Teams pins body-parser 2.4.0 and MSAL Node 7.1.1. Published plugin bundles remain
+Teams pins body-parser 2.4.0 and MSAL Node 7.2.4. Published plugin bundles remain
 publisher-owned and cannot be replaced by npm overrides.
 Installing that locked host requires Node 24.22.1 or a supported newer line;
 the host-backed workflows already select Node 24.22.1.
