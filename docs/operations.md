@@ -142,9 +142,11 @@ supersede earlier manual runs for the same selection.
 Default Track validates the prospective merge, including pinned submodules,
 before resolving the OpenClaw host. Marking a draft ready starts fresh checks.
 Use **Update branch** when GitHub reports that the pull request is behind its
-target. A successful Default Track run must match both the pull request head
-and the current target commit before the bot can merge it. Report generation
-uses the CI plugin track: latest, beta, or source-packed development fixtures.
+target. The bot only merges pull requests targeting the default branch, and a
+successful Default Track run must match both the pull request head and target
+commit. If a separate check clears later, recheck the live head and target before
+merging through GitHub. Report generation uses the CI plugin track: latest,
+beta, or source-packed development fixtures.
 Unit tests run separately against the complete manifest before that selection.
 
 Host-running jobs use Node 24 for the selected OpenClaw 2026.10.6 source pin,

@@ -452,6 +452,7 @@ test("the Dependabot completion workflow merges only verified current heads", as
   const check = await readWorkflow(".github/workflows/check.yml");
   assert.ok(check.includes("Dependabot target ${{ github.event.pull_request.base.ref }} @ ${{ github.event.pull_request.base.sha }}"));
   assert.match(workflow, /workflow_run:\n    workflows: \[Check, CodeQL\]/);
+  assert.match(workflow, /github\.event\.workflow_run\.pull_requests\[0\]\.base\.ref == github\.event\.repository\.default_branch/);
   assert.ok(workflow.includes("group: crabpot-dependabot-automerge-${{ github.event.workflow_run.pull_requests[0].base.ref || github.run_id }}"));
   assert.match(check, /pull_request:\n    types: \[opened, synchronize, reopened, ready_for_review\]/);
   assert.doesNotMatch(workflow, /pull_request_target:/);
