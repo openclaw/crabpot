@@ -33,8 +33,6 @@ function sha(value) {
   return value;
 }
 
-// The CLI owns GitHub I/O; the same publication flow also accepts a local Git
-// repository and API fixture so its squash receipts can be tested on every OS.
 export async function publishDashboard({
   mode,
   source,
@@ -143,8 +141,6 @@ export async function publishDashboard({
   const head = sha(git("rev-parse", "HEAD"));
   const expected = git("ls-tree", "-r", head, "--", ...PATHS);
   const branch = `${PREFIX}${env.GITHUB_RUN_ID}-${env.GITHUB_RUN_ATTEMPT}-${validated ? "validated" : "latest"}`;
-  // Preserve generated reports before checking whether main moved during the
-  // expensive inspection. A stale payload stays reviewable; it is never rebased.
   git("push", "origin", `HEAD:refs/heads/${branch}`);
   log(`Dashboard retained at https://github.com/${REPOSITORY}/tree/${branch} (${head})`);
   let pr;
@@ -165,8 +161,6 @@ export async function publishDashboard({
   }
   log(`Dashboard PR retained at ${pr.html_url}`);
   if (validated) {
-    // Only the reusable publisher's successful Check or confirmed Dependabot
-    // merge caller owns this attestation. Latest-track validation is different.
     await request(`${endpoint}/statuses/${head}`, {
       method: "POST",
       fields: {
