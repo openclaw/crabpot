@@ -470,7 +470,9 @@ test("the Dependabot completion workflow merges only verified current heads", as
     '    if [[ -n "${CHECK_STATE_FIRST:-}" ]] && (( count < ${CHECK_STATE_FIRST_POLLS:-1} )); then',
     '      printf "%s\\n" "$CHECK_STATE_FIRST"; else printf "%s\\n" "$CHECK_STATE"; fi;',
     '  elif [[ "$2" == */files ]]; then printf "%s\\n" "$FILES";',
-    '  elif [[ "$2" == */jobs\\?* ]]; then printf "%s\\n" "$JOBS";',
+    '  elif [[ "$2" == */jobs\\?* ]]; then',
+    '    if [[ -n "${JOBS_FIRST:-}" && ! -f "$GITHUB_OUTPUT.checked" ]]; then',
+    '      printf "%s\\n" "$JOBS_FIRST"; else printf "%s\\n" "$JOBS"; fi;',
     '  elif [[ "$2" == --method ]]; then printf "%s\\n" "$CHECK_RUNS";',
     '  elif [[ "$2" == */git/ref/heads/* ]]; then printf "%s\\n" "$BASE_SHA";',
     '  elif [[ "${4:-}" == .base.ref ]]; then printf "%s\\n" "$LIVE_BASE_REF";',
@@ -486,8 +488,11 @@ test("the Dependabot completion workflow merges only verified current heads", as
   const runRecord = { id: 100, head_sha: sha, head_repository: { full_name: repo }, event: "pull_request", status: "completed", conclusion: "success", pull_requests: [{ number: 123, base: { ref: "main" } }] };
   const checkRuns = (...records) => JSON.stringify([{ workflow_runs: records }]);
   const steps = [{ name: "Dependabot target main @ " + baseSha, conclusion: "success" }];
-  const jobs = { jobs: ["Default Track (pinned OpenClaw)"].map((name) => ({ name, head_sha: sha, conclusion: "success", steps })) };
-  const state = { headRefOid: sha, mergeable: "MERGEABLE", mergeStateStatus: "CLEAN", statusCheckRollup: [{ __typename: "CheckRun", status: "COMPLETED", conclusion: "SUCCESS" }] };
+  const jobs = { jobs: [{ name: "Default Track (pinned OpenClaw)", head_sha: sha, status: "completed", conclusion: "success", steps }] };
+  const codeql = ["Analyze (actions)", "Analyze (javascript-typescript)"].map((name) => ({
+    __typename: "CheckRun", name, workflowName: "CodeQL", status: "COMPLETED", conclusion: "SUCCESS",
+  }));
+  const state = { headRefOid: sha, mergeable: "MERGEABLE", mergeStateStatus: "CLEAN", statusCheckRollup: codeql };
   const dir = await mkdtemp(path.join(tmpdir(), "crabpot-merge-test-"));
   t.after(() => rm(dir, { recursive: true, force: true }));
   let runs = 0;
@@ -522,6 +527,7 @@ test("the Dependabot completion workflow merges only verified current heads", as
     { JOBS: JSON.stringify({ jobs: jobs.jobs.map((job) => ({ ...job, steps: [{ ...steps[0], name: "Dependabot target crab-beta @ " + baseSha }] })) }) },
     { BASE_SHA: "e".repeat(40) },
     { LIVE_BASE_REF: "crab-beta" },
+    { CHECK_STATE: JSON.stringify({ ...state, statusCheckRollup: codeql.slice(0, 1) }) },
     { CHECK_STATE: JSON.stringify({ ...state, mergeStateStatus: "BEHIND" }) },
     { CHECK_STATE: JSON.stringify({ ...state, statusCheckRollup: [{ __typename: "CheckRun", status: "COMPLETED", conclusion: "FAILURE" }] }) },
     { CHECK_STATE: JSON.stringify({ ...state, statusCheckRollup: [{ __typename: "CheckRun", status: "IN_PROGRESS" }] }) },
@@ -564,6 +570,13 @@ test("the Dependabot completion workflow merges only verified current heads", as
   });
   assert.equal(delayedStatus.status, 0, delayedStatus.stderr);
   assert.equal(delayedStatus.output, merged.output);
+
+  const delayedValidation = await run({
+    JOBS_FIRST: JSON.stringify({ jobs: [] }),
+    CHECK_STATE_FIRST: JSON.stringify({ ...state, statusCheckRollup: [] }),
+  });
+  assert.equal(delayedValidation.status, 0, delayedValidation.stderr);
+  assert.equal(delayedValidation.output, merged.output);
 
   const advisoryFailure = await run({
     CHECK_STATE: JSON.stringify({ ...state, statusCheckRollup: [

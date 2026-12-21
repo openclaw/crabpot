@@ -64,32 +64,44 @@ jobs:
             exit 1
           done <<<"$files"
 
-          result="$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/check.yml/runs" \
-            -f event=pull_request -f head_sha="$PR_HEAD_SHA" -F per_page=100 --paginate --slurp |
-            jq -c --argjson number "$PR_NUMBER" --arg base "$base_ref" '
-              [.[] | .workflow_runs[] |
-                select(any(.pull_requests[]; .number == $number and .base.ref == $base))][0] // empty
-            ')"
-          if [[ -z "$result" ]] || ! jq -e --arg repo "$GITHUB_REPOSITORY" --arg sha "$PR_HEAD_SHA" '
-            .head_sha == $sha and .head_repository.full_name == $repo and .event == "pull_request" and
-            .status == "completed" and .conclusion == "success"
-          ' <<<"$result" >/dev/null; then
-            echo "Waiting for a successful Check run on the current head."
-            exit 0
-          fi
-          id="$(jq -r .id <<<"$result")"
-          jobs="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs?filter=latest&per_page=100")"
-          if ! jq -e --arg sha "$PR_HEAD_SHA" --arg step "$target_step" '
-            any(.jobs[];
-              .name == "Default Track (pinned OpenClaw)" and .head_sha == $sha and .conclusion == "success" and
-              any(.steps[]; .name == $step and .conclusion == "success"))
-          ' <<<"$jobs" >/dev/null; then
-            echo "The Default Track has no successful verdict for this head and target. Update the branch to start fresh checks."
-            exit 0
-          fi
-
-          # Required checks can appear in the rollup after the completion event.
+          validation_ready=false
+          # Checks and Actions job records may appear after a completion event.
           for attempt in {1..18}; do
+            if [[ "$validation_ready" == false ]]; then
+              result="$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/check.yml/runs" \
+                -f event=pull_request -f head_sha="$PR_HEAD_SHA" -F per_page=100 --paginate --slurp |
+                jq -c --argjson number "$PR_NUMBER" --arg base "$base_ref" '
+                  [.[] | .workflow_runs[] |
+                    select(any(.pull_requests[]; .number == $number and .base.ref == $base))][0] // empty
+                ')"
+              if [[ -n "$result" ]]; then
+                if ! jq -e --arg repo "$GITHUB_REPOSITORY" --arg sha "$PR_HEAD_SHA" '
+                  .head_sha == $sha and .head_repository.full_name == $repo and .event == "pull_request" and
+                  (.status != "completed" or .conclusion == "success")
+                ' <<<"$result" >/dev/null; then
+                  echo "The Check run failed or does not match this head."
+                  exit 0
+                fi
+                if [[ "$(jq -r .status <<<"$result")" == completed ]]; then
+                  id="$(jq -r .id <<<"$result")"
+                  jobs="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs?filter=latest&per_page=100")"
+                  if jq -e --arg sha "$PR_HEAD_SHA" '
+                    any(.jobs[]; .name == "Default Track (pinned OpenClaw)" and .head_sha == $sha and
+                      .status == "completed")
+                  ' <<<"$jobs" >/dev/null; then
+                    if ! jq -e --arg sha "$PR_HEAD_SHA" --arg step "$target_step" '
+                      any(.jobs[]; .name == "Default Track (pinned OpenClaw)" and .head_sha == $sha and
+                        .conclusion == "success" and any(.steps[]; .name == $step and .conclusion == "success"))
+                    ' <<<"$jobs" >/dev/null; then
+                      echo "The Default Track did not qualify this head and target. Update the branch if the target moved."
+                      exit 0
+                    fi
+                    validation_ready=true
+                  fi
+                fi
+              fi
+            fi
+
             state="$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
               --json headRefOid,mergeable,mergeStateStatus,statusCheckRollup)"
             state="$(jq '.statusCheckRollup |= map(select(.workflowName != "OpenClaw HEAD Canary (Advisory)"))' <<<"$state")"
@@ -103,9 +115,12 @@ jobs:
               echo "This head has moved, needs its base updated, or has a failed check."
               exit 0
             fi
-            if jq -e '
+            if [[ "$validation_ready" == true ]] && jq -e '
+              .statusCheckRollup as $checks |
               .mergeable == "MERGEABLE" and
               (.mergeStateStatus == "CLEAN" or .mergeStateStatus == "UNSTABLE") and
+              all(["Analyze (actions)", "Analyze (javascript-typescript)"][]; . as $name |
+                any($checks[]; .workflowName == "CodeQL" and .name == $name and .conclusion == "SUCCESS")) and
               all(.statusCheckRollup[];
                 if .__typename == "StatusContext" then .state == "SUCCESS"
                 else .status == "COMPLETED"
