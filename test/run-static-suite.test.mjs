@@ -113,6 +113,15 @@ test("static suite keeps the dashboard gate broad and target-explicit", () => {
   assert.ok(rendered.some(([, args]) => args === "scripts/check-ci-policy.mjs --check"));
 });
 
+test("static suite can skip the runtime profile without dropping other gates", () => {
+  const full = buildStaticSuiteSteps({ openclawArgs: ["--openclaw", "./openclaw"] });
+  const fast = buildStaticSuiteSteps({ openclawArgs: ["--openclaw", "./openclaw"], skipRuntimeProfile: true });
+  const isProfile = ([, args]) => args[0] === "scripts/profile-contract-runtime.mjs";
+  assert.equal(full.filter(isProfile).length, 1);
+  assert.equal(fast.filter(isProfile).length, 0);
+  assert.deepEqual(fast, full.filter((step) => !isProfile(step)));
+});
+
 test("publication selects only the supervised writing report suite", () => {
   const steps = buildStaticSuiteSteps({ publicationReports: true, openclawArgs: ["--openclaw", "./openclaw"] });
   assert.deepEqual(steps, [["node", ["scripts/run-report-suite.mjs", "--publication-reports", "--run-report", "--openclaw", "./openclaw"], {}]]);

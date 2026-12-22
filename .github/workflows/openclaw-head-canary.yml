@@ -1,9 +1,10 @@
 name: OpenClaw HEAD Canary (Advisory)
 
 on:
-  pull_request:
-  push:
-    branches: [main]
+  # Advisory drift signal against moving OpenClaw HEAD: unrelated to any single
+  # PR's diff, so run it on a schedule instead of per PR / per push.
+  schedule:
+    - cron: "17 */6 * * *"
   workflow_dispatch:
     inputs:
       remediation_regression:
@@ -59,7 +60,7 @@ jobs:
   head-canary:
     name: HEAD Canary (advisory, ${{ matrix.os }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 360
+    timeout-minutes: 90
     needs: resolve-head
     continue-on-error: true
     strategy:
@@ -104,12 +105,14 @@ jobs:
         id: suite
         shell: bash
         # Full-corpus profiling owns 27 individually bounded command samples.
-        timeout-minutes: 360
+        timeout-minutes: 75
         run: |
+          profile_args=(--skip-runtime-profile)
+          if [ "${{ matrix.os }}" = ubuntu-latest ]; then profile_args=(--profile-runs 1); fi
           node scripts/run-static-suite.mjs --write-reports \
             --openclaw ./openclaw \
             --policy dashboard \
-            --profile-runs 3 \
+            "${profile_args[@]}" \
             --plugin-inspector-smoke \
             --openclaw-track latest \
             --plugin-track latest
@@ -126,7 +129,7 @@ jobs:
           node scripts/ci-report-handoff.mjs run lifecycle node scripts/import-loop-profile.mjs --openclaw ./openclaw --runs 3
       - name: Compare current runtime profile
         id: comparison
-        if: ${{ !cancelled() && steps.suite.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.suite.outcome == 'success' && matrix.os == 'ubuntu-latest' }}
         continue-on-error: true
         timeout-minutes: 10
         shell: bash

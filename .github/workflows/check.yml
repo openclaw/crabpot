@@ -64,14 +64,15 @@ jobs:
   manifest:
     name: Default Track / Static checks (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 240
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        # TEMP: xcode-27 removed — crabpot jobs (~2.5h each) were starving the org-shared
-        # macOS pool. Restore after PR CI is made fast. Original:
-        # os: [ubuntu-latest, xcode-27, windows-latest]
-        os: [ubuntu-latest, windows-latest]
+        # PRs validate on Linux only; Windows runs after merge (push) so a
+        # Dependabot burst cannot monopolize shared runners.
+        # TEMP (#1328): xcode-27 stays off post-merge too until re-enabled
+        # deliberately; restore by adding "xcode-27" to the push list.
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest","windows-latest"]') }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -104,17 +105,24 @@ jobs:
       - id: suite
         shell: bash
         # Leave time for Inspector smoke and artifacts after the full-corpus suite.
-        timeout-minutes: 225
+        timeout-minutes: 35
         run: |
           plugin_track="${{ steps.openclaw-track.outputs.track }}"
           extra_args=(--openclaw-track "${{ steps.openclaw-track.outputs.track }}" --plugin-track "${plugin_track}")
           if [ "${{ steps.openclaw-track.outputs.track }}" = "development" ]; then
             extra_args=(--openclaw-track "${{ steps.openclaw-track.outputs.track }}" --fixture-set openclaw-beta --plugin-track source-pack)
           fi
-          node scripts/run-static-suite.mjs --write-reports --openclaw ./openclaw --policy dashboard --profile-runs 3 --plugin-inspector-smoke "${extra_args[@]}"
+          # Runtime profiling re-runs 7 whole-corpus commands per sample (~6 min
+          # each at 59 fixtures). Keep one Linux sample for post-merge baselines
+          # only; PRs and non-Linux lanes skip it.
+          profile_args=(--skip-runtime-profile)
+          if [ "${{ github.event_name }}" != pull_request ] && [ "${{ matrix.os }}" = ubuntu-latest ]; then profile_args=(--profile-runs 1); fi
+          node scripts/run-static-suite.mjs --write-reports --openclaw ./openclaw --policy dashboard "${profile_args[@]}" --plugin-inspector-smoke "${extra_args[@]}"
       - name: Smoke source, packed, and published Plugin Inspector
         id: inspector-smoke
-        if: ${{ matrix.os == 'ubuntu-latest' }}
+        # The suite already runs the source Inspector smoke; the packed/published
+        # triple re-inspection (~10 min) only needs to gate post-merge.
+        if: ${{ matrix.os == 'ubuntu-latest' && github.event_name != 'pull_request' }}
         shell: bash
         # Three complete artifact inspections retain individual 600s limits.
         timeout-minutes: 40
@@ -138,7 +146,7 @@ jobs:
           CRABPOT_PLUGIN_INSPECTOR_BIN="$packed_root/published/node_modules/.bin/plugin-inspector" CRABPOT_PLUGIN_INSPECTOR_DIR="$packed_root/published/node_modules/@openclaw/plugin-inspector" node scripts/run-plugin-inspector-smoke.mjs --check --runtime --resources --retirements --out reports/plugin-inspector-published-smoke
       - name: Compare current runtime profile
         id: comparison
-        if: ${{ !cancelled() && steps.suite.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.suite.outcome == 'success' && github.event_name != 'pull_request' && matrix.os == 'ubuntu-latest' }}
         continue-on-error: true
         timeout-minutes: 10
         shell: bash
@@ -164,7 +172,7 @@ jobs:
   container-smoke:
     name: Default Track / Container static checks
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 45
     container:
       image: node:24.24.0-bookworm
     steps:
@@ -181,14 +189,14 @@ jobs:
           path: openclaw
       - run: node --version
       - shell: bash
-        timeout-minutes: 225
+        timeout-minutes: 35
         run: |
           plugin_track="${{ steps.openclaw-track.outputs.track }}"
           extra_args=(--openclaw-track "${{ steps.openclaw-track.outputs.track }}" --plugin-track "${plugin_track}")
           if [ "${{ steps.openclaw-track.outputs.track }}" = "development" ]; then
             extra_args=(--openclaw-track "${{ steps.openclaw-track.outputs.track }}" --fixture-set openclaw-beta --plugin-track source-pack)
           fi
-          node scripts/run-static-suite.mjs --openclaw ./openclaw --policy dashboard --profile-runs 3 --plugin-inspector-smoke "${extra_args[@]}"
+          node scripts/run-static-suite.mjs --openclaw ./openclaw --policy dashboard --skip-runtime-profile --plugin-inspector-smoke "${extra_args[@]}"
 
   changed-fixture-plan:
     name: Default Track / Resolve changed fixture matrix

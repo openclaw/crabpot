@@ -14,6 +14,7 @@ function main() {
   const args = parseArgs(process.argv.slice(2));
   const openclawArgs = args.openclawPath ? ["--openclaw", args.openclawPath] : [];
   const profileArgs = args.profileRuns ? ["--runs", args.profileRuns] : [];
+  const skipRuntimeProfile = args.skipRuntimeProfile;
   const pluginInspectorSmoke = args.pluginInspectorSmoke || args.policy === "release";
   const fixtureEnv = {
     ...(args.fixtureSet ? { CRABPOT_FIXTURE_SET: args.fixtureSet } : {}),
@@ -30,6 +31,7 @@ function main() {
     pluginInspectorSmoke,
     policyArgs: args.policy === "release" ? ["--strict"] : [],
     profileArgs,
+    skipRuntimeProfile,
     writeReports: args.writeReports,
     publicationReports: args.publicationReports,
   });
@@ -83,6 +85,7 @@ export function buildStaticSuiteSteps({
   pluginInspectorSmoke = false,
   policyArgs = [],
   profileArgs = [],
+  skipRuntimeProfile = false,
   writeReports = false,
   publicationReports = false,
 } = {}) {
@@ -104,7 +107,9 @@ export function buildStaticSuiteSteps({
     ...(openclawArgs.length === 0 ? [["node", ["scripts/behavior-eval.mjs", "--check"], fixtureEnv]] : []),
     ["node", ["scripts/run-report-suite.mjs", "--check", ...openclawArgs], fixtureEnv],
     ["node", ["scripts/import-loop-profile.mjs", "--check", ...profileArgs], fixtureEnv],
-    ["node", ["scripts/profile-contract-runtime.mjs", "--check", ...openclawArgs, ...profileArgs], fixtureEnv],
+    // The runtime profile re-runs whole-corpus report generation commands
+    // (commands x runs, serially); keep it off the PR critical path.
+    ...(skipRuntimeProfile ? [] : [["node", ["scripts/profile-contract-runtime.mjs", "--check", ...openclawArgs, ...profileArgs], fixtureEnv]]),
     ["node", ["scripts/check-ci-policy.mjs", "--check", ...policyArgs], fixtureEnv],
   ];
   return writeReports ? steps.map(([command, args, env]) => [command,
@@ -122,6 +127,7 @@ function parseArgs(argv) {
     pluginTrack: "",
     policy: "dashboard",
     profileRuns: "",
+    skipRuntimeProfile: false,
     writeReports: false,
     publicationReports: false,
   };
@@ -163,6 +169,10 @@ function parseArgs(argv) {
     if (arg === "--policy") {
       args.policy = assertPolicy(readOptionValue(argv, index, arg));
       index += 1;
+      continue;
+    }
+    if (arg === "--skip-runtime-profile") {
+      args.skipRuntimeProfile = true;
       continue;
     }
     if (arg === "--profile-runs") {

@@ -269,8 +269,12 @@ test("default check workflow runs OS and container static lanes", async () => {
   assert.match(workflow, /FIXTURE_SECURITY_RESULT: \$\{\{ needs\.fixture-security\.result \}\}/);
   assert.match(workflow, /test "\$\{FIXTURE_SECURITY_RESULT\}" = success/);
   assert.match(workflow, /name: Default Track \/ Static checks \(\$\{\{ matrix\.os \}\}\)/);
-  // TEMP: macOS lane disabled (org xcode-27 pool starvation); restore with the workflow.
-  assert.match(workflow, /os: \[ubuntu-latest, windows-latest\]/);
+  // PRs gate on Linux; Windows runs after merge.
+  assert.ok(workflow.includes(`os: \${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest","windows-latest"]') }}`));
+  // TEMP (#1328): macOS lane disabled (org xcode-27 pool starvation).
+  assert.doesNotMatch(workflow, /xcode-27"/);
+  assert.match(workflow, /profile_args=\(--skip-runtime-profile\)/);
+  assert.doesNotMatch(workflow, /--profile-runs 3/);
   assert.match(workflow, /container-smoke:/);
   assert.match(workflow, /^\s+image: node:24\.24\.0-bookworm$/m);
   assert.match(workflow, /node scripts\/openclaw-pin\.mjs --github-output/);
@@ -303,6 +307,9 @@ test("HEAD canary is advisory, runs the Default Track suite on main, and uploads
   assert.match(workflow, /name: HEAD Canary \(advisory, \$\{\{ matrix\.os \}\}\)/);
   assert.match(workflow, /needs: resolve-head/);
   assert.match(workflow, /continue-on-error: true/);
+  const triggers = workflow.slice(workflow.indexOf("on:"), workflow.indexOf("concurrency:"));
+  assert.match(triggers, /schedule:/);
+  assert.doesNotMatch(triggers, /pull_request:/);
   const resolve = workflow.slice(workflow.indexOf("  resolve-head:"), workflow.indexOf("  head-canary:"));
   assert.match(resolve, /git ls-remote --exit-code --refs https:\/\/github\.com\/openclaw\/openclaw\.git refs\/heads\/main/);
   assert.doesNotMatch(resolve, /actions\/checkout/);
