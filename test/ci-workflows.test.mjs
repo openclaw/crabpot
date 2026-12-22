@@ -412,83 +412,212 @@ test("default check workflow resolves changed submodules into an isolated fixtur
   assert.doesNotMatch(workflow, /steps\.execute\.outcome == 'failure' \|\| steps\.policy\.outcome != 'success'/);
 });
 
-test("normal pushes and bot merges share an exact-commit dashboard owner", async () => {
+test("normal pushes and bot merges publish reports from the verified commit", async () => {
   const workflow = await readWorkflow(".github/workflows/dependabot-auto-merge.yml");
   const check = await readWorkflow(".github/workflows/check.yml");
   const dashboard = await readWorkflow(".github/workflows/publish-dashboard.yml");
 
-  assert.match(workflow, /ref: \$\{\{ github\.event\.pull_request\.head\.sha \}\}/);
-  assert.match(workflow, /persist-credentials: false/);
-  assert.doesNotMatch(workflow, /git (?:merge|commit|push|add|config)/);
   for (const caller of [workflow, check]) {
     assert.match(caller, /uses: \.\/\.github\/workflows\/publish-dashboard\.yml/);
   }
   assert.match(check, /needs: \[default-track\]/);
-  assert.match(workflow, /if: \$\{\{ needs\.refresh-and-automerge\.outputs\.merged-sha != '' \}\}/);
-  assert.match(workflow, /source-sha: \$\{\{ needs\.refresh-and-automerge\.outputs\.merged-sha \}\}/);
-  assert.match(workflow, /target-branch: \$\{\{ github\.event\.pull_request\.base\.ref \}\}/);
+  assert.ok(workflow.includes("if: ${{ needs.merge.outputs.merged-sha != '' }}"));
+  assert.ok(workflow.includes("source-sha: ${{ needs.merge.outputs.merged-sha }}"));
+  assert.ok(workflow.includes("target-branch: ${{ needs.merge.outputs.base-ref }}"));
   assert.match(dashboard, /workflow_call:/);
   assert.doesNotMatch(dashboard, /workflow_dispatch:|schedule:|github\.actor|npm publish|gh release/);
   assert.match(dashboard, /ref: \$\{\{ inputs\.source-sha \}\}/);
-  assert.match(dashboard, /git push origin "HEAD:refs\/heads\/\$\{DASHBOARD_TARGET_BRANCH\}"/);
-  assert.match(workflow, /gh pr merge "\$\{PR_NUMBER\}" --squash --delete-branch --match-head-commit "\$\{PR_HEAD_SHA\}"/);
-  assert.doesNotMatch(workflow, /--admin|--auto/);
+  assert.match(workflow, /gh pr merge "\$PR_NUMBER" --repo "\$GITHUB_REPOSITORY" --squash --delete-branch --match-head-commit "\$PR_HEAD_SHA"/);
+  assert.doesNotMatch(workflow, /actions\/checkout|npm |git (?:merge|commit|push|add|config)|--admin|--auto/);
 });
 
-test("dependabot validates fixture pins before merging without rewriting reports", async () => {
-  const workflow = await readWorkflow(".github/workflows/dependabot-auto-merge.yml");
-
-  assert.match(workflow, /pull_request_target:/);
-  assert.match(workflow, /dependabot\[bot\]/);
-  assert.match(workflow, /github\.event\.pull_request\.head\.repo\.full_name == github\.repository/);
-  assert.match(workflow, /Verify Dependabot changed only fixture pins and generated reports/);
-  assert.ok(workflow.includes("^plugins/[^/]+$"));
-  assert.ok(workflow.includes("^plugins/[^/]+/package(-lock)?\\.json$"));
-  assert.match(workflow, /Resolve pinned OpenClaw Default Track[\s\S]*node scripts\/openclaw-pin\.mjs --github-output/);
-  assert.match(workflow, /CRABPOT_TEST_OPENCLAW_PATH: \.\/openclaw/);
-  assert.match(workflow, /pnpm --dir openclaw install --frozen-lockfile --ignore-scripts/);
-  assert.match(workflow, /node scripts\/sync-fixtures\.mjs --check/);
-  assert.match(workflow, /node scripts\/run-contract-smoke\.mjs --strict --openclaw \.\/openclaw/);
-  const validation = workflow.split("- name: Validate fixture compatibility")[1].split("- name: Merge Dependabot PR")[0];
-  assert.match(validation, /CRABPOT_FIXTURE_SET: \$\{\{ steps\.openclaw-track\.outputs\.track == 'development' && 'openclaw-beta' \|\| '' \}\}/);
-  assert.match(validation, /CRABPOT_PLUGIN_TRACK: \$\{\{ steps\.openclaw-track\.outputs\.track == 'development' && 'source-pack' \|\| steps\.openclaw-track\.outputs\.track \}\}/);
-  assert.ok(workflow.indexOf("npm test") < workflow.indexOf("- name: Merge Dependabot PR"));
-  assert.match(workflow, /failed status check\(s\); refusing auto-merge/);
+test("Dependabot reuses the read-only Default Track and its installed-host proof", async () => {
+  const workflow = await readWorkflow(".github/workflows/check.yml");
+  const manifest = workflow.slice(workflow.indexOf("  manifest:"), workflow.indexOf("  container-smoke:"));
+  assert.match(workflow, /^permissions:\n  contents: read$/m);
+  assert.match(manifest, /Install pinned OpenClaw lifecycle dependencies/);
+  assert.match(manifest, /github\.event\.pull_request\.user\.login == 'dependabot\[bot\]'/);
+  assert.match(manifest, /github\.event\.pull_request\.head\.repo\.full_name == github\.repository/);
+  assert.match(manifest, /pnpm --dir openclaw install --frozen-lockfile --ignore-scripts/);
+  assert.ok(manifest.indexOf("Install pinned OpenClaw lifecycle dependencies") < manifest.indexOf("node scripts/run-static-suite.mjs"));
 });
 
-test("dependabot merge stops on changed heads and passes only a confirmed merge to reports", async (t) => {
+test("the Dependabot completion workflow merges only verified current heads", async (t) => {
+  const jq = spawnSync("jq", ["--version"], { encoding: "utf8" });
+  if (jq.error?.code === "ENOENT") {
+    t.skip("GitHub Actions runner jq is unavailable locally");
+    return;
+  }
+  assert.ifError(jq.error);
+  assert.equal(jq.status, 0, jq.stderr);
+
   const workflow = await readWorkflow(".github/workflows/dependabot-auto-merge.yml");
+  const check = await readWorkflow(".github/workflows/check.yml");
+  assert.ok(check.includes("Dependabot target ${{ github.event.pull_request.base.ref }} @ ${{ github.event.pull_request.base.sha }}"));
+  assert.match(workflow, /workflow_run:\n    workflows: \[Check, CodeQL\]/);
+  assert.match(workflow, /github\.event\.workflow_run\.pull_requests\[0\]\.base\.ref == github\.event\.repository\.default_branch/);
+  assert.ok(workflow.includes("group: crabpot-dependabot-automerge-${{ github.event.workflow_run.pull_requests[0].base.ref || github.run_id }}"));
+  assert.match(check, /pull_request:\n    types: \[opened, synchronize, reopened, ready_for_review\]/);
+  const codeqlWorkflow = await readWorkflow(".github/workflows/codeql.yml");
+  assert.match(codeqlWorkflow, /pull_request:\n    branches: \[main\]\n    types: \[opened, synchronize, reopened, ready_for_review\]/);
+  assert.doesNotMatch(workflow, /pull_request_target:/);
+  assert.ok(workflow.includes("PR_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}"));
+  assert.match(workflow, /^  queue: max$/m);
   const script = workflow.split("- name: Merge Dependabot PR")[1]
     .split("        run: |\n")[1].split("\n  dashboard:")[0].replace(/^          /gm, "");
-  const stub = 'gh() { if [[ "$*" == *"--json mergeCommit"* ]]; then printf "%s\\n" "$MERGED_SHA"; elif [ "$2" = view ]; then printf "%s\\n" "$CHECK_STATE"; else printf "MERGE %s\\n" "$*"; fi; };\n';
-  const mergedSha = "a".repeat(40);
+  const stub = [
+    "sleep() { :; }",
+    "gh() {",
+    '  if [[ "$1 $2" == "pr merge" ]]; then printf "MERGE %s\\n" "$*"; touch "$GITHUB_OUTPUT.merged";',
+    '  elif [[ "$1 $2" == "pr view" ]]; then',
+    '    count=0; if [[ -f "$GITHUB_OUTPUT.checked" ]]; then read -r count < "$GITHUB_OUTPUT.checked"; fi;',
+    '    printf "%s\\n" "$((count + 1))" > "$GITHUB_OUTPUT.checked";',
+    '    if [[ -n "${CHECK_STATE_FIRST:-}" ]] && (( count < ${CHECK_STATE_FIRST_POLLS:-1} )); then',
+    '      printf "%s\\n" "$CHECK_STATE_FIRST"; else printf "%s\\n" "$CHECK_STATE"; fi;',
+    '  elif [[ "$2" == */files ]]; then printf "%s\\n" "$FILES";',
+    '  elif [[ "$2" == */check-runs\\?* ]]; then printf "%s\\n" "$SCAN";',
+    '  elif [[ "$2" == */jobs\\?* ]]; then',
+    '    if [[ -n "${JOBS_FIRST:-}" && ! -f "$GITHUB_OUTPUT.checked" ]]; then',
+    '      printf "%s\\n" "$JOBS_FIRST"; else printf "%s\\n" "$JOBS"; fi;',
+    '  elif [[ "$2" == --method ]]; then printf "%s\\n" "$CHECK_RUNS";',
+    '  elif [[ "$2" == */git/ref/heads/* ]]; then printf "%s\\n" "$BASE_SHA";',
+    '  elif [[ "$2" == */git/commits/"$PR_HEAD_SHA" ]]; then printf "%s\\n" "$HEAD_TREE";',
+    '  elif [[ "$2" == */git/commits/* ]]; then printf "%s\\n" "$MERGE_TREE";',
+    '  elif [[ "${4:-}" == .base.ref ]]; then printf "%s\\n" "$LIVE_BASE_REF";',
+    '  elif [[ "${4:-}" == ".merge_commit_sha // empty" ]]; then printf "%s\\n" "$MERGE_REF_SHA";',
+    '  elif [[ "${4:-}" == .merge_commit_sha ]]; then printf "%s\\n" "$LIVE_MERGE_REF_SHA";',
+    '  elif [[ -f "$GITHUB_OUTPUT.merged" ]]; then printf "%s\\n" "$MERGED";',
+    '  else printf "%s\\n" "$PR"; fi;',
+    "};\n",
+  ].join("\n");
+  const sha = "a".repeat(40);
+  const mergeSha = "b".repeat(40);
+  const baseSha = "d".repeat(40);
+  const mergeRefSha = "f".repeat(40);
+  const repo = "openclaw/crabpot";
+  const pr = { state: "open", draft: false, user: { login: "dependabot[bot]" }, head: { sha, repo: { full_name: repo } }, base: { ref: "main", repo: { full_name: repo } }, merge_commit_sha: mergeRefSha };
+  const runRecord = { id: 100, head_sha: sha, head_repository: { full_name: repo }, event: "pull_request", status: "completed", conclusion: "success", pull_requests: [{ number: 123, base: { ref: "main" } }] };
+  const checkRuns = (...records) => JSON.stringify([{ workflow_runs: records }]);
+  const steps = [{ name: "Dependabot target main @ " + baseSha, conclusion: "success" }];
+  const jobs = { jobs: [{ name: "Default Track (pinned OpenClaw)", head_sha: sha, status: "completed", conclusion: "success", steps }] };
+  const codeql = ["Analyze (actions)", "Analyze (javascript-typescript)"].map((name) => ({
+    __typename: "CheckRun", name, workflowName: "CodeQL", status: "COMPLETED", conclusion: "SUCCESS",
+  }));
+  const state = { headRefOid: sha, mergeable: "MERGEABLE", mergeStateStatus: "CLEAN", statusCheckRollup: codeql };
+  const codeqlVerdict = { head_sha: sha, name: "CodeQL", app: { slug: "github-advanced-security" }, conclusion: "success" };
+  const scan = (...checks) => JSON.stringify({ check_runs: checks });
   const dir = await mkdtemp(path.join(tmpdir(), "crabpot-merge-test-"));
   t.after(() => rm(dir, { recursive: true, force: true }));
-  const outputPath = path.join(dir, "github-output");
-  const run = async (state, merge = mergedSha) => {
-    await writeFile(outputPath, "");
+  let runs = 0;
+  const run = async (override = {}) => {
+    const output = path.join(dir, "github-output-" + ++runs);
+    await writeFile(output, "");
     const result = spawnSync(process.platform === "win32" ? "bash" : "/bin/bash", ["-c", stub + script], {
       encoding: "utf8",
-      timeout: 60_000,
-      killSignal: "SIGKILL",
-      env: { PATH: process.env.PATH, PR_NUMBER: "123", PR_HEAD_SHA: "reviewed-head", CHECK_STATE: state, MERGED_SHA: merge, GITHUB_OUTPUT: outputPath },
+      timeout: 10_000,
+      env: {
+        PATH: process.env.PATH, GITHUB_OUTPUT: output, GITHUB_REPOSITORY: repo,
+        PR_NUMBER: "123", PR_HEAD_SHA: sha, PR_BASE_REF: "main",
+        PR: JSON.stringify(pr), BASE_SHA: baseSha, LIVE_BASE_REF: "main",
+        HEAD_TREE: baseSha, MERGE_TREE: baseSha, MERGE_REF_SHA: mergeRefSha, LIVE_MERGE_REF_SHA: mergeRefSha,
+        FILES: "plugins/example/package-lock.json", CHECK_RUNS: checkRuns(runRecord),
+        JOBS: JSON.stringify(jobs),
+        SCAN: scan(codeqlVerdict),
+        CHECK_STATE: JSON.stringify(state), MERGED: JSON.stringify({ merged: true, merge_commit_sha: mergeSha, base: { ref: "main" } }),
+        ...override,
+      },
     });
     assert.ifError(result.error);
-    return { ...result, output: await readFile(outputPath, "utf8") };
+    return { ...result, output: await readFile(output, "utf8") };
   };
-  const changed = await run("new-head\tMERGEABLE\tCLEAN\t0\t0");
-  assert.equal(changed.status, 0);
-  assert.doesNotMatch(changed.stdout + changed.output, /MERGE |merged-sha=/);
-  const failed = await run("reviewed-head\tMERGEABLE\tBLOCKED\t0\t1");
-  assert.equal(failed.status, 1);
-  assert.doesNotMatch(failed.stdout + failed.output, /MERGE |merged-sha=/);
-  const ready = await run("reviewed-head\tMERGEABLE\tCLEAN\t0\t0");
-  assert.equal(ready.status, 0, ready.stderr);
-  assert.match(ready.stdout, /MERGE pr merge 123 --squash --delete-branch --match-head-commit reviewed-head/);
-  assert.ok(ready.output.includes("merged-sha=" + mergedSha));
-  const invalid = await run("reviewed-head\tMERGEABLE\tCLEAN\t0\t0", "null");
-  assert.equal(invalid.status, 1);
-  assert.doesNotMatch(invalid.output, /merged-sha=/);
+
+  for (const override of [
+    { PR: JSON.stringify({ ...pr, head: { ...pr.head, sha: "c".repeat(40) } }) },
+    { PR: JSON.stringify({ ...pr, user: { login: "another-user" } }) },
+    { PR_BASE_REF: "crab-beta" },
+    { CHECK_RUNS: checkRuns() },
+    { CHECK_RUNS: checkRuns({ ...runRecord, conclusion: "failure" }, runRecord) },
+    { CHECK_RUNS: checkRuns({ ...runRecord, head_sha: "c".repeat(40) }) },
+    { JOBS: JSON.stringify({ jobs: [] }) },
+    { JOBS: JSON.stringify({ jobs: jobs.jobs.map((job) => ({ ...job, steps: [{ ...steps[0], name: "Dependabot target crab-beta @ " + baseSha }] })) }) },
+    { BASE_SHA: "e".repeat(40) },
+    { LIVE_BASE_REF: "crab-beta" },
+    { SCAN: scan() },
+    { SCAN: scan({ ...codeqlVerdict, conclusion: "failure" }) },
+    { SCAN: scan({ ...codeqlVerdict, app: { slug: "github-actions" } }) },
+    { SCAN: scan({ ...codeqlVerdict, head_sha: mergeRefSha, conclusion: null }, codeqlVerdict) },
+    { MERGE_TREE: mergeSha },
+    { LIVE_MERGE_REF_SHA: mergeSha },
+    { CHECK_STATE: JSON.stringify({ ...state, statusCheckRollup: codeql.slice(0, 1) }) },
+    { CHECK_STATE: JSON.stringify({ ...state, mergeStateStatus: "BEHIND" }) },
+    { CHECK_STATE: JSON.stringify({ ...state, statusCheckRollup: [{ __typename: "CheckRun", status: "COMPLETED", conclusion: "FAILURE" }] }) },
+    { CHECK_STATE: JSON.stringify({ ...state, statusCheckRollup: [{ __typename: "CheckRun", status: "IN_PROGRESS" }] }) },
+  ]) {
+    const skipped = await run(override);
+    assert.equal(skipped.status, 0, skipped.stderr);
+    assert.doesNotMatch(skipped.stdout + skipped.output, /MERGE |merged-sha=/);
+  }
+  const prohibited = await run({ FILES: ".github/workflows/check.yml" });
+  assert.equal(prohibited.status, 1);
+  assert.doesNotMatch(prohibited.stdout + prohibited.output, /MERGE |merged-sha=/);
+
+  const merged = await run();
+  assert.equal(merged.status, 0, merged.stderr);
+  assert.ok(merged.stdout.includes("--match-head-commit " + sha));
+  assert.equal(merged.output, "merged-sha=" + mergeSha + "\nbase-ref=main\n");
+
+  const mergedRefScan = await run({
+    MERGE_TREE: mergeSha,
+    SCAN: scan({ ...codeqlVerdict, head_sha: mergeRefSha }),
+  });
+  assert.equal(mergedRefScan.status, 0, mergedRefScan.stderr);
+  assert.equal(mergedRefScan.output, merged.output);
+
+  const otherTarget = await run({
+    CHECK_RUNS: checkRuns(
+      { ...runRecord, id: 102, pull_requests: [{ number: 123, base: { ref: "crab-beta" } }] },
+      { ...runRecord, id: 101, pull_requests: [{ number: 124, base: { ref: "main" } }] },
+      runRecord,
+    ),
+  });
+  assert.equal(otherTarget.status, 0, otherTarget.stderr);
+  assert.equal(otherTarget.output, merged.output);
+
+  const reconciled = await run({
+    CHECK_STATE_FIRST: JSON.stringify({ ...state, mergeable: "UNKNOWN", mergeStateStatus: "UNKNOWN" }),
+  });
+  assert.equal(reconciled.status, 0, reconciled.stderr);
+  assert.equal(reconciled.output, merged.output);
+
+  const delayedStatus = await run({
+    CHECK_STATE_FIRST: JSON.stringify({ ...state, statusCheckRollup: [
+      ...state.statusCheckRollup,
+      { __typename: "StatusContext", state: "PENDING" },
+    ] }),
+    CHECK_STATE_FIRST_POLLS: "7",
+  });
+  assert.equal(delayedStatus.status, 0, delayedStatus.stderr);
+  assert.equal(delayedStatus.output, merged.output);
+
+  const delayedValidation = await run({
+    JOBS_FIRST: JSON.stringify({ jobs: [] }),
+    CHECK_STATE_FIRST: JSON.stringify({ ...state, statusCheckRollup: [] }),
+  });
+  assert.equal(delayedValidation.status, 0, delayedValidation.stderr);
+  assert.equal(delayedValidation.output, merged.output);
+
+  const advisoryFailure = await run({
+    CHECK_STATE: JSON.stringify({ ...state, statusCheckRollup: [
+      ...state.statusCheckRollup,
+      { __typename: "CheckRun", workflowName: "OpenClaw HEAD Canary (Advisory)", status: "COMPLETED", conclusion: "FAILURE" },
+    ] }),
+  });
+  assert.equal(advisoryFailure.status, 0, advisoryFailure.stderr);
+  assert.equal(advisoryFailure.output, merged.output);
+
+  const unconfirmed = await run({ MERGED: JSON.stringify({ merged: false }) });
+  assert.equal(unconfirmed.status, 1);
+  assert.doesNotMatch(unconfirmed.output, /merged-sha=/);
 });
 
 

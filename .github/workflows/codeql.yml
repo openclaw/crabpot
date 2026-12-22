@@ -3,6 +3,7 @@ name: CodeQL
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
   schedule:
     - cron: '41 3 * * 2'
   workflow_dispatch:

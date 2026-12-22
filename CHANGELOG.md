@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Promote the Default Track test host to qualified OpenClaw 2026.12.15 source so compatibility checks cover the newer plugin API.
+
+- Use the Inspector state-path backport so Codex registration can complete in an isolated capture.
+
+- Update the Codex, HAPI, Twitch, and Yuanbao fixture locks to ws 8.23.4 for upstream security fixes.
+
+- Use the read-only Default Track to qualify Dependabot fixture updates and merge eligible heads after it completes.
+
 - Apply a seven-day Dependabot cooldown to routine fixture updates and document coordinated OpenClaw release refreshes. Refresh 18 fixtures together from OpenClaw 2026.12.10 using the reviewed Dependabot updates. Thanks @dependabot.
 
 - Report the Prometheus Control UI interaction probe as blocked until its exporter is running with diagnostics enabled. Other Gateway methods still run.
