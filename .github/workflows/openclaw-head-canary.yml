@@ -65,7 +65,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, xcode-27, windows-latest]
+        # TEMP: xcode-27 removed — crabpot jobs (~2.5h each) were starving the org-shared
+        # macOS pool. Restore after PR CI is made fast. Original:
+        # os: [ubuntu-latest, xcode-27, windows-latest]
+        os: [ubuntu-latest, windows-latest]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -152,7 +155,10 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        os: [ubuntu-latest, xcode-27, windows-latest]
+        # TEMP: xcode-27 removed — crabpot jobs (~2.5h each) were starving the org-shared
+        # macOS pool. Restore after PR CI is made fast. Original:
+        # os: [ubuntu-latest, xcode-27, windows-latest]
+        os: [ubuntu-latest, windows-latest]
     steps:
       - uses: actions/checkout@v7
         with:
