@@ -29,16 +29,16 @@
     "platformWindowsRisks": 17,
     "platformContainerRisks": 17,
     "loaderJitiCandidates": 20,
-    "importLoopP50Ms": 4441,
-    "importLoopP95Ms": 4454,
+    "importLoopP50Ms": 4497,
+    "importLoopP95Ms": 4538,
     "importLoopOpenClawLifecycleCount": 3,
-    "importLoopOpenClawImportP50Ms": 50.2,
-    "importLoopOpenClawActivationP50Ms": 0.8,
+    "importLoopOpenClawImportP50Ms": 51.7,
+    "importLoopOpenClawActivationP50Ms": 0.9,
     "importLoopMetricBasis": "baseline-adjusted",
-    "importLoopMaxRssMb": 0,
-    "importLoopMaxCpuMs": 76,
-    "importLoopRssSampleCount": 527,
-    "importLoopCpuSampleCount": 527
+    "importLoopMaxRssMb": 8.8,
+    "importLoopMaxCpuMs": 83,
+    "importLoopRssSampleCount": 537,
+    "importLoopCpuSampleCount": 537
   },
   "topIssues": [
     {
