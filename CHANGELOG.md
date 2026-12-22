@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Refresh 16 first-party fixtures together to OpenClaw 2026.12.11. The Codex and Teams locks now resolve semver 7.8.6. Thanks @dependabot.
+- Refresh 17 first-party fixtures together to OpenClaw 2026.12.12. The Codex and Teams locks now resolve semver 7.8.6. Thanks @dependabot.
 
 - Promote the Default Track test host to qualified OpenClaw 2026.12.15 source so compatibility checks cover the newer plugin API.
 

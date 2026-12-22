@@ -4,7 +4,7 @@
   "private": true,
   "description": "Crabpot npm fixture shim for OpenClaw Zalo channel plugin.",
   "dependencies": {
-    "@openclaw/zalo": "2026.12.11"
+    "@openclaw/zalo": "2026.12.12"
   },
   "crabpot": {
     "fixture": "zalo",

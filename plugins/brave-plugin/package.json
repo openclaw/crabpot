@@ -4,7 +4,7 @@
   "private": true,
   "description": "Crabpot npm fixture shim for OpenClaw Brave plugin.",
   "dependencies": {
-    "@openclaw/brave-plugin": "2026.12.11"
+    "@openclaw/brave-plugin": "2026.12.12"
   },
   "crabpot": {
     "fixture": "brave-plugin",

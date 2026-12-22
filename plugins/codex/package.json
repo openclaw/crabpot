@@ -4,7 +4,7 @@
   "private": true,
   "description": "Crabpot npm fixture shim for OpenClaw Codex harness and model provider plugin.",
   "dependencies": {
-    "@openclaw/codex": "2026.12.11"
+    "@openclaw/codex": "2026.12.12"
   },
   "crabpot": {
     "fixture": "codex",
