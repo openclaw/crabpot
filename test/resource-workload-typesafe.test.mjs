@@ -20,8 +20,6 @@ async function fixture(t) {
   return { state, close, config, baseUrl };
 }
 
-// Only the unit contract uses this RPC double. Integration receipts require
-// the shared runner to dispatch the actual core tool through a real Gateway.
 function rpcPeer(baseUrl, corrupt) {
   return async (method, params) => {
     if (method === "plugins.inspect") {
