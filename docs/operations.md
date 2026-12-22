@@ -62,12 +62,18 @@ prepared source. Registry metadata independently identifies the published
 package versions, tarball URLs, and integrity values. That publication run
 failed overall; its successful per-package qualifications establish these 22
 packages, not success for every package in the upstream release campaign.
-The configured refresh advances 21 fallbacks. Brave retains the reviewed
+That refresh advanced 21 fallbacks. Brave retained the reviewed
 2026.10.6 artifact and prepared source
 `fe06181dc5ecc01cf8904abbfc26925925efefbc`. Both integrity-verified archives
 contain the same ten existing non-package files; 2026.10.9 adds a source-module
 map and raises the declared host floor without a demonstrated runtime benefit.
 This preserves the [maintainer impact bar](https://github.com/openclaw/crabpot/pull/528#issuecomment-6262078780).
+The 2026.12.12 fallbacks use prepared source
+`7ee53dbe2ecd10dd503a769da5d1395b4fa25e36`. The qualification records in
+[plugin publication run 49489752862](https://github.com/openclaw/openclaw/actions/runs/49489752862)
+identify the prepared artifacts from run `49470288333`. Each of the 17 selected
+artifact manifests and tarballs matches its exact published package integrity.
+
 Moving track selection and the separately qualified Default Track host pin are
 unchanged; the newer packages' declared host compatibility remains visible.
 Regenerate reports against the pinned Default Track after changing fixture pins.

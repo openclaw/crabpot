@@ -12,7 +12,7 @@
     "package": "@openclaw/msteams",
     "sourceRepo": "https://github.com/openclaw/openclaw.git",
     "sourcePath": "extensions/msteams",
-    "sourceRef": "8b18b5578f66eab1501cba4cef2310d88bfb9a41"
+    "sourceRef": "7ee53dbe2ecd10dd503a769da5d1395b4fa25e36"
   },
   "overrides": {
     "@azure/msal-node": "7.1.1",
