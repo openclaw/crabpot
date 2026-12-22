@@ -87,7 +87,10 @@ contains older tar, glob and minimatch releases; overrides cannot replace those
 publisher-bundled copies. npm 12.2.3 also contains tar 7.5.22, glob 13.0.6 and
 minimatch 10.2.5, so a patch bump alone does not clear those advisories.
 HAPI's mutable dependencies use tar 8.1.8, minimatch 11.0.13, cross-spawn 7.1.2
-and css-what 8.1.0. HAPI, Microsoft Teams and Yuanbao select semver 7.8.6.
+and css-what 8.1.0. Both htmlparser2 12 and LinkeDOM's nested htmlparser2 10
+use domutils 4.1.2. The override replaces the nested 3.2.2 copy because the
+3.x line has no patched release. HAPI, Microsoft Teams and Yuanbao select
+semver 7.8.6.
 The Codex, HAPI, Twitch and Yuanbao locks retain ws 8.23.4. These updates
 preserve the plugin and host versions and leave npm's bundled copies intact.
 The cross-spawn pin includes the Windows command-injection fix for

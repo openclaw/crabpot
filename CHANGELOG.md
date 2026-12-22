@@ -14,7 +14,7 @@
 
 - Report the Prometheus Control UI interaction probe as blocked until its exporter is running with diagnostics enabled. Other Gateway methods still run.
 
-- Patch css-what in HAPI and semver in HAPI, Teams and Yuanbao. Refresh compatible fixture dependencies for those plugins and TencentDB, and advance Clawmetry to `2d80024` (#1259). Thanks @dependabot.
+- Patch css-what and both domutils copies in HAPI and semver in HAPI, Teams and Yuanbao. Refresh fixture dependencies for those plugins and TencentDB, and advance Clawmetry to `2d80024` (#1259). Thanks @dependabot.
 
 - Reuse one fresh fixture inspection across dashboard publication reports, preserving the six existing producers, caller-owned resource budget, failure evidence, and separate profiling runs.
 
