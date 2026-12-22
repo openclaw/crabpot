@@ -598,7 +598,7 @@
     {
       "fixture": "lobster",
       "id": "cold-import.runtimeExtension:lobster:plugins-lobster-crabpot-package-dist-index-js",
-      "status": "sdk-alias-required",
+      "status": "dependency-install-required",
       "entrypoint": "plugins/lobster/.crabpot-package/dist/index.js",
       "packageManager": "npm",
       "loaderSource": "native-node",
@@ -1506,7 +1506,7 @@
     {
       "fixture": "diagnostics-prometheus",
       "id": "cold-import.runtimeExtension:diagnostics-prometheus:plugins-diagnostics-prometheus-crabpot-package-dist-index-js",
-      "status": "sdk-alias-required",
+      "status": "ready",
       "entrypoint": "plugins/diagnostics-prometheus/.crabpot-package/dist/index.js",
       "packageManager": "npm",
       "loaderSource": "native-node",
@@ -1542,7 +1542,7 @@
     {
       "fixture": "google-meet",
       "id": "cold-import.runtimeExtension:google-meet:plugins-google-meet-crabpot-package-dist-index-js",
-      "status": "sdk-alias-required",
+      "status": "dependency-install-required",
       "entrypoint": "plugins/google-meet/.crabpot-package/dist/index.js",
       "packageManager": "npm",
       "loaderSource": "native-node",
