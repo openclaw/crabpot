@@ -266,7 +266,8 @@ test("default check workflow runs OS and container static lanes", async () => {
   assert.match(workflow, /FIXTURE_SECURITY_RESULT: \$\{\{ needs\.fixture-security\.result \}\}/);
   assert.match(workflow, /test "\$\{FIXTURE_SECURITY_RESULT\}" = success/);
   assert.match(workflow, /name: Default Track \/ Static checks \(\$\{\{ matrix\.os \}\}\)/);
-  assert.match(workflow, /os: \[ubuntu-latest, xcode-27, windows-latest\]/);
+  // TEMP: macOS lane disabled (org xcode-27 pool starvation); restore with the workflow.
+  assert.match(workflow, /os: \[ubuntu-latest, windows-latest\]/);
   assert.match(workflow, /container-smoke:/);
   assert.match(workflow, /^\s+image: node:24\.22\.1-bookworm$/m);
   assert.match(workflow, /node scripts\/openclaw-pin\.mjs --github-output/);
