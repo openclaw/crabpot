@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
-import { buildStaticSuiteSteps } from "../scripts/run-static-suite.mjs";
+import { buildStaticSuiteSteps, staticStepShard, staticSuiteShards } from "../scripts/run-static-suite.mjs";
 
 function runWithTimeout(value, args = []) {
   const cwd = mkdtempSync(path.join(os.tmpdir(), "crabpot-static-timeout-"));
@@ -120,6 +120,30 @@ test("static suite can skip the runtime profile without dropping other gates", (
   assert.equal(full.filter(isProfile).length, 1);
   assert.equal(fast.filter(isProfile).length, 0);
   assert.deepEqual(fast, full.filter((step) => !isProfile(step)));
+});
+
+test("static suite shards partition every gate exactly once", () => {
+  const options = {
+    openclawArgs: ["--openclaw", "./openclaw"],
+    pluginInspectorSmoke: true,
+    skipRuntimeProfile: true,
+    fixtureEnv: { CRABPOT_PLUGIN_TRACK: "latest" },
+  };
+  const render = (steps) => steps.map(([, args]) => args.join(" "));
+  const isSetup = ([, args]) => staticStepShard(args) === "setup";
+  const full = buildStaticSuiteSteps(options);
+  const gates = full.filter((step) => !isSetup(step)).map(([, args]) => args.join(" "));
+  const sharded = staticSuiteShards.filter((shard) => shard !== "all").flatMap((shard) => {
+    const steps = buildStaticSuiteSteps({ ...options, shard });
+    // Every shard materializes fixtures before running its own gates.
+    assert.deepEqual(render(steps.slice(0, 2)), render(full.slice(0, 2)), shard);
+    return steps.filter((step) => !isSetup(step)).map(([, args]) => args.join(" "));
+  });
+  assert.deepEqual([...sharded].sort(), [...gates].sort());
+  assert.equal(new Set(sharded).size, sharded.length);
+  const reports = render(buildStaticSuiteSteps({ ...options, shard: "reports" }));
+  assert.ok(reports.indexOf("scripts/run-report-suite.mjs --check --openclaw ./openclaw") < reports.indexOf("scripts/check-ci-policy.mjs --check"));
+  assert.throws(() => buildStaticSuiteSteps({ shard: "nope" }), /unknown static suite shard/);
 });
 
 test("publication selects only the supervised writing report suite", () => {

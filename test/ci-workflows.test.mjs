@@ -268,11 +268,13 @@ test("default check workflow runs OS and container static lanes", async () => {
   assert.match(workflow, /npm run check:fixture-security/);
   assert.match(workflow, /FIXTURE_SECURITY_RESULT: \$\{\{ needs\.fixture-security\.result \}\}/);
   assert.match(workflow, /test "\$\{FIXTURE_SECURITY_RESULT\}" = success/);
-  assert.match(workflow, /name: Default Track \/ Static checks \(\$\{\{ matrix\.os \}\}\)/);
+  assert.match(workflow, /name: Default Track \/ Static checks \(\$\{\{ matrix\.os \}\}, \$\{\{ matrix\.shard \}\}\)/);
+  assert.ok(workflow.includes(`shard: \${{ fromJSON(github.event_name == 'pull_request' && '["host","corpus","inspect","reports"]' || '["all"]') }}`));
+  assert.match(workflow, /--shard "\$\{\{ matrix\.shard \}\}"/);
   // PRs gate on Linux; Windows runs after merge.
   assert.ok(workflow.includes(`os: \${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest","windows-latest"]') }}`));
   // TEMP (#1328): macOS lane disabled (org xcode-27 pool starvation).
-  assert.doesNotMatch(workflow, /xcode-27"/);
+  assert.doesNotMatch(workflow.replace(/^\s*#.*$/gm, ""), /xcode-27/);
   assert.match(workflow, /profile_args=\(--skip-runtime-profile\)/);
   assert.doesNotMatch(workflow, /--profile-runs 3/);
   assert.match(workflow, /container-smoke:/);
@@ -283,7 +285,7 @@ test("default check workflow runs OS and container static lanes", async () => {
   assert.match(workflow, /node scripts\/run-static-suite\.mjs[\s\S]*--openclaw \.\/openclaw[\s\S]*--plugin-inspector-smoke/);
   assert.match(workflow, /--plugin-track "\$\{plugin_track\}"/);
   assert.match(workflow, /--fixture-set openclaw-beta --plugin-track source-pack/);
-  assert.match(workflow, /crabpot-default-track-reports-\$\{\{ matrix\.os \}\}/);
+  assert.match(workflow, /crabpot-default-track-reports-\$\{\{ matrix\.os \}\}-\$\{\{ matrix\.shard \}\}/);
   assert.match(workflow, /name: Default Track \(pinned OpenClaw\)/);
   assert.match(workflow, /needs: \[fixture-security, manifest, container-smoke, changed-fixture-plan, changed-isolated-fixture\]/);
 });
