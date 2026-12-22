@@ -14,23 +14,23 @@ Status: PASS
 
 | Metric                     | Value |
 | -------------------------- | ----- |
-| Issue findings             | 348   |
-| Open issue findings        | 348   |
+| Issue findings             | 336   |
+| Open issue findings        | 336   |
 | Runtime-covered findings   | 0     |
 | Runtime-partial findings   | 0     |
 | 🔴 P0                      | 7     |
-| 🟠 P1                      | 127   |
+| 🟠 P1                      | 124   |
 | Open 🔴 P0                 | 7     |
-| Open 🟠 P1                 | 127   |
+| Open 🟠 P1                 | 124   |
 | Live issues                | 7     |
 | Live P0 issues             | 7     |
 | Compat gaps                | 105   |
 | Deprecation warnings       | 20    |
-| Inspector gaps             | 165   |
-| Open inspector gaps        | 165   |
+| Inspector gaps             | 162   |
+| Open inspector gaps        | 162   |
 | Runtime coverage artifacts | 0     |
-| Upstream metadata          | 51    |
-| Contract probes            | 240   |
+| Upstream metadata          | 42    |
+| Contract probes            | 228   |
 
 ## Triage Overview
 
@@ -39,8 +39,8 @@ Status: PASS
 | live-issue          | 7     | 7  | Potential runtime breakage in the target OpenClaw/plugin pair. P0 only when it is not a deprecated compat seam.                                          |
 | compat-gap          | 105   | -  | Compatibility behavior is needed but missing from the target OpenClaw compat registry.                                                                   |
 | deprecation-warning | 20    | -  | Plugin uses a supported but deprecated compatibility seam; keep it wired while migration exists.                                                         |
-| inspector-gap       | 165   | -  | Plugin Inspector needs stronger capture/probe evidence before making contract judgments. Runtime-covered rows are proof-backed and not open report work. |
-| upstream-metadata   | 51    | -  | Plugin package or manifest metadata should improve upstream; not a target OpenClaw live break by itself.                                                 |
+| inspector-gap       | 162   | -  | Plugin Inspector needs stronger capture/probe evidence before making contract judgments. Runtime-covered rows are proof-backed and not open report work. |
+| upstream-metadata   | 42    | -  | Plugin package or manifest metadata should improve upstream; not a target OpenClaw live break by itself.                                                 |
 | fixture-regression  | 0     | -  | Fixture no longer exposes an expected seam; investigate fixture pin or scanner drift.                                                                    |
 
 ## P0 Live Issues
@@ -69,7 +69,10 @@ Status: PASS
   - **unknown-registration-name**: kitchen-sink: fixture calls a registrar missing from target OpenClaw
   - state: blocking · compat:none · live
   - evidence:
+    - [registerBoardWidgetContentKind @ generated-registrars.js:8](https://github.com/openclaw/kitchen-sink/blob/b52b553bc89a23ed6fa0a419aa52eedb8a8ba5b0/src/generated-registrars.js#L8)
     - [registerCodexAppServerExtensionFactory @ generated-registrars.js:12](https://github.com/openclaw/kitchen-sink/blob/b52b553bc89a23ed6fa0a419aa52eedb8a8ba5b0/src/generated-registrars.js#L12)
+    - [registerCompactionProvider @ generated-registrars.js:14](https://github.com/openclaw/kitchen-sink/blob/b52b553bc89a23ed6fa0a419aa52eedb8a8ba5b0/src/generated-registrars.js#L14)
+    - [registerCompactionProvider @ kitchen-runtime.js:96](https://github.com/openclaw/kitchen-sink/blob/b52b553bc89a23ed6fa0a419aa52eedb8a8ba5b0/src/kitchen-runtime.js#L96)
     - [registerHostedMediaResolver @ generated-registrars.js:23](https://github.com/openclaw/kitchen-sink/blob/b52b553bc89a23ed6fa0a419aa52eedb8a8ba5b0/src/generated-registrars.js#L23)
     - [registerTextTransforms @ generated-registrars.js:51](https://github.com/openclaw/kitchen-sink/blob/b52b553bc89a23ed6fa0a419aa52eedb8a8ba5b0/src/generated-registrars.js#L51)
 
@@ -402,12 +405,16 @@ _none_
   - **sdk-export-missing**: matrix: plugin SDK import aliases are missing from target package exports
   - state: open · compat:untracked
   - evidence:
-    - [openclaw/plugin-sdk/plugin-state-test-runtime @ doctor-contract-api.test-support.ts:7](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/doctor-contract-api.test-support.ts#L7)
-    - [openclaw/plugin-sdk/plugin-state-test-runtime @ sync-store.test-support.ts:5](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/src/matrix/client/sync-store.test-support.ts#L5)
-    - [openclaw/plugin-sdk/plugin-state-test-runtime @ crypto-persistence.test-support.ts:5](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/src/matrix/sdk/crypto-persistence.test-support.ts#L5)
-    - [openclaw/plugin-sdk/plugin-state-test-runtime @ recovery-persistence.test-support.ts:7](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/src/matrix/sdk/recovery-persistence.test-support.ts#L7)
-    - [openclaw/plugin-sdk/sqlite-runtime-testing @ sync-store.test-support.ts:6](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/src/matrix/client/sync-store.test-support.ts#L6)
-    - [openclaw/plugin-sdk/test-env @ test-support.ts:2](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/test-support.ts#L2)
+    - [openclaw/plugin-sdk/channel-test-helpers @ delivery-trace.test-support.ts:7](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/delivery-trace.test-support.ts#L7)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ doctor-contract-api.test-support.ts:7](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/doctor-contract-api.test-support.ts#L7)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ sync-store.test-support.ts:5](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/client/sync-store.test-support.ts#L5)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ crypto-persistence.test-support.ts:5](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/crypto-persistence.test-support.ts#L5)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ recovery-persistence.test-support.ts:7](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/recovery-persistence.test-support.ts#L7)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ recovery.test-support.ts:9](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/recovery.test-support.ts#L9)
+    - [openclaw/plugin-sdk/sqlite-runtime-testing @ sync-store.test-support.ts:6](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/client/sync-store.test-support.ts#L6)
+    - [openclaw/plugin-sdk/sqlite-runtime-testing @ recovery.test-support.ts:10](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/recovery.test-support.ts#L10)
+    - [openclaw/plugin-sdk/test-env @ retirement.test-support.ts:1](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/monitor/retirement.test-support.ts#L1)
+    - [openclaw/plugin-sdk/test-env @ recovery.test-support.ts:11](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/recovery.test-support.ts#L11)
 
 - 🟠 P1 **mattermost** `compat-gap` `core-compat-adapter`
   - **missing-compat-record**: mattermost: compat-dependent behavior lacks registry coverage
@@ -425,9 +432,10 @@ _none_
   - **sdk-export-missing**: mattermost: plugin SDK import aliases are missing from target package exports
   - state: open · compat:untracked
   - evidence:
-    - [openclaw/plugin-sdk/channel-ingress-test-runtime @ monitor.ingress-debounce.test-support.ts:5](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L5)
-    - [openclaw/plugin-sdk/test-env @ monitor.ingress-debounce.test-support.ts:16](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L16)
-    - [openclaw/plugin-sdk/test-env @ reactions.test-helpers.ts:1](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/mattermost/src/mattermost/reactions.test-helpers.ts#L1)
+    - [openclaw/plugin-sdk/channel-ingress-test-runtime @ monitor.ingress-debounce.test-support.ts:6](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L6)
+    - [openclaw/plugin-sdk/sqlite-runtime-testing @ monitor.ingress-debounce.test-support.ts:16](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L16)
+    - [openclaw/plugin-sdk/test-env @ monitor.ingress-debounce.test-support.ts:17](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L17)
+    - [openclaw/plugin-sdk/test-env @ reactions.test-helpers.ts:1](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/reactions.test-helpers.ts#L1)
 
 - 🟠 P1 **mcp-adapter** `compat-gap` `core-compat-adapter`
   - **missing-compat-record**: mcp-adapter: compat-dependent behavior lacks registry coverage
@@ -960,28 +968,11 @@ _none_
   - evidence:
     - [llm_output @ service.ts:117](https://github.com/vivekchand/clawmetry/blob/4814f888c4e157b544ef995becda5c7a448c83ab/clawhub-plugin/src/service.ts#L117)
 
-- 🟠 P1 **diagnostics-prometheus** `inspector-gap` `inspector-follow-up`
-  - **sdk-export-missing**: diagnostics-prometheus: SDK import coverage requires an eligible host
-  - state: open · compat:untracked
-  - evidence:
-    - openclaw/plugin-sdk/gateway-request-authority @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:4
-    - Host 2026.10.6 does not satisfy the declared plugin API range >=2026.12.17; recheck with an eligible host before assigning a core compatibility repair.
-    - Unassessed SDK compatibility record: plugin-sdk-export-aliases
-
 - 🟠 P1 **dingtalk-doc** `inspector-gap` `inspector-follow-up`
   - **before-tool-call-probe**: dingtalk-doc: before_tool_call needs terminal/block/approval probes
   - state: open · compat:untracked
   - evidence:
     - [before_tool_call @ index.ts:41](https://github.com/suchasplus/openclaw-dingtalk-doc/blob/3503d688e9beff7cdf10654c1d34037ccf960cb7/index.ts#L41)
-
-- 🟠 P1 **google-meet** `inspector-gap` `inspector-follow-up`
-  - **sdk-export-missing**: google-meet: SDK import coverage requires an eligible host
-  - state: open · compat:untracked
-  - evidence:
-    - openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/.setup/plugin-registration-BzXWKRAd.mjs:5
-    - openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/index.js:7
-    - Host 2026.10.6 does not satisfy the declared plugin API range >=2026.12.17; recheck with an eligible host before assigning a core compatibility repair.
-    - Unassessed SDK compatibility record: plugin-sdk-export-aliases
 
 - 🟠 P1 **honcho** `inspector-gap` `inspector-follow-up`
   - **conversation-access-hook**: honcho: conversation-access hooks need privacy-boundary probes
@@ -1018,15 +1009,6 @@ _none_
     - [llm_input @ index.ts:202](https://github.com/pingshian0131/openclaw-plugin-llm-trace-phoenix/blob/ad8a34681b4d49a1b7d75bb8f6ac9b2f2ea3a8e9/index.ts#L202)
     - [llm_output @ index.js:118](https://github.com/pingshian0131/openclaw-plugin-llm-trace-phoenix/blob/ad8a34681b4d49a1b7d75bb8f6ac9b2f2ea3a8e9/dist/index.js#L118)
     - [llm_output @ index.ts:216](https://github.com/pingshian0131/openclaw-plugin-llm-trace-phoenix/blob/ad8a34681b4d49a1b7d75bb8f6ac9b2f2ea3a8e9/index.ts#L216)
-
-- 🟠 P1 **lobster** `inspector-gap` `inspector-follow-up`
-  - **sdk-export-missing**: lobster: SDK import coverage requires an eligible host
-  - state: open · compat:untracked
-  - evidence:
-    - openclaw/plugin-sdk/json-schema-validator @ plugins/lobster/.crabpot-package/dist/.setup/lobster-schema-compiler-C2qiEep1.mjs:1
-    - openclaw/plugin-sdk/runtime-profile @ plugins/lobster/.crabpot-package/dist/index.js:74
-    - Host 2026.10.6 does not satisfy the declared plugin API range >=2026.12.17; recheck with an eligible host before assigning a core compatibility repair.
-    - Unassessed SDK compatibility record: plugin-sdk-export-aliases
 
 - 🟠 P1 **memory-lancedb** `inspector-gap` `inspector-follow-up`
   - **conversation-access-hook**: memory-lancedb: conversation-access hooks need privacy-boundary probes
@@ -1094,7 +1076,7 @@ _none_
   - state: open · compat:untracked
   - evidence:
     - [openclaw/plugin-sdk/direct-dm @ inbound.ts:2](https://github.com/team-telnyx/telnyx-openclaw-sms-channel/blob/6e3956246cd3e0e72af649d2fd75dee6f3e46966/src/inbound.ts#L2)
-    - Host 2026.10.6 does not satisfy the declared plugin API range 2026.4; recheck with an eligible host before assigning a core compatibility repair.
+    - Host 2026.12.15 does not satisfy the declared plugin API range 2026.4; recheck with an eligible host before assigning a core compatibility repair.
     - Unassessed SDK compatibility record: plugin-sdk-export-aliases
 
 - 🟠 P1 **wecom** `inspector-gap` `inspector-follow-up`
@@ -1759,53 +1741,53 @@ _none_
   - **package-dependency-install-required**: matrix: cold import requires dependency installation in an isolated workspace
   - state: open · compat:none
   - evidence:
-    - [@matrix-org/matrix-sdk-crypto-nodejs @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/package.json)
-    - [@matrix-org/matrix-sdk-crypto-wasm @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/package.json)
-    - [@openclaw/fs-safe @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/package.json)
-    - [fake-indexeddb @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/package.json)
-    - [markdown-it @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/package.json)
-    - [matrix-js-sdk @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/package.json)
-    - [music-metadata @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/package.json)
-    - [typebox @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/package.json)
-    - [zod @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/package.json)
+    - [@matrix-org/matrix-sdk-crypto-nodejs @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
+    - [@matrix-org/matrix-sdk-crypto-wasm @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
+    - [@openclaw/fs-safe @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
+    - [fake-indexeddb @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
+    - [markdown-it @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
+    - [matrix-js-sdk @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
+    - [music-metadata @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
+    - [typebox @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
+    - [zod @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
 
 - 🟡 P2 **matrix** `inspector-gap` `inspector-follow-up`
   - **package-typescript-source-entrypoint**: matrix: cold import needs TypeScript source entrypoint support
   - state: open · compat:none
   - evidence:
-    - [extension @ index.ts](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/index.ts)
-    - [setupEntry @ setup-entry.ts](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/setup-entry.ts)
+    - [extension @ index.ts](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/index.ts)
+    - [setupEntry @ setup-entry.ts](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/setup-entry.ts)
 
 - 🟡 P2 **matrix** `inspector-gap` `inspector-follow-up`
   - **registration-capture-gap**: matrix: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - [registerGatewayMethod @ index.ts:24](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/index.ts#L24)
+    - [registerGatewayMethod @ index.ts:24](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/index.ts#L24)
 
 - 🟡 P2 **mattermost** `inspector-gap` `inspector-follow-up`
   - **channel-contract-probe**: mattermost: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - [createChatChannelPlugin @ channel.ts:530](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/mattermost/src/channel.ts#L530)
+    - [createChatChannelPlugin @ channel.ts:527](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/channel.ts#L527)
 
 - 🟡 P2 **mattermost** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: mattermost: cold import requires dependency installation in an isolated workspace
   - state: open · compat:none
   - evidence:
-    - [zod @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/mattermost/package.json)
+    - [zod @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/package.json)
 
 - 🟡 P2 **mattermost** `inspector-gap` `inspector-follow-up`
   - **package-typescript-source-entrypoint**: mattermost: cold import needs TypeScript source entrypoint support
   - state: open · compat:none
   - evidence:
-    - [extension @ index.ts](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/mattermost/index.ts)
-    - [setupEntry @ setup-entry.ts](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/mattermost/setup-entry.ts)
+    - [extension @ index.ts](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/index.ts)
+    - [setupEntry @ setup-entry.ts](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/setup-entry.ts)
 
 - 🟡 P2 **mattermost** `inspector-gap` `inspector-follow-up`
   - **registration-capture-gap**: mattermost: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - [registerHttpRoute @ slash-state.ts:299](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/mattermost/src/mattermost/slash-state.ts#L299)
+    - [registerHttpRoute @ slash-state.ts:268](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/slash-state.ts#L268)
 
 - 🟡 P2 **mcp-adapter** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: mcp-adapter: cold import requires dependency installation in an isolated workspace
@@ -2368,15 +2350,6 @@ _none_
     - Declare the OpenClaw plugin API range this package supports.
     - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#package-plugin-api-compat-missing
 
-- 🟡 P2 **codex** `upstream-metadata` `plugin-upstream-fix`
-  - **manifest-unknown-fields**: codex: manifest uses unsupported top-level fields
-  - state: open · compat:none
-  - evidence:
-    - providerNames @ plugins/codex/.crabpot-package/openclaw.plugin.json
-  - author remediation:
-    - Move unsupported top-level manifest fields into supported package metadata or remove them.
-    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
-
 - 🟡 P2 **composio** `upstream-metadata` `plugin-upstream-fix`
   - **package-plugin-api-compat-missing**: composio: plugin API compatibility range is missing
   - state: open · compat:none
@@ -2412,15 +2385,6 @@ _none_
   - author remediation:
     - Declare the OpenClaw plugin API range this package supports.
     - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#package-plugin-api-compat-missing
-
-- 🟡 P2 **diffs** `upstream-metadata` `plugin-upstream-fix`
-  - **manifest-unknown-fields**: diffs: manifest uses unsupported top-level fields
-  - state: open · compat:none
-  - evidence:
-    - recommendedPrompts @ plugins/diffs/.crabpot-package/openclaw.plugin.json
-  - author remediation:
-    - Move unsupported top-level manifest fields into supported package metadata or remove them.
-    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
 
 - 🟡 P2 **dingtalk-connector** `upstream-metadata` `plugin-upstream-fix`
   - **manifest-unknown-fields**: dingtalk-connector: manifest uses unsupported top-level fields
@@ -2458,33 +2422,6 @@ _none_
   - author remediation:
     - Declare the OpenClaw plugin API range this package supports.
     - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#package-plugin-api-compat-missing
-
-- 🟡 P2 **discord** `upstream-metadata` `plugin-upstream-fix`
-  - **manifest-unknown-fields**: discord: manifest uses unsupported top-level fields
-  - state: open · compat:none
-  - evidence:
-    - recommendedPrompts @ plugins/discord/.crabpot-package/openclaw.plugin.json
-  - author remediation:
-    - Move unsupported top-level manifest fields into supported package metadata or remove them.
-    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
-
-- 🟡 P2 **feishu** `upstream-metadata` `plugin-upstream-fix`
-  - **manifest-unknown-fields**: feishu: manifest uses unsupported top-level fields
-  - state: open · compat:none
-  - evidence:
-    - recommendedPrompts @ plugins/feishu/.crabpot-package/openclaw.plugin.json
-  - author remediation:
-    - Move unsupported top-level manifest fields into supported package metadata or remove them.
-    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
-
-- 🟡 P2 **google-meet** `upstream-metadata` `plugin-upstream-fix`
-  - **manifest-unknown-fields**: google-meet: manifest uses unsupported top-level fields
-  - state: open · compat:none
-  - evidence:
-    - recommendedPrompts @ plugins/google-meet/.crabpot-package/openclaw.plugin.json
-  - author remediation:
-    - Move unsupported top-level manifest fields into supported package metadata or remove them.
-    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
 
 - 🟡 P2 **hasdata** `upstream-metadata` `plugin-upstream-fix`
   - **manifest-unknown-fields**: hasdata: manifest uses unsupported top-level fields
@@ -2533,15 +2470,6 @@ _none_
     - Align the plugin version declared in package.json and openclaw.plugin.json.
     - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#package-manifest-version-drift
 
-- 🟡 P2 **lobster** `upstream-metadata` `plugin-upstream-fix`
-  - **manifest-unknown-fields**: lobster: manifest uses unsupported top-level fields
-  - state: open · compat:none
-  - evidence:
-    - recommendedPrompts @ plugins/lobster/.crabpot-package/openclaw.plugin.json
-  - author remediation:
-    - Move unsupported top-level manifest fields into supported package metadata or remove them.
-    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
-
 - 🟡 P2 **mcp-adapter** `upstream-metadata` `plugin-upstream-fix`
   - **package-plugin-api-compat-missing**: mcp-adapter: plugin API compatibility range is missing
   - state: open · compat:none
@@ -2550,15 +2478,6 @@ _none_
   - author remediation:
     - Declare the OpenClaw plugin API range this package supports.
     - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#package-plugin-api-compat-missing
-
-- 🟡 P2 **memory-lancedb** `upstream-metadata` `plugin-upstream-fix`
-  - **manifest-unknown-fields**: memory-lancedb: manifest uses unsupported top-level fields
-  - state: open · compat:none
-  - evidence:
-    - recommendedPrompts @ plugins/memory-lancedb/.crabpot-package/openclaw.plugin.json
-  - author remediation:
-    - Move unsupported top-level manifest fields into supported package metadata or remove them.
-    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
 
 - 🟡 P2 **memory-tencentdb** `upstream-metadata` `plugin-upstream-fix`
   - **package-plugin-api-compat-missing**: memory-tencentdb: plugin API compatibility range is missing
@@ -2687,15 +2606,6 @@ _none_
     - Move unsupported top-level manifest fields into supported package metadata or remove them.
     - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
 
-- 🟡 P2 **voice-call** `upstream-metadata` `plugin-upstream-fix`
-  - **manifest-unknown-fields**: voice-call: manifest uses unsupported top-level fields
-  - state: open · compat:none
-  - evidence:
-    - recommendedPrompts @ plugins/voice-call/.crabpot-package/openclaw.plugin.json
-  - author remediation:
-    - Move unsupported top-level manifest fields into supported package metadata or remove them.
-    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
-
 - 🟡 P2 **wecom** `upstream-metadata` `plugin-upstream-fix`
   - **package-plugin-api-compat-missing**: wecom: plugin API compatibility range is missing
   - state: open · compat:none
@@ -2704,15 +2614,6 @@ _none_
   - author remediation:
     - Declare the OpenClaw plugin API range this package supports.
     - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#package-plugin-api-compat-missing
-
-- 🟡 P2 **whatsapp** `upstream-metadata` `plugin-upstream-fix`
-  - **manifest-unknown-fields**: whatsapp: manifest uses unsupported top-level fields
-  - state: open · compat:none
-  - evidence:
-    - recommendedPrompts @ plugins/whatsapp/.crabpot-package/openclaw.plugin.json
-  - author remediation:
-    - Move unsupported top-level manifest fields into supported package metadata or remove them.
-    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
 
 - 🟡 P2 **yuanbao** `upstream-metadata` `plugin-upstream-fix`
   - **manifest-unknown-fields**: yuanbao: manifest uses unsupported top-level fields
@@ -2785,7 +2686,10 @@ _none_
   - **unknown-registration-name**: kitchen-sink: fixture calls a registrar missing from target OpenClaw
   - state: blocking · compat:none · live
   - evidence:
+    - [registerBoardWidgetContentKind @ generated-registrars.js:8](https://github.com/openclaw/kitchen-sink/blob/b52b553bc89a23ed6fa0a419aa52eedb8a8ba5b0/src/generated-registrars.js#L8)
     - [registerCodexAppServerExtensionFactory @ generated-registrars.js:12](https://github.com/openclaw/kitchen-sink/blob/b52b553bc89a23ed6fa0a419aa52eedb8a8ba5b0/src/generated-registrars.js#L12)
+    - [registerCompactionProvider @ generated-registrars.js:14](https://github.com/openclaw/kitchen-sink/blob/b52b553bc89a23ed6fa0a419aa52eedb8a8ba5b0/src/generated-registrars.js#L14)
+    - [registerCompactionProvider @ kitchen-runtime.js:96](https://github.com/openclaw/kitchen-sink/blob/b52b553bc89a23ed6fa0a419aa52eedb8a8ba5b0/src/kitchen-runtime.js#L96)
     - [registerHostedMediaResolver @ generated-registrars.js:23](https://github.com/openclaw/kitchen-sink/blob/b52b553bc89a23ed6fa0a419aa52eedb8a8ba5b0/src/generated-registrars.js#L23)
     - [registerTextTransforms @ generated-registrars.js:51](https://github.com/openclaw/kitchen-sink/blob/b52b553bc89a23ed6fa0a419aa52eedb8a8ba5b0/src/generated-registrars.js#L51)
 
@@ -2937,14 +2841,6 @@ _none_
   - evidence:
     - api.capture.runtime-registrars
 
-- 🟠 P1 **diagnostics-prometheus** `inspector-gap` `inspector-follow-up`
-  - **sdk-export-missing**: diagnostics-prometheus: SDK import coverage requires an eligible host
-  - state: open · compat:untracked
-  - evidence:
-    - openclaw/plugin-sdk/gateway-request-authority @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:4
-    - Host 2026.10.6 does not satisfy the declared plugin API range >=2026.12.17; recheck with an eligible host before assigning a core compatibility repair.
-    - Unassessed SDK compatibility record: plugin-sdk-export-aliases
-
 - 🟠 P1 **diffs** `compat-gap` `core-compat-adapter`
   - **missing-compat-record**: diffs: compat-dependent behavior lacks registry coverage
   - state: open · compat:missing
@@ -3031,15 +2927,6 @@ _none_
   - state: open · compat:missing
   - evidence:
     - api.capture.runtime-registrars
-
-- 🟠 P1 **google-meet** `inspector-gap` `inspector-follow-up`
-  - **sdk-export-missing**: google-meet: SDK import coverage requires an eligible host
-  - state: open · compat:untracked
-  - evidence:
-    - openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/.setup/plugin-registration-BzXWKRAd.mjs:5
-    - openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/index.js:7
-    - Host 2026.10.6 does not satisfy the declared plugin API range >=2026.12.17; recheck with an eligible host before assigning a core compatibility repair.
-    - Unassessed SDK compatibility record: plugin-sdk-export-aliases
 
 - 🟠 P1 **hasdata** `compat-gap` `core-compat-adapter`
   - **missing-compat-record**: hasdata: compat-dependent behavior lacks registry coverage
@@ -3170,15 +3057,6 @@ _none_
   - evidence:
     - hook.llm-observer.privacy-payload
 
-- 🟠 P1 **lobster** `inspector-gap` `inspector-follow-up`
-  - **sdk-export-missing**: lobster: SDK import coverage requires an eligible host
-  - state: open · compat:untracked
-  - evidence:
-    - openclaw/plugin-sdk/json-schema-validator @ plugins/lobster/.crabpot-package/dist/.setup/lobster-schema-compiler-C2qiEep1.mjs:1
-    - openclaw/plugin-sdk/runtime-profile @ plugins/lobster/.crabpot-package/dist/index.js:74
-    - Host 2026.10.6 does not satisfy the declared plugin API range >=2026.12.17; recheck with an eligible host before assigning a core compatibility repair.
-    - Unassessed SDK compatibility record: plugin-sdk-export-aliases
-
 - 🟠 P1 **lossless-claw** `compat-gap` `core-compat-adapter`
   - **missing-compat-record**: lossless-claw: compat-dependent behavior lacks registry coverage
   - state: open · compat:missing
@@ -3195,12 +3073,16 @@ _none_
   - **sdk-export-missing**: matrix: plugin SDK import aliases are missing from target package exports
   - state: open · compat:untracked
   - evidence:
-    - [openclaw/plugin-sdk/plugin-state-test-runtime @ doctor-contract-api.test-support.ts:7](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/doctor-contract-api.test-support.ts#L7)
-    - [openclaw/plugin-sdk/plugin-state-test-runtime @ sync-store.test-support.ts:5](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/src/matrix/client/sync-store.test-support.ts#L5)
-    - [openclaw/plugin-sdk/plugin-state-test-runtime @ crypto-persistence.test-support.ts:5](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/src/matrix/sdk/crypto-persistence.test-support.ts#L5)
-    - [openclaw/plugin-sdk/plugin-state-test-runtime @ recovery-persistence.test-support.ts:7](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/src/matrix/sdk/recovery-persistence.test-support.ts#L7)
-    - [openclaw/plugin-sdk/sqlite-runtime-testing @ sync-store.test-support.ts:6](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/src/matrix/client/sync-store.test-support.ts#L6)
-    - [openclaw/plugin-sdk/test-env @ test-support.ts:2](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/test-support.ts#L2)
+    - [openclaw/plugin-sdk/channel-test-helpers @ delivery-trace.test-support.ts:7](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/delivery-trace.test-support.ts#L7)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ doctor-contract-api.test-support.ts:7](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/doctor-contract-api.test-support.ts#L7)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ sync-store.test-support.ts:5](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/client/sync-store.test-support.ts#L5)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ crypto-persistence.test-support.ts:5](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/crypto-persistence.test-support.ts#L5)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ recovery-persistence.test-support.ts:7](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/recovery-persistence.test-support.ts#L7)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ recovery.test-support.ts:9](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/recovery.test-support.ts#L9)
+    - [openclaw/plugin-sdk/sqlite-runtime-testing @ sync-store.test-support.ts:6](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/client/sync-store.test-support.ts#L6)
+    - [openclaw/plugin-sdk/sqlite-runtime-testing @ recovery.test-support.ts:10](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/recovery.test-support.ts#L10)
+    - [openclaw/plugin-sdk/test-env @ retirement.test-support.ts:1](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/monitor/retirement.test-support.ts#L1)
+    - [openclaw/plugin-sdk/test-env @ recovery.test-support.ts:11](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/recovery.test-support.ts#L11)
 
 - 🟠 P1 **mattermost** `compat-gap` `core-compat-adapter`
   - **missing-compat-record**: mattermost: compat-dependent behavior lacks registry coverage
@@ -3218,9 +3100,10 @@ _none_
   - **sdk-export-missing**: mattermost: plugin SDK import aliases are missing from target package exports
   - state: open · compat:untracked
   - evidence:
-    - [openclaw/plugin-sdk/channel-ingress-test-runtime @ monitor.ingress-debounce.test-support.ts:5](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L5)
-    - [openclaw/plugin-sdk/test-env @ monitor.ingress-debounce.test-support.ts:16](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L16)
-    - [openclaw/plugin-sdk/test-env @ reactions.test-helpers.ts:1](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/mattermost/src/mattermost/reactions.test-helpers.ts#L1)
+    - [openclaw/plugin-sdk/channel-ingress-test-runtime @ monitor.ingress-debounce.test-support.ts:6](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L6)
+    - [openclaw/plugin-sdk/sqlite-runtime-testing @ monitor.ingress-debounce.test-support.ts:16](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L16)
+    - [openclaw/plugin-sdk/test-env @ monitor.ingress-debounce.test-support.ts:17](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L17)
+    - [openclaw/plugin-sdk/test-env @ reactions.test-helpers.ts:1](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/reactions.test-helpers.ts#L1)
 
 - 🟠 P1 **mcp-adapter** `compat-gap` `core-compat-adapter`
   - **missing-compat-record**: mcp-adapter: compat-dependent behavior lacks registry coverage
@@ -3542,7 +3425,7 @@ _none_
   - state: open · compat:untracked
   - evidence:
     - [openclaw/plugin-sdk/direct-dm @ inbound.ts:2](https://github.com/team-telnyx/telnyx-openclaw-sms-channel/blob/6e3956246cd3e0e72af649d2fd75dee6f3e46966/src/inbound.ts#L2)
-    - Host 2026.10.6 does not satisfy the declared plugin API range 2026.4; recheck with an eligible host before assigning a core compatibility repair.
+    - Host 2026.12.15 does not satisfy the declared plugin API range 2026.4; recheck with an eligible host before assigning a core compatibility repair.
     - Unassessed SDK compatibility record: plugin-sdk-export-aliases
 
 - 🟠 P1 **tlon** `compat-gap` `core-compat-adapter`
@@ -3859,15 +3742,6 @@ _none_
     - [registerVideoGenerationProvider @ index.ts:1696](https://github.com/BlockRunAI/ClawRouter/blob/e3187611940d4f59a12b8ea017d001900590f2ff/src/index.ts#L1696)
     - [registerWebSearchProvider @ index.ts:1705](https://github.com/BlockRunAI/ClawRouter/blob/e3187611940d4f59a12b8ea017d001900590f2ff/src/index.ts#L1705)
 
-- 🟡 P2 **codex** `upstream-metadata` `plugin-upstream-fix`
-  - **manifest-unknown-fields**: codex: manifest uses unsupported top-level fields
-  - state: open · compat:none
-  - evidence:
-    - providerNames @ plugins/codex/.crabpot-package/openclaw.plugin.json
-  - author remediation:
-    - Move unsupported top-level manifest fields into supported package metadata or remove them.
-    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
-
 - 🟡 P2 **codex** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: codex: cold import requires dependency installation in an isolated workspace
   - state: open · compat:none
@@ -4070,15 +3944,6 @@ _none_
     - registerHttpRoute @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1835
     - registerService @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1834
 
-- 🟡 P2 **diffs** `upstream-metadata` `plugin-upstream-fix`
-  - **manifest-unknown-fields**: diffs: manifest uses unsupported top-level fields
-  - state: open · compat:none
-  - evidence:
-    - recommendedPrompts @ plugins/diffs/.crabpot-package/openclaw.plugin.json
-  - author remediation:
-    - Move unsupported top-level manifest fields into supported package metadata or remove them.
-    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
-
 - 🟡 P2 **diffs** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: diffs: cold import requires dependency installation in an isolated workspace
   - state: open · compat:none
@@ -4210,15 +4075,6 @@ _none_
   - evidence:
     - createChatChannelPlugin @ plugins/discord/.crabpot-package/dist/.setup/channel-BDX5Rrh_.mjs:408
 
-- 🟡 P2 **discord** `upstream-metadata` `plugin-upstream-fix`
-  - **manifest-unknown-fields**: discord: manifest uses unsupported top-level fields
-  - state: open · compat:none
-  - evidence:
-    - recommendedPrompts @ plugins/discord/.crabpot-package/openclaw.plugin.json
-  - author remediation:
-    - Move unsupported top-level manifest fields into supported package metadata or remove them.
-    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
-
 - 🟡 P2 **discord** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: discord: cold import requires dependency installation in an isolated workspace
   - state: open · compat:none
@@ -4247,15 +4103,6 @@ _none_
   - evidence:
     - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-BBh3rK60.mjs:2224
 
-- 🟡 P2 **feishu** `upstream-metadata` `plugin-upstream-fix`
-  - **manifest-unknown-fields**: feishu: manifest uses unsupported top-level fields
-  - state: open · compat:none
-  - evidence:
-    - recommendedPrompts @ plugins/feishu/.crabpot-package/openclaw.plugin.json
-  - author remediation:
-    - Move unsupported top-level manifest fields into supported package metadata or remove them.
-    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
-
 - 🟡 P2 **feishu** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: feishu: cold import requires dependency installation in an isolated workspace
   - state: open · compat:none
@@ -4266,15 +4113,6 @@ _none_
     - micromark-extension-gfm-table @ plugins/feishu/.crabpot-package/package.json
     - typebox @ plugins/feishu/.crabpot-package/package.json
     - zod @ plugins/feishu/.crabpot-package/package.json
-
-- 🟡 P2 **google-meet** `upstream-metadata` `plugin-upstream-fix`
-  - **manifest-unknown-fields**: google-meet: manifest uses unsupported top-level fields
-  - state: open · compat:none
-  - evidence:
-    - recommendedPrompts @ plugins/google-meet/.crabpot-package/openclaw.plugin.json
-  - author remediation:
-    - Move unsupported top-level manifest fields into supported package metadata or remove them.
-    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
 
 - 🟡 P2 **google-meet** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: google-meet: cold import requires dependency installation in an isolated workspace
@@ -4568,15 +4406,6 @@ _none_
     - Align the plugin version declared in package.json and openclaw.plugin.json.
     - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#package-manifest-version-drift
 
-- 🟡 P2 **lobster** `upstream-metadata` `plugin-upstream-fix`
-  - **manifest-unknown-fields**: lobster: manifest uses unsupported top-level fields
-  - state: open · compat:none
-  - evidence:
-    - recommendedPrompts @ plugins/lobster/.crabpot-package/openclaw.plugin.json
-  - author remediation:
-    - Move unsupported top-level manifest fields into supported package metadata or remove them.
-    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
-
 - 🟡 P2 **lobster** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: lobster: cold import requires dependency installation in an isolated workspace
   - state: open · compat:none
@@ -4630,53 +4459,53 @@ _none_
   - **package-dependency-install-required**: matrix: cold import requires dependency installation in an isolated workspace
   - state: open · compat:none
   - evidence:
-    - [@matrix-org/matrix-sdk-crypto-nodejs @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/package.json)
-    - [@matrix-org/matrix-sdk-crypto-wasm @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/package.json)
-    - [@openclaw/fs-safe @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/package.json)
-    - [fake-indexeddb @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/package.json)
-    - [markdown-it @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/package.json)
-    - [matrix-js-sdk @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/package.json)
-    - [music-metadata @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/package.json)
-    - [typebox @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/package.json)
-    - [zod @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/package.json)
+    - [@matrix-org/matrix-sdk-crypto-nodejs @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
+    - [@matrix-org/matrix-sdk-crypto-wasm @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
+    - [@openclaw/fs-safe @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
+    - [fake-indexeddb @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
+    - [markdown-it @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
+    - [matrix-js-sdk @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
+    - [music-metadata @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
+    - [typebox @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
+    - [zod @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
 
 - 🟡 P2 **matrix** `inspector-gap` `inspector-follow-up`
   - **package-typescript-source-entrypoint**: matrix: cold import needs TypeScript source entrypoint support
   - state: open · compat:none
   - evidence:
-    - [extension @ index.ts](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/index.ts)
-    - [setupEntry @ setup-entry.ts](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/setup-entry.ts)
+    - [extension @ index.ts](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/index.ts)
+    - [setupEntry @ setup-entry.ts](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/setup-entry.ts)
 
 - 🟡 P2 **matrix** `inspector-gap` `inspector-follow-up`
   - **registration-capture-gap**: matrix: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - [registerGatewayMethod @ index.ts:24](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/index.ts#L24)
+    - [registerGatewayMethod @ index.ts:24](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/index.ts#L24)
 
 - 🟡 P2 **mattermost** `inspector-gap` `inspector-follow-up`
   - **channel-contract-probe**: mattermost: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - [createChatChannelPlugin @ channel.ts:530](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/mattermost/src/channel.ts#L530)
+    - [createChatChannelPlugin @ channel.ts:527](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/channel.ts#L527)
 
 - 🟡 P2 **mattermost** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: mattermost: cold import requires dependency installation in an isolated workspace
   - state: open · compat:none
   - evidence:
-    - [zod @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/mattermost/package.json)
+    - [zod @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/package.json)
 
 - 🟡 P2 **mattermost** `inspector-gap` `inspector-follow-up`
   - **package-typescript-source-entrypoint**: mattermost: cold import needs TypeScript source entrypoint support
   - state: open · compat:none
   - evidence:
-    - [extension @ index.ts](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/mattermost/index.ts)
-    - [setupEntry @ setup-entry.ts](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/mattermost/setup-entry.ts)
+    - [extension @ index.ts](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/index.ts)
+    - [setupEntry @ setup-entry.ts](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/setup-entry.ts)
 
 - 🟡 P2 **mattermost** `inspector-gap` `inspector-follow-up`
   - **registration-capture-gap**: mattermost: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - [registerHttpRoute @ slash-state.ts:299](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/mattermost/src/mattermost/slash-state.ts#L299)
+    - [registerHttpRoute @ slash-state.ts:268](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/slash-state.ts#L268)
 
 - 🟡 P2 **mcp-adapter** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: mcp-adapter: cold import requires dependency installation in an isolated workspace
@@ -4710,15 +4539,6 @@ _none_
   - state: open · compat:none
   - evidence:
     - [registerTool @ index.ts:30](https://github.com/androidStern-personal/openclaw-mcp-adapter/blob/5434ce21ac780a46a493c8125e52e80a03dd2640/index.ts#L30)
-
-- 🟡 P2 **memory-lancedb** `upstream-metadata` `plugin-upstream-fix`
-  - **manifest-unknown-fields**: memory-lancedb: manifest uses unsupported top-level fields
-  - state: open · compat:none
-  - evidence:
-    - recommendedPrompts @ plugins/memory-lancedb/.crabpot-package/openclaw.plugin.json
-  - author remediation:
-    - Move unsupported top-level manifest fields into supported package metadata or remove them.
-    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
 
 - 🟡 P2 **memory-lancedb** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: memory-lancedb: cold import requires dependency installation in an isolated workspace
@@ -5262,15 +5082,6 @@ _none_
     - @twurple/chat @ plugins/twitch/.crabpot-package/package.json
     - zod @ plugins/twitch/.crabpot-package/package.json
 
-- 🟡 P2 **voice-call** `upstream-metadata` `plugin-upstream-fix`
-  - **manifest-unknown-fields**: voice-call: manifest uses unsupported top-level fields
-  - state: open · compat:none
-  - evidence:
-    - recommendedPrompts @ plugins/voice-call/.crabpot-package/openclaw.plugin.json
-  - author remediation:
-    - Move unsupported top-level manifest fields into supported package metadata or remove them.
-    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
-
 - 🟡 P2 **voice-call** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: voice-call: cold import requires dependency installation in an isolated workspace
   - state: open · compat:none
@@ -5328,15 +5139,6 @@ _none_
   - state: open · compat:untracked
   - evidence:
     - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-BVYaNgZ6.mjs:324
-
-- 🟡 P2 **whatsapp** `upstream-metadata` `plugin-upstream-fix`
-  - **manifest-unknown-fields**: whatsapp: manifest uses unsupported top-level fields
-  - state: open · compat:none
-  - evidence:
-    - recommendedPrompts @ plugins/whatsapp/.crabpot-package/openclaw.plugin.json
-  - author remediation:
-    - Move unsupported top-level manifest fields into supported package metadata or remove them.
-    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
 
 - 🟡 P2 **whatsapp** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: whatsapp: cold import requires dependency installation in an isolated workspace
@@ -5598,12 +5400,6 @@ _none_
   - evidence:
     - [openclaw/plugin-sdk @ tools.ts:2](https://github.com/osipov-anton/connectclaw/blob/7a4e2646e914de075435b3837123cc03c3edae36/packages/plugin/src/tools.ts#L2)
 
-- 🟠 P1 **diagnostics-prometheus** `sdk-alias`
-  - contract: Every observed OpenClaw plugin SDK import remains exported by the target OpenClaw package.
-  - id: `sdk.import.package-export-cold-import:diagnostics-prometheus`
-  - evidence:
-    - openclaw/plugin-sdk/gateway-request-authority @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:4
-
 - 🟠 P1 **dingtalk-connector** `sdk-alias`
   - contract: Every observed OpenClaw plugin SDK import remains exported by the target OpenClaw package.
   - id: `sdk.import.package-export-cold-import:dingtalk-connector`
@@ -5631,38 +5427,29 @@ _none_
   - evidence:
     - [openclaw/plugin-sdk @ index.ts:11](https://github.com/suchasplus/openclaw-dingtalk-doc/blob/3503d688e9beff7cdf10654c1d34037ccf960cb7/index.ts#L11)
 
-- 🟠 P1 **google-meet** `sdk-alias`
-  - contract: Every observed OpenClaw plugin SDK import remains exported by the target OpenClaw package.
-  - id: `sdk.import.package-export-cold-import:google-meet`
-  - evidence:
-    - openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/.setup/plugin-registration-BzXWKRAd.mjs:5
-    - openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/index.js:7
-
-- 🟠 P1 **lobster** `sdk-alias`
-  - contract: Every observed OpenClaw plugin SDK import remains exported by the target OpenClaw package.
-  - id: `sdk.import.package-export-cold-import:lobster`
-  - evidence:
-    - openclaw/plugin-sdk/json-schema-validator @ plugins/lobster/.crabpot-package/dist/.setup/lobster-schema-compiler-C2qiEep1.mjs:1
-    - openclaw/plugin-sdk/runtime-profile @ plugins/lobster/.crabpot-package/dist/index.js:74
-
 - 🟠 P1 **matrix** `sdk-alias`
   - contract: Every observed OpenClaw plugin SDK import remains exported by the target OpenClaw package.
   - id: `sdk.import.package-export-cold-import:matrix`
   - evidence:
-    - [openclaw/plugin-sdk/plugin-state-test-runtime @ doctor-contract-api.test-support.ts:7](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/doctor-contract-api.test-support.ts#L7)
-    - [openclaw/plugin-sdk/plugin-state-test-runtime @ sync-store.test-support.ts:5](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/src/matrix/client/sync-store.test-support.ts#L5)
-    - [openclaw/plugin-sdk/plugin-state-test-runtime @ crypto-persistence.test-support.ts:5](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/src/matrix/sdk/crypto-persistence.test-support.ts#L5)
-    - [openclaw/plugin-sdk/plugin-state-test-runtime @ recovery-persistence.test-support.ts:7](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/src/matrix/sdk/recovery-persistence.test-support.ts#L7)
-    - [openclaw/plugin-sdk/sqlite-runtime-testing @ sync-store.test-support.ts:6](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/src/matrix/client/sync-store.test-support.ts#L6)
-    - [openclaw/plugin-sdk/test-env @ test-support.ts:2](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/test-support.ts#L2)
+    - [openclaw/plugin-sdk/channel-test-helpers @ delivery-trace.test-support.ts:7](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/delivery-trace.test-support.ts#L7)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ doctor-contract-api.test-support.ts:7](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/doctor-contract-api.test-support.ts#L7)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ sync-store.test-support.ts:5](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/client/sync-store.test-support.ts#L5)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ crypto-persistence.test-support.ts:5](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/crypto-persistence.test-support.ts#L5)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ recovery-persistence.test-support.ts:7](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/recovery-persistence.test-support.ts#L7)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ recovery.test-support.ts:9](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/recovery.test-support.ts#L9)
+    - [openclaw/plugin-sdk/sqlite-runtime-testing @ sync-store.test-support.ts:6](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/client/sync-store.test-support.ts#L6)
+    - [openclaw/plugin-sdk/sqlite-runtime-testing @ recovery.test-support.ts:10](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/recovery.test-support.ts#L10)
+    - [openclaw/plugin-sdk/test-env @ retirement.test-support.ts:1](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/monitor/retirement.test-support.ts#L1)
+    - [openclaw/plugin-sdk/test-env @ recovery.test-support.ts:11](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/recovery.test-support.ts#L11)
 
 - 🟠 P1 **mattermost** `sdk-alias`
   - contract: Every observed OpenClaw plugin SDK import remains exported by the target OpenClaw package.
   - id: `sdk.import.package-export-cold-import:mattermost`
   - evidence:
-    - [openclaw/plugin-sdk/channel-ingress-test-runtime @ monitor.ingress-debounce.test-support.ts:5](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L5)
-    - [openclaw/plugin-sdk/test-env @ monitor.ingress-debounce.test-support.ts:16](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L16)
-    - [openclaw/plugin-sdk/test-env @ reactions.test-helpers.ts:1](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/mattermost/src/mattermost/reactions.test-helpers.ts#L1)
+    - [openclaw/plugin-sdk/channel-ingress-test-runtime @ monitor.ingress-debounce.test-support.ts:6](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L6)
+    - [openclaw/plugin-sdk/sqlite-runtime-testing @ monitor.ingress-debounce.test-support.ts:16](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L16)
+    - [openclaw/plugin-sdk/test-env @ monitor.ingress-debounce.test-support.ts:17](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L17)
+    - [openclaw/plugin-sdk/test-env @ reactions.test-helpers.ts:1](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/reactions.test-helpers.ts#L1)
 
 - 🟠 P1 **memory-tencentdb** `sdk-alias`
   - contract: Every observed OpenClaw plugin SDK import remains exported by the target OpenClaw package.
@@ -6618,13 +6405,13 @@ _none_
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
   - id: `api.capture.runtime-registrars:matrix`
   - evidence:
-    - [registerGatewayMethod @ index.ts:24](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/index.ts#L24)
+    - [registerGatewayMethod @ index.ts:24](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/index.ts#L24)
 
 - 🟢 P3 **mattermost** `inspector-capture-api`
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
   - id: `api.capture.runtime-registrars:mattermost`
   - evidence:
-    - [registerHttpRoute @ slash-state.ts:299](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/mattermost/src/mattermost/slash-state.ts#L299)
+    - [registerHttpRoute @ slash-state.ts:268](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/slash-state.ts#L268)
 
 - 🟢 P3 **memory-lancedb** `inspector-capture-api`
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
@@ -6697,7 +6484,7 @@ _none_
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
   - id: `channel.runtime.envelope-config-metadata:mattermost`
   - evidence:
-    - [createChatChannelPlugin @ channel.ts:530](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/mattermost/src/channel.ts#L530)
+    - [createChatChannelPlugin @ channel.ts:527](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/channel.ts#L527)
 
 - 🟢 P3 **msteams** `channel-runtime`
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
@@ -6790,53 +6577,11 @@ _none_
     - entryPoint @ plugins/aiwerk-mcp-bridge/.crabpot-package/openclaw.plugin.json
     - required @ plugins/aiwerk-mcp-bridge/.crabpot-package/openclaw.plugin.json
 
-- 🟢 P3 **codex** `manifest-loader`
-  - contract: Manifest top-level fields are represented in target OpenClaw PluginManifest.
-  - id: `manifest.schema.top-level-fields:codex`
-  - evidence:
-    - providerNames @ plugins/codex/.crabpot-package/openclaw.plugin.json
-
-- 🟢 P3 **diffs** `manifest-loader`
-  - contract: Manifest top-level fields are represented in target OpenClaw PluginManifest.
-  - id: `manifest.schema.top-level-fields:diffs`
-  - evidence:
-    - recommendedPrompts @ plugins/diffs/.crabpot-package/openclaw.plugin.json
-
-- 🟢 P3 **discord** `manifest-loader`
-  - contract: Manifest top-level fields are represented in target OpenClaw PluginManifest.
-  - id: `manifest.schema.top-level-fields:discord`
-  - evidence:
-    - recommendedPrompts @ plugins/discord/.crabpot-package/openclaw.plugin.json
-
-- 🟢 P3 **feishu** `manifest-loader`
-  - contract: Manifest top-level fields are represented in target OpenClaw PluginManifest.
-  - id: `manifest.schema.top-level-fields:feishu`
-  - evidence:
-    - recommendedPrompts @ plugins/feishu/.crabpot-package/openclaw.plugin.json
-
-- 🟢 P3 **google-meet** `manifest-loader`
-  - contract: Manifest top-level fields are represented in target OpenClaw PluginManifest.
-  - id: `manifest.schema.top-level-fields:google-meet`
-  - evidence:
-    - recommendedPrompts @ plugins/google-meet/.crabpot-package/openclaw.plugin.json
-
 - 🟢 P3 **inworld-tts** `manifest-loader`
   - contract: Manifest top-level fields are represented in target OpenClaw PluginManifest.
   - id: `manifest.schema.top-level-fields:inworld-tts`
   - evidence:
     - [providerAuthEnvVars @ openclaw.plugin.json](https://github.com/livingghost/openclaw-inworld-tts/blob/d2abaeea330ebef7530f43f8b395671f6f404aea/openclaw.plugin.json)
-
-- 🟢 P3 **lobster** `manifest-loader`
-  - contract: Manifest top-level fields are represented in target OpenClaw PluginManifest.
-  - id: `manifest.schema.top-level-fields:lobster`
-  - evidence:
-    - recommendedPrompts @ plugins/lobster/.crabpot-package/openclaw.plugin.json
-
-- 🟢 P3 **memory-lancedb** `manifest-loader`
-  - contract: Manifest top-level fields are represented in target OpenClaw PluginManifest.
-  - id: `manifest.schema.top-level-fields:memory-lancedb`
-  - evidence:
-    - recommendedPrompts @ plugins/memory-lancedb/.crabpot-package/openclaw.plugin.json
 
 - 🟢 P3 **memos-cloud** `manifest-loader`
   - contract: Manifest top-level fields are represented in target OpenClaw PluginManifest.
@@ -6849,18 +6594,6 @@ _none_
   - id: `manifest.schema.top-level-fields:telnyx-sms`
   - evidence:
     - [channelEnvVars @ openclaw.plugin.json](https://github.com/team-telnyx/telnyx-openclaw-sms-channel/blob/6e3956246cd3e0e72af649d2fd75dee6f3e46966/openclaw.plugin.json)
-
-- 🟢 P3 **voice-call** `manifest-loader`
-  - contract: Manifest top-level fields are represented in target OpenClaw PluginManifest.
-  - id: `manifest.schema.top-level-fields:voice-call`
-  - evidence:
-    - recommendedPrompts @ plugins/voice-call/.crabpot-package/openclaw.plugin.json
-
-- 🟢 P3 **whatsapp** `manifest-loader`
-  - contract: Manifest top-level fields are represented in target OpenClaw PluginManifest.
-  - id: `manifest.schema.top-level-fields:whatsapp`
-  - evidence:
-    - recommendedPrompts @ plugins/whatsapp/.crabpot-package/openclaw.plugin.json
 
 - 🟢 P3 **aiwerk-mcp-bridge** `package-loader`
   - contract: Package metadata declares the OpenClaw plugin API range used by the plugin.
@@ -7068,21 +6801,21 @@ _none_
   - contract: Inspector installs package dependencies in an isolated workspace before cold import.
   - id: `package.entrypoint.isolated-dependency-install:matrix`
   - evidence:
-    - [@matrix-org/matrix-sdk-crypto-nodejs @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/package.json)
-    - [@matrix-org/matrix-sdk-crypto-wasm @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/package.json)
-    - [@openclaw/fs-safe @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/package.json)
-    - [fake-indexeddb @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/package.json)
-    - [markdown-it @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/package.json)
-    - [matrix-js-sdk @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/package.json)
-    - [music-metadata @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/package.json)
-    - [typebox @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/package.json)
-    - [zod @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/package.json)
+    - [@matrix-org/matrix-sdk-crypto-nodejs @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
+    - [@matrix-org/matrix-sdk-crypto-wasm @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
+    - [@openclaw/fs-safe @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
+    - [fake-indexeddb @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
+    - [markdown-it @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
+    - [matrix-js-sdk @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
+    - [music-metadata @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
+    - [typebox @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
+    - [zod @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
 
 - 🟢 P3 **mattermost** `package-loader`
   - contract: Inspector installs package dependencies in an isolated workspace before cold import.
   - id: `package.entrypoint.isolated-dependency-install:mattermost`
   - evidence:
-    - [zod @ package.json](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/mattermost/package.json)
+    - [zod @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/package.json)
 
 - 🟢 P3 **memory-lancedb** `package-loader`
   - contract: Inspector installs package dependencies in an isolated workspace before cold import.
@@ -7217,15 +6950,15 @@ _none_
   - contract: Inspector can compile or load TypeScript source entrypoints before registration capture.
   - id: `package.entrypoint.typescript-loader:matrix`
   - evidence:
-    - [extension @ index.ts](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/index.ts)
-    - [setupEntry @ setup-entry.ts](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/matrix/setup-entry.ts)
+    - [extension @ index.ts](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/index.ts)
+    - [setupEntry @ setup-entry.ts](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/setup-entry.ts)
 
 - 🟢 P3 **mattermost** `package-loader`
   - contract: Inspector can compile or load TypeScript source entrypoints before registration capture.
   - id: `package.entrypoint.typescript-loader:mattermost`
   - evidence:
-    - [extension @ index.ts](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/mattermost/index.ts)
-    - [setupEntry @ setup-entry.ts](https://github.com/openclaw/openclaw/blob/5f84c5b8a9889ab7035c197bc25bbe0aa8a20765/extensions/mattermost/setup-entry.ts)
+    - [extension @ index.ts](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/index.ts)
+    - [setupEntry @ setup-entry.ts](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/setup-entry.ts)
 
 - 🟢 P3 **memu-engine** `package-loader`
   - contract: Inspector can compile or load TypeScript source entrypoints before registration capture.
