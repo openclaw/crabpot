@@ -4,15 +4,15 @@
     "status": "ok",
     "configuredPath": "./openclaw",
     "capturedRegistrarCount": 5,
-    "sdkExportCount": 358
+    "sdkExportCount": 374
   },
   "summary": {
     "fixtureCount": 59,
     "registrationCount": 381,
     "hookCount": 136,
-    "sdkImportCount": 3134,
+    "sdkImportCount": 3158,
     "packageEntrypointCount": 119,
-    "issueProbeCount": 240,
+    "issueProbeCount": 228,
     "inspectorShimRequiredCount": 273,
     "compatAliasRequiredCount": 54
   },
@@ -11465,7 +11465,7 @@
           "fixture": "lobster",
           "specifier": "openclaw/plugin-sdk/json-schema-validator",
           "ref": "plugins/lobster/.crabpot-package/dist/.setup/lobster-schema-compiler-C2qiEep1.mjs:1",
-          "support": "compat-alias-required",
+          "support": "target-exported",
           "assertions": [
             "package export exists",
             "cold import resolves without plugin credentials"
@@ -11498,7 +11498,7 @@
           "fixture": "lobster",
           "specifier": "openclaw/plugin-sdk/runtime-profile",
           "ref": "plugins/lobster/.crabpot-package/dist/index.js:74",
-          "support": "compat-alias-required",
+          "support": "target-exported",
           "assertions": [
             "package export exists",
             "cold import resolves without plugin credentials"
@@ -11739,6 +11739,17 @@
           ]
         },
         {
+          "id": "sdk.openclaw/plugin-sdk/account-id:matrix:plugins-matrix-crabpot-package-src-channel-policy-state-ts-2",
+          "fixture": "matrix",
+          "specifier": "openclaw/plugin-sdk/account-id",
+          "ref": "plugins/matrix/.crabpot-package/src/channel-policy-state.ts:2",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
           "id": "sdk.openclaw/plugin-sdk/account-id:matrix:plugins-matrix-crabpot-package-src-channel-ts-1",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/account-id",
@@ -11750,10 +11761,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/account-id:matrix:plugins-matrix-crabpot-package-src-cli-doctor-ts-4",
+          "id": "sdk.openclaw/plugin-sdk/account-id:matrix:plugins-matrix-crabpot-package-src-cli-doctor-ts-2",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/account-id",
-          "ref": "plugins/matrix/.crabpot-package/src/cli-doctor.ts:4",
+          "ref": "plugins/matrix/.crabpot-package/src/cli-doctor.ts:2",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -11882,10 +11893,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/account-id:matrix:plugins-matrix-crabpot-package-src-matrix-credentials-read-ts-4",
+          "id": "sdk.openclaw/plugin-sdk/account-id:matrix:plugins-matrix-crabpot-package-src-matrix-credentials-read-ts-1",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/account-id",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/credentials-read.ts:4",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/credentials-read.ts:1",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -11893,10 +11904,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/account-id:matrix:plugins-matrix-crabpot-package-src-matrix-credentials-state-ts-4",
+          "id": "sdk.openclaw/plugin-sdk/account-id:matrix:plugins-matrix-crabpot-package-src-matrix-credentials-state-ts-1",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/account-id",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/credentials-state.ts:4",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/credentials-state.ts:1",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -11952,17 +11963,6 @@
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/account-id",
           "ref": "plugins/matrix/.crabpot-package/src/onboarding.ts:1",
-          "support": "target-exported",
-          "assertions": [
-            "package export exists",
-            "cold import resolves without plugin credentials"
-          ]
-        },
-        {
-          "id": "sdk.openclaw/plugin-sdk/account-id:matrix:plugins-matrix-crabpot-package-src-profile-update-ts-1",
-          "fixture": "matrix",
-          "specifier": "openclaw/plugin-sdk/account-id",
-          "ref": "plugins/matrix/.crabpot-package/src/profile-update.ts:1",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -12311,10 +12311,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/channel-core:matrix:plugins-matrix-crabpot-package-src-channel-ts-10",
+          "id": "sdk.openclaw/plugin-sdk/channel-config-ui-hints:matrix:plugins-matrix-crabpot-package-src-config-schema-ts-15",
           "fixture": "matrix",
-          "specifier": "openclaw/plugin-sdk/channel-core",
-          "ref": "plugins/matrix/.crabpot-package/src/channel.ts:10",
+          "specifier": "openclaw/plugin-sdk/channel-config-ui-hints",
+          "ref": "plugins/matrix/.crabpot-package/src/config-schema.ts:15",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -12322,10 +12322,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/channel-core:matrix:plugins-matrix-crabpot-package-src-config-schema-ts-15",
+          "id": "sdk.openclaw/plugin-sdk/channel-core:matrix:plugins-matrix-crabpot-package-src-channel-ts-11",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/channel-core",
-          "ref": "plugins/matrix/.crabpot-package/src/config-schema.ts:15",
+          "ref": "plugins/matrix/.crabpot-package/src/channel.ts:11",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -12476,6 +12476,17 @@
           ]
         },
         {
+          "id": "sdk.openclaw/plugin-sdk/channel-mention-gating:matrix:plugins-matrix-crabpot-package-src-delivery-trace-test-support-ts-3",
+          "fixture": "matrix",
+          "specifier": "openclaw/plugin-sdk/channel-mention-gating",
+          "ref": "plugins/matrix/.crabpot-package/src/delivery-trace.test-support.ts:3",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
           "id": "sdk.openclaw/plugin-sdk/channel-mention-gating:matrix:plugins-matrix-crabpot-package-src-matrix-monitor-handler-ingress-content-ts-2",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/channel-mention-gating",
@@ -12498,21 +12509,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/channel-outbound:matrix:plugins-matrix-crabpot-package-src-channel-message-adapter-ts-1",
+          "id": "sdk.openclaw/plugin-sdk/channel-outbound:matrix:plugins-matrix-crabpot-package-src-channel-ts-12",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/channel-outbound",
-          "ref": "plugins/matrix/.crabpot-package/src/channel-message-adapter.ts:1",
-          "support": "target-exported",
-          "assertions": [
-            "package export exists",
-            "cold import resolves without plugin credentials"
-          ]
-        },
-        {
-          "id": "sdk.openclaw/plugin-sdk/channel-outbound:matrix:plugins-matrix-crabpot-package-src-channel-ts-11",
-          "fixture": "matrix",
-          "specifier": "openclaw/plugin-sdk/channel-outbound",
-          "ref": "plugins/matrix/.crabpot-package/src/channel.ts:11",
+          "ref": "plugins/matrix/.crabpot-package/src/channel.ts:12",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -12542,10 +12542,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/channel-outbound:matrix:plugins-matrix-crabpot-package-src-matrix-monitor-handler-reply-dispatcher-ts-6",
+          "id": "sdk.openclaw/plugin-sdk/channel-outbound:matrix:plugins-matrix-crabpot-package-src-matrix-monitor-handler-reply-dispatcher-ts-7",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/channel-outbound",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/handler-reply-dispatcher.ts:6",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/handler-reply-dispatcher.ts:7",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -12619,10 +12619,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/channel-pairing:matrix:plugins-matrix-crabpot-package-src-channel-ts-12",
+          "id": "sdk.openclaw/plugin-sdk/channel-pairing:matrix:plugins-matrix-crabpot-package-src-channel-ts-16",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/channel-pairing",
-          "ref": "plugins/matrix/.crabpot-package/src/channel.ts:12",
+          "ref": "plugins/matrix/.crabpot-package/src/channel.ts:16",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -12630,21 +12630,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/channel-policy:matrix:plugins-matrix-crabpot-package-src-channel-ts-13",
+          "id": "sdk.openclaw/plugin-sdk/channel-policy:matrix:plugins-matrix-crabpot-package-src-channel-ts-17",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/channel-policy",
-          "ref": "plugins/matrix/.crabpot-package/src/channel.ts:13",
-          "support": "target-exported",
-          "assertions": [
-            "package export exists",
-            "cold import resolves without plugin credentials"
-          ]
-        },
-        {
-          "id": "sdk.openclaw/plugin-sdk/channel-policy:matrix:plugins-matrix-crabpot-package-src-group-mentions-ts-2",
-          "fixture": "matrix",
-          "specifier": "openclaw/plugin-sdk/channel-policy",
-          "ref": "plugins/matrix/.crabpot-package/src/group-mentions.ts:2",
+          "ref": "plugins/matrix/.crabpot-package/src/channel.ts:17",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -12696,10 +12685,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/channel-status:matrix:plugins-matrix-crabpot-package-src-channel-ts-18",
+          "id": "sdk.openclaw/plugin-sdk/channel-status:matrix:plugins-matrix-crabpot-package-src-channel-ts-24",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/channel-status",
-          "ref": "plugins/matrix/.crabpot-package/src/channel.ts:18",
+          "ref": "plugins/matrix/.crabpot-package/src/channel.ts:24",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -12712,6 +12701,17 @@
           "specifier": "openclaw/plugin-sdk/channel-targets",
           "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/rooms.ts:2",
           "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
+          "id": "sdk.openclaw/plugin-sdk/channel-test-helpers:matrix:plugins-matrix-crabpot-package-src-delivery-trace-test-support-ts-7",
+          "fixture": "matrix",
+          "specifier": "openclaw/plugin-sdk/channel-test-helpers",
+          "ref": "plugins/matrix/.crabpot-package/src/delivery-trace.test-support.ts:7",
+          "support": "compat-alias-required",
           "assertions": [
             "package export exists",
             "cold import resolves without plugin credentials"
@@ -12850,10 +12850,21 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/conversation-runtime:matrix:plugins-matrix-crabpot-package-src-channel-ts-19",
+          "id": "sdk.openclaw/plugin-sdk/conversation-binding-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-thread-bindings-session-adapter-ts-3",
+          "fixture": "matrix",
+          "specifier": "openclaw/plugin-sdk/conversation-binding-runtime",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/thread-bindings-session-adapter.ts:3",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
+          "id": "sdk.openclaw/plugin-sdk/conversation-runtime:matrix:plugins-matrix-crabpot-package-src-channel-ts-25",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/conversation-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/channel.ts:19",
+          "ref": "plugins/matrix/.crabpot-package/src/channel.ts:25",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -12883,10 +12894,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/directory-runtime:matrix:plugins-matrix-crabpot-package-src-channel-ts-20",
+          "id": "sdk.openclaw/plugin-sdk/directory-runtime:matrix:plugins-matrix-crabpot-package-src-channel-ts-26",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/directory-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/channel.ts:20",
+          "ref": "plugins/matrix/.crabpot-package/src/channel.ts:26",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -12894,10 +12905,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/doctor-repair-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-account-state-schema-doctor-ts-43",
+          "id": "sdk.openclaw/plugin-sdk/doctor-repair-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-account-state-schema-doctor-ts-42",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/doctor-repair-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/account-state-schema-doctor.ts:43",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/account-state-schema-doctor.ts:42",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -12905,10 +12916,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/doctor-repair-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-account-state-schema-doctor-ts-58",
+          "id": "sdk.openclaw/plugin-sdk/doctor-repair-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-account-state-schema-doctor-ts-57",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/doctor-repair-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/account-state-schema-doctor.ts:58",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/account-state-schema-doctor.ts:57",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -12916,10 +12927,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/error-runtime:matrix:plugins-matrix-crabpot-package-src-channel-ts-25",
+          "id": "sdk.openclaw/plugin-sdk/error-runtime:matrix:plugins-matrix-crabpot-package-src-channel-ts-31",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/error-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/channel.ts:25",
+          "ref": "plugins/matrix/.crabpot-package/src/channel.ts:31",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -12971,6 +12982,17 @@
           ]
         },
         {
+          "id": "sdk.openclaw/plugin-sdk/error-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-client-file-sync-store-ts-9",
+          "fixture": "matrix",
+          "specifier": "openclaw/plugin-sdk/error-runtime",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/client/file-sync-store.ts:9",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
           "id": "sdk.openclaw/plugin-sdk/error-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-client-shared-ts-2",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/error-runtime",
@@ -12993,10 +13015,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/error-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-delivery-plan-ts-8",
+          "id": "sdk.openclaw/plugin-sdk/error-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-delivery-plan-ts-7",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/error-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/delivery-plan.ts:8",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/delivery-plan.ts:7",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -13004,10 +13026,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/error-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-deps-ts-4",
+          "id": "sdk.openclaw/plugin-sdk/error-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-deps-ts-5",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/error-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/deps.ts:4",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/deps.ts:5",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -13136,10 +13158,32 @@
           ]
         },
         {
+          "id": "sdk.openclaw/plugin-sdk/error-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-sdk-crypto-store-lifecycle-ts-1",
+          "fixture": "matrix",
+          "specifier": "openclaw/plugin-sdk/error-runtime",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/sdk/crypto-store-lifecycle.ts:1",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
           "id": "sdk.openclaw/plugin-sdk/error-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-sdk-idb-persistence-ts-5",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/error-runtime",
           "ref": "plugins/matrix/.crabpot-package/src/matrix/sdk/idb-persistence.ts:5",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
+          "id": "sdk.openclaw/plugin-sdk/error-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-sdk-indexeddb-session-ts-2",
+          "fixture": "matrix",
+          "specifier": "openclaw/plugin-sdk/error-runtime",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/sdk/indexeddb-session.ts:2",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -13224,10 +13268,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/extension-shared:matrix:plugins-matrix-crabpot-package-src-matrix-client-shared-ts-3",
+          "id": "sdk.openclaw/plugin-sdk/extension-shared:matrix:plugins-matrix-crabpot-package-src-matrix-client-shared-ts-6",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/extension-shared",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/client/shared.ts:3",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/client/shared.ts:6",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -13261,6 +13305,17 @@
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/extension-shared",
           "ref": "plugins/matrix/.crabpot-package/src/matrix/sdk/recovery-persistence.test-support.ts:2",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
+          "id": "sdk.openclaw/plugin-sdk/extension-shared:matrix:plugins-matrix-crabpot-package-src-matrix-sdk-recovery-test-support-ts-8",
+          "fixture": "matrix",
+          "specifier": "openclaw/plugin-sdk/extension-shared",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/sdk/recovery.test-support.ts:8",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -13345,17 +13400,6 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/file-lock:matrix:plugins-matrix-crabpot-package-src-matrix-sdk-idb-persistence-ts-6",
-          "fixture": "matrix",
-          "specifier": "openclaw/plugin-sdk/file-lock",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/sdk/idb-persistence.ts:6",
-          "support": "target-exported",
-          "assertions": [
-            "package export exists",
-            "cold import resolves without plugin credentials"
-          ]
-        },
-        {
           "id": "sdk.openclaw/plugin-sdk/gateway-runtime:matrix:plugins-matrix-crabpot-package-index-ts-5",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/gateway-runtime",
@@ -13378,10 +13422,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/global-singleton:matrix:plugins-matrix-crabpot-package-src-matrix-client-shared-ts-4",
+          "id": "sdk.openclaw/plugin-sdk/global-singleton:matrix:plugins-matrix-crabpot-package-src-channel-policy-state-ts-3",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/global-singleton",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/client/shared.ts:4",
+          "ref": "plugins/matrix/.crabpot-package/src/channel-policy-state.ts:3",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -13389,10 +13433,21 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/global-singleton:matrix:plugins-matrix-crabpot-package-src-matrix-sdk-indexeddb-session-ts-2",
+          "id": "sdk.openclaw/plugin-sdk/global-singleton:matrix:plugins-matrix-crabpot-package-src-matrix-client-shared-ts-7",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/global-singleton",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/sdk/indexeddb-session.ts:2",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/client/shared.ts:7",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
+          "id": "sdk.openclaw/plugin-sdk/global-singleton:matrix:plugins-matrix-crabpot-package-src-matrix-sdk-indexeddb-session-ts-3",
+          "fixture": "matrix",
+          "specifier": "openclaw/plugin-sdk/global-singleton",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/sdk/indexeddb-session.ts:3",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -13477,6 +13532,17 @@
           ]
         },
         {
+          "id": "sdk.openclaw/plugin-sdk/keyed-async-queue:matrix:plugins-matrix-crabpot-package-src-matrix-sdk-idb-persistence-ts-6",
+          "fixture": "matrix",
+          "specifier": "openclaw/plugin-sdk/keyed-async-queue",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/sdk/idb-persistence.ts:6",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
           "id": "sdk.openclaw/plugin-sdk/lazy-runtime:matrix:plugins-matrix-crabpot-package-index-ts-6",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/lazy-runtime",
@@ -13488,10 +13554,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/lazy-runtime:matrix:plugins-matrix-crabpot-package-src-channel-ts-26",
+          "id": "sdk.openclaw/plugin-sdk/lazy-runtime:matrix:plugins-matrix-crabpot-package-src-channel-ts-32",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/lazy-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/channel.ts:26",
+          "ref": "plugins/matrix/.crabpot-package/src/channel.ts:32",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -13554,10 +13620,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/lazy-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-client-shared-ts-5",
+          "id": "sdk.openclaw/plugin-sdk/lazy-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-client-shared-ts-8",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/lazy-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/client/shared.ts:5",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/client/shared.ts:8",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -13675,6 +13741,17 @@
           ]
         },
         {
+          "id": "sdk.openclaw/plugin-sdk/markdown-table-runtime:matrix:plugins-matrix-crabpot-package-src-delivery-trace-test-support-ts-8",
+          "fixture": "matrix",
+          "specifier": "openclaw/plugin-sdk/markdown-table-runtime",
+          "ref": "plugins/matrix/.crabpot-package/src/delivery-trace.test-support.ts:8",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
           "id": "sdk.openclaw/plugin-sdk/markdown-table-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-send-chunking-ts-1",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/markdown-table-runtime",
@@ -13697,6 +13774,17 @@
           ]
         },
         {
+          "id": "sdk.openclaw/plugin-sdk/media-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-actions-profile-ts-1",
+          "fixture": "matrix",
+          "specifier": "openclaw/plugin-sdk/media-runtime",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/actions/profile.ts:1",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
           "id": "sdk.openclaw/plugin-sdk/media-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-sdk-transport-ts-7",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/media-runtime",
@@ -13708,10 +13796,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/media-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-send-ts-2",
+          "id": "sdk.openclaw/plugin-sdk/media-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-send-ts-3",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/media-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/send.ts:2",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/send.ts:3",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -13796,10 +13884,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/number-runtime:matrix:plugins-matrix-crabpot-package-src-cli-ts-2",
+          "id": "sdk.openclaw/plugin-sdk/number-runtime:matrix:plugins-matrix-crabpot-package-src-cli-ts-3",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/number-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/cli.ts:2",
+          "ref": "plugins/matrix/.crabpot-package/src/cli.ts:3",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -13906,10 +13994,32 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/outbound-media:matrix:plugins-matrix-crabpot-package-src-matrix-send-ts-3",
+          "id": "sdk.openclaw/plugin-sdk/outbound-media:matrix:plugins-matrix-crabpot-package-src-matrix-actions-profile-ts-2",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/outbound-media",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/send.ts:3",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/actions/profile.ts:2",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
+          "id": "sdk.openclaw/plugin-sdk/outbound-media:matrix:plugins-matrix-crabpot-package-src-matrix-monitor-handler-reply-dispatcher-ts-15",
+          "fixture": "matrix",
+          "specifier": "openclaw/plugin-sdk/outbound-media",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/handler-reply-dispatcher.ts:15",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
+          "id": "sdk.openclaw/plugin-sdk/outbound-media:matrix:plugins-matrix-crabpot-package-src-matrix-send-ts-4",
+          "fixture": "matrix",
+          "specifier": "openclaw/plugin-sdk/outbound-media",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/send.ts:4",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -13950,10 +14060,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/plugin-config-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-send-ts-4",
+          "id": "sdk.openclaw/plugin-sdk/plugin-config-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-send-ts-5",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/plugin-config-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/send.ts:4",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/send.ts:5",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -14016,10 +14126,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/plugin-state-store-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-credentials-read-ts-5",
+          "id": "sdk.openclaw/plugin-sdk/plugin-state-store-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-credentials-read-ts-2",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/plugin-state-store-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/credentials-read.ts:5",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/credentials-read.ts:2",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -14071,10 +14181,21 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/poll-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-poll-types-ts-6",
+          "id": "sdk.openclaw/plugin-sdk/plugin-state-test-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-sdk-recovery-test-support-ts-9",
+          "fixture": "matrix",
+          "specifier": "openclaw/plugin-sdk/plugin-state-test-runtime",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/sdk/recovery.test-support.ts:9",
+          "support": "compat-alias-required",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
+          "id": "sdk.openclaw/plugin-sdk/poll-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-poll-types-ts-5",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/poll-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/poll-types.ts:6",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/poll-types.ts:5",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -14082,10 +14203,32 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/process-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-deps-ts-5",
+          "id": "sdk.openclaw/plugin-sdk/process-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-deps-ts-6",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/process-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/deps.ts:5",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/deps.ts:6",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
+          "id": "sdk.openclaw/plugin-sdk/reply-chunking:matrix:plugins-matrix-crabpot-package-src-channel-ts-36",
+          "fixture": "matrix",
+          "specifier": "openclaw/plugin-sdk/reply-chunking",
+          "ref": "plugins/matrix/.crabpot-package/src/channel.ts:36",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
+          "id": "sdk.openclaw/plugin-sdk/reply-chunking:matrix:plugins-matrix-crabpot-package-src-delivery-trace-test-support-ts-10",
+          "fixture": "matrix",
+          "specifier": "openclaw/plugin-sdk/reply-chunking",
+          "ref": "plugins/matrix/.crabpot-package/src/delivery-trace.test-support.ts:10",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -14104,6 +14247,17 @@
           ]
         },
         {
+          "id": "sdk.openclaw/plugin-sdk/reply-chunking:matrix:plugins-matrix-crabpot-package-src-outbound-ts-16",
+          "fixture": "matrix",
+          "specifier": "openclaw/plugin-sdk/reply-chunking",
+          "ref": "plugins/matrix/.crabpot-package/src/outbound.ts:16",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
           "id": "sdk.openclaw/plugin-sdk/reply-history:matrix:plugins-matrix-crabpot-package-src-matrix-monitor-handler-ingress-content-ts-5",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/reply-history",
@@ -14115,10 +14269,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/reply-payload:matrix:plugins-matrix-crabpot-package-src-matrix-monitor-handler-reply-dispatcher-ts-14",
+          "id": "sdk.openclaw/plugin-sdk/reply-payload:matrix:plugins-matrix-crabpot-package-src-matrix-monitor-handler-reply-dispatcher-ts-16",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/reply-payload",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/handler-reply-dispatcher.ts:14",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/handler-reply-dispatcher.ts:16",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -14126,10 +14280,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/reply-payload:matrix:plugins-matrix-crabpot-package-src-outbound-ts-16",
+          "id": "sdk.openclaw/plugin-sdk/reply-payload:matrix:plugins-matrix-crabpot-package-src-outbound-ts-17",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/reply-payload",
-          "ref": "plugins/matrix/.crabpot-package/src/outbound.ts:16",
+          "ref": "plugins/matrix/.crabpot-package/src/outbound.ts:17",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -14313,10 +14467,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/runtime-doctor-migrations:matrix:plugins-matrix-crabpot-package-src-matrix-client-storage-ts-283",
+          "id": "sdk.openclaw/plugin-sdk/runtime-doctor-migrations:matrix:plugins-matrix-crabpot-package-src-matrix-client-storage-ts-274",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/runtime-doctor-migrations",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/client/storage.ts:283",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/client/storage.ts:274",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -14324,10 +14478,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/runtime-doctor-migrations:matrix:plugins-matrix-crabpot-package-src-matrix-client-sync-cache-state-ts-222",
+          "id": "sdk.openclaw/plugin-sdk/runtime-doctor-migrations:matrix:plugins-matrix-crabpot-package-src-matrix-client-sync-cache-state-ts-177",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/runtime-doctor-migrations",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/client/sync-cache-state.ts:222",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/client/sync-cache-state.ts:177",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -14478,10 +14632,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/security-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-sdk-logger-ts-5",
+          "id": "sdk.openclaw/plugin-sdk/security-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-sdk-logger-ts-3",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/security-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/sdk/logger.ts:5",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/sdk/logger.ts:3",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -14511,10 +14665,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/session-key-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-thread-bindings-session-adapter-ts-3",
+          "id": "sdk.openclaw/plugin-sdk/session-key-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-thread-bindings-session-adapter-ts-4",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/session-key-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/thread-bindings-session-adapter.ts:3",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/thread-bindings-session-adapter.ts:4",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -14610,10 +14764,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/sqlite-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-thread-bindings-ts-5",
+          "id": "sdk.openclaw/plugin-sdk/sqlite-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-thread-bindings-ts-6",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/sqlite-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/thread-bindings.ts:5",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/thread-bindings.ts:6",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -14632,10 +14786,21 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/sqlite-worker-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-monitor-inbound-dedupe-migration-ts-192",
+          "id": "sdk.openclaw/plugin-sdk/sqlite-runtime-testing:matrix:plugins-matrix-crabpot-package-src-matrix-sdk-recovery-test-support-ts-10",
+          "fixture": "matrix",
+          "specifier": "openclaw/plugin-sdk/sqlite-runtime-testing",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/sdk/recovery.test-support.ts:10",
+          "support": "compat-alias-required",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
+          "id": "sdk.openclaw/plugin-sdk/sqlite-worker-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-monitor-inbound-dedupe-migration-ts-183",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/sqlite-worker-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/inbound-dedupe-migration.ts:192",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/inbound-dedupe-migration.ts:183",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -14643,10 +14808,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/sqlite-worker-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-monitor-inbound-dedupe-migration-ts-227",
+          "id": "sdk.openclaw/plugin-sdk/sqlite-worker-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-monitor-inbound-dedupe-migration-ts-211",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/sqlite-worker-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/inbound-dedupe-migration.ts:227",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/inbound-dedupe-migration.ts:211",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -14731,10 +14896,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/state-paths:matrix:plugins-matrix-crabpot-package-src-matrix-credentials-read-ts-9",
+          "id": "sdk.openclaw/plugin-sdk/state-paths:matrix:plugins-matrix-crabpot-package-src-matrix-credentials-read-ts-6",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/state-paths",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/credentials-read.ts:9",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/credentials-read.ts:6",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -14742,10 +14907,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/status-helpers:matrix:plugins-matrix-crabpot-package-src-channel-ts-30",
+          "id": "sdk.openclaw/plugin-sdk/status-helpers:matrix:plugins-matrix-crabpot-package-src-channel-ts-37",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/status-helpers",
-          "ref": "plugins/matrix/.crabpot-package/src/channel.ts:30",
+          "ref": "plugins/matrix/.crabpot-package/src/channel.ts:37",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -14753,10 +14918,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:matrix:plugins-matrix-crabpot-package-doctor-contract-api-ts-11",
+          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:matrix:plugins-matrix-crabpot-package-doctor-contract-api-ts-12",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/string-coerce-runtime",
-          "ref": "plugins/matrix/.crabpot-package/doctor-contract-api.ts:11",
+          "ref": "plugins/matrix/.crabpot-package/doctor-contract-api.ts:12",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -14797,10 +14962,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:matrix:plugins-matrix-crabpot-package-src-channel-ts-36",
+          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:matrix:plugins-matrix-crabpot-package-src-channel-ts-43",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/string-coerce-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/channel.ts:36",
+          "ref": "plugins/matrix/.crabpot-package/src/channel.ts:43",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -14951,10 +15116,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-client-storage-metadata-ts-2",
+          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-client-storage-metadata-ts-1",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/string-coerce-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/client/storage-metadata.ts:2",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/client/storage-metadata.ts:1",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -15039,10 +15204,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-monitor-allowlist-ts-5",
+          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-monitor-allowlist-ts-6",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/string-coerce-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/allowlist.ts:5",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/allowlist.ts:6",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -15054,17 +15219,6 @@
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/string-coerce-runtime",
           "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/auto-join.ts:2",
-          "support": "target-exported",
-          "assertions": [
-            "package export exists",
-            "cold import resolves without plugin credentials"
-          ]
-        },
-        {
-          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-monitor-context-summary-ts-1",
-          "fixture": "matrix",
-          "specifier": "openclaw/plugin-sdk/string-coerce-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/context-summary.ts:1",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -15116,10 +15270,21 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-monitor-handler-reply-dispatcher-ts-21",
+          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-monitor-handler-reply-dispatcher-ts-23",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/string-coerce-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/handler-reply-dispatcher.ts:21",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/handler-reply-dispatcher.ts:23",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
+          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-monitor-handler-ts-18",
+          "fixture": "matrix",
+          "specifier": "openclaw/plugin-sdk/string-coerce-runtime",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/handler.ts:18",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -15182,10 +15347,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-poll-types-ts-7",
+          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-poll-types-ts-6",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/string-coerce-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/poll-types.ts:7",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/poll-types.ts:6",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -15281,10 +15446,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-send-ts-6",
+          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-send-ts-7",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/string-coerce-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/send.ts:6",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/send.ts:7",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -15347,10 +15512,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-thread-bindings-session-adapter-ts-4",
+          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-thread-bindings-session-adapter-ts-5",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/string-coerce-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/thread-bindings-session-adapter.ts:4",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/thread-bindings-session-adapter.ts:5",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -15358,10 +15523,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-thread-bindings-ts-6",
+          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-thread-bindings-ts-7",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/string-coerce-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/thread-bindings.ts:6",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/thread-bindings.ts:7",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -15380,10 +15545,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:matrix:plugins-matrix-crabpot-package-src-outbound-ts-21",
+          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:matrix:plugins-matrix-crabpot-package-src-outbound-ts-22",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/string-coerce-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/outbound.ts:21",
+          "ref": "plugins/matrix/.crabpot-package/src/outbound.ts:22",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -15457,10 +15622,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/string-normalization-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-monitor-allowlist-ts-6",
+          "id": "sdk.openclaw/plugin-sdk/string-normalization-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-monitor-allowlist-ts-7",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/string-normalization-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/allowlist.ts:6",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/allowlist.ts:7",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -15479,10 +15644,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/string-normalization-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-monitor-event-context-ts-2",
+          "id": "sdk.openclaw/plugin-sdk/string-normalization-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-monitor-event-context-ts-5",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/string-normalization-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/event-context.ts:2",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/event-context.ts:5",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -15490,10 +15655,21 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/test-env:matrix:plugins-matrix-crabpot-package-test-support-ts-2",
+          "id": "sdk.openclaw/plugin-sdk/test-env:matrix:plugins-matrix-crabpot-package-src-matrix-monitor-retirement-test-support-ts-1",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/test-env",
-          "ref": "plugins/matrix/.crabpot-package/test-support.ts:2",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/retirement.test-support.ts:1",
+          "support": "compat-alias-required",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
+          "id": "sdk.openclaw/plugin-sdk/test-env:matrix:plugins-matrix-crabpot-package-src-matrix-sdk-recovery-test-support-ts-11",
+          "fixture": "matrix",
+          "specifier": "openclaw/plugin-sdk/test-env",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/sdk/recovery.test-support.ts:11",
           "support": "compat-alias-required",
           "assertions": [
             "package export exists",
@@ -15523,10 +15699,21 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/text-chunking:matrix:plugins-matrix-crabpot-package-src-channel-ts-40",
+          "id": "sdk.openclaw/plugin-sdk/text-chunking:matrix:plugins-matrix-crabpot-package-src-channel-ts-47",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/text-chunking",
-          "ref": "plugins/matrix/.crabpot-package/src/channel.ts:40",
+          "ref": "plugins/matrix/.crabpot-package/src/channel.ts:47",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
+          "id": "sdk.openclaw/plugin-sdk/text-chunking:matrix:plugins-matrix-crabpot-package-src-delivery-trace-test-support-ts-15",
+          "fixture": "matrix",
+          "specifier": "openclaw/plugin-sdk/text-chunking",
+          "ref": "plugins/matrix/.crabpot-package/src/delivery-trace.test-support.ts:15",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -15567,10 +15754,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/text-chunking:matrix:plugins-matrix-crabpot-package-src-matrix-monitor-handler-reply-dispatcher-ts-25",
+          "id": "sdk.openclaw/plugin-sdk/text-chunking:matrix:plugins-matrix-crabpot-package-src-matrix-monitor-handler-reply-dispatcher-ts-27",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/text-chunking",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/handler-reply-dispatcher.ts:25",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/handler-reply-dispatcher.ts:27",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -15582,17 +15769,6 @@
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/text-chunking",
           "ref": "plugins/matrix/.crabpot-package/src/matrix/send/chunking.ts:7",
-          "support": "target-exported",
-          "assertions": [
-            "package export exists",
-            "cold import resolves without plugin credentials"
-          ]
-        },
-        {
-          "id": "sdk.openclaw/plugin-sdk/text-chunking:matrix:plugins-matrix-crabpot-package-src-outbound-ts-22",
-          "fixture": "matrix",
-          "specifier": "openclaw/plugin-sdk/text-chunking",
-          "ref": "plugins/matrix/.crabpot-package/src/outbound.ts:22",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -15655,10 +15831,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/thread-bindings-session-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-thread-bindings-session-adapter-ts-5",
+          "id": "sdk.openclaw/plugin-sdk/thread-bindings-session-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-thread-bindings-session-adapter-ts-6",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/thread-bindings-session-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/thread-bindings-session-adapter.ts:5",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/thread-bindings-session-adapter.ts:6",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -15677,10 +15853,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/thread-bindings-session-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-thread-bindings-ts-7",
+          "id": "sdk.openclaw/plugin-sdk/thread-bindings-session-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-thread-bindings-ts-11",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/thread-bindings-session-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/thread-bindings.ts:7",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/thread-bindings.ts:11",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -15710,10 +15886,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/time-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-client-shared-ts-6",
+          "id": "sdk.openclaw/plugin-sdk/time-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-client-shared-ts-9",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/time-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/client/shared.ts:6",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/client/shared.ts:9",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -26045,10 +26221,10 @@
       "priority": "medium",
       "registrations": [
         {
-          "id": "registration.createChatChannelPlugin:mattermost:plugins-mattermost-crabpot-package-src-channel-ts-530",
+          "id": "registration.createChatChannelPlugin:mattermost:plugins-mattermost-crabpot-package-src-channel-ts-527",
           "fixture": "mattermost",
           "registrar": "createChatChannelPlugin",
-          "ref": "plugins/mattermost/.crabpot-package/src/channel.ts:530",
+          "ref": "plugins/mattermost/.crabpot-package/src/channel.ts:527",
           "support": "inspector-shim-required",
           "assertions": [
             "channel plugin id is stable",
@@ -26079,10 +26255,10 @@
           ]
         },
         {
-          "id": "registration.registerHttpRoute:mattermost:plugins-mattermost-crabpot-package-src-mattermost-slash-state-ts-299",
+          "id": "registration.registerHttpRoute:mattermost:plugins-mattermost-crabpot-package-src-mattermost-slash-state-ts-268",
           "fixture": "mattermost",
           "registrar": "registerHttpRoute",
-          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/slash-state.ts:299",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/slash-state.ts:268",
           "support": "inspector-shim-required",
           "assertions": [
             "route method and path are captured",
@@ -26148,6 +26324,17 @@
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/account-helpers",
           "ref": "plugins/mattermost/.crabpot-package/src/mattermost/send.ts:1",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
+          "id": "sdk.openclaw/plugin-sdk/account-helpers:mattermost:plugins-mattermost-crabpot-package-src-secret-contract-ts-1",
+          "fixture": "mattermost",
+          "specifier": "openclaw/plugin-sdk/account-helpers",
+          "ref": "plugins/mattermost/.crabpot-package/src/secret-contract.ts:1",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -26342,10 +26529,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/channel-core:mattermost:plugins-mattermost-crabpot-package-src-channel-ts-14",
+          "id": "sdk.openclaw/plugin-sdk/channel-config-ui-hints:mattermost:plugins-mattermost-crabpot-package-src-config-surface-ts-2",
           "fixture": "mattermost",
-          "specifier": "openclaw/plugin-sdk/channel-core",
-          "ref": "plugins/mattermost/.crabpot-package/src/channel.ts:14",
+          "specifier": "openclaw/plugin-sdk/channel-config-ui-hints",
+          "ref": "plugins/mattermost/.crabpot-package/src/config-surface.ts:2",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -26353,10 +26540,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/channel-core:mattermost:plugins-mattermost-crabpot-package-src-config-surface-ts-2",
+          "id": "sdk.openclaw/plugin-sdk/channel-core:mattermost:plugins-mattermost-crabpot-package-src-channel-ts-14",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/channel-core",
-          "ref": "plugins/mattermost/.crabpot-package/src/config-surface.ts:2",
+          "ref": "plugins/mattermost/.crabpot-package/src/channel.ts:14",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -26496,10 +26683,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/channel-inbound-debounce:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-ingress-debounce-test-support-ts-1",
+          "id": "sdk.openclaw/plugin-sdk/channel-inbound-debounce:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-ingress-debounce-test-support-ts-2",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/channel-inbound-debounce",
-          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor.ingress-debounce.test-support.ts:1",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor.ingress-debounce.test-support.ts:2",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -26518,10 +26705,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/channel-ingress-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-posts-ts-9",
+          "id": "sdk.openclaw/plugin-sdk/channel-ingress-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-posts-ts-10",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/channel-ingress-runtime",
-          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-posts.ts:9",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-posts.ts:10",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -26540,10 +26727,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/channel-ingress-test-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-ingress-debounce-test-support-ts-5",
+          "id": "sdk.openclaw/plugin-sdk/channel-ingress-test-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-ingress-debounce-test-support-ts-6",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/channel-ingress-test-runtime",
-          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor.ingress-debounce.test-support.ts:5",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor.ingress-debounce.test-support.ts:6",
           "support": "compat-alias-required",
           "assertions": [
             "package export exists",
@@ -26551,10 +26738,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/channel-mention-gating:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-posts-ts-10",
+          "id": "sdk.openclaw/plugin-sdk/channel-mention-gating:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-posts-ts-11",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/channel-mention-gating",
-          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-posts.ts:10",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-posts.ts:11",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -26628,10 +26815,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/channel-outbound:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-turn-ts-6",
+          "id": "sdk.openclaw/plugin-sdk/channel-outbound:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-turn-ts-8",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/channel-outbound",
-          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-turn.ts:6",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-turn.ts:8",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -26738,10 +26925,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/channel-policy:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-posts-ts-11",
+          "id": "sdk.openclaw/plugin-sdk/channel-policy:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-posts-ts-12",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/channel-policy",
-          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-posts.ts:11",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-posts.ts:12",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -26760,10 +26947,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/channel-secret-basic-runtime:mattermost:plugins-mattermost-crabpot-package-src-secret-contract-ts-1",
+          "id": "sdk.openclaw/plugin-sdk/channel-secret-basic-runtime:mattermost:plugins-mattermost-crabpot-package-src-secret-contract-ts-2",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/channel-secret-basic-runtime",
-          "ref": "plugins/mattermost/.crabpot-package/src/secret-contract.ts:1",
+          "ref": "plugins/mattermost/.crabpot-package/src/secret-contract.ts:2",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -26870,10 +27057,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/context-visibility-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-auth-ts-5",
+          "id": "sdk.openclaw/plugin-sdk/context-visibility-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-auth-ts-6",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/context-visibility-runtime",
-          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-auth.ts:5",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-auth.ts:6",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -27134,6 +27321,17 @@
           ]
         },
         {
+          "id": "sdk.openclaw/plugin-sdk/interactive-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-interactions-ts-1",
+          "fixture": "mattermost",
+          "specifier": "openclaw/plugin-sdk/interactive-runtime",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-interactions.ts:1",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
           "id": "sdk.openclaw/plugin-sdk/interactive-runtime:mattermost:plugins-mattermost-crabpot-package-src-normalize-ts-1",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/interactive-runtime",
@@ -27222,10 +27420,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/number-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-posts-ts-15",
+          "id": "sdk.openclaw/plugin-sdk/number-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-posts-ts-16",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/number-runtime",
-          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-posts.ts:15",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-posts.ts:16",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -27244,10 +27442,32 @@
           ]
         },
         {
+          "id": "sdk.openclaw/plugin-sdk/outbound-media:mattermost:plugins-mattermost-crabpot-package-src-mattermost-reply-delivery-ts-7",
+          "fixture": "mattermost",
+          "specifier": "openclaw/plugin-sdk/outbound-media",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/reply-delivery.ts:7",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
           "id": "sdk.openclaw/plugin-sdk/outbound-media:mattermost:plugins-mattermost-crabpot-package-src-mattermost-runtime-api-ts-26",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/outbound-media",
           "ref": "plugins/mattermost/.crabpot-package/src/mattermost/runtime-api.ts:26",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
+          "id": "sdk.openclaw/plugin-sdk/pair-loop-guard-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-posts-ts-17",
+          "fixture": "mattermost",
+          "specifier": "openclaw/plugin-sdk/pair-loop-guard-runtime",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-posts.ts:17",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -27266,10 +27486,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/plugin-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-turn-ts-13",
+          "id": "sdk.openclaw/plugin-sdk/plugin-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-turn-ts-15",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/plugin-runtime",
-          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-turn.ts:13",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-turn.ts:15",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -27332,10 +27552,21 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/question-gateway-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-interactions-ts-1",
+          "id": "sdk.openclaw/plugin-sdk/question-gateway-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-interactions-ts-2",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/question-gateway-runtime",
-          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-interactions.ts:1",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-interactions.ts:2",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
+          "id": "sdk.openclaw/plugin-sdk/reply-chunking:mattermost:plugins-mattermost-crabpot-package-src-channel-ts-34",
+          "fixture": "mattermost",
+          "specifier": "openclaw/plugin-sdk/reply-chunking",
+          "ref": "plugins/mattermost/.crabpot-package/src/channel.ts:34",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -27365,10 +27596,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/reply-payload:mattermost:plugins-mattermost-crabpot-package-src-channel-ts-34",
+          "id": "sdk.openclaw/plugin-sdk/reply-payload:mattermost:plugins-mattermost-crabpot-package-src-channel-ts-35",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/reply-payload",
-          "ref": "plugins/mattermost/.crabpot-package/src/channel.ts:34",
+          "ref": "plugins/mattermost/.crabpot-package/src/channel.ts:35",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -27398,10 +27629,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/reply-payload:mattermost:plugins-mattermost-crabpot-package-src-mattermost-reply-delivery-ts-7",
+          "id": "sdk.openclaw/plugin-sdk/reply-payload:mattermost:plugins-mattermost-crabpot-package-src-mattermost-reply-delivery-ts-8",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/reply-payload",
-          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/reply-delivery.ts:7",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/reply-delivery.ts:8",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -27409,10 +27640,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/reply-payload:mattermost:plugins-mattermost-crabpot-package-src-normalize-ts-7",
+          "id": "sdk.openclaw/plugin-sdk/reply-payload:mattermost:plugins-mattermost-crabpot-package-src-mattermost-send-ts-13",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/reply-payload",
-          "ref": "plugins/mattermost/.crabpot-package/src/normalize.ts:7",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/send.ts:13",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -27420,21 +27651,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/reply-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-event-plan-ts-1",
+          "id": "sdk.openclaw/plugin-sdk/reply-payload:mattermost:plugins-mattermost-crabpot-package-src-normalize-ts-8",
           "fixture": "mattermost",
-          "specifier": "openclaw/plugin-sdk/reply-runtime",
-          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-event-plan.ts:1",
-          "support": "target-exported",
-          "assertions": [
-            "package export exists",
-            "cold import resolves without plugin credentials"
-          ]
-        },
-        {
-          "id": "sdk.openclaw/plugin-sdk/reply-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-slash-http-ts-5",
-          "fixture": "mattermost",
-          "specifier": "openclaw/plugin-sdk/reply-runtime",
-          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/slash-http.ts:5",
+          "specifier": "openclaw/plugin-sdk/reply-payload",
+          "ref": "plugins/mattermost/.crabpot-package/src/normalize.ts:8",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -27475,10 +27695,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/routing:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-turn-ts-15",
+          "id": "sdk.openclaw/plugin-sdk/routing:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-turn-ts-18",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/routing",
-          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-turn.ts:15",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-turn.ts:18",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -27552,10 +27772,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/secret-input:mattermost:plugins-mattermost-crabpot-package-src-config-schema-core-ts-14",
+          "id": "sdk.openclaw/plugin-sdk/secret-input:mattermost:plugins-mattermost-crabpot-package-src-config-schema-core-ts-16",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/secret-input",
-          "ref": "plugins/mattermost/.crabpot-package/src/config-schema-core.ts:14",
+          "ref": "plugins/mattermost/.crabpot-package/src/config-schema-core.ts:16",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -27596,10 +27816,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/security-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-posts-ts-16",
+          "id": "sdk.openclaw/plugin-sdk/security-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-posts-ts-18",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/security-runtime",
-          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-posts.ts:16",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-posts.ts:18",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -27618,10 +27838,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/security-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-slash-http-ts-6",
+          "id": "sdk.openclaw/plugin-sdk/security-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-slash-http-ts-5",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/security-runtime",
-          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/slash-http.ts:6",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/slash-http.ts:5",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -27673,10 +27893,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/session-store-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-slash-http-ts-7",
+          "id": "sdk.openclaw/plugin-sdk/session-store-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-slash-http-ts-6",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/session-store-runtime",
-          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/slash-http.ts:7",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/slash-http.ts:6",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -27695,10 +27915,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/session-transcript-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-slash-http-ts-8",
+          "id": "sdk.openclaw/plugin-sdk/session-transcript-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-slash-http-ts-7",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/session-transcript-runtime",
-          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/slash-http.ts:8",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/slash-http.ts:7",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -27739,6 +27959,17 @@
           ]
         },
         {
+          "id": "sdk.openclaw/plugin-sdk/sqlite-runtime-testing:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-ingress-debounce-test-support-ts-16",
+          "fixture": "mattermost",
+          "specifier": "openclaw/plugin-sdk/sqlite-runtime-testing",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor.ingress-debounce.test-support.ts:16",
+          "support": "compat-alias-required",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
           "id": "sdk.openclaw/plugin-sdk/ssrf-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-client-ts-21",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/ssrf-runtime",
@@ -27761,10 +27992,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/status-helpers:mattermost:plugins-mattermost-crabpot-package-src-channel-ts-35",
+          "id": "sdk.openclaw/plugin-sdk/status-helpers:mattermost:plugins-mattermost-crabpot-package-src-channel-ts-36",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/status-helpers",
-          "ref": "plugins/mattermost/.crabpot-package/src/channel.ts:35",
+          "ref": "plugins/mattermost/.crabpot-package/src/channel.ts:36",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -27794,10 +28025,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:mattermost:plugins-mattermost-crabpot-package-src-channel-ts-39",
+          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:mattermost:plugins-mattermost-crabpot-package-src-channel-ts-40",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/string-coerce-runtime",
-          "ref": "plugins/mattermost/.crabpot-package/src/channel.ts:39",
+          "ref": "plugins/mattermost/.crabpot-package/src/channel.ts:40",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -27849,6 +28080,17 @@
           ]
         },
         {
+          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-group-history-ts-3",
+          "fixture": "mattermost",
+          "specifier": "openclaw/plugin-sdk/string-coerce-runtime",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/group-history.ts:3",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
           "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-ingress-identity-ts-6",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/string-coerce-runtime",
@@ -27882,10 +28124,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-auth-ts-9",
+          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-auth-ts-10",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/string-coerce-runtime",
-          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-auth.ts:9",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-auth.ts:10",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -27915,6 +28157,17 @@
           ]
         },
         {
+          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-model-picker-ts-6",
+          "fixture": "mattermost",
+          "specifier": "openclaw/plugin-sdk/string-coerce-runtime",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-model-picker.ts:6",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
           "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-onchar-ts-1",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/string-coerce-runtime",
@@ -27926,10 +28179,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-posts-ts-17",
+          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-posts-ts-19",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/string-coerce-runtime",
-          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-posts.ts:17",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-posts.ts:19",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -27981,10 +28234,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-send-ts-13",
+          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:mattermost:plugins-mattermost-crabpot-package-src-mattermost-send-ts-14",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/string-coerce-runtime",
-          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/send.ts:13",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/send.ts:14",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -28014,10 +28267,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:mattermost:plugins-mattermost-crabpot-package-src-normalize-ts-11",
+          "id": "sdk.openclaw/plugin-sdk/string-coerce-runtime:mattermost:plugins-mattermost-crabpot-package-src-normalize-ts-12",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/string-coerce-runtime",
-          "ref": "plugins/mattermost/.crabpot-package/src/normalize.ts:11",
+          "ref": "plugins/mattermost/.crabpot-package/src/normalize.ts:12",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -28047,10 +28300,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/test-env:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-ingress-debounce-test-support-ts-16",
+          "id": "sdk.openclaw/plugin-sdk/test-env:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-ingress-debounce-test-support-ts-17",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/test-env",
-          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor.ingress-debounce.test-support.ts:16",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor.ingress-debounce.test-support.ts:17",
           "support": "compat-alias-required",
           "assertions": [
             "package export exists",
@@ -28069,10 +28322,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/text-chunking:mattermost:plugins-mattermost-crabpot-package-src-channel-ts-43",
+          "id": "sdk.openclaw/plugin-sdk/text-chunking:mattermost:plugins-mattermost-crabpot-package-src-channel-ts-44",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/text-chunking",
-          "ref": "plugins/mattermost/.crabpot-package/src/channel.ts:43",
+          "ref": "plugins/mattermost/.crabpot-package/src/channel.ts:44",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -28080,10 +28333,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/text-chunking:mattermost:plugins-mattermost-crabpot-package-src-mattermost-send-ts-17",
+          "id": "sdk.openclaw/plugin-sdk/text-chunking:mattermost:plugins-mattermost-crabpot-package-src-mattermost-send-ts-18",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/text-chunking",
-          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/send.ts:17",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/send.ts:18",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -28157,10 +28410,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/tool-results:mattermost:plugins-mattermost-crabpot-package-src-channel-ts-47",
+          "id": "sdk.openclaw/plugin-sdk/tool-results:mattermost:plugins-mattermost-crabpot-package-src-channel-ts-45",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/tool-results",
-          "ref": "plugins/mattermost/.crabpot-package/src/channel.ts:47",
+          "ref": "plugins/mattermost/.crabpot-package/src/channel.ts:45",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -28190,10 +28443,21 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/webhook-request-guards:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-model-picker-ts-6",
+          "id": "sdk.openclaw/plugin-sdk/webhook-request-guards:mattermost:plugins-mattermost-crabpot-package-src-mattermost-interactions-ts-11",
           "fixture": "mattermost",
           "specifier": "openclaw/plugin-sdk/webhook-request-guards",
-          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-model-picker.ts:6",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/interactions.ts:11",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
+          "id": "sdk.openclaw/plugin-sdk/webhook-request-guards:mattermost:plugins-mattermost-crabpot-package-src-mattermost-monitor-model-picker-ts-7",
+          "fixture": "mattermost",
+          "specifier": "openclaw/plugin-sdk/webhook-request-guards",
+          "ref": "plugins/mattermost/.crabpot-package/src/mattermost/monitor-model-picker.ts:7",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -36414,7 +36678,7 @@
           "fixture": "diagnostics-prometheus",
           "specifier": "openclaw/plugin-sdk/gateway-request-authority",
           "ref": "plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:4",
-          "support": "compat-alias-required",
+          "support": "target-exported",
           "assertions": [
             "package export exists",
             "cold import resolves without plugin credentials"
@@ -36888,7 +37152,7 @@
           "fixture": "google-meet",
           "specifier": "openclaw/plugin-sdk/meeting-plugin-entry",
           "ref": "plugins/google-meet/.crabpot-package/dist/.setup/plugin-registration-BzXWKRAd.mjs:5",
-          "support": "compat-alias-required",
+          "support": "target-exported",
           "assertions": [
             "package export exists",
             "cold import resolves without plugin credentials"
@@ -36899,7 +37163,7 @@
           "fixture": "google-meet",
           "specifier": "openclaw/plugin-sdk/meeting-plugin-entry",
           "ref": "plugins/google-meet/.crabpot-package/dist/index.js:7",
-          "support": "compat-alias-required",
+          "support": "target-exported",
           "assertions": [
             "package export exists",
             "cold import resolves without plugin credentials"
@@ -46745,19 +47009,6 @@
       ]
     },
     {
-      "id": "sdk.import.package-export-cold-import:diagnostics-prometheus",
-      "fixture": "diagnostics-prometheus",
-      "priority": "P1",
-      "target": "sdk-alias",
-      "evidence": [
-        "openclaw/plugin-sdk/gateway-request-authority @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:4"
-      ],
-      "assertions": [
-        "package export exists",
-        "migration metadata is visible when alias is missing"
-      ]
-    },
-    {
       "id": "sdk.import.package-export-cold-import:dingtalk-connector",
       "fixture": "dingtalk-connector",
       "priority": "P1",
@@ -46799,45 +47050,21 @@
       ]
     },
     {
-      "id": "sdk.import.package-export-cold-import:google-meet",
-      "fixture": "google-meet",
-      "priority": "P1",
-      "target": "sdk-alias",
-      "evidence": [
-        "openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/.setup/plugin-registration-BzXWKRAd.mjs:5",
-        "openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/index.js:7"
-      ],
-      "assertions": [
-        "package export exists",
-        "migration metadata is visible when alias is missing"
-      ]
-    },
-    {
-      "id": "sdk.import.package-export-cold-import:lobster",
-      "fixture": "lobster",
-      "priority": "P1",
-      "target": "sdk-alias",
-      "evidence": [
-        "openclaw/plugin-sdk/json-schema-validator @ plugins/lobster/.crabpot-package/dist/.setup/lobster-schema-compiler-C2qiEep1.mjs:1",
-        "openclaw/plugin-sdk/runtime-profile @ plugins/lobster/.crabpot-package/dist/index.js:74"
-      ],
-      "assertions": [
-        "package export exists",
-        "migration metadata is visible when alias is missing"
-      ]
-    },
-    {
       "id": "sdk.import.package-export-cold-import:matrix",
       "fixture": "matrix",
       "priority": "P1",
       "target": "sdk-alias",
       "evidence": [
+        "openclaw/plugin-sdk/channel-test-helpers @ plugins/matrix/.crabpot-package/src/delivery-trace.test-support.ts:7",
         "openclaw/plugin-sdk/plugin-state-test-runtime @ plugins/matrix/.crabpot-package/doctor-contract-api.test-support.ts:7",
         "openclaw/plugin-sdk/plugin-state-test-runtime @ plugins/matrix/.crabpot-package/src/matrix/client/sync-store.test-support.ts:5",
         "openclaw/plugin-sdk/plugin-state-test-runtime @ plugins/matrix/.crabpot-package/src/matrix/sdk/crypto-persistence.test-support.ts:5",
         "openclaw/plugin-sdk/plugin-state-test-runtime @ plugins/matrix/.crabpot-package/src/matrix/sdk/recovery-persistence.test-support.ts:7",
+        "openclaw/plugin-sdk/plugin-state-test-runtime @ plugins/matrix/.crabpot-package/src/matrix/sdk/recovery.test-support.ts:9",
         "openclaw/plugin-sdk/sqlite-runtime-testing @ plugins/matrix/.crabpot-package/src/matrix/client/sync-store.test-support.ts:6",
-        "openclaw/plugin-sdk/test-env @ plugins/matrix/.crabpot-package/test-support.ts:2"
+        "openclaw/plugin-sdk/sqlite-runtime-testing @ plugins/matrix/.crabpot-package/src/matrix/sdk/recovery.test-support.ts:10",
+        "openclaw/plugin-sdk/test-env @ plugins/matrix/.crabpot-package/src/matrix/monitor/retirement.test-support.ts:1",
+        "openclaw/plugin-sdk/test-env @ plugins/matrix/.crabpot-package/src/matrix/sdk/recovery.test-support.ts:11"
       ],
       "assertions": [
         "package export exists",
@@ -46850,8 +47077,9 @@
       "priority": "P1",
       "target": "sdk-alias",
       "evidence": [
-        "openclaw/plugin-sdk/channel-ingress-test-runtime @ plugins/mattermost/.crabpot-package/src/mattermost/monitor.ingress-debounce.test-support.ts:5",
-        "openclaw/plugin-sdk/test-env @ plugins/mattermost/.crabpot-package/src/mattermost/monitor.ingress-debounce.test-support.ts:16",
+        "openclaw/plugin-sdk/channel-ingress-test-runtime @ plugins/mattermost/.crabpot-package/src/mattermost/monitor.ingress-debounce.test-support.ts:6",
+        "openclaw/plugin-sdk/sqlite-runtime-testing @ plugins/mattermost/.crabpot-package/src/mattermost/monitor.ingress-debounce.test-support.ts:16",
+        "openclaw/plugin-sdk/test-env @ plugins/mattermost/.crabpot-package/src/mattermost/monitor.ingress-debounce.test-support.ts:17",
         "openclaw/plugin-sdk/test-env @ plugins/mattermost/.crabpot-package/src/mattermost/reactions.test-helpers.ts:1"
       ],
       "assertions": [
@@ -48675,7 +48903,7 @@
       "priority": "P3",
       "target": "inspector-capture-api",
       "evidence": [
-        "registerHttpRoute @ plugins/mattermost/.crabpot-package/src/mattermost/slash-state.ts:299"
+        "registerHttpRoute @ plugins/mattermost/.crabpot-package/src/mattermost/slash-state.ts:268"
       ],
       "assertions": [
         "registration arguments are recorded",
@@ -48825,7 +49053,7 @@
       "priority": "P3",
       "target": "channel-runtime",
       "evidence": [
-        "createChatChannelPlugin @ plugins/mattermost/.crabpot-package/src/channel.ts:530"
+        "createChatChannelPlugin @ plugins/mattermost/.crabpot-package/src/channel.ts:527"
       ],
       "assertions": [
         "message envelope is stable",
@@ -49029,103 +49257,12 @@
       ]
     },
     {
-      "id": "manifest.schema.top-level-fields:codex",
-      "fixture": "codex",
-      "priority": "P3",
-      "target": "manifest-loader",
-      "evidence": [
-        "providerNames @ plugins/codex/.crabpot-package/openclaw.plugin.json"
-      ],
-      "assertions": [
-        "metadata key is accepted",
-        "migration or compatibility mapping is visible"
-      ]
-    },
-    {
-      "id": "manifest.schema.top-level-fields:diffs",
-      "fixture": "diffs",
-      "priority": "P3",
-      "target": "manifest-loader",
-      "evidence": [
-        "recommendedPrompts @ plugins/diffs/.crabpot-package/openclaw.plugin.json"
-      ],
-      "assertions": [
-        "metadata key is accepted",
-        "migration or compatibility mapping is visible"
-      ]
-    },
-    {
-      "id": "manifest.schema.top-level-fields:discord",
-      "fixture": "discord",
-      "priority": "P3",
-      "target": "manifest-loader",
-      "evidence": [
-        "recommendedPrompts @ plugins/discord/.crabpot-package/openclaw.plugin.json"
-      ],
-      "assertions": [
-        "metadata key is accepted",
-        "migration or compatibility mapping is visible"
-      ]
-    },
-    {
-      "id": "manifest.schema.top-level-fields:feishu",
-      "fixture": "feishu",
-      "priority": "P3",
-      "target": "manifest-loader",
-      "evidence": [
-        "recommendedPrompts @ plugins/feishu/.crabpot-package/openclaw.plugin.json"
-      ],
-      "assertions": [
-        "metadata key is accepted",
-        "migration or compatibility mapping is visible"
-      ]
-    },
-    {
-      "id": "manifest.schema.top-level-fields:google-meet",
-      "fixture": "google-meet",
-      "priority": "P3",
-      "target": "manifest-loader",
-      "evidence": [
-        "recommendedPrompts @ plugins/google-meet/.crabpot-package/openclaw.plugin.json"
-      ],
-      "assertions": [
-        "metadata key is accepted",
-        "migration or compatibility mapping is visible"
-      ]
-    },
-    {
       "id": "manifest.schema.top-level-fields:inworld-tts",
       "fixture": "inworld-tts",
       "priority": "P3",
       "target": "manifest-loader",
       "evidence": [
         "providerAuthEnvVars @ plugins/inworld-tts/openclaw.plugin.json"
-      ],
-      "assertions": [
-        "metadata key is accepted",
-        "migration or compatibility mapping is visible"
-      ]
-    },
-    {
-      "id": "manifest.schema.top-level-fields:lobster",
-      "fixture": "lobster",
-      "priority": "P3",
-      "target": "manifest-loader",
-      "evidence": [
-        "recommendedPrompts @ plugins/lobster/.crabpot-package/openclaw.plugin.json"
-      ],
-      "assertions": [
-        "metadata key is accepted",
-        "migration or compatibility mapping is visible"
-      ]
-    },
-    {
-      "id": "manifest.schema.top-level-fields:memory-lancedb",
-      "fixture": "memory-lancedb",
-      "priority": "P3",
-      "target": "manifest-loader",
-      "evidence": [
-        "recommendedPrompts @ plugins/memory-lancedb/.crabpot-package/openclaw.plugin.json"
       ],
       "assertions": [
         "metadata key is accepted",
@@ -49152,32 +49289,6 @@
       "target": "manifest-loader",
       "evidence": [
         "channelEnvVars @ plugins/telnyx-sms/openclaw.plugin.json"
-      ],
-      "assertions": [
-        "metadata key is accepted",
-        "migration or compatibility mapping is visible"
-      ]
-    },
-    {
-      "id": "manifest.schema.top-level-fields:voice-call",
-      "fixture": "voice-call",
-      "priority": "P3",
-      "target": "manifest-loader",
-      "evidence": [
-        "recommendedPrompts @ plugins/voice-call/.crabpot-package/openclaw.plugin.json"
-      ],
-      "assertions": [
-        "metadata key is accepted",
-        "migration or compatibility mapping is visible"
-      ]
-    },
-    {
-      "id": "manifest.schema.top-level-fields:whatsapp",
-      "fixture": "whatsapp",
-      "priority": "P3",
-      "target": "manifest-loader",
-      "evidence": [
-        "recommendedPrompts @ plugins/whatsapp/.crabpot-package/openclaw.plugin.json"
       ],
       "assertions": [
         "metadata key is accepted",
