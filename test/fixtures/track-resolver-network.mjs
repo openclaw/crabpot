@@ -6,8 +6,6 @@ const routes = new Map([
   ["https://raw.githubusercontent.com/openclaw/openclaw/main/package.json", "/package"],
 ]);
 
-// Redirect transport only: native fetch still owns headers, streaming JSON, and
-// the production AbortSignal. Unexpected URLs must never reach the public network.
 globalThis.fetch = (url, options) => {
   const pathname = routes.get(String(url));
   if (!pathname) throw new Error(`unexpected fixture fetch URL: ${url}`);
