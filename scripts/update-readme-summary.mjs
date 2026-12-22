@@ -250,7 +250,6 @@ async function readReports(reportsDir) {
 }
 
 function reportIsAvailable(key, ciSummary) {
-  // Current-run summaries own artifact selection; older snapshots have no coverage metadata.
   return key === "ciSummary" || !ciSummary?.coverage || typeof ciSummary.artifacts?.[key] === "string";
 }
 
