@@ -74,8 +74,29 @@ Regenerate reports against the pinned Default Track after changing fixture pins.
 The normal Default Track follows npm `latest`, so its observed package versions
 can advance beyond the shim pins used when tag resolution falls back. Treat
 those reports as evidence for the recorded artifact versions, not the fallback pins.
-TencentDB memory remains explicitly pinned to the reviewed 1.0.1 artifact; its
-moving npm tag is not part of that qualification.
+TencentDB memory is pinned to 1.0.2. Its top-level entry runs in isolation.
+The nested published plugin still lacks Node types and the offload client
+module. Its three existing build and import blockers remain visible.
+
+Lossless Claw 0.15.1 registers the optional `lcm-control` session action.
+The pinned host exposes the registrar but omits `sessionActions` from its
+manifest contract keys. Preserve the metadata warning even when the plugin
+registers successfully.
+
+The Discord fallback uses 2026.12.15 with bundled ws 8.23.0. The
+[publication qualification](https://github.com/openclaw/openclaw/actions/runs/50250330182)
+and [package manifest](https://github.com/openclaw/openclaw/actions/runs/50083891519)
+identify prepared source `5a832c27afe8ceb5d5b6b5c215d6f2199bf7d7a8`.
+The npm tarball matches the tarball inside artifact 17130183548 byte for byte.
+The embedded Discord SDK declares uuid 11 but ships with uuid 14.0.3.
+The shim mirrors that bundled version for SDK 2.5.0 so npm can validate
+the lock without requesting an absent uuid 11 copy. Discord Activities
+binds `runtime.state.openKeyedStoreV2` at `dist/activities-api.js:380:102`
+in both 2026.12.15 and 2026.12.18. The host supplies that API. The Inspector
+mock lacks it, so capture and synthetic registration report that exact stack
+as blocked. Both setup entrypoints still run. Recheck the call site if it
+moves and remove both blockers once the mock provides the store.
+
 The HAPI fixture lock uses host-linked OpenClaw 2026.10.6 for patched MCP SDK
 dependencies. Its mutable Hono dependency is pinned to 4.13.26 and
 `@hono/node-server` to 2.1.11 for request-path, static-file, and routing security
@@ -93,6 +114,10 @@ use domutils 4.1.2. The override replaces the nested 3.2.2 copy because the
 semver 7.8.6.
 The Codex, HAPI, Twitch and Yuanbao locks retain ws 8.23.4. These updates
 preserve the plugin and host versions and leave npm's bundled copies intact.
+HAPI uses npm's bundled promzard 4.0.0 and postcss-selector-parser 7.1.6.
+npm 12.2.3 still bundles both versions. LightClawBot 1.3.1 through 1.3.6
+bundle Hono 4.12.28. Check the next publisher tarballs for fixes before
+refreshing these locks. Top-level overrides cannot patch those copies.
 The cross-spawn pin includes the Windows command-injection fix for
 GHSA-w3gc-668g-rf8f; 7.1.0 remains affected (the advisory requires 7.1.1 or newer).
 The lock-refresh gate follows npm's propagated dependency findings back to their

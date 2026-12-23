@@ -1,0 +1,21 @@
+(node:20500) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+file:///fixture/crabpot/.crabpot/plugin-inspector/pin/src/inspector.js:418
+  const wrapped = new Error(details.message, { cause: error });
+                  ^
+
+Error: Cannot read properties of undefined (reading 'bind')
+    at enrichCaptureError (file:///fixture/crabpot/.crabpot/plugin-inspector/pin/src/inspector.js:418:19)
+    at classifyCapturePhaseError (file:///fixture/crabpot/.crabpot/plugin-inspector/pin/src/inspector.js:411:10)
+    at captureInProcess (file:///fixture/crabpot/.crabpot/plugin-inspector/pin/src/inspector.js:266:11)
+    at async Module.runEntrypointSyntheticProbes (file:///fixture/crabpot/.crabpot/plugin-inspector/pin/src/synthetic-entrypoint.js:32:21)
+    at async runEntrypointSyntheticProbes (file:///fixture/crabpot/scripts/synthetic-probes.mjs:220:18)
+    at async runReportCommand (file:///fixture/crabpot/scripts/synthetic-probes.mjs:72:20)
+    at async file:///fixture/crabpot/scripts/synthetic-probes.mjs:62:3 {
+  failureClass: 'registration-execution-error',
+  [cause]: TypeError: Cannot read properties of undefined (reading 'bind')
+      at registerDiscordActivities (file:///fixture/crabpot/.crabpot/workspaces/discord/dist/activities-api.js:380:102)
+      at file:///tmp/plugin-inspector-synthetic-mock-sdk-EXAMPLE/node_modules/openclaw/plugin-sdk/channel-entry-contract.js:65:45
+}
+
+Node.js v24.24.0

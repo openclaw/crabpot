@@ -1010,7 +1010,9 @@ test("Windows actual compiler lifecycle", {
       if (ownerLost) {
         await worker.terminate();
       } else {
-        const result = await readReceipt(resultFile, 14_000, observerError);
+        // The uncontained control can spend three 2s cleanup windows after
+        // its 10s command timeout before the worker publishes the receipt.
+        const result = await readReceipt(resultFile, guarded ? 14_000 : 17_000, observerError);
         assert.equal(result.error?.code, "ETIMEDOUT");
         const phases = tracePhases(result);
         assert.ok(phases.includes("prepared-received"));
