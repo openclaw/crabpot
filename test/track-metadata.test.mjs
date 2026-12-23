@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
@@ -134,6 +134,11 @@ test("tested track metadata is derived from the exact local checkout", async () 
     assert.equal(metadata.version, "2026.7.2");
     assert.equal(metadata.source, "github-main");
     assert.equal(metadata.label, `openclaw/openclaw@main (2026.7.2, ${sha.slice(0, 12)})`);
+
+    const archive = path.join(openclawPath, "unpacked");
+    await mkdir(archive);
+    await writeFile(path.join(archive, "package.json"), '{"version":"2026.7.3"}\n');
+    await assert.rejects(resolveCheckoutMetadata(archive, "development"), { status: 128 });
   } finally {
     await rm(root, { recursive: true, force: true });
   }

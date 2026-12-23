@@ -118,7 +118,9 @@ export async function resolveTrackMetadata(track = "auto", branch = "", resolve 
 export async function resolveCheckoutMetadata(openclawPath, track = "auto", branch = "") {
   const normalized = normalizeTrack(track, branch);
   const pkg = JSON.parse(await readFile(path.join(openclawPath, "package.json"), "utf8"));
-  const sha = execFileSync("git", ["-C", openclawPath, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+  const sha = execFileSync("git", ["-C", openclawPath, "--git-dir=.git", "rev-parse", "HEAD"], {
+    encoding: "utf8", stdio: "pipe",
+  }).trim();
   if (!pkg.version || typeof pkg.version !== "string") {
     throw new Error("OpenClaw checkout has no string package version");
   }
