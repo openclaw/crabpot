@@ -78,6 +78,13 @@ TencentDB memory is pinned to 1.0.2. Its top-level entry runs in isolation.
 The nested published plugin still lacks Node types and the offload client
 module. Its three existing build and import blockers remain visible.
 
+On newer OpenClaw source checkouts, the manifest contract keys are
+re-exported from `packages/plugin-package-contract/src/capabilities.ts`.
+When Inspector returns no keys, Crabpot checks the mapped manifest type,
+its import and the named re-export before reading the literal tuple. This
+does not execute host code. Missing or computed tuples still fail surface
+validation.
+
 Lossless Claw 0.15.1 registers the optional `lcm-control` session action.
 The pinned host exposes the registrar but omits `sessionActions` from its
 manifest contract keys. Preserve the metadata warning even when the plugin

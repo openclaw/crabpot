@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { readConfiguredManifest, repoRoot } from "./manifest-lib.mjs";
+import { readCrabpotTarget } from "./openclaw-target.mjs";
 import {
   defaultPackageAvailabilityPath,
   packageAvailabilityActionableFailures,
@@ -38,7 +39,14 @@ export async function inspectReport(options = {}) {
   const manifest = await readConfiguredManifest({ fixtureSet: options.fixtureSet });
   const executionResults =
     options.executionResults ?? readOptionalExecutionResults(options.executionResultsPath);
+  const targetOpenClaw = await readCrabpotTarget(pluginInspector, {
+    configuredPath: options.openclawPath ?? manifest.openclaw?.defaultCheckoutPath,
+    manifest,
+    rootDir: repoRoot,
+  });
   const inspected = await pluginInspector.inspectCompatibilityFixtureSetConfig({
+    targetOpenClaw,
+    sdkUsageTargetPath: targetOpenClaw.checkoutPath ? path.resolve(repoRoot, targetOpenClaw.checkoutPath) : undefined,
     config: {
       ...manifest,
       rootDir: repoRoot,
