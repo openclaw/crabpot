@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
+import path from "node:path";
 import { test } from "node:test";
 import { buildColdImportReadiness } from "../../scripts/cold-import-readiness.mjs";
+import { parsePortableStep } from "../../scripts/execute-workspace-plan.mjs";
+import { repoRoot } from "../../scripts/manifest-lib.mjs";
 import { buildWorkspacePlan, validateWorkspacePlan } from "../../scripts/workspace-plan.mjs";
 import { buildCorpusReport as buildReport, testReportOptions } from "./report-fixture.mjs";
 
@@ -27,13 +30,14 @@ test("workspace plan maps blocked entrypoints to opt-in install/build/capture st
   assert.equal(wecom.packageManager, "npm");
   assert.equal(wecom.lockfile, "plugins/wecom/package-lock.json");
   assert.ok(wecom.requiredCapabilities.includes("target-openclaw-link"));
-  assert.ok(
-    wecom.steps.some(
-      (step) =>
-        step.kind === "link-openclaw" &&
-        step.command.includes("link-openclaw-workspace-cli.js") &&
-        /\bfile:\S*openclaw\b/.test(step.command),
-    ),
+  const link = wecom.steps.find((step) => step.kind === "link-openclaw");
+  assert.ok(link);
+  const [helper, target] = parsePortableStep(link).args;
+  assert.equal(path.basename(helper), "link-openclaw-workspace-cli.js");
+  assert.match(target, /^file:/);
+  assert.equal(
+    path.resolve(repoRoot, link.cwd, target.slice("file:".length)),
+    path.resolve(repoRoot, report.targetOpenClaw.configuredPath ?? "openclaw"),
   );
   assert.ok(
     wecom.steps.some(
