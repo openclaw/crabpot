@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Align Plugin Inspector source and npm on 0.5.2 for isolated batch capture, read-only workspace helper help and UTF-8 BOM support in plugin metadata.
+
 - Promote the Default Track test host to qualified OpenClaw 2026.12.15 source so compatibility checks cover the newer plugin API.
 
 - Use the Inspector state-path backport so Codex registration can complete in an isolated capture.
@@ -22,7 +24,7 @@
 
 - Reuse one fresh fixture inspection across dashboard publication reports, preserving the six existing producers, caller-owned resource budget, failure evidence, and separate profiling runs.
 
-- Update Plugin Inspector source to isolate module lookups across plugins, bound memory use in corpus scans, recognize the separate model hook registry, and validate required CLI values. The published package remains at 0.5.0.
+- Update Plugin Inspector source to isolate module lookups across plugins, bound memory use in corpus scans, recognize the separate model hook registry, and validate required CLI values.
 
 - Adopt Plugin Inspector 0.5.0 for inspection phase timing callbacks, reliable workflow initialization, batch fixes, and archive extraction/PAX security fixes.
 
