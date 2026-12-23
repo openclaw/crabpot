@@ -51,7 +51,6 @@ export async function receiverCycle({ rpc, port, token }, index) {
   const receipt = await response.json();
   assert.equal(receipt.ok, true);
   assert.equal(receipt.beamId, beamId);
-  // Upload acknowledgments also cover ignored stale writes: verify stored content.
   const sessions = await list(rpc);
   assert.equal(sessions.length, 1);
   assert.equal(sessions[0].threadId, beamId);
@@ -70,7 +69,6 @@ export async function receiverCycle({ rpc, port, token }, index) {
 
 export async function run(context, requirements) {
   assert.deepEqual(Object.keys(requirements).sort(), ["first-use", "warm-work"]);
-  // Stay below the receiver's per-minute limit without changing production settings.
   assert.ok(requirements["first-use"] + requirements["warm-work"] <= 60);
   assert.deepEqual(await list(context.rpc), []);
   await context.measure("first-use", requirements["first-use"], (index) => receiverCycle(context, index));
