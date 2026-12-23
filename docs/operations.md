@@ -77,8 +77,8 @@ those reports as evidence for the recorded artifact versions, not the fallback p
 TencentDB memory remains explicitly pinned to the reviewed 1.0.1 artifact; its
 moving npm tag is not part of that qualification.
 The HAPI fixture lock uses host-linked OpenClaw 2026.10.6 for patched MCP SDK
-dependencies. Its mutable Hono dependency is pinned to 4.13.16 and
-`@hono/node-server` to 2.1.6 for request-path, static-file, and routing security
+dependencies. Its mutable Hono dependency is pinned to 4.13.26 and
+`@hono/node-server` to 2.1.11 for request-path, static-file, and routing security
 fixes. This does not promote the Default Track host pin.
 Its npm dependency is overridden to 12.2.2 to refresh the published bundle's HTTP
 cache, Undici and selector-parser dependencies, including Undici 6.29.1 for
@@ -86,26 +86,26 @@ TLS validation, renegotiation and WebSocket buffering fixes. The npm bundle stil
 contains older tar, glob and minimatch releases; overrides cannot replace those
 publisher-bundled copies. npm 12.2.3 also contains tar 7.5.22, glob 13.0.6 and
 minimatch 10.2.5, so a patch bump alone does not clear those advisories.
-HAPI's mutable dependencies use tar 8.1.2, minimatch 11.0.10, cross-spawn 7.1.2
-and ws 8.23.1. Twitch also uses ws 8.23.1. These fixture-lock updates
-retain the qualified plugin and host versions; they do not qualify the npm
-bundle's vulnerable paths or promote a newer Default Track host.
+HAPI's mutable dependencies use tar 8.1.8, minimatch 11.0.13, cross-spawn 7.1.2
+and css-what 8.1.0. Both htmlparser2 12 and LinkeDOM's nested htmlparser2 10
+use domutils 4.1.2. The override replaces the nested 3.2.2 copy because the
+3.x line has no patched release. HAPI, Microsoft Teams and Yuanbao select
+semver 7.8.6.
+The Codex, HAPI, Twitch and Yuanbao locks retain ws 8.23.4. These updates
+preserve the plugin and host versions and leave npm's bundled copies intact.
 The cross-spawn pin includes the Windows command-injection fix for
 GHSA-w3gc-668g-rf8f; 7.1.0 remains affected (the advisory requires 7.1.1 or newer).
 The lock-refresh gate follows npm's propagated dependency findings back to their
 source nodes, so an immutable bundled advisory does not become lock-fixable just
 because npm repeats it on the mutable package owner. Direct advisories, mutable
 source copies, missing evidence and cycles retain their blocking behavior.
-Codex's ws refresh and LightClawBot 1.3.4 remain unqualified: the current
-Codex artifact fails mock capture when its state-directory helper returns a
-function, and LightClawBot's `message_received` probe requires the missing
-`getChildLogger` runtime API. Keep these updates held until their isolated
-fixture lanes pass; changing lockfiles does not qualify the runtime contracts.
+LightClawBot 1.3.4 remains unqualified because its `message_received` probe
+requires the missing `getChildLogger` runtime API. Keep this update held
+until its isolated fixture lane passes.
 Mutable fixture dependencies also pin patched Zod and Undici releases; Microsoft
-Teams pins body-parser 2.4.0 and MSAL Node 7.1.1. Published plugin bundles remain
+Teams pins body-parser 2.4.0 and MSAL Node 7.2.4. Published plugin bundles remain
 publisher-owned and cannot be replaced by npm overrides.
-Installing that locked host requires Node 24.22.1 or a supported newer line;
-the host-backed workflows already select Node 24.22.1.
+HAPI's locked OpenClaw 2026.10.6 requires Node `>=24.22.1 <25 || >=26.12.1`.
 HAPI's credential-free synthetic probe remains blocked on its required
 `hapiBaseUrl` operator configuration. Its diagnostic contract accepts Node's
 exact `stripTypeScriptTypes` warning preamble while rejecting unrelated output.
@@ -149,17 +149,14 @@ merging through GitHub. Report generation uses the CI plugin track: latest,
 beta, or source-packed development fixtures.
 Unit tests run separately against the complete manifest before that selection.
 
-Host-running jobs use Node 24 for the selected OpenClaw 2026.10.6 source pin,
-which requires Node `>=24.22.1 <25 || >=26.12.1`. This includes Default Track
-static/container/isolated execution, dashboard tracks, Dependabot report
-refreshes, and manual ref static/diff/isolated execution. Host-free security
-and fixture-selection jobs remain on Node 22; Crabpot's private package engine
-remains `>=22`.
+Default Track, dashboard and manual ref jobs that run the host use Node
+24.24.0. Fixture audits and fixture selection use Node 22.24.0. Crabpot's
+private package engine remains `>=22`. Manual remediation comparisons retain
+their original runtime versions and container digest so results stay comparable.
 
-The Default Track source `5f84c5b8a9889ab7035c197bc25bbe0aa8a20765` passed
-the Linux, Xcode 27, and Windows HEAD canary jobs in run `40058232725` before
-promotion. Keep this source pin separate from the prepared npm package source
-recorded above; a matching package version does not imply matching source bytes.
+The [Default Track pin](../.github/openclaw-default-track.json) selects the
+host checkout independently of the npm fixture locks and the prepared package
+source recorded above. Matching package versions can come from different commits.
 
 Kitchen Sink 0.4.0 requires OpenClaw `>=2026.9.5` and covers 42 hooks,
 56 active registrars, and 22 manifest contracts. The host exposes 57 registrars;
@@ -255,8 +252,11 @@ Hard breakages should block contract changes. Warnings are old or sensitive
 seams that currently still work but need compat coverage before OpenClaw changes
 the relevant API.
 
-The target OpenClaw checkout is not just context; it is part of the contract
-test. Crabpot compares fixture seams against target hook names, public
+Track metadata requires a Git checkout at the supplied OpenClaw root. When
+packing fixtures from a source archive, Crabpot falls back to the fixture's
+declared source ref. It never borrows the enclosing repository's commit.
+
+Crabpot compares fixture seams against target hook names, public
 registrars, captured-registration support, plugin SDK package exports, compat
 records, and manifest fields.
 

@@ -12,13 +12,13 @@
     "package": "@tencentdb-agent-memory/memory-tencentdb"
   },
   "overrides": {
-    "@opentelemetry/propagator-jaeger": "2.11.0",
+    "@opentelemetry/propagator-jaeger": "2.12.1",
     "esbuild": "0.28.2",
-    "qs": "6.16.1",
-    "tsx": "4.23.12",
-    "undici@^8": "8.12.3",
-    "undici@^6": "6.29.1",
+    "qs": "6.17.2",
+    "tsx": "4.23.16",
+    "undici@^8": "8.14.1",
+    "undici@^6": "6.29.2",
     "zod": "4.6.7",
-    "@opentelemetry/core": "2.11.0"
+    "@opentelemetry/core": "2.12.1"
   }
 }
