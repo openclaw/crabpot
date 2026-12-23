@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Include nested session action registrations in capture plans, distinguish unsupported manifest keys from supported ones, and report only the lockfile copied into each isolated workspace.
+
 - Align Plugin Inspector source and npm on 0.5.2 for isolated batch capture, read-only workspace helper help and UTF-8 BOM support in plugin metadata.
 
 - Promote the Default Track test host to qualified OpenClaw 2026.12.15 source so compatibility checks cover the newer plugin API.

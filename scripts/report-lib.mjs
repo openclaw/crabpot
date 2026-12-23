@@ -14,6 +14,7 @@ import {
 import { loadPluginInspectorPublicApi } from "./plugin-inspector-source.mjs";
 import { defaultExecutionResultsJsonPath } from "./summarize-execution-results.mjs";
 import { readResourceCoverage, renderResourceCoverageMarkdown } from "./resource-coverage.mjs";
+import { qualifyReportContracts } from "./report-contracts.mjs";
 import { packageEvidenceRef, qualifySdkHostRanges } from "./report-provenance.mjs";
 
 export const defaultReportDir = path.join(repoRoot, "reports");
@@ -56,7 +57,7 @@ export async function buildReportFromInspection(input, options = {}) {
   const packageAvailability =
     options.packageAvailability ?? readDefaultPackageAvailability(options.packageAvailabilityPath);
   const hostPackage = inspected.targetOpenClaw?.packagePath;
-  const report = qualifySdkHostRanges(inspected, {
+  const report = qualifySdkHostRanges(qualifyReportContracts(inspected, manifest), {
     hostVersion: hostPackage ? readJsonFile(path.resolve(repoRoot, hostPackage))?.version : null,
     satisfies: (targetVersion, range) => pluginInspector.openClawTargets.satisfiesCompatibilityRange({
       targetVersion,
