@@ -237491,9 +237491,9 @@
         "inputKind": "source",
         "status": "partial",
         "coverage": {
-          "filesDiscovered": 2969,
+          "filesDiscovered": 3004,
           "filesAnalyzed": 79,
-          "filesExcluded": 2890
+          "filesExcluded": 2925
         },
         "entries": [
           {
