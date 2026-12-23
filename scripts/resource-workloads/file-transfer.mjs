@@ -86,6 +86,8 @@ export async function fileCycle({ rpc, root, env }, nodeId, index, saved) {
   assert.equal(saved.has(actualPath), false, "Each fetch must save a distinct media file");
   assert.equal(readFileSync(actualPath).equals(bytes), true, "Saved media bytes differ from the synthetic payload");
   saved.add(actualPath);
+  // The plugin audit writer is best-effort. Successful RPC alone cannot attest
+  // its output; require both the policy and tool records after every cycle.
   const audit = readFileSync(path.join(env.HOME, ".openclaw/audit/file-transfer.jsonl"), "utf8").trim().split("\n").map((line) => JSON.parse(line));
   assert.equal(audit.length, (index + 1) * 2);
   for (const record of audit) {
