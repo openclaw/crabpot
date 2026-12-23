@@ -34,7 +34,7 @@ jobs:
           submodules: recursive
       - uses: actions/setup-node@v7
         with:
-          node-version: 24.22.1
+          node-version: 24.24.0
           cache: npm
           cache-dependency-path: |
             plugins/**/package-lock.json

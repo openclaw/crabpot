@@ -1030,6 +1030,11 @@
           "registerService"
         ]
       },
+      "execution": {
+        "gatewayMethodPrerequisites": {
+          "diagnostics.prometheus.controlUi.interactions": "captured Prometheus interactions require a running exporter with diagnostics enabled"
+        }
+      },
       "why": "Official Prometheus diagnostics package covering service lifecycle, metrics HTTP routes, telemetry export, and monorepo-backed npm packaging."
     },
     {
