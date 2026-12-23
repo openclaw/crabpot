@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Align Plugin Inspector source and npm on 0.5.2 for isolated batch capture, read-only workspace helper help and UTF-8 BOM support in plugin metadata.
+
 - Promote the Default Track test host to qualified OpenClaw 2026.12.15 source so compatibility checks cover the newer plugin API.
 
 - Use the Inspector state-path backport so Codex registration can complete in an isolated capture.
@@ -16,9 +18,13 @@
 
 - Patch css-what and both domutils copies in HAPI and semver in HAPI, Teams and Yuanbao. Refresh fixture dependencies for those plugins and TencentDB, and advance Clawmetry to `2d80024` (#1259). Thanks @dependabot.
 
+- Update the Discord fallback to 2026.12.15 with bundled ws 8.23.0. Report the missing mock keyed store as a blocked Discord Activities registration while continuing both setup probes.
+
+- Refresh Lossless Claw (#268), TencentDB memory (#307) and NemoClaw (#1304). Keep the Lossless Claw session action manifest warning visible. Thanks @dependabot.
+
 - Reuse one fresh fixture inspection across dashboard publication reports, preserving the six existing producers, caller-owned resource budget, failure evidence, and separate profiling runs.
 
-- Update Plugin Inspector source to isolate module lookups across plugins, bound memory use in corpus scans, recognize the separate model hook registry, and validate required CLI values. The published package remains at 0.5.0.
+- Update Plugin Inspector source to isolate module lookups across plugins, bound memory use in corpus scans, recognize the separate model hook registry, and validate required CLI values.
 
 - Adopt Plugin Inspector 0.5.0 for inspection phase timing callbacks, reliable workflow initialization, batch fixes, and archive extraction/PAX security fixes.
 
