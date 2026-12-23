@@ -14,14 +14,14 @@ Status: PASS
 
 | Metric                     | Value |
 | -------------------------- | ----- |
-| Issue findings             | 336   |
-| Open issue findings        | 336   |
+| Issue findings             | 337   |
+| Open issue findings        | 337   |
 | Runtime-covered findings   | 0     |
 | Runtime-partial findings   | 0     |
 | 🔴 P0                      | 7     |
-| 🟠 P1                      | 124   |
+| 🟠 P1                      | 125   |
 | Open 🔴 P0                 | 7     |
-| Open 🟠 P1                 | 124   |
+| Open 🟠 P1                 | 125   |
 | Live issues                | 7     |
 | Live P0 issues             | 7     |
 | Compat gaps                | 105   |
@@ -29,8 +29,8 @@ Status: PASS
 | Inspector gaps             | 162   |
 | Open inspector gaps        | 162   |
 | Runtime coverage artifacts | 0     |
-| Upstream metadata          | 42    |
-| Contract probes            | 228   |
+| Upstream metadata          | 43    |
+| Contract probes            | 229   |
 
 ## Triage Overview
 
@@ -40,7 +40,7 @@ Status: PASS
 | compat-gap          | 105   | -  | Compatibility behavior is needed but missing from the target OpenClaw compat registry.                                                                   |
 | deprecation-warning | 20    | -  | Plugin uses a supported but deprecated compatibility seam; keep it wired while migration exists.                                                         |
 | inspector-gap       | 162   | -  | Plugin Inspector needs stronger capture/probe evidence before making contract judgments. Runtime-covered rows are proof-backed and not open report work. |
-| upstream-metadata   | 42    | -  | Plugin package or manifest metadata should improve upstream; not a target OpenClaw live break by itself.                                                 |
+| upstream-metadata   | 43    | -  | Plugin package or manifest metadata should improve upstream; not a target OpenClaw live break by itself.                                                 |
 | fixture-regression  | 0     | -  | Fixture no longer exposes an expected seam; investigate fixture pin or scanner drift.                                                                    |
 
 ## P0 Live Issues
@@ -477,7 +477,7 @@ _none_
   - **sdk-export-missing**: memory-tencentdb: plugin SDK import aliases are missing from target package exports
   - state: open · compat:untracked
   - evidence:
-    - openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8466
+    - openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8522
     - openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:2190
 
 - 🟠 P1 **memos-cloud** `compat-gap` `core-compat-adapter`
@@ -858,11 +858,11 @@ _none_
   - **sdk-load-session-store**: lossless-claw: deprecated whole-store session helper is still used
   - state: open · compat:none
   - evidence:
-    - [api.runtime.agent.session alias loadSessionStore @ index.ts:1535](https://github.com/Martian-Engineering/lossless-claw/blob/4347bd978932a0383708153eb80549887043b6e6/src/plugin/index.ts#L1535)
-    - [api.runtime.agent.session alias loadSessionStore @ index.ts:1564](https://github.com/Martian-Engineering/lossless-claw/blob/4347bd978932a0383708153eb80549887043b6e6/src/plugin/index.ts#L1564)
-    - [api.runtime.agent.session alias loadSessionStore @ index.ts:1610](https://github.com/Martian-Engineering/lossless-claw/blob/4347bd978932a0383708153eb80549887043b6e6/src/plugin/index.ts#L1610)
-    - [api.runtime.agent.session alias loadSessionStore @ index.ts:1843](https://github.com/Martian-Engineering/lossless-claw/blob/4347bd978932a0383708153eb80549887043b6e6/src/plugin/index.ts#L1843)
-    - [api.runtime.agent.session alias loadSessionStore @ index.ts:1889](https://github.com/Martian-Engineering/lossless-claw/blob/4347bd978932a0383708153eb80549887043b6e6/src/plugin/index.ts#L1889)
+    - [api.runtime.agent.session alias loadSessionStore @ index.ts:1536](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/src/plugin/index.ts#L1536)
+    - [api.runtime.agent.session alias loadSessionStore @ index.ts:1565](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/src/plugin/index.ts#L1565)
+    - [api.runtime.agent.session alias loadSessionStore @ index.ts:1611](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/src/plugin/index.ts#L1611)
+    - [api.runtime.agent.session alias loadSessionStore @ index.ts:1873](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/src/plugin/index.ts#L1873)
+    - [api.runtime.agent.session alias loadSessionStore @ index.ts:1919](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/src/plugin/index.ts#L1919)
   - author remediation:
     - Replace deprecated loadSessionStore whole-store access with row-scoped session helpers.
     - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#sdk-load-session-store
@@ -871,8 +871,8 @@ _none_
   - **sdk-session-file-helper**: lossless-claw: deprecated session file-path helper is still used
   - state: open · compat:none
   - evidence:
-    - [api.runtime.agent.session alias resolveSessionFilePath @ index.ts:1571](https://github.com/Martian-Engineering/lossless-claw/blob/4347bd978932a0383708153eb80549887043b6e6/src/plugin/index.ts#L1571)
-    - [api.runtime.agent.session alias resolveSessionFilePath @ index.ts:1631](https://github.com/Martian-Engineering/lossless-claw/blob/4347bd978932a0383708153eb80549887043b6e6/src/plugin/index.ts#L1631)
+    - [api.runtime.agent.session alias resolveSessionFilePath @ index.ts:1572](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/src/plugin/index.ts#L1572)
+    - [api.runtime.agent.session alias resolveSessionFilePath @ index.ts:1632](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/src/plugin/index.ts#L1632)
   - author remediation:
     - Replace deprecated session file-path helpers with session entry and transcript identity APIs.
     - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#sdk-session-file-helper
@@ -881,7 +881,7 @@ _none_
   - **legacy-root-sdk-import**: memory-tencentdb: root plugin SDK barrel is still used by fixtures
   - state: open · compat:deprecated · deprecated
   - evidence:
-    - openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8466
+    - openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8522
     - openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:2190
   - author remediation:
     - Prefer focused public plugin SDK subpath imports instead of the legacy root barrel.
@@ -1020,9 +1020,9 @@ _none_
   - **conversation-access-hook**: memory-tencentdb: conversation-access hooks need privacy-boundary probes
   - state: open · compat:untracked
   - evidence:
-    - agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1095
-    - agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1256
-    - agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21802
+    - agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1097
+    - agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1258
+    - agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:22215
     - agent_end @ plugins/memory-tencentdb/.crabpot-package/index.ts:808
     - agent_end @ plugins/memory-tencentdb/.crabpot-package/openclaw-plugin/index.ts:209
     - agent_end @ plugins/memory-tencentdb/.crabpot-package/src/offload-client/index.ts:52
@@ -1037,13 +1037,13 @@ _none_
   - **before-tool-call-probe**: nemoclaw: before_tool_call needs terminal/block/approval probes
   - state: open · compat:untracked
   - evidence:
-    - [before_tool_call @ index.ts:417](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/src/index.ts#L417)
+    - [before_tool_call @ index.ts:417](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/src/index.ts#L417)
 
 - 🟠 P1 **nemoclaw** `inspector-gap` `inspector-follow-up`
   - **conversation-access-hook**: nemoclaw: conversation-access hooks need privacy-boundary probes
   - state: open · compat:untracked
   - evidence:
-    - [agent_end @ index.ts:480](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/src/index.ts#L480)
+    - [agent_end @ index.ts:480](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/src/index.ts#L480)
 
 - 🟠 P1 **openclaw-telemetry** `inspector-gap` `inspector-follow-up`
   - **before-tool-call-probe**: openclaw-telemetry: before_tool_call needs terminal/block/approval probes
@@ -1721,20 +1721,20 @@ _none_
   - **package-build-artifact-entrypoint**: lossless-claw: cold import requires package build output
   - state: open · compat:none
   - evidence:
-    - [extension:./dist/index.js @ index.js](https://github.com/Martian-Engineering/lossless-claw/blob/4347bd978932a0383708153eb80549887043b6e6/dist/index.js)
+    - [extension:./dist/index.js @ index.js](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/dist/index.js)
 
 - 🟡 P2 **lossless-claw** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: lossless-claw: cold import requires dependency installation in an isolated workspace
   - state: open · compat:none
   - evidence:
-    - [@sinclair/typebox @ package.json](https://github.com/Martian-Engineering/lossless-claw/blob/4347bd978932a0383708153eb80549887043b6e6/package.json)
+    - [@sinclair/typebox @ package.json](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/package.json)
 
 - 🟡 P2 **lossless-claw** `inspector-gap` `inspector-follow-up`
   - **registration-capture-gap**: lossless-claw: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - [registerCommand @ index.ts:1744](https://github.com/Martian-Engineering/lossless-claw/blob/4347bd978932a0383708153eb80549887043b6e6/src/plugin/index.ts#L1744)
-    - [registerContextEngine @ index.ts:1695](https://github.com/Martian-Engineering/lossless-claw/blob/4347bd978932a0383708153eb80549887043b6e6/src/plugin/index.ts#L1695)
+    - [registerCommand @ index.ts:1774](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/src/plugin/index.ts#L1774)
+    - [registerContextEngine @ index.ts:1696](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/src/plugin/index.ts#L1696)
 
 - 🟡 P2 **matrix** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: matrix: cold import requires dependency installation in an isolated workspace
@@ -1851,9 +1851,9 @@ _none_
   - **registration-capture-gap**: memory-tencentdb: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1107
-    - registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7704
-    - registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7715
+    - registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1109
+    - registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7749
+    - registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7760
     - registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/src/offload-client/index.ts:67
     - registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:1235
     - registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:1246
@@ -1932,23 +1932,23 @@ _none_
   - **package-build-artifact-entrypoint**: nemoclaw: cold import requires package build output
   - state: open · compat:none
   - evidence:
-    - [extension:./dist/index.js @ index.js](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/dist/index.js)
+    - [extension:./dist/index.js @ index.js](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/dist/index.js)
 
 - 🟡 P2 **nemoclaw** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: nemoclaw: cold import requires dependency installation in an isolated workspace
   - state: open · compat:none
   - evidence:
-    - [execa @ package.json](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/package.json)
-    - [json5 @ package.json](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/package.json)
-    - [tar @ package.json](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/package.json)
-    - [yaml @ package.json](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/package.json)
+    - [execa @ package.json](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/package.json)
+    - [json5 @ package.json](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/package.json)
+    - [tar @ package.json](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/package.json)
+    - [yaml @ package.json](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/package.json)
 
 - 🟡 P2 **nemoclaw** `inspector-gap` `inspector-follow-up`
   - **registration-capture-gap**: nemoclaw: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - [registerCommand @ index.ts:332](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/src/index.ts#L332)
-    - [registerProvider @ index.ts:357](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/src/index.ts#L357)
+    - [registerCommand @ index.ts:332](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/src/index.ts#L332)
+    - [registerProvider @ index.ts:357](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/src/index.ts#L357)
 
 - 🟡 P2 **nextcloud-talk** `inspector-gap` `inspector-follow-up`
   - **channel-contract-probe**: nextcloud-talk: channel runtime needs envelope/config probes
@@ -2280,6 +2280,15 @@ _none_
   - state: open · compat:none
   - evidence:
     - [embeddedExtensionFactories @ openclaw.plugin.json](https://github.com/openclaw/kitchen-sink/blob/b52b553bc89a23ed6fa0a419aa52eedb8a8ba5b0/openclaw.plugin.json)
+  - author remediation:
+    - Remove unsupported manifest contract keys or move them to a documented OpenClaw contract field.
+    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-contracts
+
+- 🟠 P1 **lossless-claw** `upstream-metadata` `plugin-upstream-fix`
+  - **manifest-unknown-contracts**: lossless-claw: manifest declares unsupported contract keys
+  - state: open · compat:none
+  - evidence:
+    - [sessionActions @ openclaw.plugin.json](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/openclaw.plugin.json)
   - author remediation:
     - Remove unsupported manifest contract keys or move them to a documented OpenClaw contract field.
     - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-contracts
@@ -3056,6 +3065,15 @@ _none_
   - evidence:
     - hook.llm-observer.privacy-payload
 
+- 🟠 P1 **lossless-claw** `upstream-metadata` `plugin-upstream-fix`
+  - **manifest-unknown-contracts**: lossless-claw: manifest declares unsupported contract keys
+  - state: open · compat:none
+  - evidence:
+    - [sessionActions @ openclaw.plugin.json](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/openclaw.plugin.json)
+  - author remediation:
+    - Remove unsupported manifest contract keys or move them to a documented OpenClaw contract field.
+    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-contracts
+
 - 🟠 P1 **lossless-claw** `compat-gap` `core-compat-adapter`
   - **missing-compat-record**: lossless-claw: compat-dependent behavior lacks registry coverage
   - state: open · compat:missing
@@ -3132,9 +3150,9 @@ _none_
   - **conversation-access-hook**: memory-tencentdb: conversation-access hooks need privacy-boundary probes
   - state: open · compat:untracked
   - evidence:
-    - agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1095
-    - agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1256
-    - agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21802
+    - agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1097
+    - agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1258
+    - agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:22215
     - agent_end @ plugins/memory-tencentdb/.crabpot-package/index.ts:808
     - agent_end @ plugins/memory-tencentdb/.crabpot-package/openclaw-plugin/index.ts:209
     - agent_end @ plugins/memory-tencentdb/.crabpot-package/src/offload-client/index.ts:52
@@ -3161,7 +3179,7 @@ _none_
   - **sdk-export-missing**: memory-tencentdb: plugin SDK import aliases are missing from target package exports
   - state: open · compat:untracked
   - evidence:
-    - openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8466
+    - openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8522
     - openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:2190
 
 - 🟠 P1 **memos-cloud** `inspector-gap` `inspector-follow-up`
@@ -3222,13 +3240,13 @@ _none_
   - **before-tool-call-probe**: nemoclaw: before_tool_call needs terminal/block/approval probes
   - state: open · compat:untracked
   - evidence:
-    - [before_tool_call @ index.ts:417](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/src/index.ts#L417)
+    - [before_tool_call @ index.ts:417](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/src/index.ts#L417)
 
 - 🟠 P1 **nemoclaw** `inspector-gap` `inspector-follow-up`
   - **conversation-access-hook**: nemoclaw: conversation-access hooks need privacy-boundary probes
   - state: open · compat:untracked
   - evidence:
-    - [agent_end @ index.ts:480](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/src/index.ts#L480)
+    - [agent_end @ index.ts:480](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/src/index.ts#L480)
 
 - 🟠 P1 **nemoclaw** `compat-gap` `core-compat-adapter`
   - **missing-compat-record**: nemoclaw: compat-dependent behavior lacks registry coverage
@@ -4415,30 +4433,30 @@ _none_
   - **package-build-artifact-entrypoint**: lossless-claw: cold import requires package build output
   - state: open · compat:none
   - evidence:
-    - [extension:./dist/index.js @ index.js](https://github.com/Martian-Engineering/lossless-claw/blob/4347bd978932a0383708153eb80549887043b6e6/dist/index.js)
+    - [extension:./dist/index.js @ index.js](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/dist/index.js)
 
 - 🟡 P2 **lossless-claw** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: lossless-claw: cold import requires dependency installation in an isolated workspace
   - state: open · compat:none
   - evidence:
-    - [@sinclair/typebox @ package.json](https://github.com/Martian-Engineering/lossless-claw/blob/4347bd978932a0383708153eb80549887043b6e6/package.json)
+    - [@sinclair/typebox @ package.json](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/package.json)
 
 - 🟡 P2 **lossless-claw** `inspector-gap` `inspector-follow-up`
   - **registration-capture-gap**: lossless-claw: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - [registerCommand @ index.ts:1744](https://github.com/Martian-Engineering/lossless-claw/blob/4347bd978932a0383708153eb80549887043b6e6/src/plugin/index.ts#L1744)
-    - [registerContextEngine @ index.ts:1695](https://github.com/Martian-Engineering/lossless-claw/blob/4347bd978932a0383708153eb80549887043b6e6/src/plugin/index.ts#L1695)
+    - [registerCommand @ index.ts:1774](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/src/plugin/index.ts#L1774)
+    - [registerContextEngine @ index.ts:1696](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/src/plugin/index.ts#L1696)
 
 - 🟡 P2 **lossless-claw** `deprecation-warning` `core-compat-adapter`
   - **sdk-load-session-store**: lossless-claw: deprecated whole-store session helper is still used
   - state: open · compat:none
   - evidence:
-    - [api.runtime.agent.session alias loadSessionStore @ index.ts:1535](https://github.com/Martian-Engineering/lossless-claw/blob/4347bd978932a0383708153eb80549887043b6e6/src/plugin/index.ts#L1535)
-    - [api.runtime.agent.session alias loadSessionStore @ index.ts:1564](https://github.com/Martian-Engineering/lossless-claw/blob/4347bd978932a0383708153eb80549887043b6e6/src/plugin/index.ts#L1564)
-    - [api.runtime.agent.session alias loadSessionStore @ index.ts:1610](https://github.com/Martian-Engineering/lossless-claw/blob/4347bd978932a0383708153eb80549887043b6e6/src/plugin/index.ts#L1610)
-    - [api.runtime.agent.session alias loadSessionStore @ index.ts:1843](https://github.com/Martian-Engineering/lossless-claw/blob/4347bd978932a0383708153eb80549887043b6e6/src/plugin/index.ts#L1843)
-    - [api.runtime.agent.session alias loadSessionStore @ index.ts:1889](https://github.com/Martian-Engineering/lossless-claw/blob/4347bd978932a0383708153eb80549887043b6e6/src/plugin/index.ts#L1889)
+    - [api.runtime.agent.session alias loadSessionStore @ index.ts:1536](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/src/plugin/index.ts#L1536)
+    - [api.runtime.agent.session alias loadSessionStore @ index.ts:1565](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/src/plugin/index.ts#L1565)
+    - [api.runtime.agent.session alias loadSessionStore @ index.ts:1611](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/src/plugin/index.ts#L1611)
+    - [api.runtime.agent.session alias loadSessionStore @ index.ts:1873](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/src/plugin/index.ts#L1873)
+    - [api.runtime.agent.session alias loadSessionStore @ index.ts:1919](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/src/plugin/index.ts#L1919)
   - author remediation:
     - Replace deprecated loadSessionStore whole-store access with row-scoped session helpers.
     - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#sdk-load-session-store
@@ -4447,8 +4465,8 @@ _none_
   - **sdk-session-file-helper**: lossless-claw: deprecated session file-path helper is still used
   - state: open · compat:none
   - evidence:
-    - [api.runtime.agent.session alias resolveSessionFilePath @ index.ts:1571](https://github.com/Martian-Engineering/lossless-claw/blob/4347bd978932a0383708153eb80549887043b6e6/src/plugin/index.ts#L1571)
-    - [api.runtime.agent.session alias resolveSessionFilePath @ index.ts:1631](https://github.com/Martian-Engineering/lossless-claw/blob/4347bd978932a0383708153eb80549887043b6e6/src/plugin/index.ts#L1631)
+    - [api.runtime.agent.session alias resolveSessionFilePath @ index.ts:1572](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/src/plugin/index.ts#L1572)
+    - [api.runtime.agent.session alias resolveSessionFilePath @ index.ts:1632](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/src/plugin/index.ts#L1632)
   - author remediation:
     - Replace deprecated session file-path helpers with session entry and transcript identity APIs.
     - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#sdk-session-file-helper
@@ -4565,7 +4583,7 @@ _none_
   - **legacy-root-sdk-import**: memory-tencentdb: root plugin SDK barrel is still used by fixtures
   - state: open · compat:deprecated · deprecated
   - evidence:
-    - openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8466
+    - openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8522
     - openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:2190
   - author remediation:
     - Prefer focused public plugin SDK subpath imports instead of the legacy root barrel.
@@ -4596,9 +4614,9 @@ _none_
   - **registration-capture-gap**: memory-tencentdb: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1107
-    - registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7704
-    - registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7715
+    - registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1109
+    - registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7749
+    - registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7760
     - registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/src/offload-client/index.ts:67
     - registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:1235
     - registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:1246
@@ -4740,23 +4758,23 @@ _none_
   - **package-build-artifact-entrypoint**: nemoclaw: cold import requires package build output
   - state: open · compat:none
   - evidence:
-    - [extension:./dist/index.js @ index.js](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/dist/index.js)
+    - [extension:./dist/index.js @ index.js](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/dist/index.js)
 
 - 🟡 P2 **nemoclaw** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: nemoclaw: cold import requires dependency installation in an isolated workspace
   - state: open · compat:none
   - evidence:
-    - [execa @ package.json](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/package.json)
-    - [json5 @ package.json](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/package.json)
-    - [tar @ package.json](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/package.json)
-    - [yaml @ package.json](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/package.json)
+    - [execa @ package.json](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/package.json)
+    - [json5 @ package.json](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/package.json)
+    - [tar @ package.json](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/package.json)
+    - [yaml @ package.json](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/package.json)
 
 - 🟡 P2 **nemoclaw** `inspector-gap` `inspector-follow-up`
   - **registration-capture-gap**: nemoclaw: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - [registerCommand @ index.ts:332](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/src/index.ts#L332)
-    - [registerProvider @ index.ts:357](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/src/index.ts#L357)
+    - [registerCommand @ index.ts:332](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/src/index.ts#L332)
+    - [registerProvider @ index.ts:357](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/src/index.ts#L357)
 
 - 🟡 P2 **nextcloud-talk** `inspector-gap` `inspector-follow-up`
   - **channel-contract-probe**: nextcloud-talk: channel runtime needs envelope/config probes
@@ -5283,7 +5301,7 @@ _none_
   - contract: Hook returns preserve terminal, block, and approval semantics.
   - id: `hook.before_tool_call.terminal-block-approval:nemoclaw`
   - evidence:
-    - [before_tool_call @ index.ts:417](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/src/index.ts#L417)
+    - [before_tool_call @ index.ts:417](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/src/index.ts#L417)
 
 - 🟠 P1 **openclaw-telemetry** `hook-runner`
   - contract: Hook returns preserve terminal, block, and approval semantics.
@@ -5343,9 +5361,9 @@ _none_
   - contract: LLM observer hooks receive documented prompt/output fields with expected redaction behavior.
   - id: `hook.llm-observer.privacy-payload:memory-tencentdb`
   - evidence:
-    - agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1095
-    - agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1256
-    - agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21802
+    - agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1097
+    - agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1258
+    - agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:22215
     - agent_end @ plugins/memory-tencentdb/.crabpot-package/index.ts:808
     - agent_end @ plugins/memory-tencentdb/.crabpot-package/openclaw-plugin/index.ts:209
     - agent_end @ plugins/memory-tencentdb/.crabpot-package/src/offload-client/index.ts:52
@@ -5360,7 +5378,7 @@ _none_
   - contract: LLM observer hooks receive documented prompt/output fields with expected redaction behavior.
   - id: `hook.llm-observer.privacy-payload:nemoclaw`
   - evidence:
-    - [agent_end @ index.ts:480](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/src/index.ts#L480)
+    - [agent_end @ index.ts:480](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/src/index.ts#L480)
 
 - 🟠 P1 **openclaw-telemetry** `hook-runner`
   - contract: LLM observer hooks receive documented prompt/output fields with expected redaction behavior.
@@ -5453,7 +5471,7 @@ _none_
   - contract: Every observed OpenClaw plugin SDK import remains exported by the target OpenClaw package.
   - id: `sdk.import.package-export-cold-import:memory-tencentdb`
   - evidence:
-    - openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8466
+    - openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8522
     - openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:2190
 
 - 🟠 P1 **mocrane-wecom** `sdk-alias`
@@ -5639,8 +5657,8 @@ _none_
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
   - id: `api.capture.runtime-registrars:lossless-claw`
   - evidence:
-    - [registerCommand @ index.ts:1744](https://github.com/Martian-Engineering/lossless-claw/blob/4347bd978932a0383708153eb80549887043b6e6/src/plugin/index.ts#L1744)
-    - [registerContextEngine @ index.ts:1695](https://github.com/Martian-Engineering/lossless-claw/blob/4347bd978932a0383708153eb80549887043b6e6/src/plugin/index.ts#L1695)
+    - [registerCommand @ index.ts:1774](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/src/plugin/index.ts#L1774)
+    - [registerContextEngine @ index.ts:1696](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/src/plugin/index.ts#L1696)
 
 - 🟡 P2 **mcp-adapter** `inspector-capture-api`
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
@@ -5652,9 +5670,9 @@ _none_
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
   - id: `api.capture.runtime-registrars:memory-tencentdb`
   - evidence:
-    - registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1107
-    - registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7704
-    - registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7715
+    - registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1109
+    - registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7749
+    - registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7760
     - registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/src/offload-client/index.ts:67
     - registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:1235
     - registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:1246
@@ -5670,8 +5688,8 @@ _none_
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
   - id: `api.capture.runtime-registrars:nemoclaw`
   - evidence:
-    - [registerCommand @ index.ts:332](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/src/index.ts#L332)
-    - [registerProvider @ index.ts:357](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/src/index.ts#L357)
+    - [registerCommand @ index.ts:332](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/src/index.ts#L332)
+    - [registerProvider @ index.ts:357](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/src/index.ts#L357)
 
 - 🟡 P2 **openclaw-telemetry** `inspector-capture-api`
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
@@ -5829,6 +5847,12 @@ _none_
   - evidence:
     - [embeddedExtensionFactories @ openclaw.plugin.json](https://github.com/openclaw/kitchen-sink/blob/b52b553bc89a23ed6fa0a419aa52eedb8a8ba5b0/openclaw.plugin.json)
 
+- 🟡 P2 **lossless-claw** `manifest-loader`
+  - contract: Manifest contract keys are represented in target OpenClaw PluginManifestContracts.
+  - id: `manifest.schema.contract-keys:lossless-claw`
+  - evidence:
+    - [sessionActions @ openclaw.plugin.json](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/openclaw.plugin.json)
+
 - 🟡 P2 **ddingtalk** `manifest-loader`
   - contract: Manifest top-level fields are represented in target OpenClaw PluginManifest.
   - id: `manifest.schema.top-level-fields:ddingtalk`
@@ -5968,7 +5992,7 @@ _none_
   - contract: Inspector can build or resolve source aliases before cold importing package entrypoints.
   - id: `package.entrypoint.build-before-cold-import:lossless-claw`
   - evidence:
-    - [extension:./dist/index.js @ index.js](https://github.com/Martian-Engineering/lossless-claw/blob/4347bd978932a0383708153eb80549887043b6e6/dist/index.js)
+    - [extension:./dist/index.js @ index.js](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/dist/index.js)
 
 - 🟡 P2 **memory-tencentdb** `package-loader`
   - contract: Inspector can build or resolve source aliases before cold importing package entrypoints.
@@ -5980,7 +6004,7 @@ _none_
   - contract: Inspector can build or resolve source aliases before cold importing package entrypoints.
   - id: `package.entrypoint.build-before-cold-import:nemoclaw`
   - evidence:
-    - [extension:./dist/index.js @ index.js](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/dist/index.js)
+    - [extension:./dist/index.js @ index.js](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/dist/index.js)
 
 - 🟡 P2 **opik-openclaw** `package-loader`
   - contract: Inspector can build or resolve source aliases before cold importing package entrypoints.
@@ -6051,7 +6075,7 @@ _none_
   - contract: Inspector installs package dependencies in an isolated workspace before cold import.
   - id: `package.entrypoint.isolated-dependency-install:lossless-claw`
   - evidence:
-    - [@sinclair/typebox @ package.json](https://github.com/Martian-Engineering/lossless-claw/blob/4347bd978932a0383708153eb80549887043b6e6/package.json)
+    - [@sinclair/typebox @ package.json](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/package.json)
 
 - 🟡 P2 **mcp-adapter** `package-loader`
   - contract: Inspector installs package dependencies in an isolated workspace before cold import.
@@ -6079,10 +6103,10 @@ _none_
   - contract: Inspector installs package dependencies in an isolated workspace before cold import.
   - id: `package.entrypoint.isolated-dependency-install:nemoclaw`
   - evidence:
-    - [execa @ package.json](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/package.json)
-    - [json5 @ package.json](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/package.json)
-    - [tar @ package.json](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/package.json)
-    - [yaml @ package.json](https://github.com/NVIDIA/NemoClaw/blob/0f5582e38f08208977b55eb3e148af62949953f3/nemoclaw/package.json)
+    - [execa @ package.json](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/package.json)
+    - [json5 @ package.json](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/package.json)
+    - [tar @ package.json](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/package.json)
+    - [yaml @ package.json](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/package.json)
 
 - 🟡 P2 **openclaw-weixin** `package-loader`
   - contract: Inspector installs package dependencies in an isolated workspace before cold import.
@@ -6203,7 +6227,7 @@ _none_
   - contract: Root plugin SDK barrel remains importable or has a machine-readable migration path.
   - id: `sdk.import.root-barrel-cold-import:memory-tencentdb`
   - evidence:
-    - openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8466
+    - openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8522
     - openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:2190
 
 - 🟡 P2 **mocrane-wecom** `sdk-alias`

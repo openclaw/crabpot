@@ -10,9 +10,9 @@
     "fixtureCount": 59,
     "registrationCount": 381,
     "hookCount": 136,
-    "sdkImportCount": 3168,
+    "sdkImportCount": 3172,
     "packageEntrypointCount": 119,
-    "issueProbeCount": 228,
+    "issueProbeCount": 229,
     "inspectorShimRequiredCount": 273,
     "compatAliasRequiredCount": 54
   },
@@ -1748,10 +1748,10 @@
       "priority": "high",
       "registrations": [
         {
-          "id": "registration.registerCommand:lossless-claw:plugins-lossless-claw-src-plugin-index-ts-1744",
+          "id": "registration.registerCommand:lossless-claw:plugins-lossless-claw-src-plugin-index-ts-1774",
           "fixture": "lossless-claw",
           "registrar": "registerCommand",
-          "ref": "plugins/lossless-claw/src/plugin/index.ts:1744",
+          "ref": "plugins/lossless-claw/src/plugin/index.ts:1774",
           "support": "inspector-shim-required",
           "assertions": [
             "command id is stable",
@@ -1765,10 +1765,10 @@
           ]
         },
         {
-          "id": "registration.registerContextEngine:lossless-claw:plugins-lossless-claw-src-plugin-index-ts-1695",
+          "id": "registration.registerContextEngine:lossless-claw:plugins-lossless-claw-src-plugin-index-ts-1696",
           "fixture": "lossless-claw",
           "registrar": "registerContextEngine",
-          "ref": "plugins/lossless-claw/src/plugin/index.ts:1695",
+          "ref": "plugins/lossless-claw/src/plugin/index.ts:1696",
           "support": "inspector-shim-required",
           "assertions": [
             "context engine id is stable",
@@ -1778,72 +1778,6 @@
             {
               "id": "fixture-context-engine",
               "factory": "function"
-            }
-          ]
-        },
-        {
-          "id": "registration.registerTool:lossless-claw:plugins-lossless-claw-src-plugin-index-ts-1702",
-          "fixture": "lossless-claw",
-          "registrar": "registerTool",
-          "ref": "plugins/lossless-claw/src/plugin/index.ts:1702",
-          "support": "target-captured",
-          "assertions": [
-            "tool name is stable",
-            "input schema is captured",
-            "result shape metadata is captured"
-          ],
-          "syntheticArguments": [
-            {
-              "name": "fixture_tool",
-              "inputSchema": {
-                "type": "object",
-                "properties": {}
-              },
-              "run": "function"
-            }
-          ]
-        },
-        {
-          "id": "registration.registerTool:lossless-claw:plugins-lossless-claw-src-plugin-index-ts-1712",
-          "fixture": "lossless-claw",
-          "registrar": "registerTool",
-          "ref": "plugins/lossless-claw/src/plugin/index.ts:1712",
-          "support": "target-captured",
-          "assertions": [
-            "tool name is stable",
-            "input schema is captured",
-            "result shape metadata is captured"
-          ],
-          "syntheticArguments": [
-            {
-              "name": "fixture_tool",
-              "inputSchema": {
-                "type": "object",
-                "properties": {}
-              },
-              "run": "function"
-            }
-          ]
-        },
-        {
-          "id": "registration.registerTool:lossless-claw:plugins-lossless-claw-src-plugin-index-ts-1722",
-          "fixture": "lossless-claw",
-          "registrar": "registerTool",
-          "ref": "plugins/lossless-claw/src/plugin/index.ts:1722",
-          "support": "target-captured",
-          "assertions": [
-            "tool name is stable",
-            "input schema is captured",
-            "result shape metadata is captured"
-          ],
-          "syntheticArguments": [
-            {
-              "name": "fixture_tool",
-              "inputSchema": {
-                "type": "object",
-                "properties": {}
-              },
-              "run": "function"
             }
           ]
         },
@@ -1868,14 +1802,80 @@
               "run": "function"
             }
           ]
+        },
+        {
+          "id": "registration.registerTool:lossless-claw:plugins-lossless-claw-src-plugin-index-ts-1742",
+          "fixture": "lossless-claw",
+          "registrar": "registerTool",
+          "ref": "plugins/lossless-claw/src/plugin/index.ts:1742",
+          "support": "target-captured",
+          "assertions": [
+            "tool name is stable",
+            "input schema is captured",
+            "result shape metadata is captured"
+          ],
+          "syntheticArguments": [
+            {
+              "name": "fixture_tool",
+              "inputSchema": {
+                "type": "object",
+                "properties": {}
+              },
+              "run": "function"
+            }
+          ]
+        },
+        {
+          "id": "registration.registerTool:lossless-claw:plugins-lossless-claw-src-plugin-index-ts-1752",
+          "fixture": "lossless-claw",
+          "registrar": "registerTool",
+          "ref": "plugins/lossless-claw/src/plugin/index.ts:1752",
+          "support": "target-captured",
+          "assertions": [
+            "tool name is stable",
+            "input schema is captured",
+            "result shape metadata is captured"
+          ],
+          "syntheticArguments": [
+            {
+              "name": "fixture_tool",
+              "inputSchema": {
+                "type": "object",
+                "properties": {}
+              },
+              "run": "function"
+            }
+          ]
+        },
+        {
+          "id": "registration.registerTool:lossless-claw:plugins-lossless-claw-src-plugin-index-ts-1762",
+          "fixture": "lossless-claw",
+          "registrar": "registerTool",
+          "ref": "plugins/lossless-claw/src/plugin/index.ts:1762",
+          "support": "target-captured",
+          "assertions": [
+            "tool name is stable",
+            "input schema is captured",
+            "result shape metadata is captured"
+          ],
+          "syntheticArguments": [
+            {
+              "name": "fixture_tool",
+              "inputSchema": {
+                "type": "object",
+                "properties": {}
+              },
+              "run": "function"
+            }
+          ]
         }
       ],
       "hooks": [
         {
-          "id": "hook.before_prompt_build:lossless-claw:plugins-lossless-claw-src-plugin-index-ts-1681",
+          "id": "hook.before_prompt_build:lossless-claw:plugins-lossless-claw-src-plugin-index-ts-1682",
           "fixture": "lossless-claw",
           "hook": "before_prompt_build",
-          "ref": "plugins/lossless-claw/src/plugin/index.ts:1681",
+          "ref": "plugins/lossless-claw/src/plugin/index.ts:1682",
           "support": "synthetic-event-required",
           "assertions": [
             "prompt mutation result is preserved",
@@ -1903,10 +1903,10 @@
           }
         },
         {
-          "id": "hook.before_reset:lossless-claw:plugins-lossless-claw-src-plugin-index-ts-1674",
+          "id": "hook.before_reset:lossless-claw:plugins-lossless-claw-src-plugin-index-ts-1675",
           "fixture": "lossless-claw",
           "hook": "before_reset",
-          "ref": "plugins/lossless-claw/src/plugin/index.ts:1674",
+          "ref": "plugins/lossless-claw/src/plugin/index.ts:1675",
           "support": "synthetic-event-required",
           "assertions": [
             "hook payload and return value are captured"
@@ -1921,33 +1921,33 @@
           }
         },
         {
-          "id": "hook.gateway_start:lossless-claw:plugins-lossless-claw-src-plugin-index-ts-2119",
+          "id": "hook.gateway_start:lossless-claw:plugins-lossless-claw-src-plugin-index-ts-2149",
           "fixture": "lossless-claw",
           "hook": "gateway_start",
-          "ref": "plugins/lossless-claw/src/plugin/index.ts:2119",
-          "support": "synthetic-event-required",
-          "assertions": [
-            "hook payload and return value are captured"
-          ],
-          "syntheticEvent": {
-            "hook": "gateway_start",
-            "fixture": "lossless-claw"
-          },
-          "syntheticContext": {
-            "hook": "gateway_start",
-            "fixture": "lossless-claw"
-          }
-        },
-        {
-          "id": "hook.gateway_stop:lossless-claw:plugins-lossless-claw-src-plugin-index-ts-2149",
-          "fixture": "lossless-claw",
-          "hook": "gateway_stop",
           "ref": "plugins/lossless-claw/src/plugin/index.ts:2149",
           "support": "synthetic-event-required",
           "assertions": [
             "hook payload and return value are captured"
           ],
           "syntheticEvent": {
+            "hook": "gateway_start",
+            "fixture": "lossless-claw"
+          },
+          "syntheticContext": {
+            "hook": "gateway_start",
+            "fixture": "lossless-claw"
+          }
+        },
+        {
+          "id": "hook.gateway_stop:lossless-claw:plugins-lossless-claw-src-plugin-index-ts-2179",
+          "fixture": "lossless-claw",
+          "hook": "gateway_stop",
+          "ref": "plugins/lossless-claw/src/plugin/index.ts:2179",
+          "support": "synthetic-event-required",
+          "assertions": [
+            "hook payload and return value are captured"
+          ],
+          "syntheticEvent": {
             "hook": "gateway_stop",
             "fixture": "lossless-claw"
           },
@@ -1957,10 +1957,10 @@
           }
         },
         {
-          "id": "hook.session_end:lossless-claw:plugins-lossless-claw-src-plugin-index-ts-1684",
+          "id": "hook.session_end:lossless-claw:plugins-lossless-claw-src-plugin-index-ts-1685",
           "fixture": "lossless-claw",
           "hook": "session_end",
-          "ref": "plugins/lossless-claw/src/plugin/index.ts:1684",
+          "ref": "plugins/lossless-claw/src/plugin/index.ts:1685",
           "support": "synthetic-event-required",
           "assertions": [
             "hook payload and return value are captured"
@@ -41725,10 +41725,10 @@
           }
         },
         {
-          "id": "hook.before_prompt_build:nemoclaw:plugins-nemoclaw-nemoclaw-src-runtime-context-ts-652",
+          "id": "hook.before_prompt_build:nemoclaw:plugins-nemoclaw-nemoclaw-src-runtime-context-ts-676",
           "fixture": "nemoclaw",
           "hook": "before_prompt_build",
-          "ref": "plugins/nemoclaw/nemoclaw/src/runtime-context.ts:652",
+          "ref": "plugins/nemoclaw/nemoclaw/src/runtime-context.ts:676",
           "support": "synthetic-event-required",
           "assertions": [
             "prompt mutation result is preserved",
@@ -41818,10 +41818,10 @@
       "priority": "high",
       "registrations": [
         {
-          "id": "registration.registerCli:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-21299",
+          "id": "registration.registerCli:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-21712",
           "fixture": "memory-tencentdb",
           "registrar": "registerCli",
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21299",
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21712",
           "support": "target-captured",
           "assertions": [
             "command name is stable",
@@ -41840,10 +41840,10 @@
           ]
         },
         {
-          "id": "registration.registerCli:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-21934",
+          "id": "registration.registerCli:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-22347",
           "fixture": "memory-tencentdb",
           "registrar": "registerCli",
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21934",
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:22347",
           "support": "target-captured",
           "assertions": [
             "command name is stable",
@@ -41906,10 +41906,10 @@
           ]
         },
         {
-          "id": "registration.registerContextEngine:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-1107",
+          "id": "registration.registerContextEngine:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-1109",
           "fixture": "memory-tencentdb",
           "registrar": "registerContextEngine",
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1107",
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1109",
           "support": "inspector-shim-required",
           "assertions": [
             "context engine id is stable",
@@ -41923,10 +41923,10 @@
           ]
         },
         {
-          "id": "registration.registerContextEngine:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-7704",
+          "id": "registration.registerContextEngine:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-7749",
           "fixture": "memory-tencentdb",
           "registrar": "registerContextEngine",
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7704",
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7749",
           "support": "inspector-shim-required",
           "assertions": [
             "context engine id is stable",
@@ -41940,10 +41940,10 @@
           ]
         },
         {
-          "id": "registration.registerContextEngine:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-7715",
+          "id": "registration.registerContextEngine:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-7760",
           "fixture": "memory-tencentdb",
           "registrar": "registerContextEngine",
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7715",
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7760",
           "support": "inspector-shim-required",
           "assertions": [
             "context engine id is stable",
@@ -42008,10 +42008,10 @@
           ]
         },
         {
-          "id": "registration.registerTool:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-1157",
+          "id": "registration.registerTool:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-1159",
           "fixture": "memory-tencentdb",
           "registrar": "registerTool",
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1157",
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1159",
           "support": "target-captured",
           "assertions": [
             "tool name is stable",
@@ -42030,10 +42030,10 @@
           ]
         },
         {
-          "id": "registration.registerTool:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-1183",
+          "id": "registration.registerTool:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-1185",
           "fixture": "memory-tencentdb",
           "registrar": "registerTool",
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1183",
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1185",
           "support": "target-captured",
           "assertions": [
             "tool name is stable",
@@ -42052,10 +42052,10 @@
           ]
         },
         {
-          "id": "registration.registerTool:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-1209",
+          "id": "registration.registerTool:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-1211",
           "fixture": "memory-tencentdb",
           "registrar": "registerTool",
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1209",
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1211",
           "support": "target-captured",
           "assertions": [
             "tool name is stable",
@@ -42074,10 +42074,10 @@
           ]
         },
         {
-          "id": "registration.registerTool:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-21434",
+          "id": "registration.registerTool:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-21847",
           "fixture": "memory-tencentdb",
           "registrar": "registerTool",
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21434",
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21847",
           "support": "target-captured",
           "assertions": [
             "tool name is stable",
@@ -42096,10 +42096,10 @@
           ]
         },
         {
-          "id": "registration.registerTool:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-21526",
+          "id": "registration.registerTool:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-21939",
           "fixture": "memory-tencentdb",
           "registrar": "registerTool",
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21526",
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21939",
           "support": "target-captured",
           "assertions": [
             "tool name is stable",
@@ -42118,10 +42118,10 @@
           ]
         },
         {
-          "id": "registration.registerTool:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-21652",
+          "id": "registration.registerTool:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-22065",
           "fixture": "memory-tencentdb",
           "registrar": "registerTool",
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21652",
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:22065",
           "support": "target-captured",
           "assertions": [
             "tool name is stable",
@@ -42274,10 +42274,10 @@
       ],
       "hooks": [
         {
-          "id": "hook.after_tool_call:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-1094",
+          "id": "hook.after_tool_call:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-1096",
           "fixture": "memory-tencentdb",
           "hook": "after_tool_call",
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1094",
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1096",
           "support": "synthetic-event-required",
           "assertions": [
             "hook payload and return value are captured"
@@ -42310,10 +42310,10 @@
           }
         },
         {
-          "id": "hook.agent_end:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-1095",
+          "id": "hook.agent_end:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-1097",
           "fixture": "memory-tencentdb",
           "hook": "agent_end",
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1095",
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1097",
           "support": "synthetic-event-required",
           "assertions": [
             "final conversation payload is redacted as expected",
@@ -42348,10 +42348,10 @@
           }
         },
         {
-          "id": "hook.agent_end:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-1256",
+          "id": "hook.agent_end:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-1258",
           "fixture": "memory-tencentdb",
           "hook": "agent_end",
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1256",
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1258",
           "support": "synthetic-event-required",
           "assertions": [
             "final conversation payload is redacted as expected",
@@ -42386,10 +42386,10 @@
           }
         },
         {
-          "id": "hook.agent_end:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-21802",
+          "id": "hook.agent_end:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-22215",
           "fixture": "memory-tencentdb",
           "hook": "agent_end",
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21802",
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:22215",
           "support": "synthetic-event-required",
           "assertions": [
             "final conversation payload is redacted as expected",
@@ -42538,10 +42538,10 @@
           }
         },
         {
-          "id": "hook.before_message_write:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-21764",
+          "id": "hook.before_message_write:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-22177",
           "fixture": "memory-tencentdb",
           "hook": "before_message_write",
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21764",
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:22177",
           "support": "synthetic-event-required",
           "assertions": [
             "hook payload and return value are captured"
@@ -42574,10 +42574,10 @@
           }
         },
         {
-          "id": "hook.before_prompt_build:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-1227",
+          "id": "hook.before_prompt_build:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-1229",
           "fixture": "memory-tencentdb",
           "hook": "before_prompt_build",
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1227",
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1229",
           "support": "synthetic-event-required",
           "assertions": [
             "prompt mutation result is preserved",
@@ -42605,10 +42605,10 @@
           }
         },
         {
-          "id": "hook.before_prompt_build:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-21700",
+          "id": "hook.before_prompt_build:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-22113",
           "fixture": "memory-tencentdb",
           "hook": "before_prompt_build",
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21700",
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:22113",
           "support": "synthetic-event-required",
           "assertions": [
             "prompt mutation result is preserved",
@@ -42698,10 +42698,10 @@
           }
         },
         {
-          "id": "hook.gateway_stop:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-1102",
+          "id": "hook.gateway_stop:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-1104",
           "fixture": "memory-tencentdb",
           "hook": "gateway_stop",
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1102",
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1104",
           "support": "synthetic-event-required",
           "assertions": [
             "hook payload and return value are captured"
@@ -42716,10 +42716,10 @@
           }
         },
         {
-          "id": "hook.gateway_stop:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-21874",
+          "id": "hook.gateway_stop:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-22287",
           "fixture": "memory-tencentdb",
           "hook": "gateway_stop",
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21874",
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:22287",
           "support": "synthetic-event-required",
           "assertions": [
             "hook payload and return value are captured"
@@ -42734,10 +42734,10 @@
           }
         },
         {
-          "id": "hook.gateway_stop:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-21901",
+          "id": "hook.gateway_stop:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-22314",
           "fixture": "memory-tencentdb",
           "hook": "gateway_stop",
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21901",
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:22314",
           "support": "synthetic-event-required",
           "assertions": [
             "hook payload and return value are captured"
@@ -42808,10 +42808,10 @@
       ],
       "sdkImports": [
         {
-          "id": "sdk.openclaw/plugin-sdk:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-8466",
+          "id": "sdk.openclaw/plugin-sdk:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-8522",
           "fixture": "memory-tencentdb",
           "specifier": "openclaw/plugin-sdk",
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8466",
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8522",
           "support": "compat-alias-required",
           "assertions": [
             "package export exists",
@@ -42824,6 +42824,50 @@
           "specifier": "openclaw/plugin-sdk",
           "ref": "plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:2190",
           "support": "compat-alias-required",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
+          "id": "sdk.openclaw/plugin-sdk/agent-runtime:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-25",
+          "fixture": "memory-tencentdb",
+          "specifier": "openclaw/plugin-sdk/agent-runtime",
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:25",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
+          "id": "sdk.openclaw/plugin-sdk/agent-runtime:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-src-adapters-openclaw-host-adapter-ts-15",
+          "fixture": "memory-tencentdb",
+          "specifier": "openclaw/plugin-sdk/agent-runtime",
+          "ref": "plugins/memory-tencentdb/.crabpot-package/src/adapters/openclaw/host-adapter.ts:15",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
+          "id": "sdk.openclaw/plugin-sdk/webhook-request-guards:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-dist-index-mjs-8709",
+          "fixture": "memory-tencentdb",
+          "specifier": "openclaw/plugin-sdk/webhook-request-guards",
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8709",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
+          "id": "sdk.openclaw/plugin-sdk/webhook-request-guards:memory-tencentdb:plugins-memory-tencentdb-crabpot-package-src-utils-detached-work-ts-43",
+          "fixture": "memory-tencentdb",
+          "specifier": "openclaw/plugin-sdk/webhook-request-guards",
+          "ref": "plugins/memory-tencentdb/.crabpot-package/src/utils/detached-work.ts:43",
+          "support": "target-exported",
           "assertions": [
             "package export exists",
             "cold import resolves without plugin credentials"
@@ -47016,9 +47060,9 @@
       "priority": "P1",
       "target": "hook-runner",
       "evidence": [
-        "agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1095",
-        "agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1256",
-        "agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21802",
+        "agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1097",
+        "agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1258",
+        "agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:22215",
         "agent_end @ plugins/memory-tencentdb/.crabpot-package/index.ts:808",
         "agent_end @ plugins/memory-tencentdb/.crabpot-package/openclaw-plugin/index.ts:209",
         "agent_end @ plugins/memory-tencentdb/.crabpot-package/src/offload-client/index.ts:52"
@@ -47203,7 +47247,7 @@
       "priority": "P1",
       "target": "sdk-alias",
       "evidence": [
-        "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8466",
+        "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8522",
         "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:2190"
       ],
       "assertions": [
@@ -47487,8 +47531,8 @@
       "priority": "P2",
       "target": "inspector-capture-api",
       "evidence": [
-        "registerCommand @ plugins/lossless-claw/src/plugin/index.ts:1744",
-        "registerContextEngine @ plugins/lossless-claw/src/plugin/index.ts:1695"
+        "registerCommand @ plugins/lossless-claw/src/plugin/index.ts:1774",
+        "registerContextEngine @ plugins/lossless-claw/src/plugin/index.ts:1696"
       ],
       "assertions": [
         "registration arguments are recorded",
@@ -47514,9 +47558,9 @@
       "priority": "P2",
       "target": "inspector-capture-api",
       "evidence": [
-        "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1107",
-        "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7704",
-        "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7715",
+        "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1109",
+        "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7749",
+        "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7760",
         "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/src/offload-client/index.ts:67",
         "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:1235",
         "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:1246"
@@ -47879,6 +47923,19 @@
       "target": "manifest-loader",
       "evidence": [
         "embeddedExtensionFactories @ plugins/kitchen-sink/openclaw.plugin.json"
+      ],
+      "assertions": [
+        "metadata key is accepted",
+        "migration or compatibility mapping is visible"
+      ]
+    },
+    {
+      "id": "manifest.schema.contract-keys:lossless-claw",
+      "fixture": "lossless-claw",
+      "priority": "P2",
+      "target": "manifest-loader",
+      "evidence": [
+        "sessionActions @ plugins/lossless-claw/openclaw.plugin.json"
       ],
       "assertions": [
         "metadata key is accepted",
@@ -48646,7 +48703,7 @@
       "priority": "P2",
       "target": "sdk-alias",
       "evidence": [
-        "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8466",
+        "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8522",
         "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:2190"
       ],
       "assertions": [

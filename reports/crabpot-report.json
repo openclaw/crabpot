@@ -864,28 +864,28 @@
     "fixtureCount": 59,
     "highPriorityFixtures": 22,
     "breakageCount": 0,
-    "warningCount": 92,
+    "warningCount": 93,
     "suggestionCount": 244,
-    "decisionCount": 353,
+    "decisionCount": 354,
     "logCount": 342,
-    "issueCount": 336,
-    "openIssueCount": 336,
+    "issueCount": 337,
+    "openIssueCount": 337,
     "p0IssueCount": 7,
-    "p1IssueCount": 124,
+    "p1IssueCount": 125,
     "openP0IssueCount": 7,
-    "openP1IssueCount": 124,
+    "openP1IssueCount": 125,
     "liveIssueCount": 7,
     "liveP0IssueCount": 7,
     "compatGapCount": 105,
     "deprecationWarningCount": 20,
     "inspectorGapCount": 162,
-    "upstreamIssueCount": 42,
+    "upstreamIssueCount": 43,
     "fixtureRegressionCount": 0,
     "openInspectorGapCount": 162,
     "runtimeCoveredIssueCount": 0,
     "runtimePartiallyCoveredIssueCount": 0,
     "runtimeCoverageArtifactCount": 0,
-    "contractProbeCount": 228
+    "contractProbeCount": 229
   },
   "fixtures": [
     {
@@ -15575,32 +15575,32 @@
         {
           "name": "before_prompt_build",
           "file": "plugins/lossless-claw/src/plugin/index.ts",
-          "line": 1681,
-          "ref": "plugins/lossless-claw/src/plugin/index.ts:1681"
+          "line": 1682,
+          "ref": "plugins/lossless-claw/src/plugin/index.ts:1682"
         },
         {
           "name": "before_reset",
           "file": "plugins/lossless-claw/src/plugin/index.ts",
-          "line": 1674,
-          "ref": "plugins/lossless-claw/src/plugin/index.ts:1674"
+          "line": 1675,
+          "ref": "plugins/lossless-claw/src/plugin/index.ts:1675"
         },
         {
           "name": "gateway_start",
-          "file": "plugins/lossless-claw/src/plugin/index.ts",
-          "line": 2119,
-          "ref": "plugins/lossless-claw/src/plugin/index.ts:2119"
-        },
-        {
-          "name": "gateway_stop",
           "file": "plugins/lossless-claw/src/plugin/index.ts",
           "line": 2149,
           "ref": "plugins/lossless-claw/src/plugin/index.ts:2149"
         },
         {
+          "name": "gateway_stop",
+          "file": "plugins/lossless-claw/src/plugin/index.ts",
+          "line": 2179,
+          "ref": "plugins/lossless-claw/src/plugin/index.ts:2179"
+        },
+        {
           "name": "session_end",
           "file": "plugins/lossless-claw/src/plugin/index.ts",
-          "line": 1684,
-          "ref": "plugins/lossless-claw/src/plugin/index.ts:1684"
+          "line": 1685,
+          "ref": "plugins/lossless-claw/src/plugin/index.ts:1685"
         }
       ],
       "registrations": [
@@ -15612,41 +15612,42 @@
         {
           "name": "registerCommand",
           "file": "plugins/lossless-claw/src/plugin/index.ts",
-          "line": 1744,
-          "ref": "plugins/lossless-claw/src/plugin/index.ts:1744"
+          "line": 1774,
+          "ref": "plugins/lossless-claw/src/plugin/index.ts:1774"
         },
         {
           "name": "registerContextEngine",
           "file": "plugins/lossless-claw/src/plugin/index.ts",
-          "line": 1695,
-          "ref": "plugins/lossless-claw/src/plugin/index.ts:1695"
-        },
-        {
-          "name": "registerTool",
-          "file": "plugins/lossless-claw/src/plugin/index.ts",
-          "line": 1702,
-          "ref": "plugins/lossless-claw/src/plugin/index.ts:1702"
-        },
-        {
-          "name": "registerTool",
-          "file": "plugins/lossless-claw/src/plugin/index.ts",
-          "line": 1712,
-          "ref": "plugins/lossless-claw/src/plugin/index.ts:1712"
-        },
-        {
-          "name": "registerTool",
-          "file": "plugins/lossless-claw/src/plugin/index.ts",
-          "line": 1722,
-          "ref": "plugins/lossless-claw/src/plugin/index.ts:1722"
+          "line": 1696,
+          "ref": "plugins/lossless-claw/src/plugin/index.ts:1696"
         },
         {
           "name": "registerTool",
           "file": "plugins/lossless-claw/src/plugin/index.ts",
           "line": 1732,
           "ref": "plugins/lossless-claw/src/plugin/index.ts:1732"
+        },
+        {
+          "name": "registerTool",
+          "file": "plugins/lossless-claw/src/plugin/index.ts",
+          "line": 1742,
+          "ref": "plugins/lossless-claw/src/plugin/index.ts:1742"
+        },
+        {
+          "name": "registerTool",
+          "file": "plugins/lossless-claw/src/plugin/index.ts",
+          "line": 1752,
+          "ref": "plugins/lossless-claw/src/plugin/index.ts:1752"
+        },
+        {
+          "name": "registerTool",
+          "file": "plugins/lossless-claw/src/plugin/index.ts",
+          "line": 1762,
+          "ref": "plugins/lossless-claw/src/plugin/index.ts:1762"
         }
       ],
       "manifestContracts": [
+        "sessionActions",
         "tools"
       ],
       "manifestFiles": [
@@ -15776,6 +15777,7 @@
             "uiHints"
           ],
           "contracts": [
+            "sessionActions",
             "tools"
           ],
           "providerAuthEnvVars": {},
@@ -15789,7 +15791,7 @@
       "package": {
         "path": "plugins/lossless-claw/package.json",
         "name": "@martian-engineering/lossless-claw",
-        "version": "0.15.0",
+        "version": "0.15.1",
         "type": "module",
         "main": "dist/index.js",
         "npmPack": {
@@ -15844,7 +15846,7 @@
         {
           "path": "plugins/lossless-claw/package.json",
           "name": "@martian-engineering/lossless-claw",
-          "version": "0.15.0",
+          "version": "0.15.1",
           "type": "module",
           "main": "dist/index.js",
           "npmPack": {
@@ -15919,7 +15921,7 @@
           "symbol": "loadSessionStore",
           "surface": "api.runtime.agent.session alias loadSessionStore",
           "replacement": "getSessionEntry(...) / listSessionEntries(...) for reads and patchSessionEntry(...) / upsertSessionEntry(...) for writes",
-          "ref": "plugins/lossless-claw/src/plugin/index.ts:1535",
+          "ref": "plugins/lossless-claw/src/plugin/index.ts:1536",
           "message": "loadSessionStore keeps the legacy whole-store session shape; use getSessionEntry(...) / listSessionEntries(...) for reads and patchSessionEntry(...) / upsertSessionEntry(...) for writes."
         },
         {
@@ -15927,23 +15929,7 @@
           "symbol": "loadSessionStore",
           "surface": "api.runtime.agent.session alias loadSessionStore",
           "replacement": "getSessionEntry(...) / listSessionEntries(...) for reads and patchSessionEntry(...) / upsertSessionEntry(...) for writes",
-          "ref": "plugins/lossless-claw/src/plugin/index.ts:1564",
-          "message": "loadSessionStore keeps the legacy whole-store session shape; use getSessionEntry(...) / listSessionEntries(...) for reads and patchSessionEntry(...) / upsertSessionEntry(...) for writes."
-        },
-        {
-          "code": "sdk-session-file-helper",
-          "symbol": "resolveSessionFilePath",
-          "surface": "api.runtime.agent.session alias resolveSessionFilePath",
-          "replacement": "session entries and transcript identity helpers instead of persisted file paths",
-          "ref": "plugins/lossless-claw/src/plugin/index.ts:1571",
-          "message": "resolveSessionFilePath depends on legacy session transcript file paths; use session entries and transcript identity helpers instead of persisted file paths."
-        },
-        {
-          "code": "sdk-load-session-store",
-          "symbol": "loadSessionStore",
-          "surface": "api.runtime.agent.session alias loadSessionStore",
-          "replacement": "getSessionEntry(...) / listSessionEntries(...) for reads and patchSessionEntry(...) / upsertSessionEntry(...) for writes",
-          "ref": "plugins/lossless-claw/src/plugin/index.ts:1610",
+          "ref": "plugins/lossless-claw/src/plugin/index.ts:1565",
           "message": "loadSessionStore keeps the legacy whole-store session shape; use getSessionEntry(...) / listSessionEntries(...) for reads and patchSessionEntry(...) / upsertSessionEntry(...) for writes."
         },
         {
@@ -15951,7 +15937,7 @@
           "symbol": "resolveSessionFilePath",
           "surface": "api.runtime.agent.session alias resolveSessionFilePath",
           "replacement": "session entries and transcript identity helpers instead of persisted file paths",
-          "ref": "plugins/lossless-claw/src/plugin/index.ts:1631",
+          "ref": "plugins/lossless-claw/src/plugin/index.ts:1572",
           "message": "resolveSessionFilePath depends on legacy session transcript file paths; use session entries and transcript identity helpers instead of persisted file paths."
         },
         {
@@ -15959,7 +15945,23 @@
           "symbol": "loadSessionStore",
           "surface": "api.runtime.agent.session alias loadSessionStore",
           "replacement": "getSessionEntry(...) / listSessionEntries(...) for reads and patchSessionEntry(...) / upsertSessionEntry(...) for writes",
-          "ref": "plugins/lossless-claw/src/plugin/index.ts:1843",
+          "ref": "plugins/lossless-claw/src/plugin/index.ts:1611",
+          "message": "loadSessionStore keeps the legacy whole-store session shape; use getSessionEntry(...) / listSessionEntries(...) for reads and patchSessionEntry(...) / upsertSessionEntry(...) for writes."
+        },
+        {
+          "code": "sdk-session-file-helper",
+          "symbol": "resolveSessionFilePath",
+          "surface": "api.runtime.agent.session alias resolveSessionFilePath",
+          "replacement": "session entries and transcript identity helpers instead of persisted file paths",
+          "ref": "plugins/lossless-claw/src/plugin/index.ts:1632",
+          "message": "resolveSessionFilePath depends on legacy session transcript file paths; use session entries and transcript identity helpers instead of persisted file paths."
+        },
+        {
+          "code": "sdk-load-session-store",
+          "symbol": "loadSessionStore",
+          "surface": "api.runtime.agent.session alias loadSessionStore",
+          "replacement": "getSessionEntry(...) / listSessionEntries(...) for reads and patchSessionEntry(...) / upsertSessionEntry(...) for writes",
+          "ref": "plugins/lossless-claw/src/plugin/index.ts:1873",
           "message": "loadSessionStore keeps the legacy whole-store session shape; use getSessionEntry(...) / listSessionEntries(...) for reads and patchSessionEntry(...) / upsertSessionEntry(...) for writes."
         },
         {
@@ -15967,7 +15969,7 @@
           "symbol": "loadSessionStore",
           "surface": "api.runtime.agent.session alias loadSessionStore",
           "replacement": "getSessionEntry(...) / listSessionEntries(...) for reads and patchSessionEntry(...) / upsertSessionEntry(...) for writes",
-          "ref": "plugins/lossless-claw/src/plugin/index.ts:1889",
+          "ref": "plugins/lossless-claw/src/plugin/index.ts:1919",
           "message": "loadSessionStore keeps the legacy whole-store session shape; use getSessionEntry(...) / listSessionEntries(...) for reads and patchSessionEntry(...) / upsertSessionEntry(...) for writes."
         }
       ],
@@ -15977,9 +15979,9 @@
         "inputKind": "source",
         "status": "partial",
         "coverage": {
-          "filesDiscovered": 316,
+          "filesDiscovered": 307,
           "filesAnalyzed": 107,
-          "filesExcluded": 209
+          "filesExcluded": 200
         },
         "entries": [
           {
@@ -16003,52 +16005,52 @@
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 754,
+                "line": 755,
                 "snippet": "if (!isRecord(api.config) || Object.keys(api.config).length === 0) {"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 761,
+                "line": 762,
                 "snippet": "return api.config;"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 851,
+                "line": 852,
                 "snippet": "const compactionModelRef = readCompactionModelFromConfig(params.openClawConfig);"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 852,
+                "line": 853,
                 "snippet": "const defaultModelRef = readDefaultModelFromConfig(params.openClawConfig);"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1231,
+                "line": 1232,
                 "snippet": "const policy = readRuntimeLlmPolicy(params.openClawConfig);"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1290,
+                "line": 1291,
                 "snippet": "envSnapshot.openclawDefaultModel = readDefaultModelFromConfig(registrationConfig.openClawConfig);"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1347,
+                "line": 1348,
                 "snippet": "openClawConfig: registrationConfig.openClawConfig,"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1590,
+                "line": 1591,
                 "snippet": "let cfg: unknown = registrationConfig.openClawConfig;"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1802,
+                "line": 1832,
                 "snippet": "let cfg: unknown = registrationConfig.openClawConfig;"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1960,
+                "line": 1990,
                 "snippet": "wirePluginHandlers(api, deps, existingInit, registrationConfig.openClawConfig);"
               }
             ],
@@ -16082,7 +16084,7 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 818,
+                "line": 819,
                 "snippet": "const compaction = (config as {"
               }
             ],
@@ -16099,12 +16101,12 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 827,
+                "line": 828,
                 "snippet": "const model = compaction?.model;"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 829,
+                "line": 830,
                 "snippet": "return model.trim();"
               }
             ],
@@ -16121,12 +16123,12 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 832,
+                "line": 833,
                 "snippet": "const primary = (model as { primary?: unknown } | undefined)?.primary;"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 833,
+                "line": 834,
                 "snippet": "return typeof primary === \"string\" ? primary.trim() : \"\";"
               }
             ],
@@ -16143,12 +16145,12 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 737,
+                "line": 738,
                 "snippet": "const model = (config as { agents?: { defaults?: { model?: unknown } } }).agents?.defaults?.model;"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 739,
+                "line": 740,
                 "snippet": "return model.trim();"
               }
             ],
@@ -16165,12 +16167,12 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 742,
+                "line": 743,
                 "snippet": "const primary = (model as { primary?: unknown } | undefined)?.primary;"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 743,
+                "line": 744,
                 "snippet": "return typeof primary === \"string\" ? primary.trim() : \"\";"
               }
             ],
@@ -16204,12 +16206,12 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 773,
+                "line": 774,
                 "snippet": "const plugins = openClawConfig.plugins;"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1202,
+                "line": 1203,
                 "snippet": "const plugins = isRecord(openClawConfig) ? openClawConfig.plugins : undefined;"
               },
               {
@@ -16236,12 +16238,12 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 778,
+                "line": 779,
                 "snippet": "const entries = plugins.entries;"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1203,
+                "line": 1204,
                 "snippet": "const entries = isRecord(plugins) ? plugins.entries : undefined;"
               },
               {
@@ -16263,7 +16265,7 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 1204,
+                "line": 1205,
                 "snippet": "const entry = isRecord(entries) ? entries[\"lossless-claw\"] : undefined;"
               },
               {
@@ -16307,7 +16309,7 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 1205,
+                "line": 1206,
                 "snippet": "const llm = isRecord(entry) ? entry.llm : undefined;"
               }
             ],
@@ -16324,7 +16326,7 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 1218,
+                "line": 1219,
                 "snippet": "allowModelOverride: llm.allowModelOverride === true,"
               }
             ],
@@ -16341,12 +16343,12 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 1214,
+                "line": 1215,
                 "snippet": "const allowed = Array.isArray(llm.allowedModels)"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1215,
+                "line": 1216,
                 "snippet": "? llm.allowedModels.filter((model): model is string => typeof model === \"string\")"
               }
             ],
@@ -16397,12 +16399,12 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 1600,
+                "line": 1601,
                 "snippet": "const sessionConfig = isRecord(cfg) && isRecord(cfg.session) ? cfg.session : undefined;"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1811,
+                "line": 1841,
                 "snippet": "const sessionConfig = isRecord(cfg) && isRecord(cfg.session) ? cfg.session : undefined;"
               }
             ],
@@ -16419,12 +16421,12 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 304,
+                "line": 305,
                 "snippet": "const value = record?.[key];"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 305,
+                "line": 306,
                 "snippet": "return typeof value === \"string\" && value.trim() ? value.trim() : undefined;"
               }
             ],
@@ -16441,12 +16443,12 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 505,
+                "line": 506,
                 "snippet": "apiRecord.gatewayVersion,"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 512,
+                "line": 513,
                 "snippet": "const trimmed = candidate.trim();"
               }
             ],
@@ -16463,12 +16465,12 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 504,
+                "line": 505,
                 "snippet": "apiRecord.hostVersion,"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 512,
+                "line": 513,
                 "snippet": "const trimmed = candidate.trim();"
               }
             ],
@@ -16485,7 +16487,7 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 808,
+                "line": 809,
                 "snippet": "pluginConfig: readPluginConfigFromOpenClawConfig(openClawConfig, api.id),"
               }
             ],
@@ -16502,7 +16504,7 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 532,
+                "line": 533,
                 "snippet": "if (isRecord(api.logger) && typeof api.logger.error === \"function\") {"
               }
             ],
@@ -16542,12 +16544,12 @@
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 532,
+                "line": 533,
                 "snippet": "if (isRecord(api.logger) && typeof api.logger.error === \"function\") {"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 533,
+                "line": 534,
                 "snippet": "api.logger.error(message);"
               }
             ],
@@ -16598,27 +16600,27 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 1674,
+                "line": 1675,
                 "snippet": "api.on(\"before_reset\", async (event, ctx) => {"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1681,
+                "line": 1682,
                 "snippet": "api.on(\"before_prompt_build\", () => ({"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1684,
+                "line": 1685,
                 "snippet": "api.on(\"session_end\", async (event) => {"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 2119,
+                "line": 2149,
                 "snippet": "api.on(\"gateway_start\", async () => {"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 2149,
+                "line": 2179,
                 "snippet": "api.on(\"gateway_stop\", async () => {"
               }
             ],
@@ -16635,12 +16637,12 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 503,
+                "line": 504,
                 "snippet": "apiRecord.openclawVersion,"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 512,
+                "line": 513,
                 "snippet": "const trimmed = candidate.trim();"
               }
             ],
@@ -16657,17 +16659,17 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 798,
+                "line": 799,
                 "snippet": "api.pluginConfig && typeof api.pluginConfig === \"object\" && !Array.isArray(api.pluginConfig)"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 799,
+                "line": 800,
                 "snippet": "? api.pluginConfig"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1291,
+                "line": 1292,
                 "snippet": "const pluginConfig = registrationConfig.pluginConfig;"
               }
             ],
@@ -17100,7 +17102,7 @@
               },
               {
                 "path": "src/engine.ts",
-                "line": 504,
+                "line": 507,
                 "snippet": "condensedMinFanout: this.config.condensedMinFanout,"
               }
             ],
@@ -17142,7 +17144,7 @@
               },
               {
                 "path": "src/engine.ts",
-                "line": 505,
+                "line": 508,
                 "snippet": "condensedMinFanoutHard: this.config.condensedMinFanoutHard,"
               }
             ],
@@ -17194,7 +17196,7 @@
               },
               {
                 "path": "src/engine.ts",
-                "line": 514,
+                "line": 517,
                 "snippet": "condensedTargetTokens: this.config.condensedTargetTokens,"
               },
               {
@@ -17261,12 +17263,22 @@
               },
               {
                 "path": "src/context-threshold.ts",
-                "line": 172,
+                "line": 199,
+                "snippet": "if (resolved.contextThreshold !== persisted.contextThreshold) {"
+              },
+              {
+                "path": "src/context-threshold.ts",
+                "line": 309,
+                "snippet": "if (live.source === \"override\" || live.contextThreshold !== persisted.contextThreshold) {"
+              },
+              {
+                "path": "src/context-threshold.ts",
+                "line": 318,
                 "snippet": "`threshold=${resolved.contextThreshold} source=${resolved.source}` +"
               },
               {
                 "path": "src/context-threshold.ts",
-                "line": 229,
+                "line": 375,
                 "snippet": "contextThreshold: this.globalThreshold,"
               },
               {
@@ -17276,18 +17288,8 @@
               },
               {
                 "path": "src/engine.ts",
-                "line": 461,
+                "line": 464,
                 "snippet": "this.config.contextThreshold,"
-              },
-              {
-                "path": "src/engine.ts",
-                "line": 500,
-                "snippet": "contextThreshold: this.config.contextThreshold,"
-              },
-              {
-                "path": "src/engine.ts",
-                "line": 920,
-                "snippet": "contextThreshold: resolvedContextThreshold.contextThreshold,"
               }
             ],
             "deprecationCodes": []
@@ -17511,7 +17513,7 @@
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 2168,
+                "line": 2198,
                 "snippet": "message: `[lcm] Plugin loaded (enabled=${deps.config.enabled}, db=${deps.config.databasePath}, threshold=${deps.config.contextThreshold}, proactiveThresholdCompactionMode=${deps.config.proactiveThresholdCompactionMode})`,"
               }
             ],
@@ -17597,12 +17599,12 @@
               },
               {
                 "path": "src/engine.ts",
-                "line": 518,
+                "line": 521,
                 "snippet": "fallbackMaxTokens: this.config.fallbackMaxTokens,"
               },
               {
                 "path": "src/engine.ts",
-                "line": 1711,
+                "line": 1737,
                 "snippet": "summarize: createEmergencyFallbackSummarize(this.config.fallbackMaxTokens),"
               },
               {
@@ -17686,12 +17688,12 @@
               },
               {
                 "path": "src/engine.ts",
-                "line": 501,
+                "line": 504,
                 "snippet": "freshTailCount: this.config.freshTailCount,"
               },
               {
                 "path": "src/engine.ts",
-                "line": 3778,
+                "line": 3819,
                 "snippet": "resolvedContextThreshold.freshTailCount ?? this.config.freshTailCount;"
               },
               {
@@ -17743,12 +17745,12 @@
               },
               {
                 "path": "src/engine.ts",
-                "line": 502,
+                "line": 505,
                 "snippet": "freshTailMaxTokens: this.config.freshTailMaxTokens,"
               },
               {
                 "path": "src/engine.ts",
-                "line": 3784,
+                "line": 3825,
                 "snippet": "freshTailMaxTokens: this.config.freshTailMaxTokens,"
               }
             ],
@@ -17839,12 +17841,12 @@
               },
               {
                 "path": "src/engine.ts",
-                "line": 506,
+                "line": 509,
                 "snippet": "sweepMaxDepth: this.config.sweepMaxDepth,"
               },
               {
                 "path": "src/engine.ts",
-                "line": 507,
+                "line": 510,
                 "snippet": "incrementalMaxDepth: this.config.incrementalMaxDepth,"
               }
             ],
@@ -18114,17 +18116,17 @@
               },
               {
                 "path": "src/engine.ts",
-                "line": 508,
+                "line": 511,
                 "snippet": "leafChunkTokens: this.config.leafChunkTokens,"
               },
               {
                 "path": "src/engine.ts",
-                "line": 4094,
+                "line": 4135,
                 "snippet": "typeof this.config.leafChunkTokens === \"number\" &&"
               },
               {
                 "path": "src/engine.ts",
-                "line": 4095,
+                "line": 4136,
                 "snippet": "Number.isFinite(this.config.leafChunkTokens) &&"
               }
             ],
@@ -18166,7 +18168,7 @@
               },
               {
                 "path": "src/engine.ts",
-                "line": 503,
+                "line": 506,
                 "snippet": "leafMinFanout: this.config.leafMinFanout,"
               }
             ],
@@ -18208,7 +18210,7 @@
               },
               {
                 "path": "src/engine.ts",
-                "line": 513,
+                "line": 516,
                 "snippet": "leafTargetTokens: this.config.leafTargetTokens,"
               },
               {
@@ -18250,7 +18252,7 @@
               },
               {
                 "path": "src/engine.ts",
-                "line": 723,
+                "line": 726,
                 "snippet": "const cap = this.config.maxAssemblyTokenBudget;"
               },
               {
@@ -18282,17 +18284,17 @@
               },
               {
                 "path": "src/engine.ts",
-                "line": 4232,
+                "line": 4273,
                 "snippet": "getRuntimeExpansionAuthManager().getRemainingTokenBudget(parentGrantId!) ?? this.config.maxExpandTokens,"
               },
               {
                 "path": "src/engine.ts",
-                "line": 4233,
+                "line": 4274,
                 "snippet": "this.config.maxExpandTokens,"
               },
               {
                 "path": "src/engine.ts",
-                "line": 4235,
+                "line": 4276,
                 "snippet": ": this.config.maxExpandTokens;"
               },
               {
@@ -18361,17 +18363,17 @@
               },
               {
                 "path": "src/engine.ts",
-                "line": 4395,
+                "line": 4436,
                 "snippet": "typeof this.config.newSessionRetainDepth === \"number\""
               },
               {
                 "path": "src/engine.ts",
-                "line": 4396,
+                "line": 4437,
                 "snippet": "&& Number.isFinite(this.config.newSessionRetainDepth)"
               },
               {
                 "path": "src/engine.ts",
-                "line": 4397,
+                "line": 4438,
                 "snippet": "? this.config.newSessionRetainDepth"
               }
             ],
@@ -18420,7 +18422,7 @@
               },
               {
                 "path": "src/engine.ts",
-                "line": 3785,
+                "line": 3826,
                 "snippet": "promptAwareEviction: this.config.promptAwareEviction,"
               }
             ],
@@ -18442,12 +18444,12 @@
               },
               {
                 "path": "src/engine.ts",
-                "line": 2254,
+                "line": 2280,
                 "snippet": "if (this.config.pruneHeartbeatOk) {"
               },
               {
                 "path": "src/engine.ts",
-                "line": 2362,
+                "line": 2403,
                 "snippet": "if (this.config.pruneHeartbeatOk && result.bootstrapped === false) {"
               }
             ],
@@ -18469,7 +18471,7 @@
               },
               {
                 "path": "src/engine.ts",
-                "line": 431,
+                "line": 434,
                 "snippet": "replayFloodThresholdExternal: this.config.replayFloodThresholdExternal,"
               },
               {
@@ -18501,7 +18503,7 @@
               },
               {
                 "path": "src/engine.ts",
-                "line": 432,
+                "line": 435,
                 "snippet": "replayFloodThresholdInternal: this.config.replayFloodThresholdInternal,"
               },
               {
@@ -18533,12 +18535,12 @@
               },
               {
                 "path": "src/engine.ts",
-                "line": 484,
+                "line": 487,
                 "snippet": "const enforcement = this.config.skipStatelessSessions ? \"\" : \" (skipStatelessSessions=false)\";"
               },
               {
                 "path": "src/engine.ts",
-                "line": 603,
+                "line": 606,
                 "snippet": "!this.config.skipStatelessSessions"
               }
             ],
@@ -18624,17 +18626,17 @@
               },
               {
                 "path": "src/engine.ts",
-                "line": 275,
+                "line": 277,
                 "snippet": "stubLargeToolPayloads: this.config.stubLargeToolPayloads,"
               },
               {
                 "path": "src/engine.ts",
-                "line": 3577,
+                "line": 3618,
                 "snippet": "if (this.config.stubLargeToolPayloads) {"
               },
               {
                 "path": "src/engine.ts",
-                "line": 3790,
+                "line": 3831,
                 "snippet": "stubLargeToolPayloads: this.config.stubLargeToolPayloads,"
               }
             ],
@@ -18695,7 +18697,7 @@
               },
               {
                 "path": "src/engine.ts",
-                "line": 517,
+                "line": 520,
                 "snippet": "summaryMaxOverageFactor: this.config.summaryMaxOverageFactor,"
               }
             ],
@@ -18722,12 +18724,12 @@
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1314,
+                "line": 1315,
                 "snippet": "const summaryModel = pluginConfig.summaryModel;"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1317,
+                "line": 1318,
                 "snippet": "envSnapshot.pluginSummaryModel = summaryModel.trim();"
               }
             ],
@@ -18771,12 +18773,12 @@
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1315,
+                "line": 1316,
                 "snippet": "const summaryProvider = pluginConfig.summaryProvider;"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1320,
+                "line": 1321,
                 "snippet": "envSnapshot.pluginSummaryProvider = summaryProvider.trim();"
               }
             ],
@@ -18874,12 +18876,12 @@
               },
               {
                 "path": "src/engine.ts",
-                "line": 506,
+                "line": 509,
                 "snippet": "sweepMaxDepth: this.config.sweepMaxDepth,"
               },
               {
                 "path": "src/engine.ts",
-                "line": 507,
+                "line": 510,
                 "snippet": "incrementalMaxDepth: this.config.incrementalMaxDepth,"
               }
             ],
@@ -18923,12 +18925,12 @@
               },
               {
                 "path": "src/engine.ts",
-                "line": 2536,
+                "line": 2577,
                 "snippet": "if (!this.config.transcriptGcEnabled) {"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1327,
+                "line": 1328,
                 "snippet": "message: `[lcm] Transcript GC ${config.transcriptGcEnabled ? \"enabled\" : \"disabled\"} (default false)`,"
               }
             ],
@@ -18945,7 +18947,7 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 1744,
+                "line": 1774,
                 "snippet": "api.registerCommand("
               }
             ],
@@ -18963,12 +18965,12 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 541,
+                "line": 542,
                 "snippet": "if (typeof api.registerContextEngine === \"function\") {"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1695,
+                "line": 1696,
                 "snippet": "api.registerContextEngine(\"lossless-claw\", () => {"
               }
             ],
@@ -18985,22 +18987,22 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 1702,
-                "snippet": "api.registerTool("
-              },
-              {
-                "path": "src/plugin/index.ts",
-                "line": 1712,
-                "snippet": "api.registerTool("
-              },
-              {
-                "path": "src/plugin/index.ts",
-                "line": 1722,
-                "snippet": "api.registerTool("
-              },
-              {
-                "path": "src/plugin/index.ts",
                 "line": 1732,
+                "snippet": "api.registerTool("
+              },
+              {
+                "path": "src/plugin/index.ts",
+                "line": 1742,
+                "snippet": "api.registerTool("
+              },
+              {
+                "path": "src/plugin/index.ts",
+                "line": 1752,
+                "snippet": "api.registerTool("
+              },
+              {
+                "path": "src/plugin/index.ts",
+                "line": 1762,
                 "snippet": "api.registerTool("
               }
             ],
@@ -19017,22 +19019,22 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 555,
-                "snippet": "const topLevelMode = (api as { registrationMode?: unknown }).registrationMode;"
-              },
-              {
-                "path": "src/plugin/index.ts",
-                "line": 564,
+                "line": 556,
                 "snippet": "const topLevelMode = (api as { registrationMode?: unknown }).registrationMode;"
               },
               {
                 "path": "src/plugin/index.ts",
                 "line": 565,
-                "snippet": "if (typeof topLevelMode === \"string\" && topLevelMode.trim()) {"
+                "snippet": "const topLevelMode = (api as { registrationMode?: unknown }).registrationMode;"
               },
               {
                 "path": "src/plugin/index.ts",
                 "line": 566,
+                "snippet": "if (typeof topLevelMode === \"string\" && topLevelMode.trim()) {"
+              },
+              {
+                "path": "src/plugin/index.ts",
+                "line": 567,
                 "snippet": "return topLevelMode.trim();"
               }
             ],
@@ -19049,8 +19051,25 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 1516,
+                "line": 1517,
                 "snippet": "resolveAgentDir: () => api.resolvePath(\".\"),"
+              }
+            ],
+            "deprecationCodes": []
+          },
+          {
+            "key": "api-member:api.session.controls.registerSessionAction",
+            "kind": "api-member",
+            "identity": "api.session.controls.registerSessionAction",
+            "classification": "runtime",
+            "referenceKinds": [
+              "call"
+            ],
+            "evidence": [
+              {
+                "path": "src/plugin/index.ts",
+                "line": 1706,
+                "snippet": "api.session?.controls?.registerSessionAction?.({"
               }
             ],
             "deprecationCodes": []
@@ -19066,7 +19085,7 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 1749,
+                "line": 1779,
                 "snippet": "activeSourcePath: typeof api.source === \"string\" ? api.source : undefined,"
               },
               {
@@ -19103,12 +19122,12 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 506,
+                "line": 507,
                 "snippet": "apiRecord.version,"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 512,
+                "line": 513,
                 "snippet": "const trimmed = candidate.trim();"
               }
             ],
@@ -19125,7 +19144,7 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 2119,
+                "line": 2149,
                 "snippet": "api.on(\"gateway_start\", async () => {"
               }
             ],
@@ -19142,7 +19161,7 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 2149,
+                "line": 2179,
                 "snippet": "api.on(\"gateway_stop\", async () => {"
               }
             ],
@@ -19178,6 +19197,23 @@
                 "path": "openclaw.plugin.json",
                 "line": 10,
                 "snippet": "\"name\": \"lossless\","
+              }
+            ],
+            "deprecationCodes": []
+          },
+          {
+            "key": "manifest-contract:manifest.contracts.sessionActions:lcm-control",
+            "kind": "manifest-contract",
+            "identity": "manifest.contracts.sessionActions:lcm-control",
+            "classification": "declarative",
+            "referenceKinds": [
+              "manifest-declaration"
+            ],
+            "evidence": [
+              {
+                "path": "openclaw.plugin.json",
+                "line": 29,
+                "snippet": "\"lcm-control\""
               }
             ],
             "deprecationCodes": []
@@ -19278,7 +19314,7 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 285,
+                "line": 286,
                 "snippet": "const sessionApi = runtime.agent?.session ?? runtime.channel?.session;"
               }
             ],
@@ -19296,32 +19332,32 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 291,
+                "line": 292,
                 "snippet": "typeof sessionApi.loadSessionStore !== \"function\" ||"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1535,
+                "line": 1536,
                 "snippet": "const store = sessionApi.loadSessionStore(storePath) as Record<"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1564,
+                "line": 1565,
                 "snippet": "const store = sessionApi.loadSessionStore(storePath) as Record<"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1610,
+                "line": 1611,
                 "snippet": "store = sessionApi.loadSessionStore(storePath);"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1843,
+                "line": 1873,
                 "snippet": "store = sessionApi.loadSessionStore(storePath);"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1889,
+                "line": 1919,
                 "snippet": "currentStore = sessionApi.loadSessionStore(storePath);"
               }
             ],
@@ -19341,17 +19377,17 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 292,
+                "line": 293,
                 "snippet": "typeof sessionApi.resolveSessionFilePath !== \"function\""
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1571,
+                "line": 1572,
                 "snippet": "const transcriptPath = sessionApi.resolveSessionFilePath("
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1631,
+                "line": 1632,
                 "snippet": "sessionFile = sessionApi.resolveSessionFilePath(sessionId, rawEntry, {"
               }
             ],
@@ -19371,27 +19407,27 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 290,
+                "line": 291,
                 "snippet": "typeof sessionApi.resolveStorePath !== \"function\" ||"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1532,
+                "line": 1533,
                 "snippet": "const storePath = sessionApi.resolveStorePath(getStringField(sessionConfig, \"store\"), {"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1561,
+                "line": 1562,
                 "snippet": "const storePath = sessionApi.resolveStorePath(getStringField(sessionConfig, \"store\"), {"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1609,
+                "line": 1610,
                 "snippet": "storePath = sessionApi.resolveStorePath(storeConfig, { agentId });"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1832,
+                "line": 1862,
                 "snippet": "storePath = sessionApi.resolveStorePath(storeConfig, { agentId }).trim();"
               }
             ],
@@ -19408,7 +19444,7 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 285,
+                "line": 286,
                 "snippet": "const sessionApi = runtime.agent?.session ?? runtime.channel?.session;"
               }
             ],
@@ -19426,32 +19462,32 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 291,
+                "line": 292,
                 "snippet": "typeof sessionApi.loadSessionStore !== \"function\" ||"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1535,
+                "line": 1536,
                 "snippet": "const store = sessionApi.loadSessionStore(storePath) as Record<"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1564,
+                "line": 1565,
                 "snippet": "const store = sessionApi.loadSessionStore(storePath) as Record<"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1610,
+                "line": 1611,
                 "snippet": "store = sessionApi.loadSessionStore(storePath);"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1843,
+                "line": 1873,
                 "snippet": "store = sessionApi.loadSessionStore(storePath);"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1889,
+                "line": 1919,
                 "snippet": "currentStore = sessionApi.loadSessionStore(storePath);"
               }
             ],
@@ -19471,17 +19507,17 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 292,
+                "line": 293,
                 "snippet": "typeof sessionApi.resolveSessionFilePath !== \"function\""
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1571,
+                "line": 1572,
                 "snippet": "const transcriptPath = sessionApi.resolveSessionFilePath("
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1631,
+                "line": 1632,
                 "snippet": "sessionFile = sessionApi.resolveSessionFilePath(sessionId, rawEntry, {"
               }
             ],
@@ -19501,27 +19537,27 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 290,
+                "line": 291,
                 "snippet": "typeof sessionApi.resolveStorePath !== \"function\" ||"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1532,
+                "line": 1533,
                 "snippet": "const storePath = sessionApi.resolveStorePath(getStringField(sessionConfig, \"store\"), {"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1561,
+                "line": 1562,
                 "snippet": "const storePath = sessionApi.resolveStorePath(getStringField(sessionConfig, \"store\"), {"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1609,
+                "line": 1610,
                 "snippet": "storePath = sessionApi.resolveStorePath(storeConfig, { agentId });"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1832,
+                "line": 1862,
                 "snippet": "storePath = sessionApi.resolveStorePath(storeConfig, { agentId }).trim();"
               }
             ],
@@ -19543,7 +19579,7 @@
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 266,
+                "line": 267,
                 "snippet": "const configApi = (api.runtime as unknown as { config?: RuntimeConfigSnapshotApi }).config;"
               }
             ],
@@ -19571,12 +19607,12 @@
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 270,
+                "line": 271,
                 "snippet": "if (typeof configApi.current === \"function\") {"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 271,
+                "line": 272,
                 "snippet": "return configApi.current();"
               }
             ],
@@ -19594,12 +19630,12 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 273,
+                "line": 274,
                 "snippet": "if (typeof configApi.loadConfig === \"function\") {"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 274,
+                "line": 275,
                 "snippet": "return configApi.loadConfig();"
               }
             ],
@@ -19616,7 +19652,7 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 595,
+                "line": 596,
                 "snippet": "const diagnostics = isRecord(runtime?.diagnostics) ? runtime.diagnostics : undefined;"
               }
             ],
@@ -19633,7 +19669,7 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 596,
+                "line": 597,
                 "snippet": "return inspection?.readOnly === true || diagnostics?.readOnly === true;"
               }
             ],
@@ -19650,7 +19686,7 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 495,
+                "line": 496,
                 "snippet": "const runtimeGateway = isRecord(runtime?.gateway) ? runtime.gateway : undefined;"
               }
             ],
@@ -19667,12 +19703,12 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 502,
+                "line": 503,
                 "snippet": "runtimeGateway?.version,"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 512,
+                "line": 513,
                 "snippet": "const trimmed = candidate.trim();"
               }
             ],
@@ -19689,12 +19725,12 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 500,
+                "line": 501,
                 "snippet": "runtime?.gatewayVersion,"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 512,
+                "line": 513,
                 "snippet": "const trimmed = candidate.trim();"
               }
             ],
@@ -19711,12 +19747,12 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 499,
+                "line": 500,
                 "snippet": "runtime?.hostVersion,"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 512,
+                "line": 513,
                 "snippet": "const trimmed = candidate.trim();"
               }
             ],
@@ -19733,7 +19769,7 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 594,
+                "line": 595,
                 "snippet": "const inspection = isRecord(runtime?.inspection) ? runtime.inspection : undefined;"
               }
             ],
@@ -19750,7 +19786,7 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 596,
+                "line": 597,
                 "snippet": "return inspection?.readOnly === true || diagnostics?.readOnly === true;"
               }
             ],
@@ -19767,7 +19803,7 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 953,
+                "line": 954,
                 "snippet": "? (runtime.llm as RuntimeLlm)"
               }
             ],
@@ -19785,17 +19821,17 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 952,
+                "line": 953,
                 "snippet": "return typeof runtime.llm?.complete === \"function\""
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1379,
+                "line": 1380,
                 "snippet": "const runtimeLlm = runtimeLlmComplete ?? getRuntimeLlm(api)?.complete;"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 1404,
+                "line": 1405,
                 "snippet": "const result = await runtimeLlm({"
               }
             ],
@@ -19812,7 +19848,7 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 523,
+                "line": 524,
                 "snippet": "const logging = isRecord(runtime?.logging) ? runtime.logging : undefined;"
               }
             ],
@@ -19835,12 +19871,12 @@
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 524,
+                "line": 525,
                 "snippet": "if (typeof logging?.getChildLogger === \"function\") {"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 525,
+                "line": 526,
                 "snippet": "const childLogger = logging.getChildLogger({ plugin: \"lossless-claw\" });"
               }
             ],
@@ -19880,12 +19916,12 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 498,
+                "line": 499,
                 "snippet": "runtime?.openclawVersion,"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 512,
+                "line": 513,
                 "snippet": "const trimmed = candidate.trim();"
               }
             ],
@@ -19902,17 +19938,17 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 559,
+                "line": 560,
                 "snippet": "return (api.runtime as { registrationMode?: unknown } | undefined)?.registrationMode === \"cli-metadata\";"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 568,
+                "line": 569,
                 "snippet": "const runtimeMode = (api.runtime as { registrationMode?: unknown } | undefined)?.registrationMode;"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 569,
+                "line": 570,
                 "snippet": "return typeof runtimeMode === \"string\" && runtimeMode.trim() ? runtimeMode.trim() : undefined;"
               }
             ],
@@ -19929,7 +19965,7 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 1448,
+                "line": 1449,
                 "snippet": "const sub = api.runtime.subagent;"
               }
             ],
@@ -19946,7 +19982,7 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 1472,
+                "line": 1473,
                 "snippet": "await sub.deleteSession({"
               }
             ],
@@ -19963,7 +19999,7 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 1467,
+                "line": 1468,
                 "snippet": "return sub.getSession({"
               }
             ],
@@ -19980,7 +20016,7 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 1451,
+                "line": 1452,
                 "snippet": "return sub.run({"
               }
             ],
@@ -19997,7 +20033,7 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 1462,
+                "line": 1463,
                 "snippet": "return sub.waitForRun({"
               }
             ],
@@ -20014,12 +20050,12 @@
             "evidence": [
               {
                 "path": "src/plugin/index.ts",
-                "line": 501,
+                "line": 502,
                 "snippet": "runtime?.version,"
               },
               {
                 "path": "src/plugin/index.ts",
-                "line": 512,
+                "line": 513,
                 "snippet": "const trimmed = candidate.trim();"
               }
             ],
@@ -20029,7 +20065,7 @@
         "unknowns": [
           {
             "path": "src/plugin/index.ts",
-            "line": 783,
+            "line": 784,
             "expression": "entries[pluginId]",
             "reason": "Computed SDK member is not statically resolvable"
           }
@@ -211689,8 +211725,8 @@
         {
           "name": "before_prompt_build",
           "file": "plugins/nemoclaw/nemoclaw/src/runtime-context.ts",
-          "line": 652,
-          "ref": "plugins/nemoclaw/nemoclaw/src/runtime-context.ts:652"
+          "line": 676,
+          "ref": "plugins/nemoclaw/nemoclaw/src/runtime-context.ts:676"
         },
         {
           "name": "before_tool_call",
@@ -212231,12 +212267,12 @@
               },
               {
                 "path": "src/runtime-context.ts",
-                "line": 660,
+                "line": 684,
                 "snippet": "const searchDisabled = configuredSearchEnabled(api.config) === false;"
               },
               {
                 "path": "src/runtime-context.ts",
-                "line": 663,
+                "line": 687,
                 "snippet": "prependSystemContext: buildRuntimeContextText(getRuntimeSummary(pluginConfig), api.config),"
               }
             ],
@@ -212507,7 +212543,7 @@
               },
               {
                 "path": "src/runtime-context.ts",
-                "line": 652,
+                "line": 676,
                 "snippet": "api.on(\"before_prompt_build\", (...args) => {"
               }
             ],
@@ -212750,7 +212786,7 @@
             "evidence": [
               {
                 "path": "src/runtime-context.ts",
-                "line": 652,
+                "line": 676,
                 "snippet": "api.on(\"before_prompt_build\", (...args) => {"
               }
             ],
@@ -212848,8 +212884,8 @@
         {
           "name": "after_tool_call",
           "file": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs",
-          "line": 1094,
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1094"
+          "line": 1096,
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1096"
         },
         {
           "name": "after_tool_call",
@@ -212860,20 +212896,20 @@
         {
           "name": "agent_end",
           "file": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs",
-          "line": 1095,
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1095"
+          "line": 1097,
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1097"
         },
         {
           "name": "agent_end",
           "file": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs",
-          "line": 1256,
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1256"
+          "line": 1258,
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1258"
         },
         {
           "name": "agent_end",
           "file": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs",
-          "line": 21802,
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21802"
+          "line": 22215,
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:22215"
         },
         {
           "name": "agent_end",
@@ -212896,8 +212932,8 @@
         {
           "name": "before_message_write",
           "file": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs",
-          "line": 21764,
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21764"
+          "line": 22177,
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:22177"
         },
         {
           "name": "before_message_write",
@@ -212908,14 +212944,14 @@
         {
           "name": "before_prompt_build",
           "file": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs",
-          "line": 1227,
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1227"
+          "line": 1229,
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1229"
         },
         {
           "name": "before_prompt_build",
           "file": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs",
-          "line": 21700,
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21700"
+          "line": 22113,
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:22113"
         },
         {
           "name": "before_prompt_build",
@@ -212932,20 +212968,20 @@
         {
           "name": "gateway_stop",
           "file": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs",
-          "line": 1102,
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1102"
+          "line": 1104,
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1104"
         },
         {
           "name": "gateway_stop",
           "file": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs",
-          "line": 21874,
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21874"
+          "line": 22287,
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:22287"
         },
         {
           "name": "gateway_stop",
           "file": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs",
-          "line": 21901,
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21901"
+          "line": 22314,
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:22314"
         },
         {
           "name": "gateway_stop",
@@ -212975,14 +213011,14 @@
         {
           "name": "registerCli",
           "file": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs",
-          "line": 21299,
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21299"
+          "line": 21712,
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21712"
         },
         {
           "name": "registerCli",
           "file": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs",
-          "line": 21934,
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21934"
+          "line": 22347,
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:22347"
         },
         {
           "name": "registerCli",
@@ -212999,20 +213035,20 @@
         {
           "name": "registerContextEngine",
           "file": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs",
-          "line": 1107,
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1107"
+          "line": 1109,
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1109"
         },
         {
           "name": "registerContextEngine",
           "file": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs",
-          "line": 7704,
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7704"
+          "line": 7749,
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7749"
         },
         {
           "name": "registerContextEngine",
           "file": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs",
-          "line": 7715,
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7715"
+          "line": 7760,
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7760"
         },
         {
           "name": "registerContextEngine",
@@ -213035,38 +213071,38 @@
         {
           "name": "registerTool",
           "file": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs",
-          "line": 1157,
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1157"
+          "line": 1159,
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1159"
         },
         {
           "name": "registerTool",
           "file": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs",
-          "line": 1183,
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1183"
+          "line": 1185,
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1185"
         },
         {
           "name": "registerTool",
           "file": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs",
-          "line": 1209,
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1209"
+          "line": 1211,
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1211"
         },
         {
           "name": "registerTool",
           "file": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs",
-          "line": 21434,
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21434"
+          "line": 21847,
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21847"
         },
         {
           "name": "registerTool",
           "file": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs",
-          "line": 21526,
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21526"
+          "line": 21939,
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21939"
         },
         {
           "name": "registerTool",
           "file": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs",
-          "line": 21652,
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21652"
+          "line": 22065,
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:22065"
         },
         {
           "name": "registerTool",
@@ -213151,7 +213187,6 @@
         "plugins/memory-tencentdb/.crabpot-package/scripts/migrate-sqlite-to-tcvdb/dist/src/core/store/types.js",
         "plugins/memory-tencentdb/.crabpot-package/scripts/migrate-sqlite-to-tcvdb/dist/src/core/types.js",
         "plugins/memory-tencentdb/.crabpot-package/scripts/migrate-sqlite-to-tcvdb/dist/src/utils/manifest.js",
-        "plugins/memory-tencentdb/.crabpot-package/scripts/migrate-sqlite-to-tcvdb/dist/src/utils/time.js",
         "plugins/memory-tencentdb/.crabpot-package/scripts/read-local-memory/dist/read-local-memory.js",
         "plugins/memory-tencentdb/.crabpot-package/src/adapters/index.ts",
         "plugins/memory-tencentdb/.crabpot-package/src/adapters/openclaw/host-adapter.ts",
@@ -213307,6 +213342,7 @@
         "plugins/memory-tencentdb/.crabpot-package/src/offload_server/prompts/l1-prompt.ts",
         "plugins/memory-tencentdb/.crabpot-package/src/offload_server/prompts/l15-prompt.ts",
         "plugins/memory-tencentdb/.crabpot-package/src/offload_server/prompts/l2-prompt.ts",
+        "plugins/memory-tencentdb/.crabpot-package/src/offload_server/read-ref-handler.ts",
         "plugins/memory-tencentdb/.crabpot-package/src/offload_server/router.ts",
         "plugins/memory-tencentdb/.crabpot-package/src/offload_server/schemas.ts",
         "plugins/memory-tencentdb/.crabpot-package/src/offload_server/session-utils.ts",
@@ -213317,6 +213353,7 @@
         "plugins/memory-tencentdb/.crabpot-package/src/utils/backup.ts",
         "plugins/memory-tencentdb/.crabpot-package/src/utils/checkpoint.ts",
         "plugins/memory-tencentdb/.crabpot-package/src/utils/clean-context-runner.ts",
+        "plugins/memory-tencentdb/.crabpot-package/src/utils/detached-work.ts",
         "plugins/memory-tencentdb/.crabpot-package/src/utils/ensure-hook-policy.ts",
         "plugins/memory-tencentdb/.crabpot-package/src/utils/env-config.ts",
         "plugins/memory-tencentdb/.crabpot-package/src/utils/env.ts",
@@ -213329,6 +213366,7 @@
         "plugins/memory-tencentdb/.crabpot-package/src/utils/sanitize.ts",
         "plugins/memory-tencentdb/.crabpot-package/src/utils/serial-queue.ts",
         "plugins/memory-tencentdb/.crabpot-package/src/utils/session-filter.ts",
+        "plugins/memory-tencentdb/.crabpot-package/src/utils/session-key.ts",
         "plugins/memory-tencentdb/.crabpot-package/src/utils/stateful-pipeline-manager.ts",
         "plugins/memory-tencentdb/.crabpot-package/src/utils/text-utils.ts"
       ],
@@ -213458,7 +213496,7 @@
         {
           "path": "plugins/memory-tencentdb/.crabpot-package/package.json",
           "name": "@tencentdb-agent-memory/memory-tencentdb",
-          "version": "1.0.1",
+          "version": "1.0.2",
           "type": "module",
           "main": "./dist/index.mjs",
           "npmPack": {
@@ -213582,20 +213620,46 @@
         }
       ],
       "sdkImports": [
-        "openclaw/plugin-sdk"
+        "openclaw/plugin-sdk",
+        "openclaw/plugin-sdk/agent-runtime",
+        "openclaw/plugin-sdk/webhook-request-guards"
       ],
       "sdkImportDetails": [
         {
           "specifier": "openclaw/plugin-sdk",
           "file": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs",
-          "line": 8466,
-          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8466"
+          "line": 8522,
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8522"
         },
         {
           "specifier": "openclaw/plugin-sdk",
           "file": "plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts",
           "line": 2190,
           "ref": "plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:2190"
+        },
+        {
+          "specifier": "openclaw/plugin-sdk/agent-runtime",
+          "file": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs",
+          "line": 25,
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:25"
+        },
+        {
+          "specifier": "openclaw/plugin-sdk/agent-runtime",
+          "file": "plugins/memory-tencentdb/.crabpot-package/src/adapters/openclaw/host-adapter.ts",
+          "line": 15,
+          "ref": "plugins/memory-tencentdb/.crabpot-package/src/adapters/openclaw/host-adapter.ts:15"
+        },
+        {
+          "specifier": "openclaw/plugin-sdk/webhook-request-guards",
+          "file": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs",
+          "line": 8709,
+          "ref": "plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8709"
+        },
+        {
+          "specifier": "openclaw/plugin-sdk/webhook-request-guards",
+          "file": "plugins/memory-tencentdb/.crabpot-package/src/utils/detached-work.ts",
+          "line": 43,
+          "ref": "plugins/memory-tencentdb/.crabpot-package/src/utils/detached-work.ts:43"
         }
       ],
       "sdkDeprecations": [],
@@ -213606,8 +213670,8 @@
         "status": "partial",
         "coverage": {
           "filesDiscovered": 257,
-          "filesAnalyzed": 222,
-          "filesExcluded": 35
+          "filesAnalyzed": 224,
+          "filesExcluded": 33
         },
         "entries": [
           {
@@ -214296,8 +214360,42 @@
             "evidence": [
               {
                 "path": "dist/index.mjs",
-                "line": 8466,
+                "line": 8522,
                 "snippet": "delegateFn = (await import(\"openclaw/plugin-sdk\")).delegateCompactionToRuntime;"
+              }
+            ],
+            "deprecationCodes": []
+          },
+          {
+            "key": "sdk-export:openclaw/plugin-sdk/agent-runtime#resolveDefaultAgentId",
+            "kind": "sdk-export",
+            "identity": "openclaw/plugin-sdk/agent-runtime#resolveDefaultAgentId",
+            "classification": "mixed",
+            "referenceKinds": [
+              "call",
+              "import",
+              "type-reference"
+            ],
+            "evidence": [
+              {
+                "path": "dist/index.mjs",
+                "line": 25,
+                "snippet": "import { resolveDefaultAgentId } from \"openclaw/plugin-sdk/agent-runtime\";"
+              },
+              {
+                "path": "dist/index.mjs",
+                "line": 19779,
+                "snippet": "return resolveDefaultAgentId(this.openclawConfig);"
+              },
+              {
+                "path": "src/adapters/openclaw/host-adapter.ts",
+                "line": 15,
+                "snippet": "import { resolveDefaultAgentId } from \"openclaw/plugin-sdk/agent-runtime\";"
+              },
+              {
+                "path": "src/adapters/openclaw/host-adapter.ts",
+                "line": 110,
+                "snippet": "return resolveDefaultAgentId(this.openclawConfig as Parameters<typeof resolveDefaultAgentId>[0]);"
               }
             ],
             "deprecationCodes": []
@@ -214329,28 +214427,73 @@
               },
               {
                 "path": "src/adapters/openclaw/host-adapter.ts",
-                "line": 29,
+                "line": 30,
                 "snippet": "api: OpenClawPluginApi;"
               },
               {
                 "path": "src/adapters/openclaw/host-adapter.ts",
-                "line": 43,
+                "line": 44,
                 "snippet": "private api: OpenClawPluginApi;"
               },
               {
                 "path": "src/adapters/openclaw/host-adapter.ts",
-                "line": 104,
+                "line": 119,
                 "snippet": "getPluginApi(): OpenClawPluginApi {"
+              }
+            ],
+            "deprecationCodes": []
+          },
+          {
+            "key": "sdk-export:openclaw/plugin-sdk/webhook-request-guards#*",
+            "kind": "sdk-export",
+            "identity": "openclaw/plugin-sdk/webhook-request-guards#*",
+            "classification": "runtime",
+            "referenceKinds": [
+              "dynamic-import"
+            ],
+            "evidence": [
+              {
+                "path": "dist/index.mjs",
+                "line": 8709,
+                "snippet": "const mod = await import(\"openclaw/plugin-sdk/webhook-request-guards\");"
               },
               {
-                "path": "src/utils/clean-context-runner.ts",
-                "line": 17,
-                "snippet": "import type { OpenClawPluginApi } from \"openclaw/plugin-sdk/core\";"
+                "path": "src/utils/detached-work.ts",
+                "line": 43,
+                "snippet": "const mod = await import(\"openclaw/plugin-sdk/webhook-request-guards\");"
+              }
+            ],
+            "deprecationCodes": []
+          },
+          {
+            "key": "sdk-export:openclaw/plugin-sdk/webhook-request-guards#runDetachedWebhookWork",
+            "kind": "sdk-export",
+            "identity": "openclaw/plugin-sdk/webhook-request-guards#runDetachedWebhookWork",
+            "classification": "runtime",
+            "referenceKinds": [
+              "dynamic-import",
+              "member-access"
+            ],
+            "evidence": [
+              {
+                "path": "dist/index.mjs",
+                "line": 8710,
+                "snippet": "if (typeof mod?.runDetachedWebhookWork === \"function\") {"
               },
               {
-                "path": "src/utils/clean-context-runner.ts",
-                "line": 57,
-                "snippet": "type RunEmbeddedPiAgentFn = OpenClawPluginApi[\"runtime\"][\"agent\"][\"runEmbeddedPiAgent\"];"
+                "path": "dist/index.mjs",
+                "line": 8711,
+                "snippet": "_detachedWorkFn = mod.runDetachedWebhookWork;"
+              },
+              {
+                "path": "src/utils/detached-work.ts",
+                "line": 44,
+                "snippet": "if (typeof mod?.runDetachedWebhookWork === \"function\") {"
+              },
+              {
+                "path": "src/utils/detached-work.ts",
+                "line": 45,
+                "snippet": "_detachedWorkFn = mod.runDetachedWebhookWork as DetachedWorkFn;"
               }
             ],
             "deprecationCodes": []
@@ -214366,8 +214509,30 @@
             "evidence": [
               {
                 "path": "dist/index.mjs",
-                "line": 8466,
+                "line": 8522,
                 "snippet": "delegateFn = (await import(\"openclaw/plugin-sdk\")).delegateCompactionToRuntime;"
+              }
+            ],
+            "deprecationCodes": []
+          },
+          {
+            "key": "sdk-module:openclaw/plugin-sdk/agent-runtime",
+            "kind": "sdk-module",
+            "identity": "openclaw/plugin-sdk/agent-runtime",
+            "classification": "runtime",
+            "referenceKinds": [
+              "import"
+            ],
+            "evidence": [
+              {
+                "path": "dist/index.mjs",
+                "line": 25,
+                "snippet": "import { resolveDefaultAgentId } from \"openclaw/plugin-sdk/agent-runtime\";"
+              },
+              {
+                "path": "src/adapters/openclaw/host-adapter.ts",
+                "line": 15,
+                "snippet": "import { resolveDefaultAgentId } from \"openclaw/plugin-sdk/agent-runtime\";"
               }
             ],
             "deprecationCodes": []
@@ -214390,11 +214555,28 @@
                 "path": "src/adapters/openclaw/host-adapter.ts",
                 "line": 14,
                 "snippet": "import type { OpenClawPluginApi } from \"openclaw/plugin-sdk/core\";"
+              }
+            ],
+            "deprecationCodes": []
+          },
+          {
+            "key": "sdk-module:openclaw/plugin-sdk/webhook-request-guards",
+            "kind": "sdk-module",
+            "identity": "openclaw/plugin-sdk/webhook-request-guards",
+            "classification": "runtime",
+            "referenceKinds": [
+              "dynamic-import"
+            ],
+            "evidence": [
+              {
+                "path": "dist/index.mjs",
+                "line": 8709,
+                "snippet": "const mod = await import(\"openclaw/plugin-sdk/webhook-request-guards\");"
               },
               {
-                "path": "src/utils/clean-context-runner.ts",
-                "line": 17,
-                "snippet": "import type { OpenClawPluginApi } from \"openclaw/plugin-sdk/core\";"
+                "path": "src/utils/detached-work.ts",
+                "line": 43,
+                "snippet": "const mod = await import(\"openclaw/plugin-sdk/webhook-request-guards\");"
               }
             ],
             "deprecationCodes": []
@@ -214403,7 +214585,7 @@
         "unknowns": [
           {
             "path": "dist/index.mjs",
-            "line": 130,
+            "line": 131,
             "expression": "cleaned",
             "reason": "SDK provenance analysis exceeded its per-plugin limit of 2,000,000 steps; usage inventory may be incomplete"
           },
@@ -242590,15 +242772,24 @@
     },
     {
       "fixture": "lossless-claw",
+      "code": "manifest-unknown-contracts",
+      "level": "warning",
+      "message": "manifest declares contract keys that are not present in the target OpenClaw PluginManifestContracts type",
+      "evidence": [
+        "sessionActions @ plugins/lossless-claw/openclaw.plugin.json"
+      ]
+    },
+    {
+      "fixture": "lossless-claw",
       "code": "sdk-load-session-store",
       "level": "warning",
       "message": "loadSessionStore keeps the legacy whole-store session shape; use getSessionEntry(...) / listSessionEntries(...) for reads and patchSessionEntry(...) / upsertSessionEntry(...) for writes.",
       "evidence": [
-        "api.runtime.agent.session alias loadSessionStore @ plugins/lossless-claw/src/plugin/index.ts:1535",
-        "api.runtime.agent.session alias loadSessionStore @ plugins/lossless-claw/src/plugin/index.ts:1564",
-        "api.runtime.agent.session alias loadSessionStore @ plugins/lossless-claw/src/plugin/index.ts:1610",
-        "api.runtime.agent.session alias loadSessionStore @ plugins/lossless-claw/src/plugin/index.ts:1843",
-        "api.runtime.agent.session alias loadSessionStore @ plugins/lossless-claw/src/plugin/index.ts:1889"
+        "api.runtime.agent.session alias loadSessionStore @ plugins/lossless-claw/src/plugin/index.ts:1536",
+        "api.runtime.agent.session alias loadSessionStore @ plugins/lossless-claw/src/plugin/index.ts:1565",
+        "api.runtime.agent.session alias loadSessionStore @ plugins/lossless-claw/src/plugin/index.ts:1611",
+        "api.runtime.agent.session alias loadSessionStore @ plugins/lossless-claw/src/plugin/index.ts:1873",
+        "api.runtime.agent.session alias loadSessionStore @ plugins/lossless-claw/src/plugin/index.ts:1919"
       ]
     },
     {
@@ -242607,8 +242798,8 @@
       "level": "warning",
       "message": "resolveSessionFilePath depends on legacy session transcript file paths; use session entries and transcript identity helpers instead of persisted file paths.",
       "evidence": [
-        "api.runtime.agent.session alias resolveSessionFilePath @ plugins/lossless-claw/src/plugin/index.ts:1571",
-        "api.runtime.agent.session alias resolveSessionFilePath @ plugins/lossless-claw/src/plugin/index.ts:1631"
+        "api.runtime.agent.session alias resolveSessionFilePath @ plugins/lossless-claw/src/plugin/index.ts:1572",
+        "api.runtime.agent.session alias resolveSessionFilePath @ plugins/lossless-claw/src/plugin/index.ts:1632"
       ]
     },
     {
@@ -242820,7 +243011,7 @@
       "code": "sdk-export-missing",
       "message": "fixture imports plugin SDK aliases that are not exported by the target OpenClaw package",
       "evidence": [
-        "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8466",
+        "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8522",
         "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:2190"
       ],
       "compatRecord": "plugin-sdk-export-aliases",
@@ -242841,9 +243032,9 @@
       "level": "warning",
       "message": "fixture observes raw model or conversation content and needs privacy-boundary contract probes",
       "evidence": [
-        "agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1095",
-        "agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1256",
-        "agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21802",
+        "agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1097",
+        "agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1258",
+        "agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:22215",
         "agent_end @ plugins/memory-tencentdb/.crabpot-package/index.ts:808",
         "agent_end @ plugins/memory-tencentdb/.crabpot-package/openclaw-plugin/index.ts:209",
         "agent_end @ plugins/memory-tencentdb/.crabpot-package/src/offload-client/index.ts:52"
@@ -242856,7 +243047,7 @@
       "level": "warning",
       "message": "fixture imports the root plugin SDK barrel",
       "evidence": [
-        "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8466",
+        "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8522",
         "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:2190"
       ],
       "compatRecord": "legacy-root-sdk-import"
@@ -243634,8 +243825,8 @@
       "level": "suggestion",
       "message": "future inspector capture API should record lifecycle, route, gateway, command, and interactive registrations",
       "evidence": [
-        "registerCommand @ plugins/lossless-claw/src/plugin/index.ts:1744",
-        "registerContextEngine @ plugins/lossless-claw/src/plugin/index.ts:1695"
+        "registerCommand @ plugins/lossless-claw/src/plugin/index.ts:1774",
+        "registerContextEngine @ plugins/lossless-claw/src/plugin/index.ts:1696"
       ],
       "compatRecord": "api.capture.runtime-registrars"
     },
@@ -244466,9 +244657,9 @@
       "level": "suggestion",
       "message": "future inspector capture API should record lifecycle, route, gateway, command, and interactive registrations",
       "evidence": [
-        "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1107",
-        "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7704",
-        "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7715",
+        "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1109",
+        "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7749",
+        "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7760",
         "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/src/offload-client/index.ts:67",
         "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:1235",
         "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:1246"
@@ -247128,6 +247319,29 @@
       "runtimeCoverage": null
     },
     {
+      "id": "CRABPOT-0900D28E",
+      "fixture": "lossless-claw",
+      "severity": "P1",
+      "owner": "plugin",
+      "code": "manifest-unknown-contracts",
+      "decision": "plugin-upstream-fix",
+      "status": "open",
+      "issueClass": "upstream-metadata",
+      "live": false,
+      "deprecated": false,
+      "compatStatus": "none",
+      "title": "lossless-claw: manifest declares unsupported contract keys",
+      "evidence": [
+        "sessionActions @ plugins/lossless-claw/openclaw.plugin.json"
+      ],
+      "compatRecord": null,
+      "runtimeCoverage": null,
+      "authorRemediation": {
+        "summary": "Remove unsupported manifest contract keys or move them to a documented OpenClaw contract field.",
+        "docsUrl": "https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-contracts"
+      }
+    },
+    {
       "id": "CRABPOT-5D1AA6D5",
       "fixture": "lossless-claw",
       "severity": "P1",
@@ -247330,7 +247544,7 @@
       "runtimeCoverage": null
     },
     {
-      "id": "CRABPOT-940B94D9",
+      "id": "CRABPOT-EADC4132",
       "fixture": "memory-tencentdb",
       "severity": "P1",
       "owner": "core",
@@ -247343,9 +247557,9 @@
       "compatStatus": "untracked",
       "title": "memory-tencentdb: conversation-access hooks need privacy-boundary probes",
       "evidence": [
-        "agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1095",
-        "agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1256",
-        "agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21802",
+        "agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1097",
+        "agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1258",
+        "agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:22215",
         "agent_end @ plugins/memory-tencentdb/.crabpot-package/index.ts:808",
         "agent_end @ plugins/memory-tencentdb/.crabpot-package/openclaw-plugin/index.ts:209",
         "agent_end @ plugins/memory-tencentdb/.crabpot-package/src/offload-client/index.ts:52"
@@ -247411,7 +247625,7 @@
       "runtimeCoverage": null
     },
     {
-      "id": "CRABPOT-F33EF960",
+      "id": "CRABPOT-D83838E5",
       "fixture": "memory-tencentdb",
       "severity": "P1",
       "owner": "core",
@@ -247424,7 +247638,7 @@
       "compatStatus": "untracked",
       "title": "memory-tencentdb: plugin SDK import aliases are missing from target package exports",
       "evidence": [
-        "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8466",
+        "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8522",
         "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:2190"
       ],
       "compatRecord": "plugin-sdk-export-aliases",
@@ -250721,7 +250935,7 @@
       "runtimeCoverage": null
     },
     {
-      "id": "CRABPOT-DA160937",
+      "id": "CRABPOT-C88C24D4",
       "fixture": "lossless-claw",
       "severity": "P2",
       "owner": "inspector",
@@ -250734,14 +250948,14 @@
       "compatStatus": "untracked",
       "title": "lossless-claw: runtime registrations need capture evidence before final contract judgment",
       "evidence": [
-        "registerCommand @ plugins/lossless-claw/src/plugin/index.ts:1744",
-        "registerContextEngine @ plugins/lossless-claw/src/plugin/index.ts:1695"
+        "registerCommand @ plugins/lossless-claw/src/plugin/index.ts:1774",
+        "registerContextEngine @ plugins/lossless-claw/src/plugin/index.ts:1696"
       ],
       "compatRecord": "api.capture.runtime-registrars",
       "runtimeCoverage": null
     },
     {
-      "id": "CRABPOT-8561F036",
+      "id": "CRABPOT-A18A741A",
       "fixture": "lossless-claw",
       "severity": "P2",
       "owner": "core",
@@ -250754,11 +250968,11 @@
       "compatStatus": "none",
       "title": "lossless-claw: deprecated whole-store session helper is still used",
       "evidence": [
-        "api.runtime.agent.session alias loadSessionStore @ plugins/lossless-claw/src/plugin/index.ts:1535",
-        "api.runtime.agent.session alias loadSessionStore @ plugins/lossless-claw/src/plugin/index.ts:1564",
-        "api.runtime.agent.session alias loadSessionStore @ plugins/lossless-claw/src/plugin/index.ts:1610",
-        "api.runtime.agent.session alias loadSessionStore @ plugins/lossless-claw/src/plugin/index.ts:1843",
-        "api.runtime.agent.session alias loadSessionStore @ plugins/lossless-claw/src/plugin/index.ts:1889"
+        "api.runtime.agent.session alias loadSessionStore @ plugins/lossless-claw/src/plugin/index.ts:1536",
+        "api.runtime.agent.session alias loadSessionStore @ plugins/lossless-claw/src/plugin/index.ts:1565",
+        "api.runtime.agent.session alias loadSessionStore @ plugins/lossless-claw/src/plugin/index.ts:1611",
+        "api.runtime.agent.session alias loadSessionStore @ plugins/lossless-claw/src/plugin/index.ts:1873",
+        "api.runtime.agent.session alias loadSessionStore @ plugins/lossless-claw/src/plugin/index.ts:1919"
       ],
       "compatRecord": null,
       "runtimeCoverage": null,
@@ -250768,7 +250982,7 @@
       }
     },
     {
-      "id": "CRABPOT-812B1EC1",
+      "id": "CRABPOT-E91B2C0A",
       "fixture": "lossless-claw",
       "severity": "P2",
       "owner": "core",
@@ -250781,8 +250995,8 @@
       "compatStatus": "none",
       "title": "lossless-claw: deprecated session file-path helper is still used",
       "evidence": [
-        "api.runtime.agent.session alias resolveSessionFilePath @ plugins/lossless-claw/src/plugin/index.ts:1571",
-        "api.runtime.agent.session alias resolveSessionFilePath @ plugins/lossless-claw/src/plugin/index.ts:1631"
+        "api.runtime.agent.session alias resolveSessionFilePath @ plugins/lossless-claw/src/plugin/index.ts:1572",
+        "api.runtime.agent.session alias resolveSessionFilePath @ plugins/lossless-claw/src/plugin/index.ts:1632"
       ],
       "compatRecord": null,
       "runtimeCoverage": null,
@@ -251083,7 +251297,7 @@
       "runtimeCoverage": null
     },
     {
-      "id": "CRABPOT-E12EA53D",
+      "id": "CRABPOT-64087D44",
       "fixture": "memory-tencentdb",
       "severity": "P2",
       "owner": "core",
@@ -251096,7 +251310,7 @@
       "compatStatus": "deprecated",
       "title": "memory-tencentdb: root plugin SDK barrel is still used by fixtures",
       "evidence": [
-        "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8466",
+        "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8522",
         "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:2190"
       ],
       "compatRecord": "legacy-root-sdk-import",
@@ -251168,7 +251382,7 @@
       }
     },
     {
-      "id": "CRABPOT-D1C4ADF1",
+      "id": "CRABPOT-4664937F",
       "fixture": "memory-tencentdb",
       "severity": "P2",
       "owner": "inspector",
@@ -251181,9 +251395,9 @@
       "compatStatus": "untracked",
       "title": "memory-tencentdb: runtime registrations need capture evidence before final contract judgment",
       "evidence": [
-        "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1107",
-        "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7704",
-        "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7715",
+        "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1109",
+        "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7749",
+        "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7760",
         "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/src/offload-client/index.ts:67",
         "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:1235",
         "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:1246"
@@ -253127,9 +253341,9 @@
       "target": "hook-runner",
       "contract": "LLM observer hooks receive documented prompt/output fields with expected redaction behavior.",
       "evidence": [
-        "agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1095",
-        "agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1256",
-        "agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:21802",
+        "agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1097",
+        "agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1258",
+        "agent_end @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:22215",
         "agent_end @ plugins/memory-tencentdb/.crabpot-package/index.ts:808",
         "agent_end @ plugins/memory-tencentdb/.crabpot-package/openclaw-plugin/index.ts:209",
         "agent_end @ plugins/memory-tencentdb/.crabpot-package/src/offload-client/index.ts:52"
@@ -253281,7 +253495,7 @@
       "target": "sdk-alias",
       "contract": "Every observed OpenClaw plugin SDK import remains exported by the target OpenClaw package.",
       "evidence": [
-        "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8466",
+        "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8522",
         "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:2190"
       ]
     },
@@ -253523,8 +253737,8 @@
       "target": "inspector-capture-api",
       "contract": "External inspector capture records service, route, gateway, command, and interactive registrations.",
       "evidence": [
-        "registerCommand @ plugins/lossless-claw/src/plugin/index.ts:1744",
-        "registerContextEngine @ plugins/lossless-claw/src/plugin/index.ts:1695"
+        "registerCommand @ plugins/lossless-claw/src/plugin/index.ts:1774",
+        "registerContextEngine @ plugins/lossless-claw/src/plugin/index.ts:1696"
       ]
     },
     {
@@ -253544,9 +253758,9 @@
       "target": "inspector-capture-api",
       "contract": "External inspector capture records service, route, gateway, command, and interactive registrations.",
       "evidence": [
-        "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1107",
-        "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7704",
-        "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7715",
+        "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:1109",
+        "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7749",
+        "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:7760",
         "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/src/offload-client/index.ts:67",
         "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:1235",
         "registerContextEngine @ plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:1246"
@@ -253828,6 +254042,16 @@
       "contract": "Manifest contract keys are represented in target OpenClaw PluginManifestContracts.",
       "evidence": [
         "embeddedExtensionFactories @ plugins/kitchen-sink/openclaw.plugin.json"
+      ]
+    },
+    {
+      "id": "manifest.schema.contract-keys:lossless-claw",
+      "fixture": "lossless-claw",
+      "priority": "P2",
+      "target": "manifest-loader",
+      "contract": "Manifest contract keys are represented in target OpenClaw PluginManifestContracts.",
+      "evidence": [
+        "sessionActions @ plugins/lossless-claw/openclaw.plugin.json"
       ]
     },
     {
@@ -254427,7 +254651,7 @@
       "target": "sdk-alias",
       "contract": "Root plugin SDK barrel remains importable or has a machine-readable migration path.",
       "evidence": [
-        "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8466",
+        "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8522",
         "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/src/offload/index.ts:2190"
       ]
     },
@@ -256200,7 +256424,7 @@
       "fixture": "lossless-claw",
       "code": "seam-inventory",
       "level": "log",
-      "message": "observed 5 hooks, 3 registrations, and 1 manifest contracts",
+      "message": "observed 5 hooks, 3 registrations, and 2 manifest contracts",
       "evidence": [
         "hook:before_prompt_build",
         "hook:before_reset",
@@ -256210,6 +256434,7 @@
         "registration:registerCommand",
         "registration:registerContextEngine",
         "registration:registerTool",
+        "manifestContract:sessionActions",
         "manifestContract:tools"
       ]
     },
@@ -256263,7 +256488,7 @@
       "evidence": [
         "plugins/lossless-claw/package.json",
         "@martian-engineering/lossless-claw",
-        "version:0.15.0"
+        "version:0.15.1"
       ]
     },
     {
@@ -256272,6 +256497,7 @@
       "level": "log",
       "message": "fixture declares manifest contracts that can be checked without executing plugin code",
       "evidence": [
+        "sessionActions",
         "tools"
       ]
     },
@@ -260616,6 +260842,13 @@
     },
     {
       "fixture": "lossless-claw",
+      "decision": "plugin-upstream-fix",
+      "seam": "manifest-contract",
+      "action": "Use a supported manifest contract key or add a versioned OpenClaw contract field.",
+      "evidence": "sessionActions"
+    },
+    {
+      "fixture": "lossless-claw",
       "decision": "inspector-follow-up",
       "seam": "cold-import",
       "action": "Run the plugin build or resolve source entrypoint aliases before cold-importing this fixture.",
@@ -260633,14 +260866,14 @@
       "decision": "core-compat-adapter",
       "seam": "session-store",
       "action": "Keep loadSessionStore compatibility active while plugin authors migrate to row-scoped session helpers.",
-      "evidence": "plugins/lossless-claw/src/plugin/index.ts:1535, plugins/lossless-claw/src/plugin/index.ts:1564, plugins/lossless-claw/src/plugin/index.ts:1610, plugins/lossless-claw/src/plugin/index.ts:1843, plugins/lossless-claw/src/plugin/index.ts:1889"
+      "evidence": "plugins/lossless-claw/src/plugin/index.ts:1536, plugins/lossless-claw/src/plugin/index.ts:1565, plugins/lossless-claw/src/plugin/index.ts:1611, plugins/lossless-claw/src/plugin/index.ts:1873, plugins/lossless-claw/src/plugin/index.ts:1919"
     },
     {
       "fixture": "lossless-claw",
       "decision": "core-compat-adapter",
       "seam": "session-file",
       "action": "Keep session file-path compatibility active while plugin authors migrate to session entry and transcript identity helpers.",
-      "evidence": "plugins/lossless-claw/src/plugin/index.ts:1571, plugins/lossless-claw/src/plugin/index.ts:1631"
+      "evidence": "plugins/lossless-claw/src/plugin/index.ts:1572, plugins/lossless-claw/src/plugin/index.ts:1632"
     },
     {
       "fixture": "lossless-claw",
@@ -260654,7 +260887,7 @@
       "decision": "no-action",
       "seam": "manifest-contract",
       "action": "Keep checking this declarative contract in default offline CI.",
-      "evidence": "tools"
+      "evidence": "sessionActions, tools"
     },
     {
       "fixture": "connectclaw",
