@@ -16,6 +16,10 @@
 
 - Patch css-what and both domutils copies in HAPI and semver in HAPI, Teams and Yuanbao. Refresh fixture dependencies for those plugins and TencentDB, and advance Clawmetry to `2d80024` (#1259). Thanks @dependabot.
 
+- Update the Discord fallback to 2026.12.15 with bundled ws 8.23.0. Report the missing mock keyed store as a blocked Discord Activities registration while continuing both setup probes.
+
+- Refresh Lossless Claw (#268), TencentDB memory (#307) and NemoClaw (#1304). Keep the Lossless Claw session action manifest warning visible. Thanks @dependabot.
+
 - Reuse one fresh fixture inspection across dashboard publication reports, preserving the six existing producers, caller-owned resource budget, failure evidence, and separate profiling runs.
 
 - Update Plugin Inspector source to isolate module lookups across plugins, bound memory use in corpus scans, recognize the separate model hook registry, and validate required CLI values. The published package remains at 0.5.0.
