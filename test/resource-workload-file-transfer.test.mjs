@@ -154,6 +154,19 @@ for (const fault of [undefined, "ok", "tool", "source", "bytes", "hash", "path",
   });
 }
 
+test("later file fetches reject a denied decision in an earlier audit record", async (t) => {
+  const f = await fixture(t);
+  const saved = new Set();
+  const cycle = () => fileCycle(f.context, f.state.identity.deviceId, f.calls.length, saved);
+  await cycle();
+  const auditPath = path.join(f.env.HOME, ".openclaw/audit/file-transfer.jsonl");
+  const records = readFileSync(auditPath, "utf8").trimEnd().split("\n").map((line) => JSON.parse(line));
+  assert.equal(records.length, 2);
+  records[1].decision = "denied";
+  writeFileSync(auditPath, records.map((record) => JSON.stringify(record)).join("\n") + "\n");
+  await assert.rejects(cycle, { code: "ERR_ASSERTION", actual: "denied", expected: "allowed" });
+});
+
 for (const fault of [undefined, "ack", "late", "extra", "cleanup", "bytes"]) {
   test(`full file workload counts real peer callbacks and joins ${fault ?? "success"}`, async (t) => {
     const f = await fixture(t, fault);
