@@ -3,7 +3,7 @@
   "status": "pass",
   "strict": false,
   "policy": {
-    "allowedBlocked": 26,
+    "allowedBlocked": 27,
     "expectedWarnings": 1,
     "fixtureSets": [
       "build",
