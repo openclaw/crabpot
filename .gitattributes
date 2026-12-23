@@ -1,4 +1,6 @@
 # Captured stderr fixtures must keep their LF bytes on Windows.
+test/fixtures/discord-capture-error.txt text eol=lf
+test/fixtures/discord-synthetic-error.txt text eol=lf
 test/fixtures/hapi-openclaw-capture-error.txt text eol=lf
 test/fixtures/hapi-openclaw-synthetic-error.txt text eol=lf
 test/fixtures/memory-tencentdb-capture-error.txt text eol=lf
