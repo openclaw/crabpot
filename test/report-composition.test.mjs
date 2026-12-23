@@ -47,16 +47,13 @@ test("manifest decisions separate unsupported keys from the contracts that need 
 
 test("session control calls become planned registrations without claiming runtime coverage", async () => {
   const manifest = { fixtures: [{ id: "example", path: "plugins/example" }] };
-  const file = "plugins\\example\\src\\index.ts";
-  const call = { path: "src/index.ts", line: 7, snippet: "api.session?.controls?.registerSessionAction?.({" };
+  const file = "plugins/example/src/index.ts";
+  const call = { path: "src/index.ts", line: 7, snippet: "const register = api.session.controls.registerSessionAction; // .registerSessionAction(x)" };
   const fixture = {
     id: "example", hooks: [], manifestContracts: [], registrations: [], registrationDetails: [], sourceFiles: [file],
     sdkUsage: { entries: [{
       kind: "api-member", identity: "api.session.controls.registerSessionAction", referenceKinds: ["call", "member-access"],
-      evidence: [call, call, { ...call, line: 8, snippet: "const action = api.session.controls.registerSessionAction;" },
-        { ...call, line: 9, snippet: 'api.session.controls["registerSessionAction"]?.(action)' },
-        { ...call, line: 10, snippet: 'const action = api.session.controls["registerSessionAction"];' },
-        { ...call, path: "outside.ts" }],
+      evidence: [call, { ...call, line: 11, snippet: "register(action);" }],
     }] },
   };
   const inspected = {
@@ -67,11 +64,9 @@ test("session control calls become planned registrations without claiming runtim
   };
   const report = await buildReportFromInspection({ manifest, inspected });
   assert.deepEqual(report.fixtures[0].registrations, ["registerSessionAction"]);
-  assert.deepEqual(report.fixtures[0].registrationDetails, [
-    { name: "registerSessionAction", file, line: 7, ref: `${file}:7` },
-    { name: "registerSessionAction", file, line: 9, ref: `${file}:9` },
-  ]);
-  assert.deepEqual(report.contractProbes[0].evidence, [`registerSessionAction @ ${file}:7`, `registerSessionAction @ ${file}:9`]);
+  const ref = "api-member:api.session.controls.registerSessionAction";
+  assert.deepEqual(report.fixtures[0].registrationDetails, [{ name: "registerSessionAction", ref }]);
+  assert.deepEqual(report.contractProbes[0].evidence, [`registerSessionAction @ ${ref}`]);
   assert.equal(report.decisions[0].evidence, "registerCommand, registerSessionAction");
   assert.deepEqual(report.logs[0].evidence, ["registration:registerSessionAction"]);
   assert.deepEqual(fixture.registrations, []);
@@ -93,6 +88,20 @@ test("a multiline session action call keeps its starting line in the capture pla
   };
   const report = await buildReportFromInspection({ manifest, inspected });
   assert.equal(report.fixtures[0].registrationDetails[0].ref, "plugins/wrapped/index.ts:12");
+  assert.equal(report.summary.decisionCount, 1);
+  assert.equal(report.decisions[0].seam, "registration-capture");
+  assert.equal(report.summary.contractProbeCount, 1);
+  assert.equal(report.contractProbes[0].id, "api.capture.runtime-registrars:wrapped");
+  member.evidence = [{ path: "helper.mts", line: 4 }, { path: "other.tsx", line: 8 }];
+  const sdkOnly = await buildReportFromInspection({ manifest, inspected });
+  assert.deepEqual(sdkOnly.fixtures[0].registrationDetails, [
+    { name: "registerSessionAction", ref: "api-member:api.session.controls.registerSessionAction" },
+  ]);
+  assert.equal(sdkOnly.contractProbes.length, 1);
+  inspected.targetOpenClaw.capturedRegistrars = ["registerSessionAction"];
+  const covered = await buildReportFromInspection({ manifest, inspected });
+  assert.deepEqual(covered.contractProbes, []);
+  assert.deepEqual(covered.decisions, []);
   member.referenceKinds = ["member-access"];
   assert.deepEqual((await buildReportFromInspection({ manifest, inspected })).fixtures, inspected.fixtures);
 });
@@ -105,7 +114,7 @@ test("session action evidence uses the SDK root for both kinds of subdirectory",
       fixtures: [{
         id: "nested", registrations: [], registrationDetails: [],
         packages: [{ path: standalone ? "plugins/nested/src/package.json" : "plugins/nested/package.json" }],
-        sourceFiles: ["plugins/nested/src/index.ts", "plugins/nested/src/src/index.ts"],
+        sourceFiles: ["plugins\\nested\\src\\index.ts", "plugins\\nested\\src\\src\\index.ts"],
         sdkUsage: { entries: [{
           kind: "api-member", identity: "api.session.controls.registerSessionAction", referenceKinds: ["call"],
           evidence: [{ path: standalone ? "index.ts" : "src/index.ts", line: 9 }],
@@ -113,6 +122,6 @@ test("session action evidence uses the SDK root for both kinds of subdirectory",
       }],
     };
     const report = await buildReportFromInspection({ manifest, inspected });
-    assert.equal(report.fixtures[0].registrationDetails[0].ref, "plugins/nested/src/index.ts:9");
+    assert.equal(report.fixtures[0].registrationDetails[0].ref, "plugins\\nested\\src\\index.ts:9");
   }
 });

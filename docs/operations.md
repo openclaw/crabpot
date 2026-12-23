@@ -83,7 +83,9 @@ The pinned host exposes the registrar but omits `sessionActions` from its
 manifest contract keys. Preserve the metadata warning even when the plugin
 registers successfully. The capture plan records calls to
 `api.session.controls.registerSessionAction` from the SDK inventory. This is
-static evidence. It does not prove that an optional handler ran. A contract
+static evidence. It does not prove that an optional handler ran. When the
+inventory groups reads and calls together, the plan cites the member key
+because the inventory does not classify individual lines. A contract
 flagged for upstream repair stays out of the no-action row.
 
 Isolated workspace plans show a lockfile only when the prepare step copies
