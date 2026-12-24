@@ -71,7 +71,7 @@ jobs:
         # Every lane runs the same five parallel shards (~10-15 min wall each).
         # PRs validate on Linux; Windows and macOS run after merge (push) so a
         # Dependabot burst cannot monopolize the org-shared xcode-27 pool.
-        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest","windows-latest","xcode-27"]') }}
+        os: [ubuntu-latest, windows-latest, xcode-27]  # VERIFY-ONLY: drop this commit before merge
         shard: [host, corpus, inspect, reports, profile]
     steps:
       - uses: actions/checkout@v7
