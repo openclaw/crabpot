@@ -7401,7 +7401,7 @@
           "entrypoint": "plugins/memory-tencentdb/.crabpot-package/openclaw-plugin/dist/index.js",
           "status": "build-required",
           "packageManager": "npm",
-          "lockfile": "plugins/memory-tencentdb/.crabpot-package/openclaw-plugin/package-lock.json",
+          "lockfile": "plugins/memory-tencentdb/package-lock.json",
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -7424,7 +7424,7 @@
             {
               "code": "sdk-alias-required",
               "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
-              "evidence": "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8466"
+              "evidence": "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8522"
             },
             {
               "code": "sdk-alias-required",
@@ -7519,7 +7519,7 @@
             {
               "code": "sdk-alias-required",
               "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
-              "evidence": "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8466"
+              "evidence": "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8522"
             },
             {
               "code": "sdk-alias-required",
