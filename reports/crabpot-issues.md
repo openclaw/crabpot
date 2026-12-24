@@ -1497,7 +1497,7 @@ _none_
   - **channel-contract-probe**: feishu: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-DXheJSi-.mjs:2224
+    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-C-djqEET.mjs:2224
 
 - 🟡 P2 **feishu** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: feishu: cold import requires dependency installation in an isolated workspace
@@ -2200,7 +2200,7 @@ _none_
   - **channel-contract-probe**: whatsapp: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-CY5jrHb5.mjs:324
+    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-B0kLXY7W.mjs:324
 
 - 🟡 P2 **whatsapp** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: whatsapp: cold import requires dependency installation in an isolated workspace
@@ -4117,7 +4117,7 @@ _none_
   - **channel-contract-probe**: feishu: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-DXheJSi-.mjs:2224
+    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-C-djqEET.mjs:2224
 
 - 🟡 P2 **feishu** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: feishu: cold import requires dependency installation in an isolated workspace
@@ -5154,7 +5154,7 @@ _none_
   - **channel-contract-probe**: whatsapp: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-CY5jrHb5.mjs:324
+    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-B0kLXY7W.mjs:324
 
 - 🟡 P2 **whatsapp** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: whatsapp: cold import requires dependency installation in an isolated workspace
@@ -6494,7 +6494,7 @@ _none_
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
   - id: `channel.runtime.envelope-config-metadata:feishu`
   - evidence:
-    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-DXheJSi-.mjs:2224
+    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-C-djqEET.mjs:2224
 
 - 🟢 P3 **lightclawbot** `channel-runtime`
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
@@ -6549,7 +6549,7 @@ _none_
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
   - id: `channel.runtime.envelope-config-metadata:whatsapp`
   - evidence:
-    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-CY5jrHb5.mjs:324
+    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-B0kLXY7W.mjs:324
 
 - 🟢 P3 **zalo** `channel-runtime`
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
