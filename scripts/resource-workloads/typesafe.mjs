@@ -35,6 +35,8 @@ const wireResult = {
   latency_ms: 1,
 };
 
+// The peer owns only the vendor wire boundary. Host discovery, registration,
+// decision admission and translation execute in the real Gateway process.
 export async function prepare({ env }, { onCleanup }) {
   const state = { completed: 0, invoked: 0, expected: undefined, fault: undefined };
   const inflight = new Set();
@@ -78,6 +80,8 @@ export async function prepare({ env }, { onCleanup }) {
   });
   server.requestTimeout = 5000;
   server.headersTimeout = 5000;
+  // Register before listen/config I/O. The shared runner joins the Gateway
+  // before calling this even when preparation, startup or an RPC fails.
   onCleanup(async () => {
     const closed = new Promise((resolve, reject) => server.close((error) => {
       if (error && error.code !== "ERR_SERVER_NOT_RUNNING") reject(error);
@@ -126,6 +130,7 @@ export async function decisionCycle(rpc, state, index) {
     usage: { inputTokens: 30, outputTokens: 12 },
   });
   assert.equal(details.provenance?.providerId, "typesafe");
+  // Fingerprint of this fixture's canonical rubric, excluding per-call state.
   assert.equal(details.provenance?.rubricVersion, "decision-v1-671a924ce923065896d34b62");
   assert.equal(typeof details.provenance?.runtimeGeneration, "string");
   assert.ok(details.provenance.runtimeGeneration.length > 0);
