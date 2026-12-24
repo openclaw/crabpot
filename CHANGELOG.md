@@ -12,6 +12,8 @@
 
 - Use the read-only Default Track to qualify Dependabot fixture updates and merge eligible heads after it completes.
 
+- Development: use the small AWS Crabbox class and automatic root disk sizing for routine checks.
+
 - Apply a seven-day Dependabot cooldown to routine fixture updates and document coordinated OpenClaw release refreshes. Refresh 18 fixtures together from OpenClaw 2026.12.10 using the reviewed Dependabot updates. Thanks @dependabot.
 
 - Report the Prometheus Control UI interaction probe as blocked until its exporter is running with diagnostics enabled. Other Gateway methods still run.
