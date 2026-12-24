@@ -4,7 +4,7 @@
   "private": true,
   "description": "Crabpot npm fixture shim for OpenClaw Twitch channel plugin.",
   "dependencies": {
-    "@openclaw/twitch": "2026.12.10"
+    "@openclaw/twitch": "2026.12.14"
   },
   "crabpot": {
     "fixture": "twitch",
