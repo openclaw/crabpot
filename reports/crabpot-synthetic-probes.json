@@ -2,14 +2,14 @@
   "generatedAt": "deterministic",
   "summary": {
     "fixtureCount": 59,
-    "probeCount": 517,
+    "probeCount": 518,
     "hookProbeCount": 136,
-    "registrationProbeCount": 381,
-    "readyCount": 507,
+    "registrationProbeCount": 382,
+    "readyCount": 508,
     "blockedCount": 10,
     "directExecutionCount": 182,
     "optInExecutionCount": 39,
-    "metadataOnlyCount": 160
+    "metadataOnlyCount": 161
   },
   "probes": [
     {
@@ -4421,6 +4421,26 @@
         ]
       },
       "source": "plugins/lossless-claw/src/plugin/index.ts:1762"
+    },
+    {
+      "id": "registration.registerSessionAction:lossless-claw:plugins-lossless-claw-src-plugin-index-ts-1706",
+      "fixture": "lossless-claw",
+      "kind": "registration",
+      "seam": "registerSessionAction",
+      "status": "ready",
+      "blocker": null,
+      "assertions": [
+        "registration arguments are captured"
+      ],
+      "syntheticArguments": [
+        {}
+      ],
+      "execution": {
+        "mode": "metadata-only",
+        "callableProperties": [],
+        "reason": "session actions are captured as registration metadata before session runtime execution"
+      },
+      "source": "plugins/lossless-claw/src/plugin/index.ts:1706"
     },
     {
       "id": "registration.registerCommand:connectclaw:plugins-connectclaw-packages-plugin-src-commands-ts-18",

@@ -15606,6 +15606,7 @@
       "registrations": [
         "registerCommand",
         "registerContextEngine",
+        "registerSessionAction",
         "registerTool"
       ],
       "registrationDetails": [
@@ -15644,6 +15645,12 @@
           "file": "plugins/lossless-claw/src/plugin/index.ts",
           "line": 1762,
           "ref": "plugins/lossless-claw/src/plugin/index.ts:1762"
+        },
+        {
+          "name": "registerSessionAction",
+          "file": "plugins/lossless-claw/src/plugin/index.ts",
+          "line": 1706,
+          "ref": "plugins/lossless-claw/src/plugin/index.ts:1706"
         }
       ],
       "manifestContracts": [
@@ -253752,7 +253759,8 @@
       "contract": "External inspector capture records service, route, gateway, command, and interactive registrations.",
       "evidence": [
         "registerCommand @ plugins/lossless-claw/src/plugin/index.ts:1774",
-        "registerContextEngine @ plugins/lossless-claw/src/plugin/index.ts:1696"
+        "registerContextEngine @ plugins/lossless-claw/src/plugin/index.ts:1696",
+        "registerSessionAction @ plugins/lossless-claw/src/plugin/index.ts:1706"
       ]
     },
     {
@@ -256438,7 +256446,7 @@
       "fixture": "lossless-claw",
       "code": "seam-inventory",
       "level": "log",
-      "message": "observed 5 hooks, 3 registrations, and 2 manifest contracts",
+      "message": "observed 5 hooks, 4 registrations, and 2 manifest contracts",
       "evidence": [
         "hook:before_prompt_build",
         "hook:before_reset",
@@ -256449,7 +256457,8 @@
         "registration:registerContextEngine",
         "registration:registerTool",
         "manifestContract:sessionActions",
-        "manifestContract:tools"
+        "manifestContract:tools",
+        "registration:registerSessionAction"
       ]
     },
     {
@@ -260894,14 +260903,14 @@
       "decision": "inspector-follow-up",
       "seam": "registration-capture",
       "action": "Expose or mirror a full public API capture shim before treating these runtime-only seams as covered.",
-      "evidence": "registerCommand, registerContextEngine"
+      "evidence": "registerCommand, registerContextEngine, registerSessionAction"
     },
     {
       "fixture": "lossless-claw",
       "decision": "no-action",
       "seam": "manifest-contract",
       "action": "Keep checking this declarative contract in default offline CI.",
-      "evidence": "sessionActions, tools"
+      "evidence": "tools"
     },
     {
       "fixture": "connectclaw",
@@ -261069,7 +261078,7 @@
       "decision": "no-action",
       "seam": "manifest-contract",
       "action": "Keep checking this declarative contract in default offline CI.",
-      "evidence": "agentToolResultMiddleware, documentExtractors, embeddedExtensionFactories, embeddingProviders, externalAuthProviders, gatewayMethodDispatch, imageGenerationProviders, mediaUnderstandingProviders, migrationProviders, musicGenerationProviders, realtimeTranscriptionProviders, realtimeVoiceProviders, speechProviders, tools, transcriptSourceProviders, trustedToolPolicies, usageProviders, videoGenerationProviders, webContentExtractors, webFetchProviders, webSearchProviders, workerProviders"
+      "evidence": "agentToolResultMiddleware, documentExtractors, embeddingProviders, externalAuthProviders, gatewayMethodDispatch, imageGenerationProviders, mediaUnderstandingProviders, migrationProviders, musicGenerationProviders, realtimeTranscriptionProviders, realtimeVoiceProviders, speechProviders, tools, transcriptSourceProviders, trustedToolPolicies, usageProviders, videoGenerationProviders, webContentExtractors, webFetchProviders, webSearchProviders, workerProviders"
     },
     {
       "fixture": "bluebubbles",
