@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { chmod, cp, lstat, mkdir, mkdtemp, readFile, readdir, realpath, rm, symlink, writeFile } from "node:fs/promises";
 import os from "node:os";
@@ -590,6 +590,13 @@ for (const fail of [false, true]) {
     item.package.artifactSource = "source-pack";
     item.source = { repo: "https://github.com/openclaw/openclaw.git", path: "extensions/fixture", ref: sourceRef };
     const repo = await miniatureRepo(t, [item], [pack(item, "1.2.3", fail)]);
+    if (!fail) {
+      execFileSync("git", ["init", "-q", repo.root]);
+      execFileSync("git", [
+        "-C", repo.root, "-c", "user.name=Crabpot Test", "-c", "user.email=crabpot@example.invalid",
+        "-c", "commit.gpgSign=false", "commit", "--allow-empty", "-q", "-m", "unrelated parent",
+      ]);
+    }
     const sourceRoot = path.join(repo.root, "host");
     await mkdir(path.join(sourceRoot, item.source.path), { recursive: true });
     await repo.json("host/package.json", { name: "inert-host", version: "1.0.0" });
@@ -608,6 +615,7 @@ for (const fail of [false, true]) {
       assert.equal(metadata.sourceMode, "source-pack");
       assert.equal(metadata.sourcePath, item.source.path);
       assert.equal(metadata.sourceRef, sourceRef);
+      assert.equal(metadata.gitHead, sourceRef);
       assert.equal(metadata.version, "1.2.3");
       assert.equal((await repo.readJson(`${item.path}/.crabpot-package/package.json`)).name, item.package.name);
     }

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Align Plugin Inspector source and npm on 0.5.2 for isolated batch capture, read-only workspace helper help and UTF-8 BOM support in plugin metadata.
+
 - Promote the Default Track test host to qualified OpenClaw 2026.12.15 source so compatibility checks cover the newer plugin API.
 
 - Use the Inspector state-path backport so Codex registration can complete in an isolated capture.
@@ -12,9 +14,17 @@
 
 - Apply a seven-day Dependabot cooldown to routine fixture updates and document coordinated OpenClaw release refreshes. Refresh 18 fixtures together from OpenClaw 2026.12.10 using the reviewed Dependabot updates. Thanks @dependabot.
 
+- Report the Prometheus Control UI interaction probe as blocked until its exporter is running with diagnostics enabled. Other Gateway methods still run.
+
+- Patch css-what and both domutils copies in HAPI and semver in HAPI, Teams and Yuanbao. Refresh fixture dependencies for those plugins and TencentDB, and advance Clawmetry to `2d80024` (#1259). Thanks @dependabot.
+
+- Update the Discord fallback to 2026.12.15 with bundled ws 8.23.0. Report the missing mock keyed store as a blocked Discord Activities registration while continuing both setup probes.
+
+- Refresh Lossless Claw (#268), TencentDB memory (#307) and NemoClaw (#1304). Keep the Lossless Claw session action manifest warning visible. Thanks @dependabot.
+
 - Reuse one fresh fixture inspection across dashboard publication reports, preserving the six existing producers, caller-owned resource budget, failure evidence, and separate profiling runs.
 
-- Update Plugin Inspector source to isolate module lookups across plugins, bound memory use in corpus scans, recognize the separate model hook registry, and validate required CLI values. The published package remains at 0.5.0.
+- Update Plugin Inspector source to isolate module lookups across plugins, bound memory use in corpus scans, recognize the separate model hook registry, and validate required CLI values.
 
 - Adopt Plugin Inspector 0.5.0 for inspection phase timing callbacks, reliable workflow initialization, batch fixes, and archive extraction/PAX security fixes.
 
@@ -24,6 +34,8 @@
 - Patch mutable HAPI tar, minimatch, cross-spawn (including the Windows command-injection fix in 7.1.2) and WebSocket dependencies and the Twitch WebSocket lock, retaining qualified host and plugin pins and documenting unresolved npm-bundled advisories.
 
 - Use the shared Crabbox skill for maintainer proof instead of a vendored workflow copy; document installation and preserve repository approval rules.
+
+- Keep source-packed fixtures and track metadata from inheriting an unrelated parent repository's commit when OpenClaw sources are unpacked inside a checkout.
 
 - Publish main dashboard updates through verified pull-request merges, retaining blocked reports and reserving the main writer for selected updates.
 

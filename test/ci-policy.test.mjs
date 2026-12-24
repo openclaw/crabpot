@@ -192,6 +192,10 @@ test("default ci policy classifies beta dashboard harness blockers", async () =>
         reason: "captured Discord subagent hook requires the host state-dir runtime",
       },
       {
+        seam: "registerGatewayMethod",
+        reason: "captured Prometheus interactions require a running exporter with diagnostics enabled",
+      },
+      {
         seam: "before_message_write",
         reason: "captured memory write hook requires host message content",
       },
@@ -201,7 +205,7 @@ test("default ci policy classifies beta dashboard harness blockers", async () =>
   assert.equal(report.status, "pass");
   assert.deepEqual(
     report.checks.filter((check) => check.id.startsWith("execution-results.blocked.")).map((check) => check.action),
-    ["warn", "warn", "warn", "warn", "warn", "warn"],
+    ["warn", "warn", "warn", "warn", "warn", "warn", "warn"],
   );
   assert.equal(validateCiPolicyReport(report).length, 0);
 });

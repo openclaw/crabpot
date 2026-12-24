@@ -31,6 +31,8 @@ export async function prepare({ root, env }) {
     } } },
   };
   writeFileSync(env.OPENCLAW_CONFIG_PATH, JSON.stringify(config));
+  // The shared host owns this whole fresh root, including failure preservation
+  // and removal after Gateway shutdown. No separate adapter cleanup is needed.
   mkdirSync(path.join(vaultRoot, "sources"), { recursive: true });
   writeFileSync(path.join(vaultRoot, "sources/fixture.md"),
     `---\npageType: source\nid: ${sourceId}\ntitle: Resource Source\n---\n# Resource Source\n\nDeterministic synthetic evidence for a local wiki cycle.\n`,

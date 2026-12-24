@@ -12,7 +12,7 @@ Strict: false
 | Fail                   | 0                                                          |
 | Warn                   | 1                                                          |
 | Pass                   | 7                                                          |
-| Allowed blocked rules  | 26                                                         |
+| Allowed blocked rules  | 27                                                         |
 | Expected warning rules | 1                                                          |
 | Fixture sets           | build, openclaw-beta, sdk-alias, side-effect-review, smoke |
 
