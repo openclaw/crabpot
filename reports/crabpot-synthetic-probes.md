@@ -7,14 +7,14 @@ Generated: deterministic
 | Metric              | Value |
 | ------------------- | ----- |
 | Fixtures            | 59    |
-| Probes              | 517   |
+| Probes              | 518   |
 | Hook probes         | 136   |
-| Registration probes | 381   |
-| Ready               | 507   |
+| Registration probes | 382   |
+| Ready               | 508   |
 | Blocked             | 10    |
 | Direct execution    | 182   |
 | Opt-in execution    | 39    |
-| Metadata-only       | 160   |
+| Metadata-only       | 161   |
 
 ## Probe Inventory
 
@@ -188,6 +188,7 @@ Generated: deterministic
 | lossless-claw          | registration | registerTool                           | ready   | direct           | plugins/lossless-claw/src/plugin/index.ts:1742                                   | tool name is stable; input schema is captured; result shape metadata is captured                |
 | lossless-claw          | registration | registerTool                           | ready   | direct           | plugins/lossless-claw/src/plugin/index.ts:1752                                   | tool name is stable; input schema is captured; result shape metadata is captured                |
 | lossless-claw          | registration | registerTool                           | ready   | direct           | plugins/lossless-claw/src/plugin/index.ts:1762                                   | tool name is stable; input schema is captured; result shape metadata is captured                |
+| lossless-claw          | registration | registerSessionAction                  | ready   | metadata-only    | plugins/lossless-claw/src/plugin/index.ts:1706                                   | registration arguments are captured                                                             |
 | connectclaw            | registration | registerCommand                        | ready   | direct           | plugins/connectclaw/packages/plugin/src/commands.ts:18                           | command id is stable; interactive command payload is captured                                   |
 | connectclaw            | registration | registerCommand                        | ready   | direct           | plugins/connectclaw/packages/plugin/src/commands.ts:64                           | command id is stable; interactive command payload is captured                                   |
 | connectclaw            | registration | registerService                        | ready   | lifecycle-opt-in | plugins/connectclaw/packages/plugin/src/hooks.ts:91                              | service id is stable; start/stop lifecycle handlers are captured                                |

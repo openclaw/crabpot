@@ -78,10 +78,26 @@ TencentDB memory is pinned to 1.0.2. Its top-level entry runs in isolation.
 The nested published plugin still lacks Node types and the offload client
 module. Its three existing build and import blockers remain visible.
 
+On newer OpenClaw source checkouts, the manifest contract keys are
+re-exported from `packages/plugin-package-contract/src/capabilities.ts`.
+When Inspector returns no keys, Crabpot checks the mapped manifest type,
+its import and the named re-export before reading the literal tuple. This
+does not execute host code. Missing or computed tuples still fail surface
+validation.
+
 Lossless Claw 0.15.1 registers the optional `lcm-control` session action.
 The pinned host exposes the registrar but omits `sessionActions` from its
 manifest contract keys. Preserve the metadata warning even when the plugin
-registers successfully.
+registers successfully. The capture plan records calls to
+`api.session.controls.registerSessionAction` from the SDK inventory. This is
+static evidence. It does not prove that an optional handler ran. When the
+inventory groups reads and calls together, the plan cites the member key
+because the inventory does not classify individual lines. A contract
+flagged for upstream repair stays out of the no-action row.
+
+Isolated workspace plans show a lockfile only when the prepare step copies
+it alongside the package. A fixture shim can have its own lock for dependency
+checks even when the extracted plugin has none.
 
 The Discord fallback uses 2026.12.15 with bundled ws 8.23.0. The
 [publication qualification](https://github.com/openclaw/openclaw/actions/runs/50250330182)

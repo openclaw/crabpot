@@ -635,7 +635,7 @@
           "entrypoint": "plugins/aiwerk-mcp-bridge/.crabpot-package/index.ts",
           "status": "ts-loader-required",
           "packageManager": "npm",
-          "lockfile": "plugins/aiwerk-mcp-bridge/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "typescript-source",
             "primary": "tsx",
@@ -1129,7 +1129,7 @@
           "entrypoint": "plugins/connectclaw/packages/plugin/index.ts",
           "status": "sdk-alias-required",
           "packageManager": "pnpm",
-          "lockfile": "plugins/connectclaw/pnpm-lock.yaml",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "typescript-source",
             "primary": "tsx",
@@ -1617,7 +1617,7 @@
           "entrypoint": "plugins/bluebubbles/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/bluebubbles/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -1735,7 +1735,7 @@
           "entrypoint": "plugins/bluebubbles/.crabpot-package/dist/index.js",
           "status": "sdk-alias-required",
           "packageManager": "npm",
-          "lockfile": "plugins/bluebubbles/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -1848,7 +1848,7 @@
           "entrypoint": "plugins/bluebubbles/.crabpot-package/setup-entry.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/bluebubbles/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -1966,7 +1966,7 @@
           "entrypoint": "plugins/bluebubbles/.crabpot-package/dist/setup-entry.js",
           "status": "sdk-alias-required",
           "packageManager": "npm",
-          "lockfile": "plugins/bluebubbles/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -2084,7 +2084,7 @@
           "entrypoint": "plugins/diagnostics-otel/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/diagnostics-otel/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -2146,7 +2146,7 @@
           "entrypoint": "plugins/diagnostics-otel/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/diagnostics-otel/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -2227,7 +2227,7 @@
           "entrypoint": "plugins/discord/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/discord/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -2289,7 +2289,7 @@
           "entrypoint": "plugins/discord/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/discord/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -2365,7 +2365,7 @@
           "entrypoint": "plugins/discord/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/discord/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -2441,7 +2441,7 @@
           "entrypoint": "plugins/discord/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/discord/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -2522,7 +2522,7 @@
           "entrypoint": "plugins/lobster/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/lobster/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -2584,7 +2584,7 @@
           "entrypoint": "plugins/lobster/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/lobster/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -2671,7 +2671,7 @@
           "entrypoint": "plugins/matrix/.crabpot-package/index.ts",
           "status": "sdk-alias-required",
           "packageManager": "npm",
-          "lockfile": "plugins/matrix/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "typescript-source",
             "primary": "tsx",
@@ -2812,7 +2812,7 @@
           "entrypoint": "plugins/matrix/.crabpot-package/setup-entry.ts",
           "status": "sdk-alias-required",
           "packageManager": "npm",
-          "lockfile": "plugins/matrix/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "typescript-source",
             "primary": "tsx",
@@ -2958,7 +2958,7 @@
           "entrypoint": "plugins/msteams/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/msteams/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -3020,7 +3020,7 @@
           "entrypoint": "plugins/msteams/.crabpot-package/dist/index.cjs",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/msteams/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -3102,7 +3102,7 @@
           "entrypoint": "plugins/msteams/.crabpot-package/dist/setup-entry.cjs",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/msteams/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -3184,7 +3184,7 @@
           "entrypoint": "plugins/msteams/.crabpot-package/dist/setup-entry.cjs",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/msteams/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -3271,7 +3271,7 @@
           "entrypoint": "plugins/nextcloud-talk/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/nextcloud-talk/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -3333,7 +3333,7 @@
           "entrypoint": "plugins/nextcloud-talk/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/nextcloud-talk/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -3409,7 +3409,7 @@
           "entrypoint": "plugins/nextcloud-talk/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/nextcloud-talk/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -3485,7 +3485,7 @@
           "entrypoint": "plugins/nextcloud-talk/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/nextcloud-talk/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -3566,7 +3566,7 @@
           "entrypoint": "plugins/nostr/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/nostr/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -3628,7 +3628,7 @@
           "entrypoint": "plugins/nostr/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/nostr/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -3704,7 +3704,7 @@
           "entrypoint": "plugins/nostr/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/nostr/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -3780,7 +3780,7 @@
           "entrypoint": "plugins/nostr/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/nostr/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -3861,7 +3861,7 @@
           "entrypoint": "plugins/voice-call/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/voice-call/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -3923,7 +3923,7 @@
           "entrypoint": "plugins/voice-call/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/voice-call/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -4005,7 +4005,7 @@
           "entrypoint": "plugins/voice-call/.crabpot-package/dist/setup-api.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/voice-call/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -4081,7 +4081,7 @@
           "entrypoint": "plugins/voice-call/.crabpot-package/dist/setup-api.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/voice-call/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -4162,7 +4162,7 @@
           "entrypoint": "plugins/zalo/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/zalo/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -4224,7 +4224,7 @@
           "entrypoint": "plugins/zalo/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/zalo/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -4300,7 +4300,7 @@
           "entrypoint": "plugins/zalo/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/zalo/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -4376,7 +4376,7 @@
           "entrypoint": "plugins/zalo/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/zalo/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -4457,7 +4457,7 @@
           "entrypoint": "plugins/zalouser/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/zalouser/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -4519,7 +4519,7 @@
           "entrypoint": "plugins/zalouser/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/zalouser/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -4595,7 +4595,7 @@
           "entrypoint": "plugins/zalouser/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/zalouser/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -4671,7 +4671,7 @@
           "entrypoint": "plugins/zalouser/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/zalouser/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -4752,7 +4752,7 @@
           "entrypoint": "plugins/feishu/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/feishu/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -4814,7 +4814,7 @@
           "entrypoint": "plugins/feishu/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/feishu/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -4890,7 +4890,7 @@
           "entrypoint": "plugins/feishu/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/feishu/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -4966,7 +4966,7 @@
           "entrypoint": "plugins/feishu/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/feishu/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -5047,7 +5047,7 @@
           "entrypoint": "plugins/tlon/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/tlon/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -5109,7 +5109,7 @@
           "entrypoint": "plugins/tlon/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/tlon/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -5191,7 +5191,7 @@
           "entrypoint": "plugins/tlon/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/tlon/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -5273,7 +5273,7 @@
           "entrypoint": "plugins/tlon/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/tlon/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -5360,7 +5360,7 @@
           "entrypoint": "plugins/twitch/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/twitch/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -5422,7 +5422,7 @@
           "entrypoint": "plugins/twitch/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/twitch/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -5504,7 +5504,7 @@
           "entrypoint": "plugins/twitch/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/twitch/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -5586,7 +5586,7 @@
           "entrypoint": "plugins/twitch/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/twitch/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -5673,7 +5673,7 @@
           "entrypoint": "plugins/mattermost/.crabpot-package/index.ts",
           "status": "sdk-alias-required",
           "packageManager": "npm",
-          "lockfile": "plugins/mattermost/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "typescript-source",
             "primary": "tsx",
@@ -5784,7 +5784,7 @@
           "entrypoint": "plugins/mattermost/.crabpot-package/setup-entry.ts",
           "status": "sdk-alias-required",
           "packageManager": "npm",
-          "lockfile": "plugins/mattermost/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "typescript-source",
             "primary": "tsx",
@@ -5900,7 +5900,7 @@
           "entrypoint": "plugins/synology-chat/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/synology-chat/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -5962,7 +5962,7 @@
           "entrypoint": "plugins/synology-chat/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/synology-chat/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -6038,7 +6038,7 @@
           "entrypoint": "plugins/synology-chat/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/synology-chat/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -6114,7 +6114,7 @@
           "entrypoint": "plugins/synology-chat/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/synology-chat/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -6195,7 +6195,7 @@
           "entrypoint": "plugins/brave-plugin/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/brave-plugin/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -6257,7 +6257,7 @@
           "entrypoint": "plugins/brave-plugin/.crabpot-package/dist/index.js",
           "status": "ready",
           "packageManager": "npm",
-          "lockfile": "plugins/brave-plugin/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -6318,7 +6318,7 @@
           "entrypoint": "plugins/codex/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/codex/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -6380,7 +6380,7 @@
           "entrypoint": "plugins/codex/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/codex/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -6467,7 +6467,7 @@
           "entrypoint": "plugins/diagnostics-prometheus/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/diagnostics-prometheus/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -6529,7 +6529,7 @@
           "entrypoint": "plugins/diagnostics-prometheus/.crabpot-package/dist/index.js",
           "status": "ready",
           "packageManager": "npm",
-          "lockfile": "plugins/diagnostics-prometheus/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -6590,7 +6590,7 @@
           "entrypoint": "plugins/google-meet/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/google-meet/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -6652,7 +6652,7 @@
           "entrypoint": "plugins/google-meet/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/google-meet/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -6733,7 +6733,7 @@
           "entrypoint": "plugins/diffs/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/diffs/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -6795,7 +6795,7 @@
           "entrypoint": "plugins/diffs/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/diffs/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -6876,7 +6876,7 @@
           "entrypoint": "plugins/memory-lancedb/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/memory-lancedb/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -6938,7 +6938,7 @@
           "entrypoint": "plugins/memory-lancedb/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/memory-lancedb/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -7025,7 +7025,7 @@
           "entrypoint": "plugins/whatsapp/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/whatsapp/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -7087,7 +7087,7 @@
           "entrypoint": "plugins/whatsapp/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/whatsapp/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -7163,7 +7163,7 @@
           "entrypoint": "plugins/whatsapp/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/whatsapp/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -7239,7 +7239,7 @@
           "entrypoint": "plugins/whatsapp/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/whatsapp/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -7401,7 +7401,7 @@
           "entrypoint": "plugins/memory-tencentdb/.crabpot-package/openclaw-plugin/dist/index.js",
           "status": "build-required",
           "packageManager": "npm",
-          "lockfile": "plugins/memory-tencentdb/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -7488,7 +7488,7 @@
           "entrypoint": "plugins/memory-tencentdb/.crabpot-package/index.ts",
           "status": "sdk-alias-required",
           "packageManager": "npm",
-          "lockfile": "plugins/memory-tencentdb/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "typescript-source",
             "primary": "tsx",
@@ -7939,7 +7939,7 @@
           "entrypoint": "plugins/hapi-openclaw/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/hapi-openclaw/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -8121,7 +8121,7 @@
           "entrypoint": "plugins/yuanbao/.crabpot-package/dist/index.js",
           "status": "sdk-alias-required",
           "packageManager": "npm",
-          "lockfile": "plugins/yuanbao/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -8206,7 +8206,7 @@
           "entrypoint": "plugins/yuanbao/.crabpot-package/dist/setup-entry.js",
           "status": "sdk-alias-required",
           "packageManager": "npm",
-          "lockfile": "plugins/yuanbao/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -8296,7 +8296,7 @@
           "entrypoint": "plugins/openclaw-weixin/.crabpot-package/index.ts",
           "status": "ts-loader-required",
           "packageManager": "npm",
-          "lockfile": "plugins/openclaw-weixin/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "typescript-source",
             "primary": "tsx",
@@ -8380,7 +8380,7 @@
           "entrypoint": "plugins/openclaw-weixin/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/openclaw-weixin/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -8461,7 +8461,7 @@
           "entrypoint": "plugins/lightclawbot/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/lightclawbot/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -8537,7 +8537,7 @@
           "entrypoint": "plugins/lightclawbot/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/lightclawbot/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",

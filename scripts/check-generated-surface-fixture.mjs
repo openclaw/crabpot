@@ -5,6 +5,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { readOptionValue } from "./cli-args.mjs";
 import { readConfiguredManifest, repoRoot } from "./manifest-lib.mjs";
+import { readCrabpotTarget } from "./openclaw-target.mjs";
 import {
   defaultPluginInspectorTimeoutMs,
   loadPluginInspectorPublicApi,
@@ -114,7 +115,7 @@ function isPathInside(parent, child) {
 export async function buildGeneratedSurfaceReport(options = {}) {
   const manifest = await readConfiguredManifest();
   const pluginInspector = await loadPluginInspectorPublicApi();
-  const targetOpenClaw = await pluginInspector.reports.readOpenClawTargetSurface({
+  const targetOpenClaw = await readCrabpotTarget(pluginInspector, {
     configuredPath:
       options.openclawPath === undefined
         ? resolveDefaultOpenClawPath(manifest)
