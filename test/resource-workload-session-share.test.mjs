@@ -69,8 +69,6 @@ for (const lateFailure of ["success", "close", "event", "shutdown", "shutdown-cl
       start() { this.options.onHelloOk({}); }
       request(method, params) {
         assert.equal(method, "node.invoke.result");
-        // Native session-share responses are JSON strings. An object payload
-        // passes transport validation but fails the receiver's envelope unwrap.
         assert.deepEqual(params, {
           id: "invocation", nodeId: this.options.deviceIdentity.deviceId,
           ok: true, payloadJSON: this.expectedPayloadJSON,
@@ -106,8 +104,6 @@ for (const lateFailure of ["success", "close", "event", "shutdown", "shutdown-cl
     const measure = async (name, count, cycle) => {
       for (let index = 0; index < count; index++) await cycle(index);
       if (name !== "warm-work" || lateFailure === "success") return;
-      // The host samples resources after the cycle returns; callbacks can still
-      // fail during that gap or while the adapter subsequently drains them.
       if (lateFailure === "close" || lateFailure === "earlier-workload") {
         client.options.onClose(1006, "late close");
       } else if (lateFailure === "event") {
@@ -256,7 +252,6 @@ for (const outcome of ["success", "connect-failure", "request-failure", "late-cl
       ...(["connect-failure", "deadline"].includes(outcome) || outcome.startsWith("connect-close") ? [] : [["node.pair.approve", { requestId: "pending" }]]),
       ["stop", { timeoutMs: 5_000 }],
     ]);
-    // The canceled connect deadline cannot trigger a second request or cleanup.
     t.mock.timers.tick(15_000);
     assert.equal(calls.filter(([method]) => method === "stop").length, 1);
   });
