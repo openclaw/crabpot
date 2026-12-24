@@ -4,7 +4,7 @@
   "private": true,
   "description": "Crabpot npm fixture shim for OpenClaw WhatsApp channel plugin.",
   "dependencies": {
-    "@openclaw/whatsapp": "2026.12.10"
+    "@openclaw/whatsapp": "2026.12.14"
   },
   "crabpot": {
     "fixture": "whatsapp",
