@@ -7,33 +7,33 @@ Status: PASS
 
 ## Counts
 
-| Metric                      | Value                                                                                                                 |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Breakages                   | 0                                                                                                                     |
-| Warnings                    | 93                                                                                                                    |
-| Suggestions                 | 244                                                                                                                   |
-| Issues                      | 337                                                                                                                   |
-| P0 issues                   | 7                                                                                                                     |
-| P1 issues                   | 125                                                                                                                   |
-| Live issues                 | 7                                                                                                                     |
-| Live P0 issues              | 7                                                                                                                     |
-| Compat gaps                 | 105                                                                                                                   |
-| Deprecation warnings        | 20                                                                                                                    |
-| Inspector gaps              | 162                                                                                                                   |
-| Upstream metadata           | 43                                                                                                                    |
-| Ref diff failures           | 0                                                                                                                     |
-| Ref diff warnings           | 0                                                                                                                     |
-| Policy failures             | 0                                                                                                                     |
-| Policy warnings             | 1                                                                                                                     |
-| Profile failures            | 0                                                                                                                     |
-| Profile warnings            | 2                                                                                                                     |
-| Execution pass              | 0                                                                                                                     |
-| Execution fail              | 0                                                                                                                     |
-| Execution blocked           | 0                                                                                                                     |
-| Windows portability risks   | 17                                                                                                                    |
-| Container portability risks | 17                                                                                                                    |
-| Jiti loader candidates      | 20                                                                                                                    |
-| Import loop                 | p50 4220 ms / p95 4226 ms / plugin delta RSS 0 MB / plugin delta CPU 0 ms / OpenClaw import 50.6 ms / activate 0.7 ms |
+| Metric                      | Value                                                                                                               |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Breakages                   | 0                                                                                                                   |
+| Warnings                    | 93                                                                                                                  |
+| Suggestions                 | 244                                                                                                                 |
+| Issues                      | 337                                                                                                                 |
+| P0 issues                   | 7                                                                                                                   |
+| P1 issues                   | 125                                                                                                                 |
+| Live issues                 | 7                                                                                                                   |
+| Live P0 issues              | 7                                                                                                                   |
+| Compat gaps                 | 105                                                                                                                 |
+| Deprecation warnings        | 20                                                                                                                  |
+| Inspector gaps              | 162                                                                                                                 |
+| Upstream metadata           | 43                                                                                                                  |
+| Ref diff failures           | 0                                                                                                                   |
+| Ref diff warnings           | 0                                                                                                                   |
+| Policy failures             | 0                                                                                                                   |
+| Policy warnings             | 1                                                                                                                   |
+| Profile failures            | 0                                                                                                                   |
+| Profile warnings            | 2                                                                                                                   |
+| Execution pass              | 0                                                                                                                   |
+| Execution fail              | 0                                                                                                                   |
+| Execution blocked           | 0                                                                                                                   |
+| Windows portability risks   | 17                                                                                                                  |
+| Container portability risks | 17                                                                                                                  |
+| Jiti loader candidates      | 20                                                                                                                  |
+| Import loop                 | p50 6549 ms / p95 6587 ms / plugin delta RSS 0 MB / plugin delta CPU 0 ms / OpenClaw import 66 ms / activate 1.2 ms |
 
 ## Top Issues
 

@@ -8,12 +8,12 @@
   },
   "summary": {
     "fixtureCount": 59,
-    "registrationCount": 381,
+    "registrationCount": 382,
     "hookCount": 136,
     "sdkImportCount": 3172,
     "packageEntrypointCount": 119,
     "issueProbeCount": 229,
-    "inspectorShimRequiredCount": 273,
+    "inspectorShimRequiredCount": 274,
     "compatAliasRequiredCount": 54
   },
   "fixtures": [
@@ -1867,6 +1867,19 @@
               },
               "run": "function"
             }
+          ]
+        },
+        {
+          "id": "registration.registerSessionAction:lossless-claw:plugins-lossless-claw-src-plugin-index-ts-1706",
+          "fixture": "lossless-claw",
+          "registrar": "registerSessionAction",
+          "ref": "plugins/lossless-claw/src/plugin/index.ts:1706",
+          "support": "inspector-shim-required",
+          "assertions": [
+            "registration arguments are captured"
+          ],
+          "syntheticArguments": [
+            {}
           ]
         }
       ],
@@ -47532,7 +47545,8 @@
       "target": "inspector-capture-api",
       "evidence": [
         "registerCommand @ plugins/lossless-claw/src/plugin/index.ts:1774",
-        "registerContextEngine @ plugins/lossless-claw/src/plugin/index.ts:1696"
+        "registerContextEngine @ plugins/lossless-claw/src/plugin/index.ts:1696",
+        "registerSessionAction @ plugins/lossless-claw/src/plugin/index.ts:1706"
       ],
       "assertions": [
         "registration arguments are recorded",

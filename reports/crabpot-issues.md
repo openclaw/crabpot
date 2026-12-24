@@ -5659,6 +5659,7 @@ _none_
   - evidence:
     - [registerCommand @ index.ts:1774](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/src/plugin/index.ts#L1774)
     - [registerContextEngine @ index.ts:1696](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/src/plugin/index.ts#L1696)
+    - [registerSessionAction @ index.ts:1706](https://github.com/Martian-Engineering/lossless-claw/blob/52cf67ab12b38070cc56ec8384d0caae344d51bb/src/plugin/index.ts#L1706)
 
 - 🟡 P2 **mcp-adapter** `inspector-capture-api`
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
