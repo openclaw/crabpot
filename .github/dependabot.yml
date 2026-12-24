@@ -10,6 +10,10 @@ updates:
       cronjob: "0 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 10
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      plugin-submodules:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -23,6 +27,10 @@ updates:
       cronjob: "10 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 5
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      npm-shim:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -36,6 +44,10 @@ updates:
       cronjob: "20 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 5
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      npm-shim:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -49,6 +61,10 @@ updates:
       cronjob: "30 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 5
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      npm-shim:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -62,6 +78,10 @@ updates:
       cronjob: "40 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 5
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      npm-shim:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -75,6 +95,10 @@ updates:
       cronjob: "50 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 5
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      npm-shim:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -88,6 +112,10 @@ updates:
       cronjob: "51 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 5
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      npm-shim:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -101,6 +129,10 @@ updates:
       cronjob: "01 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 5
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      npm-shim:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -114,6 +146,10 @@ updates:
       cronjob: "02 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 5
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      npm-shim:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -127,6 +163,10 @@ updates:
       cronjob: "03 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 5
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      npm-shim:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -140,6 +180,10 @@ updates:
       cronjob: "04 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 5
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      npm-shim:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -153,6 +197,10 @@ updates:
       cronjob: "05 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 5
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      npm-shim:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -166,6 +214,10 @@ updates:
       cronjob: "06 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 5
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      npm-shim:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -179,6 +231,10 @@ updates:
       cronjob: "07 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 5
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      npm-shim:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -192,6 +248,10 @@ updates:
       cronjob: "08 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 5
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      npm-shim:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -205,6 +265,10 @@ updates:
       cronjob: "09 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 5
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      npm-shim:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -218,6 +282,10 @@ updates:
       cronjob: "10 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 5
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      npm-shim:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -231,6 +299,10 @@ updates:
       cronjob: "11 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 5
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      npm-shim:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -244,6 +316,10 @@ updates:
       cronjob: "12 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 5
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      npm-shim:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -257,6 +333,10 @@ updates:
       cronjob: "13 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 5
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      npm-shim:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -270,6 +350,10 @@ updates:
       cronjob: "14 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 5
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      npm-shim:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -283,6 +367,10 @@ updates:
       cronjob: "15 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 5
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      npm-shim:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -296,6 +384,10 @@ updates:
       cronjob: "16 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 5
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      npm-shim:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -309,6 +401,10 @@ updates:
       cronjob: "17 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 5
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      npm-shim:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -322,6 +418,10 @@ updates:
       cronjob: "18 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 5
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      npm-shim:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -335,6 +435,10 @@ updates:
       cronjob: "19 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 5
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      npm-shim:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -348,6 +452,10 @@ updates:
       cronjob: "20 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 5
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      npm-shim:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -361,6 +469,10 @@ updates:
       cronjob: "21 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 5
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      npm-shim:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -374,6 +486,10 @@ updates:
       cronjob: "22 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 5
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      npm-shim:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -387,6 +503,10 @@ updates:
       cronjob: "24 9 * * *"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 5
+    # One PR per entry per day: each PR runs the full 3-OS sharded Check.
+    groups:
+      npm-shim:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"

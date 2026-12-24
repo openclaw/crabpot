@@ -62,16 +62,16 @@ jobs:
         run: echo "No fixture lock or security-checker changes; scheduled audit owns drift detection."
 
   manifest:
-    name: Default Track / Static checks (${{ matrix.os }})
+    name: Default Track / Static checks (${{ matrix.os }}, ${{ matrix.shard }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 240
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        # TEMP: xcode-27 removed — crabpot jobs (~2.5h each) were starving the org-shared
-        # macOS pool. Restore after PR CI is made fast. Original:
-        # os: [ubuntu-latest, xcode-27, windows-latest]
-        os: [ubuntu-latest, windows-latest]
+        # Every OS runs every gate, split into five parallel shards (~10-15 min
+        # wall each at 59 fixtures; the corpus inspection runs once per shard).
+        os: [ubuntu-latest, xcode-27, windows-latest]
+        shard: [host, corpus, inspect, reports, profile]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -103,18 +103,21 @@ jobs:
           pnpm --dir openclaw install --frozen-lockfile --ignore-scripts
       - id: suite
         shell: bash
-        # Leave time for Inspector smoke and artifacts after the full-corpus suite.
-        timeout-minutes: 225
+        # Leave time for Inspector smoke and artifacts after the shard.
+        timeout-minutes: ${{ matrix.shard == 'profile' && 35 || 25 }}
+        env:
+          # One whole-corpus inspection takes ~7.5 min on xcode-27 runners.
+          CRABPOT_STATIC_STEP_TIMEOUT_MS: "1200000"
         run: |
           plugin_track="${{ steps.openclaw-track.outputs.track }}"
           extra_args=(--openclaw-track "${{ steps.openclaw-track.outputs.track }}" --plugin-track "${plugin_track}")
           if [ "${{ steps.openclaw-track.outputs.track }}" = "development" ]; then
             extra_args=(--openclaw-track "${{ steps.openclaw-track.outputs.track }}" --fixture-set openclaw-beta --plugin-track source-pack)
           fi
-          node scripts/run-static-suite.mjs --write-reports --openclaw ./openclaw --policy dashboard --profile-runs 3 --plugin-inspector-smoke "${extra_args[@]}"
+          node scripts/run-static-suite.mjs --write-reports --openclaw ./openclaw --policy dashboard --profile-runs 3 --shard "${{ matrix.shard }}" --plugin-inspector-smoke "${extra_args[@]}"
       - name: Smoke source, packed, and published Plugin Inspector
         id: inspector-smoke
-        if: ${{ matrix.os == 'ubuntu-latest' }}
+        if: ${{ matrix.os == 'ubuntu-latest' && matrix.shard == 'inspect' }}
         shell: bash
         # Three complete artifact inspections retain individual 600s limits.
         timeout-minutes: 40
@@ -138,7 +141,7 @@ jobs:
           CRABPOT_PLUGIN_INSPECTOR_BIN="$packed_root/published/node_modules/.bin/plugin-inspector" CRABPOT_PLUGIN_INSPECTOR_DIR="$packed_root/published/node_modules/@openclaw/plugin-inspector" node scripts/run-plugin-inspector-smoke.mjs --check --runtime --resources --retirements --out reports/plugin-inspector-published-smoke
       - name: Compare current runtime profile
         id: comparison
-        if: ${{ !cancelled() && steps.suite.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.suite.outcome == 'success' && matrix.shard == 'profile' }}
         continue-on-error: true
         timeout-minutes: 10
         shell: bash
@@ -151,20 +154,24 @@ jobs:
           CRABPOT_CI_STEP_OUTCOMES: >-
             {"suite": ${{ toJSON(steps.suite) }},
              "comparison": ${{ toJSON(steps.comparison) }},
-             "inspector-smoke": ${{ matrix.os == 'ubuntu-latest' && toJSON(steps.inspector-smoke) || '{"outcome":"not-selected"}' }}}
+             "inspector-smoke": ${{ matrix.os == 'ubuntu-latest' && matrix.shard == 'inspect' && toJSON(steps.inspector-smoke) || '{"outcome":"not-selected"}' }}}
         run: node scripts/write-ci-summary.mjs --run-report --mode check --openclaw-label "${{ steps.openclaw-track.outputs.label }}" --github-step-summary
       - name: Upload CI reports
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: crabpot-default-track-reports-${{ matrix.os }}
+          name: crabpot-default-track-reports-${{ matrix.os }}-${{ matrix.shard }}
           path: reports/
           if-no-files-found: warn
 
   container-smoke:
-    name: Default Track / Container static checks
+    name: Default Track / Container static checks (${{ matrix.shard }})
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [host, corpus, inspect, reports, profile]
     container:
       image: node:24.24.0-bookworm
     steps:
@@ -181,14 +188,16 @@ jobs:
           path: openclaw
       - run: node --version
       - shell: bash
-        timeout-minutes: 225
+        timeout-minutes: ${{ matrix.shard == 'profile' && 35 || 25 }}
+        env:
+          CRABPOT_STATIC_STEP_TIMEOUT_MS: "1200000"
         run: |
           plugin_track="${{ steps.openclaw-track.outputs.track }}"
           extra_args=(--openclaw-track "${{ steps.openclaw-track.outputs.track }}" --plugin-track "${plugin_track}")
           if [ "${{ steps.openclaw-track.outputs.track }}" = "development" ]; then
             extra_args=(--openclaw-track "${{ steps.openclaw-track.outputs.track }}" --fixture-set openclaw-beta --plugin-track source-pack)
           fi
-          node scripts/run-static-suite.mjs --openclaw ./openclaw --policy dashboard --profile-runs 3 --plugin-inspector-smoke "${extra_args[@]}"
+          node scripts/run-static-suite.mjs --openclaw ./openclaw --policy dashboard --profile-runs 3 --shard "${{ matrix.shard }}" --plugin-inspector-smoke "${extra_args[@]}"
 
   changed-fixture-plan:
     name: Default Track / Resolve changed fixture matrix

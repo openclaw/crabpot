@@ -6,6 +6,9 @@ import { buildTestSteps } from "./run-tests.mjs";
 import { executeCiStep, readCiRun, reportKeyForCommand, startCiRun } from "./ci-report-handoff.mjs";
 import { reportSuiteSteps } from "./run-report-suite.mjs";
 
+// Declared before main() runs at module evaluation (see staticStepShard).
+export const staticSuiteShards = Object.freeze(["all", "host", "corpus", "inspect", "reports", "profile"]);
+
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   main();
 }
@@ -14,6 +17,7 @@ function main() {
   const args = parseArgs(process.argv.slice(2));
   const openclawArgs = args.openclawPath ? ["--openclaw", args.openclawPath] : [];
   const profileArgs = args.profileRuns ? ["--runs", args.profileRuns] : [];
+  const shard = args.shard;
   const pluginInspectorSmoke = args.pluginInspectorSmoke || args.policy === "release";
   const fixtureEnv = {
     ...(args.fixtureSet ? { CRABPOT_FIXTURE_SET: args.fixtureSet } : {}),
@@ -30,6 +34,7 @@ function main() {
     pluginInspectorSmoke,
     policyArgs: args.policy === "release" ? ["--strict"] : [],
     profileArgs,
+    shard,
     writeReports: args.writeReports,
     publicationReports: args.publicationReports,
   });
@@ -83,9 +88,11 @@ export function buildStaticSuiteSteps({
   pluginInspectorSmoke = false,
   policyArgs = [],
   profileArgs = [],
+  shard = "all",
   writeReports = false,
   publicationReports = false,
 } = {}) {
+  assertShard(shard);
   if (publicationReports) {
     return [["node", ["scripts/run-report-suite.mjs", "--publication-reports", "--run-report", ...openclawArgs], fixtureEnv]];
   }
@@ -104,13 +111,60 @@ export function buildStaticSuiteSteps({
     ...(openclawArgs.length === 0 ? [["node", ["scripts/behavior-eval.mjs", "--check"], fixtureEnv]] : []),
     ["node", ["scripts/run-report-suite.mjs", "--check", ...openclawArgs], fixtureEnv],
     ["node", ["scripts/import-loop-profile.mjs", "--check", ...profileArgs], fixtureEnv],
+    // The runtime profile measures each whole-corpus inspection once and the
+    // producers that share it per sample (~10 min on ubuntu-latest).
     ["node", ["scripts/profile-contract-runtime.mjs", "--check", ...openclawArgs, ...profileArgs], fixtureEnv],
     ["node", ["scripts/check-ci-policy.mjs", "--check", ...policyArgs], fixtureEnv],
   ];
-  return writeReports ? steps.map(([command, args, env]) => [command,
+  const selected = shard === "all" ? steps : steps.filter(([, args]) => {
+    const owner = staticStepShard(args);
+    return owner === "setup" || owner === shard;
+  });
+  // Test-only shards do not need the track-specific rematerialization that
+  // precedes the operational gates.
+  while (shard !== "all" && selected.length > 2 && staticStepShard(selected.at(-1)[1]) === "setup") selected.pop();
+  return writeReports ? selected.map(([command, args, env]) => [command,
     (reportKeyForCommand(args) || args[0] === "scripts/run-report-suite.mjs") && args.includes("--check")
       ? [...args, "--write", ...(["scripts/check-ci-policy.mjs", "scripts/run-report-suite.mjs"].includes(args[0]) ? ["--run-report"] : [])]
-      : args, env]) : steps;
+      : args, env]) : selected;
+}
+
+// Parallel PR lanes. Each shard repeats the cheap setup (contract check and
+// fixture materialization, ~1 min) and owns a disjoint slice of the gates,
+// sized so no shard exceeds ~7 min on ubuntu-latest at 59 fixtures:
+//   host     corpus host integration                         (~6 min)
+//   corpus   unit tests + no-host and beta corpus            (~6 min)
+//   inspect  fixture inspection + Plugin Inspector smoke     (~6.5 min)
+//   reports  manifest/contract checks, report suite, policy  (~6 min)
+//   profile  runtime profile                                 (~10 min)
+// The policy gate reads the compatibility report, so it stays with the report suite.
+
+export function staticStepShard(args) {
+  const [first, , file] = args;
+  if (first === "--test") {
+    if (file === "test/corpus/host.test.mjs") return "host";
+    return "corpus";
+  }
+  switch (first) {
+    case "scripts/check-openclaw-plugin-contracts.mjs":
+      return "setup";
+    case "scripts/sync-fixtures.mjs":
+      return args.includes("--materialize") ? "setup" : "reports";
+    case "scripts/inspect-fixtures.mjs":
+    case "scripts/run-plugin-inspector-smoke.mjs":
+      return "inspect";
+    case "scripts/profile-contract-runtime.mjs":
+      return "profile";
+    default:
+      return "reports";
+  }
+}
+
+function assertShard(shard) {
+  if (!staticSuiteShards.includes(shard)) {
+    throw new Error(`unknown static suite shard: ${shard} (expected one of ${staticSuiteShards.join(", ")})`);
+  }
+  return shard;
 }
 
 function parseArgs(argv) {
@@ -122,6 +176,7 @@ function parseArgs(argv) {
     pluginTrack: "",
     policy: "dashboard",
     profileRuns: "",
+    shard: "all",
     writeReports: false,
     publicationReports: false,
   };
@@ -162,6 +217,11 @@ function parseArgs(argv) {
     }
     if (arg === "--policy") {
       args.policy = assertPolicy(readOptionValue(argv, index, arg));
+      index += 1;
+      continue;
+    }
+    if (arg === "--shard") {
+      args.shard = assertShard(readOptionValue(argv, index, arg));
       index += 1;
       continue;
     }
