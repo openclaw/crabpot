@@ -19,6 +19,7 @@ export async function prepare({ env }) {
 }
 
 export async function cardCycle(rpc, index) {
+  // Todo cards without agent/run/execution fields cannot start real agent work.
   const input = {
     title: `Synthetic resource card ${index}`, status: "todo", notes: "fixture-v1",
     priority: "normal", labels: ["resource-fixture"],
@@ -45,6 +46,7 @@ export async function cardCycle(rpc, index) {
 
 export async function run({ rpc, measure }, requirements) {
   assert.deepEqual(Object.keys(requirements).sort(), ["first-use", "warm-work"]);
+  // Start from an observed empty store, not an assumption about a temporary path.
   assert.deepEqual((await rpc("workboard.cards.list", {})).cards, []);
   await measure("first-use", requirements["first-use"], (index) => cardCycle(rpc, index));
   await measure("warm-work", requirements["warm-work"], (index) => cardCycle(rpc, index + requirements["first-use"]));
