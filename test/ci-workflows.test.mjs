@@ -269,14 +269,13 @@ test("default check workflow runs OS and container static lanes", async () => {
   assert.match(workflow, /FIXTURE_SECURITY_RESULT: \$\{\{ needs\.fixture-security\.result \}\}/);
   assert.match(workflow, /test "\$\{FIXTURE_SECURITY_RESULT\}" = success/);
   assert.match(workflow, /name: Default Track \/ Static checks \(\$\{\{ matrix\.os \}\}, \$\{\{ matrix\.shard \}\}\)/);
-  assert.ok(workflow.includes(`shard: \${{ fromJSON(github.event_name == 'pull_request' && '["host","corpus","inspect","reports"]' || '["all"]') }}`));
+  assert.match(workflow, /^        shard: \[host, corpus, inspect, reports, profile\]$/m);
   assert.match(workflow, /--shard "\$\{\{ matrix\.shard \}\}"/);
-  // PRs gate on Linux; Windows runs after merge.
-  assert.ok(workflow.includes(`os: \${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest","windows-latest"]') }}`));
-  // TEMP (#1328): macOS lane disabled (org xcode-27 pool starvation).
-  assert.doesNotMatch(workflow.replace(/^\s*#.*$/gm, ""), /xcode-27/);
-  assert.match(workflow, /profile_args=\(--skip-runtime-profile\)/);
-  assert.doesNotMatch(workflow, /--profile-runs 3/);
+  // PRs gate on Linux; Windows and macOS run after merge.
+  assert.ok(workflow.includes(`os: \${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest","windows-latest","xcode-27"]') }}`));
+  // Every lane keeps the strict runtime profile in its own shard.
+  assert.match(workflow, /profile_args=\(--profile-runs 3\)/);
+  assert.match(workflow, /--policy dashboard "\$\{profile_args\[@\]\}" --shard "\$\{\{ matrix\.shard \}\}"/);
   assert.match(workflow, /container-smoke:/);
   assert.match(workflow, /^\s+image: node:24\.24\.0-bookworm$/m);
   assert.match(workflow, /node scripts\/openclaw-pin\.mjs --github-output/);

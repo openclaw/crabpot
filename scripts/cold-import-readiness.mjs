@@ -2,6 +2,7 @@
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseReportArgs } from "./report-cli-args.mjs";
+import { readInspectionSnapshot } from "./inspection-snapshot.mjs";
 import { readConfiguredManifest, repoRoot } from "./manifest-lib.mjs";
 import { loadPluginInspectorPublicApi } from "./plugin-inspector-source.mjs";
 
@@ -40,6 +41,9 @@ export async function runReportCommand(argv = process.argv.slice(2), options = {
 }
 
 export async function buildColdImportReadiness(options = {}) {
+  // Reuse a profiler's compatibility inspection instead of repeating it.
+  const snapshot = options.report ? null : readInspectionSnapshot({ openclawPath: options.openclawPath });
+  if (snapshot) options = { ...options, report: snapshot.inspected };
   const config = options.report
     ? undefined
     : {

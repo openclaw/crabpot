@@ -68,13 +68,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # PRs validate on Linux only, split into parallel shards (~10 min wall);
-        # Windows runs the unsharded suite after merge (push) so a Dependabot
-        # burst cannot monopolize shared runners.
-        # TEMP (#1328): xcode-27 stays off post-merge too until re-enabled
-        # deliberately; restore by adding "xcode-27" to the push list.
-        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest","windows-latest"]') }}
-        shard: ${{ fromJSON(github.event_name == 'pull_request' && '["host","corpus","inspect","reports"]' || '["all"]') }}
+        # Every lane runs the same five parallel shards (~10-15 min wall each).
+        # PRs validate on Linux; Windows and macOS run after merge (push) so a
+        # Dependabot burst cannot monopolize the org-shared xcode-27 pool.
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest","windows-latest","xcode-27"]') }}
+        shard: [host, corpus, inspect, reports, profile]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -107,24 +105,22 @@ jobs:
       - id: suite
         shell: bash
         # Leave time for Inspector smoke and artifacts after the full-corpus suite.
-        timeout-minutes: ${{ matrix.shard == 'all' && 35 || 15 }}
+        timeout-minutes: ${{ matrix.shard == 'profile' && 25 || 15 }}
         run: |
           plugin_track="${{ steps.openclaw-track.outputs.track }}"
           extra_args=(--openclaw-track "${{ steps.openclaw-track.outputs.track }}" --plugin-track "${plugin_track}")
           if [ "${{ steps.openclaw-track.outputs.track }}" = "development" ]; then
             extra_args=(--openclaw-track "${{ steps.openclaw-track.outputs.track }}" --fixture-set openclaw-beta --plugin-track source-pack)
           fi
-          # Runtime profiling re-runs 7 whole-corpus commands per sample (~6 min
-          # each at 59 fixtures). Keep one Linux sample for post-merge baselines
-          # only; PRs and non-Linux lanes skip it.
-          profile_args=(--skip-runtime-profile)
-          if [ "${{ github.event_name }}" != pull_request ] && [ "${{ matrix.os }}" = ubuntu-latest ]; then profile_args=(--profile-runs 1); fi
+          # The profile shard inspects the corpus once per inspection command and
+          # samples the producers that share it, so it keeps the strict sample count.
+          profile_args=(--profile-runs 3)
           node scripts/run-static-suite.mjs --write-reports --openclaw ./openclaw --policy dashboard "${profile_args[@]}" --shard "${{ matrix.shard }}" --plugin-inspector-smoke "${extra_args[@]}"
       - name: Smoke source, packed, and published Plugin Inspector
         id: inspector-smoke
         # The suite already runs the source Inspector smoke; the packed/published
         # triple re-inspection (~10 min) only needs to gate post-merge.
-        if: ${{ matrix.os == 'ubuntu-latest' && github.event_name != 'pull_request' }}
+        if: ${{ matrix.os == 'ubuntu-latest' && matrix.shard == 'inspect' && github.event_name != 'pull_request' }}
         shell: bash
         # Three complete artifact inspections retain individual 600s limits.
         timeout-minutes: 40
@@ -148,7 +144,7 @@ jobs:
           CRABPOT_PLUGIN_INSPECTOR_BIN="$packed_root/published/node_modules/.bin/plugin-inspector" CRABPOT_PLUGIN_INSPECTOR_DIR="$packed_root/published/node_modules/@openclaw/plugin-inspector" node scripts/run-plugin-inspector-smoke.mjs --check --runtime --resources --retirements --out reports/plugin-inspector-published-smoke
       - name: Compare current runtime profile
         id: comparison
-        if: ${{ !cancelled() && steps.suite.outcome == 'success' && github.event_name != 'pull_request' && matrix.os == 'ubuntu-latest' }}
+        if: ${{ !cancelled() && steps.suite.outcome == 'success' && github.event_name != 'pull_request' && matrix.os == 'ubuntu-latest' && matrix.shard == 'profile' }}
         continue-on-error: true
         timeout-minutes: 10
         shell: bash
@@ -161,7 +157,7 @@ jobs:
           CRABPOT_CI_STEP_OUTCOMES: >-
             {"suite": ${{ toJSON(steps.suite) }},
              "comparison": ${{ toJSON(steps.comparison) }},
-             "inspector-smoke": ${{ matrix.os == 'ubuntu-latest' && github.event_name != 'pull_request' && toJSON(steps.inspector-smoke) || '{"outcome":"not-selected"}' }}}
+             "inspector-smoke": ${{ matrix.os == 'ubuntu-latest' && matrix.shard == 'inspect' && github.event_name != 'pull_request' && toJSON(steps.inspector-smoke) || '{"outcome":"not-selected"}' }}}
         run: node scripts/write-ci-summary.mjs --run-report --mode check --openclaw-label "${{ steps.openclaw-track.outputs.label }}" --github-step-summary
       - name: Upload CI reports
         if: always()

@@ -126,7 +126,7 @@ test("static suite shards partition every gate exactly once", () => {
   const options = {
     openclawArgs: ["--openclaw", "./openclaw"],
     pluginInspectorSmoke: true,
-    skipRuntimeProfile: true,
+    profileArgs: ["--runs", "3"],
     fixtureEnv: { CRABPOT_PLUGIN_TRACK: "latest" },
   };
   const render = (steps) => steps.map(([, args]) => args.join(" "));
@@ -143,6 +143,9 @@ test("static suite shards partition every gate exactly once", () => {
   assert.equal(new Set(sharded).size, sharded.length);
   const reports = render(buildStaticSuiteSteps({ ...options, shard: "reports" }));
   assert.ok(reports.indexOf("scripts/run-report-suite.mjs --check --openclaw ./openclaw") < reports.indexOf("scripts/check-ci-policy.mjs --check"));
+  // The runtime profile owns its own lane so it never lengthens another shard.
+  assert.deepEqual(render(buildStaticSuiteSteps({ ...options, shard: "profile" })).at(-1),
+    "scripts/profile-contract-runtime.mjs --check --openclaw ./openclaw --runs 3");
   assert.throws(() => buildStaticSuiteSteps({ shard: "nope" }), /unknown static suite shard/);
 });
 

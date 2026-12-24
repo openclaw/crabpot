@@ -7,7 +7,7 @@ import { executeCiStep, readCiRun, reportKeyForCommand, startCiRun } from "./ci-
 import { reportSuiteSteps } from "./run-report-suite.mjs";
 
 // Declared before main() runs at module evaluation (see staticStepShard).
-export const staticSuiteShards = Object.freeze(["all", "host", "corpus", "inspect", "reports"]);
+export const staticSuiteShards = Object.freeze(["all", "host", "corpus", "inspect", "reports", "profile"]);
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   main();
@@ -114,8 +114,8 @@ export function buildStaticSuiteSteps({
     ...(openclawArgs.length === 0 ? [["node", ["scripts/behavior-eval.mjs", "--check"], fixtureEnv]] : []),
     ["node", ["scripts/run-report-suite.mjs", "--check", ...openclawArgs], fixtureEnv],
     ["node", ["scripts/import-loop-profile.mjs", "--check", ...profileArgs], fixtureEnv],
-    // The runtime profile re-runs whole-corpus report generation commands
-    // (commands x runs, serially); keep it off the PR critical path.
+    // The runtime profile measures each whole-corpus inspection once and the
+    // producers that share it per sample (~10 min on ubuntu-latest).
     ...(skipRuntimeProfile ? [] : [["node", ["scripts/profile-contract-runtime.mjs", "--check", ...openclawArgs, ...profileArgs], fixtureEnv]]),
     ["node", ["scripts/check-ci-policy.mjs", "--check", ...policyArgs], fixtureEnv],
   ];
@@ -139,6 +139,7 @@ export function buildStaticSuiteSteps({
 //   corpus   unit tests + no-host and beta corpus            (~6 min)
 //   inspect  fixture inspection + Plugin Inspector smoke     (~6.5 min)
 //   reports  manifest/contract checks, report suite, policy  (~6 min)
+//   profile  runtime profile                                 (~10 min)
 // The policy gate reads the compatibility report, so it stays with the report suite.
 
 export function staticStepShard(args) {
@@ -155,6 +156,8 @@ export function staticStepShard(args) {
     case "scripts/inspect-fixtures.mjs":
     case "scripts/run-plugin-inspector-smoke.mjs":
       return "inspect";
+    case "scripts/profile-contract-runtime.mjs":
+      return "profile";
     default:
       return "reports";
   }
