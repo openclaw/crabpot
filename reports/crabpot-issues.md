@@ -1014,7 +1014,7 @@ _none_
   - **conversation-access-hook**: memory-lancedb: conversation-access hooks need privacy-boundary probes
   - state: open · compat:untracked
   - evidence:
-    - agent_end @ plugins/memory-lancedb/.crabpot-package/dist/index.js:384
+    - agent_end @ plugins/memory-lancedb/.crabpot-package/dist/index.js:383
 
 - 🟠 P1 **memory-tencentdb** `inspector-gap` `inspector-follow-up`
   - **conversation-access-hook**: memory-tencentdb: conversation-access hooks need privacy-boundary probes
@@ -1378,14 +1378,16 @@ _none_
   - **registration-capture-gap**: diagnostics-otel: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - registerService @ plugins/diagnostics-otel/.crabpot-package/dist/index.js:9
+    - registerGatewayMethod @ plugins/diagnostics-otel/.crabpot-package/dist/index.js:18
+    - registerService @ plugins/diagnostics-otel/.crabpot-package/dist/index.js:11
 
 - 🟡 P2 **diagnostics-prometheus** `inspector-gap` `inspector-follow-up`
   - **registration-capture-gap**: diagnostics-prometheus: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - registerHttpRoute @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1888
-    - registerService @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1887
+    - registerGatewayMethod @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1973
+    - registerHttpRoute @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1966
+    - registerService @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1965
 
 - 🟡 P2 **diffs** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: diffs: cold import requires dependency installation in an isolated workspace
@@ -1470,7 +1472,7 @@ _none_
   - **channel-contract-probe**: discord: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/discord/.crabpot-package/dist/.setup/channel-D6ywRo-O.mjs:408
+    - createChatChannelPlugin @ plugins/discord/.crabpot-package/dist/.setup/channel-dEQw9uYK.mjs:408
 
 - 🟡 P2 **discord** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: discord: cold import requires dependency installation in an isolated workspace
@@ -1497,7 +1499,7 @@ _none_
   - **channel-contract-probe**: feishu: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-C-djqEET.mjs:2224
+    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-BZuPd-Y_.mjs:2224
 
 - 🟡 P2 **feishu** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: feishu: cold import requires dependency installation in an isolated workspace
@@ -1831,8 +1833,8 @@ _none_
   - **registration-capture-gap**: memory-lancedb: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - registerMemoryCapability @ plugins/memory-lancedb/.crabpot-package/dist/index.js:163
-    - registerService @ plugins/memory-lancedb/.crabpot-package/dist/index.js:468
+    - registerMemoryCapability @ plugins/memory-lancedb/.crabpot-package/dist/index.js:162
+    - registerService @ plugins/memory-lancedb/.crabpot-package/dist/index.js:467
     - registerService @ plugins/memory-lancedb/.crabpot-package/dist/index.js:81
 
 - 🟡 P2 **memory-tencentdb** `inspector-gap` `inspector-follow-up`
@@ -1915,7 +1917,7 @@ _none_
   - **channel-contract-probe**: msteams: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/msteams/.crabpot-package/dist/.setup/channel-D6DQK_Cv.cjs:908
+    - createChatChannelPlugin @ plugins/msteams/.crabpot-package/dist/.setup/channel-BO0ppdlj.cjs:908
 
 - 🟡 P2 **msteams** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: msteams: cold import requires dependency installation in an isolated workspace
@@ -2200,7 +2202,7 @@ _none_
   - **channel-contract-probe**: whatsapp: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-B0kLXY7W.mjs:324
+    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-DYEUXZ2o.mjs:324
 
 - 🟡 P2 **whatsapp** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: whatsapp: cold import requires dependency installation in an isolated workspace
@@ -2259,7 +2261,7 @@ _none_
   - **channel-contract-probe**: zalouser: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/zalouser/.crabpot-package/dist/.setup/channel-BP987siR.mjs:253
+    - createChatChannelPlugin @ plugins/zalouser/.crabpot-package/dist/.setup/channel-CqrTQ9Vh.mjs:253
 
 - 🟡 P2 **zalouser** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: zalouser: cold import requires dependency installation in an isolated workspace
@@ -3132,7 +3134,7 @@ _none_
   - **conversation-access-hook**: memory-lancedb: conversation-access hooks need privacy-boundary probes
   - state: open · compat:untracked
   - evidence:
-    - agent_end @ plugins/memory-lancedb/.crabpot-package/dist/index.js:384
+    - agent_end @ plugins/memory-lancedb/.crabpot-package/dist/index.js:383
 
 - 🟠 P1 **memory-lancedb** `compat-gap` `core-compat-adapter`
   - **missing-compat-record**: memory-lancedb: compat-dependent behavior lacks registry coverage
@@ -3952,14 +3954,16 @@ _none_
   - **registration-capture-gap**: diagnostics-otel: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - registerService @ plugins/diagnostics-otel/.crabpot-package/dist/index.js:9
+    - registerGatewayMethod @ plugins/diagnostics-otel/.crabpot-package/dist/index.js:18
+    - registerService @ plugins/diagnostics-otel/.crabpot-package/dist/index.js:11
 
 - 🟡 P2 **diagnostics-prometheus** `inspector-gap` `inspector-follow-up`
   - **registration-capture-gap**: diagnostics-prometheus: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - registerHttpRoute @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1888
-    - registerService @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1887
+    - registerGatewayMethod @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1973
+    - registerHttpRoute @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1966
+    - registerService @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1965
 
 - 🟡 P2 **diffs** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: diffs: cold import requires dependency installation in an isolated workspace
@@ -4090,7 +4094,7 @@ _none_
   - **channel-contract-probe**: discord: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/discord/.crabpot-package/dist/.setup/channel-D6ywRo-O.mjs:408
+    - createChatChannelPlugin @ plugins/discord/.crabpot-package/dist/.setup/channel-dEQw9uYK.mjs:408
 
 - 🟡 P2 **discord** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: discord: cold import requires dependency installation in an isolated workspace
@@ -4117,7 +4121,7 @@ _none_
   - **channel-contract-probe**: feishu: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-C-djqEET.mjs:2224
+    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-BZuPd-Y_.mjs:2224
 
 - 🟡 P2 **feishu** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: feishu: cold import requires dependency installation in an isolated workspace
@@ -4575,8 +4579,8 @@ _none_
   - **registration-capture-gap**: memory-lancedb: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - registerMemoryCapability @ plugins/memory-lancedb/.crabpot-package/dist/index.js:163
-    - registerService @ plugins/memory-lancedb/.crabpot-package/dist/index.js:468
+    - registerMemoryCapability @ plugins/memory-lancedb/.crabpot-package/dist/index.js:162
+    - registerService @ plugins/memory-lancedb/.crabpot-package/dist/index.js:467
     - registerService @ plugins/memory-lancedb/.crabpot-package/dist/index.js:81
 
 - 🟡 P2 **memory-tencentdb** `deprecation-warning` `core-compat-adapter`
@@ -4741,7 +4745,7 @@ _none_
   - **channel-contract-probe**: msteams: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/msteams/.crabpot-package/dist/.setup/channel-D6DQK_Cv.cjs:908
+    - createChatChannelPlugin @ plugins/msteams/.crabpot-package/dist/.setup/channel-BO0ppdlj.cjs:908
 
 - 🟡 P2 **msteams** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: msteams: cold import requires dependency installation in an isolated workspace
@@ -5154,7 +5158,7 @@ _none_
   - **channel-contract-probe**: whatsapp: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-B0kLXY7W.mjs:324
+    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-DYEUXZ2o.mjs:324
 
 - 🟡 P2 **whatsapp** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: whatsapp: cold import requires dependency installation in an isolated workspace
@@ -5249,7 +5253,7 @@ _none_
   - **channel-contract-probe**: zalouser: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/zalouser/.crabpot-package/dist/.setup/channel-BP987siR.mjs:253
+    - createChatChannelPlugin @ plugins/zalouser/.crabpot-package/dist/.setup/channel-CqrTQ9Vh.mjs:253
 
 - 🟡 P2 **zalouser** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: zalouser: cold import requires dependency installation in an isolated workspace
@@ -5355,7 +5359,7 @@ _none_
   - contract: LLM observer hooks receive documented prompt/output fields with expected redaction behavior.
   - id: `hook.llm-observer.privacy-payload:memory-lancedb`
   - evidence:
-    - agent_end @ plugins/memory-lancedb/.crabpot-package/dist/index.js:384
+    - agent_end @ plugins/memory-lancedb/.crabpot-package/dist/index.js:383
 
 - 🟠 P1 **memory-tencentdb** `hook-runner`
   - contract: LLM observer hooks receive documented prompt/output fields with expected redaction behavior.
@@ -6378,14 +6382,16 @@ _none_
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
   - id: `api.capture.runtime-registrars:diagnostics-otel`
   - evidence:
-    - registerService @ plugins/diagnostics-otel/.crabpot-package/dist/index.js:9
+    - registerGatewayMethod @ plugins/diagnostics-otel/.crabpot-package/dist/index.js:18
+    - registerService @ plugins/diagnostics-otel/.crabpot-package/dist/index.js:11
 
 - 🟢 P3 **diagnostics-prometheus** `inspector-capture-api`
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
   - id: `api.capture.runtime-registrars:diagnostics-prometheus`
   - evidence:
-    - registerHttpRoute @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1888
-    - registerService @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1887
+    - registerGatewayMethod @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1973
+    - registerHttpRoute @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1966
+    - registerService @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1965
 
 - 🟢 P3 **diffs** `inspector-capture-api`
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
@@ -6440,8 +6446,8 @@ _none_
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
   - id: `api.capture.runtime-registrars:memory-lancedb`
   - evidence:
-    - registerMemoryCapability @ plugins/memory-lancedb/.crabpot-package/dist/index.js:163
-    - registerService @ plugins/memory-lancedb/.crabpot-package/dist/index.js:468
+    - registerMemoryCapability @ plugins/memory-lancedb/.crabpot-package/dist/index.js:162
+    - registerService @ plugins/memory-lancedb/.crabpot-package/dist/index.js:467
     - registerService @ plugins/memory-lancedb/.crabpot-package/dist/index.js:81
 
 - 🟢 P3 **memos-cloud** `inspector-capture-api`
@@ -6488,13 +6494,13 @@ _none_
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
   - id: `channel.runtime.envelope-config-metadata:discord`
   - evidence:
-    - createChatChannelPlugin @ plugins/discord/.crabpot-package/dist/.setup/channel-D6ywRo-O.mjs:408
+    - createChatChannelPlugin @ plugins/discord/.crabpot-package/dist/.setup/channel-dEQw9uYK.mjs:408
 
 - 🟢 P3 **feishu** `channel-runtime`
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
   - id: `channel.runtime.envelope-config-metadata:feishu`
   - evidence:
-    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-C-djqEET.mjs:2224
+    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-BZuPd-Y_.mjs:2224
 
 - 🟢 P3 **lightclawbot** `channel-runtime`
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
@@ -6513,7 +6519,7 @@ _none_
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
   - id: `channel.runtime.envelope-config-metadata:msteams`
   - evidence:
-    - createChatChannelPlugin @ plugins/msteams/.crabpot-package/dist/.setup/channel-D6DQK_Cv.cjs:908
+    - createChatChannelPlugin @ plugins/msteams/.crabpot-package/dist/.setup/channel-BO0ppdlj.cjs:908
 
 - 🟢 P3 **nextcloud-talk** `channel-runtime`
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
@@ -6549,7 +6555,7 @@ _none_
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
   - id: `channel.runtime.envelope-config-metadata:whatsapp`
   - evidence:
-    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-B0kLXY7W.mjs:324
+    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-DYEUXZ2o.mjs:324
 
 - 🟢 P3 **zalo** `channel-runtime`
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
@@ -6561,7 +6567,7 @@ _none_
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
   - id: `channel.runtime.envelope-config-metadata:zalouser`
   - evidence:
-    - createChatChannelPlugin @ plugins/zalouser/.crabpot-package/dist/.setup/channel-BP987siR.mjs:253
+    - createChatChannelPlugin @ plugins/zalouser/.crabpot-package/dist/.setup/channel-CqrTQ9Vh.mjs:253
 
 - 🟢 P3 **memos-cloud** `hook-runner`
   - contract: Legacy before_agent_start remains wired until plugins migrate to before_model_resolve and before_prompt_build.
