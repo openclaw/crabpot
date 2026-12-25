@@ -1,6 +1,7 @@
 name: OpenClaw Ref Compatibility Run
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - "openclaw-ref-run/**"
@@ -15,6 +16,7 @@ concurrency:
 jobs:
   request:
     name: Validate compatibility request
+    if: ${{ github.ref_type == 'branch' && startsWith(github.ref_name, 'openclaw-ref-run/') }}
     runs-on: ubuntu-latest
     outputs:
       mode: ${{ steps.request.outputs.mode }}
@@ -411,7 +413,7 @@ jobs:
     name: Delete ephemeral compatibility branch
     runs-on: ubuntu-latest
     needs: [request, static-contract, ref-diff, fixture-plan, isolated-fixture]
-    if: ${{ always() && startsWith(github.ref_name, 'openclaw-ref-run/') }}
+    if: ${{ always() && github.ref_type == 'branch' && startsWith(github.ref_name, 'openclaw-ref-run/') }}
     permissions:
       contents: write
     steps:
