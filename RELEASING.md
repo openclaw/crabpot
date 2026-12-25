@@ -1,7 +1,7 @@
 # Releasing Crabpot
 
 Crabpot ships the compatibility testbed as source on GitHub through
-[the pinned `release-source.yml` workflow](https://github.com/openclaw/release-workflows/blob/99313604435007b1bf10d809cf997a12458001e5/.github/workflows/release-source.yml).
+[the pinned `release-source.yml` workflow](https://github.com/openclaw/release-workflows/blob/647e723d6e55a329614665b2d0ace005aace7ad1/.github/workflows/release-source.yml).
 The root npm package is private; pinned plugin fixtures belong to their upstream
 publishers. There is no Crabpot npm publication, native binary, or Homebrew
 formula. Releases attach frozen-commit source tar/zip archives, exact notes, an
