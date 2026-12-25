@@ -1,13 +1,15 @@
 #!/usr/bin/env node
+import { mkdtempSync, rmSync } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { formatSampledMetric } from "./profile-metrics.mjs";
 import { readOptionValue } from "./cli-args.mjs";
-import { inspectManifest } from "./inspect-fixtures.mjs";
+import { inspectionSnapshotEnv, readInspectionSnapshot } from "./inspection-snapshot.mjs";
 import { repoRoot } from "./manifest-lib.mjs";
 import { loadPluginInspectorPublicApi } from "./plugin-inspector-source.mjs";
-import { buildReport } from "./report-lib.mjs";
-import { profileCommands } from "./runtime-profile-plan.mjs";
+import { buildReportFromInspection } from "./report-lib.mjs";
+import { profileCommandRuns, profileCommands } from "./runtime-profile-plan.mjs";
 import { staticStepTimeoutMs, boundedNodeOptions } from "./static-step.mjs";
 
 export const defaultProfileJsonPath = path.join(repoRoot, "reports/crabpot-runtime-profile.json");
@@ -98,20 +100,121 @@ function parseArgs(argv) {
 
 export async function buildRuntimeProfile(options = {}) {
   const timeoutMs = options.timeoutMs ?? staticStepTimeoutMs();
-  const report = options.report ?? (await buildReport({ openclawPath: options.openclawPath }));
-  const inspection = options.inspection ?? (await inspectManifest());
-  return pluginInspector.buildRuntimeProfile({
-    ...crabpotRuntimeProfileOptions,
-    ...options,
-    timeoutMs,
-    env: {
+  const runs = options.runs ?? 1;
+  const commands = options.commands ?? crabpotRuntimeProfileOptions.commands;
+  // The compatibility inspection is measured once and shared through a
+  // snapshot, so producer samples report their own cost instead of each
+  // repeating the whole-corpus inspection.
+  const snapshotDir = mkdtempSync(path.join(os.tmpdir(), "crabpot-profile-inspection-"));
+  const snapshotPath = path.join(snapshotDir, "inspection.json");
+  try {
+    const env = {
       CRABPOT_REPORT_GENERATED_AT: "deterministic",
       ...options.env,
       NODE_OPTIONS: boundedNodeOptions(options.env?.NODE_OPTIONS),
-    },
-    inspection,
-    report,
-    rootDir: options.rootDir ?? crabpotRuntimeProfileOptions.rootDir,
+    };
+    const profiles = [];
+    for (const command of commands) {
+      const shared = command.writesInspectionSnapshot || command.readsInspectionSnapshot;
+      profiles.push(await pluginInspector.buildRuntimeProfile({
+        ...crabpotRuntimeProfileOptions,
+        ...options,
+        commands: [shared ? { ...command, env: { ...command.env, [inspectionSnapshotEnv]: snapshotPath } } : command],
+        runs: profileCommandRuns(command, runs),
+        timeoutMs,
+        env,
+        report: options.report ?? { fixtures: [] },
+        inspection: options.inspection ?? { inspections: [] },
+        rootDir: options.rootDir ?? crabpotRuntimeProfileOptions.rootDir,
+      }));
+    }
+    const report = options.report ?? (await snapshotReport(snapshotPath, options));
+    return mergeRuntimeProfiles(profiles, {
+      runs,
+      report,
+      inspection: options.inspection ?? { inspections: report.fixtures ?? [] },
+      buildRuntimeProfile: pluginInspector.buildRuntimeProfile,
+    });
+  } finally {
+    rmSync(snapshotDir, { recursive: true, force: true });
+  }
+}
+
+async function snapshotReport(snapshotPath, options) {
+  let input;
+  try {
+    input = readInspectionSnapshot({ openclawPath: options.openclawPath }, { [inspectionSnapshotEnv]: snapshotPath });
+  } catch {
+    // A failed inspection sample is already recorded with its exit code.
+    return { fixtures: [] };
+  }
+  return input ? buildReportFromInspection(input) : { fixtures: [] };
+}
+
+/** Combine per-command profiles (each with its own sample count) into one artifact. */
+export async function mergeRuntimeProfiles(profiles, { runs, report, inspection, buildRuntimeProfile }) {
+  // Let the Inspector summarize the target and fixture surface from the shared report.
+  const context = await buildRuntimeProfile({ commands: [], runs: 1, report, inspection });
+  const commands = profiles.flatMap((profile) => profile.commands);
+  return {
+    ...context,
+    generatedAt: profiles[0]?.generatedAt ?? context.generatedAt,
+    runs,
+    platform: profiles[0]?.platform ?? context.platform,
+    summary: summarizeProfile(commands),
+    groups: summarizeCommandGroups(commands),
+    commands,
+  };
+}
+
+// Mirrors plugin-inspector's runtime-profile summary for commands sampled at
+// different counts; keep field names in step with its renderer and diff.
+function percentile(sortedValues, percentileValue) {
+  if (sortedValues.length === 0) return 0;
+  return sortedValues[Math.min(sortedValues.length - 1, Math.ceil(sortedValues.length * percentileValue) - 1)];
+}
+
+function sortedMetric(samples, field) {
+  return samples.map((sample) => sample[field]).sort((left, right) => left - right);
+}
+
+function sampleTotal(commands, field, fallback = () => 0) {
+  return commands.reduce((sum, command) => sum + (command[field] ?? fallback(command)), 0);
+}
+
+function summarizeProfile(commands) {
+  const wallTimes = commands.map((command) => command.wallMs.median).sort((left, right) => left - right);
+  const max = (field) => Math.max(0, ...commands.map((command) => command[field].max));
+  return {
+    commandCount: commands.length,
+    sampleCount: commands.reduce((sum, command) => sum + (command.samples?.length ?? 0), 0),
+    rssSampleCount: sampleTotal(commands, "rssSampleCount", (command) => (command.peakRssMb?.max > 0 ? 1 : 0)),
+    cpuSampleCount: sampleTotal(commands, "cpuSampleCount"),
+    wallTimeBasis: "command-median-p95",
+    p50WallMs: percentile(wallTimes, 0.5),
+    p95WallMs: percentile(wallTimes, 0.95),
+    maxPeakRssMb: max("peakRssMb"),
+    maxRssDeltaMb: max("rssDeltaMb"),
+    maxCpuMsEstimate: max("cpuMsEstimate"),
+    maxHarnessHeapDeltaMb: max("harnessHeapDeltaMb"),
+  };
+}
+
+function summarizeCommandGroups(commands) {
+  const groups = Map.groupBy(commands, (command) => command.category ?? "uncategorized");
+  return [...groups.entries()].map(([category, categoryCommands]) => {
+    const samples = categoryCommands.flatMap((command) => command.samples);
+    return {
+      category,
+      commandCount: categoryCommands.length,
+      p50WallMs: percentile(sortedMetric(samples, "wallMs"), 0.5),
+      p95WallMs: percentile(sortedMetric(samples, "wallMs"), 0.95),
+      maxPeakRssMb: sortedMetric(samples, "peakRssMb").at(-1) ?? 0,
+      maxCpuMsEstimate: sortedMetric(samples, "cpuMsEstimate").at(-1) ?? 0,
+      rssSampleCount: sampleTotal(categoryCommands, "rssSampleCount", (command) => (command.peakRssMb?.max > 0 ? 1 : 0)),
+      cpuSampleCount: sampleTotal(categoryCommands, "cpuSampleCount"),
+      commands: categoryCommands.map((command) => command.id),
+    };
   });
 }
 

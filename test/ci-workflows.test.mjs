@@ -271,9 +271,15 @@ test("default check workflow runs OS and container static lanes", async () => {
   assert.match(workflow, /npm run check:fixture-security/);
   assert.match(workflow, /FIXTURE_SECURITY_RESULT: \$\{\{ needs\.fixture-security\.result \}\}/);
   assert.match(workflow, /test "\$\{FIXTURE_SECURITY_RESULT\}" = success/);
-  assert.match(workflow, /name: Default Track \/ Static checks \(\$\{\{ matrix\.os \}\}\)/);
-  // TEMP: macOS lane disabled (org xcode-27 pool starvation); restore with the workflow.
-  assert.match(workflow, /os: \[ubuntu-latest, windows-latest\]/);
+  assert.match(workflow, /name: Default Track \/ Static checks \(\$\{\{ matrix\.os \}\}, \$\{\{ matrix\.shard \}\}\)/);
+  assert.match(workflow, /^        shard: \[host, corpus, inspect, reports, profile\]$/m);
+  assert.match(workflow, /--shard "\$\{\{ matrix\.shard \}\}"/);
+  // Every OS runs every shard, including the strict runtime profile, on PRs too.
+  assert.match(workflow, /^        os: \[ubuntu-latest, xcode-27, windows-latest\]$/m);
+  assert.doesNotMatch(workflow, /github\.event_name == 'pull_request' && '\[/);
+  assert.equal(workflow.match(/--profile-runs 3 --shard "\$\{\{ matrix\.shard \}\}"/g)?.length, 2);
+  // One corpus inspection exceeds the 10 min default per-step limit on xcode-27.
+  assert.equal(workflow.match(/CRABPOT_STATIC_STEP_TIMEOUT_MS: "1200000"/g)?.length, 2);
   assert.match(workflow, /container-smoke:/);
   assert.match(workflow, /^\s+image: node:24\.24\.0-bookworm$/m);
   assert.match(workflow, /node scripts\/openclaw-pin\.mjs --github-output/);
@@ -282,7 +288,7 @@ test("default check workflow runs OS and container static lanes", async () => {
   assert.match(workflow, /node scripts\/run-static-suite\.mjs[\s\S]*--openclaw \.\/openclaw[\s\S]*--plugin-inspector-smoke/);
   assert.match(workflow, /--plugin-track "\$\{plugin_track\}"/);
   assert.match(workflow, /--fixture-set openclaw-beta --plugin-track source-pack/);
-  assert.match(workflow, /crabpot-default-track-reports-\$\{\{ matrix\.os \}\}/);
+  assert.match(workflow, /crabpot-default-track-reports-\$\{\{ matrix\.os \}\}-\$\{\{ matrix\.shard \}\}/);
   assert.match(workflow, /name: Default Track \(pinned OpenClaw\)/);
   assert.match(workflow, /needs: \[fixture-security, manifest, container-smoke, changed-fixture-plan, changed-isolated-fixture\]/);
 });

@@ -4,6 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { buildRuntimeProfile, validateRuntimeProfile, writeRuntimeProfile } from "../scripts/profile-contract-runtime.mjs";
+import { staticStepTimeoutMs } from "../scripts/static-step.mjs";
 
 test("runtime profile applies the static command deadline to every sample and preserves failures", async () => {
   const previous = process.env.CRABPOT_STATIC_STEP_TIMEOUT_MS;
@@ -66,7 +67,8 @@ test("runtime profile artifacts retain a failed child's exception between succes
   const failed = samples[1];
   assert.equal(failed.timedOut, false);
   assert.equal(failed.cancelled, false);
-  assert.equal(failed.timeoutMs, 600_000);
+  // CI lanes raise the per-step limit through CRABPOT_STATIC_STEP_TIMEOUT_MS.
+  assert.equal(failed.timeoutMs, staticStepTimeoutMs());
   assert.match(failed.processOutput.stderr, /Error: synthetic capture failure/);
   assert.match(failed.processOutput.stderr, /Node\.js v/);
   assert.equal(failed.processOutput.outputTruncated, false);
