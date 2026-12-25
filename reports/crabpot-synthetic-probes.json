@@ -2,12 +2,12 @@
   "generatedAt": "deterministic",
   "summary": {
     "fixtureCount": 59,
-    "probeCount": 518,
+    "probeCount": 520,
     "hookProbeCount": 136,
-    "registrationProbeCount": 382,
-    "readyCount": 508,
+    "registrationProbeCount": 384,
+    "readyCount": 510,
     "blockedCount": 10,
-    "directExecutionCount": 182,
+    "directExecutionCount": 184,
     "optInExecutionCount": 39,
     "metadataOnlyCount": 161
   },
@@ -2207,7 +2207,7 @@
       "source": "plugins/codex/.crabpot-package/dist/index.js:4545"
     },
     {
-      "id": "hook.agent_end:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-index-js-384",
+      "id": "hook.agent_end:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-index-js-383",
       "fixture": "memory-lancedb",
       "kind": "hook",
       "seam": "agent_end",
@@ -2244,10 +2244,10 @@
         "sessionId": "session-fixture",
         "channelId": "fixture-channel"
       },
-      "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:384"
+      "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:383"
     },
     {
-      "id": "hook.before_prompt_build:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-index-js-334",
+      "id": "hook.before_prompt_build:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-index-js-333",
       "fixture": "memory-lancedb",
       "kind": "hook",
       "seam": "before_prompt_build",
@@ -2277,10 +2277,10 @@
         "sessionId": "session-fixture",
         "channelId": "fixture-channel"
       },
-      "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:334"
+      "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:333"
     },
     {
-      "id": "hook.session_end:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-index-js-451",
+      "id": "hook.session_end:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-index-js-450",
       "fixture": "memory-lancedb",
       "kind": "hook",
       "seam": "session_end",
@@ -2297,7 +2297,7 @@
         "hook": "session_end",
         "fixture": "memory-lancedb"
       },
-      "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:451"
+      "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:450"
     },
     {
       "id": "hook.agent_end:nemoclaw:plugins-nemoclaw-nemoclaw-src-index-ts-480",
@@ -7196,7 +7196,38 @@
       "source": "plugins/diagnostics-otel/.crabpot-package/dist/index.js:4"
     },
     {
-      "id": "registration.registerService:diagnostics-otel:plugins-diagnostics-otel-crabpot-package-dist-index-js-9",
+      "id": "registration.registerGatewayMethod:diagnostics-otel:plugins-diagnostics-otel-crabpot-package-dist-index-js-18",
+      "fixture": "diagnostics-otel",
+      "kind": "registration",
+      "seam": "registerGatewayMethod",
+      "status": "ready",
+      "blocker": null,
+      "assertions": [
+        "method name is stable",
+        "request and response schema are captured"
+      ],
+      "syntheticArguments": [
+        {
+          "name": "fixture.gateway.method",
+          "inputSchema": {
+            "type": "object"
+          },
+          "handler": "function"
+        }
+      ],
+      "execution": {
+        "mode": "direct",
+        "callableProperties": [
+          "handler",
+          "run",
+          "execute",
+          "invoke"
+        ]
+      },
+      "source": "plugins/diagnostics-otel/.crabpot-package/dist/index.js:18"
+    },
+    {
+      "id": "registration.registerService:diagnostics-otel:plugins-diagnostics-otel-crabpot-package-dist-index-js-11",
       "fixture": "diagnostics-otel",
       "kind": "registration",
       "seam": "registerService",
@@ -7222,10 +7253,10 @@
         ],
         "option": "includeLifecycle"
       },
-      "source": "plugins/diagnostics-otel/.crabpot-package/dist/index.js:9"
+      "source": "plugins/diagnostics-otel/.crabpot-package/dist/index.js:11"
     },
     {
-      "id": "registration.createChatChannelPlugin:discord:plugins-discord-crabpot-package-dist-setup-channel-D6ywRo-O-mjs-408",
+      "id": "registration.createChatChannelPlugin:discord:plugins-discord-crabpot-package-dist-setup-channel-dEQw9uYK-mjs-408",
       "fixture": "discord",
       "kind": "registration",
       "seam": "createChatChannelPlugin",
@@ -7250,7 +7281,7 @@
         "callableProperties": [],
         "reason": "channel plugin factory metadata is captured before channel runtime execution"
       },
-      "source": "plugins/discord/.crabpot-package/dist/.setup/channel-D6ywRo-O.mjs:408"
+      "source": "plugins/discord/.crabpot-package/dist/.setup/channel-dEQw9uYK.mjs:408"
     },
     {
       "id": "registration.defineBundledChannelEntry:discord:plugins-discord-crabpot-package-dist-index-js-4",
@@ -7505,7 +7536,7 @@
       "source": "plugins/matrix/.crabpot-package/index.ts:24"
     },
     {
-      "id": "registration.createChatChannelPlugin:msteams:plugins-msteams-crabpot-package-dist-setup-channel-D6DQK-Cv-cjs-908",
+      "id": "registration.createChatChannelPlugin:msteams:plugins-msteams-crabpot-package-dist-setup-channel-BO0ppdlj-cjs-908",
       "fixture": "msteams",
       "kind": "registration",
       "seam": "createChatChannelPlugin",
@@ -7530,7 +7561,7 @@
         "callableProperties": [],
         "reason": "channel plugin factory metadata is captured before channel runtime execution"
       },
-      "source": "plugins/msteams/.crabpot-package/dist/.setup/channel-D6DQK_Cv.cjs:908"
+      "source": "plugins/msteams/.crabpot-package/dist/.setup/channel-BO0ppdlj.cjs:908"
     },
     {
       "id": "registration.defineBundledChannelEntry:msteams:plugins-msteams-crabpot-package-dist-index-cjs-2",
@@ -7974,7 +8005,7 @@
       "source": "plugins/zalo/.crabpot-package/dist/index.js:3"
     },
     {
-      "id": "registration.createChatChannelPlugin:zalouser:plugins-zalouser-crabpot-package-dist-setup-channel-BP987siR-mjs-253",
+      "id": "registration.createChatChannelPlugin:zalouser:plugins-zalouser-crabpot-package-dist-setup-channel-CqrTQ9Vh-mjs-253",
       "fixture": "zalouser",
       "kind": "registration",
       "seam": "createChatChannelPlugin",
@@ -7999,7 +8030,7 @@
         "callableProperties": [],
         "reason": "channel plugin factory metadata is captured before channel runtime execution"
       },
-      "source": "plugins/zalouser/.crabpot-package/dist/.setup/channel-BP987siR.mjs:253"
+      "source": "plugins/zalouser/.crabpot-package/dist/.setup/channel-CqrTQ9Vh.mjs:253"
     },
     {
       "id": "registration.defineBundledChannelEntry:zalouser:plugins-zalouser-crabpot-package-dist-index-js-10",
@@ -8054,7 +8085,7 @@
       "source": "plugins/zalouser/.crabpot-package/dist/index.js:24"
     },
     {
-      "id": "registration.createChatChannelPlugin:feishu:plugins-feishu-crabpot-package-dist-setup-channel-C-djqEET-mjs-2224",
+      "id": "registration.createChatChannelPlugin:feishu:plugins-feishu-crabpot-package-dist-setup-channel-BZuPd-Y-mjs-2224",
       "fixture": "feishu",
       "kind": "registration",
       "seam": "createChatChannelPlugin",
@@ -8079,7 +8110,7 @@
         "callableProperties": [],
         "reason": "channel plugin factory metadata is captured before channel runtime execution"
       },
-      "source": "plugins/feishu/.crabpot-package/dist/.setup/channel-C-djqEET.mjs:2224"
+      "source": "plugins/feishu/.crabpot-package/dist/.setup/channel-BZuPd-Y_.mjs:2224"
     },
     {
       "id": "registration.defineBundledChannelEntry:feishu:plugins-feishu-crabpot-package-dist-channel-entry-js-3",
@@ -8122,7 +8153,7 @@
       "source": "plugins/feishu/.crabpot-package/dist/index.js:4"
     },
     {
-      "id": "registration.registerTool:feishu:plugins-feishu-crabpot-package-dist-setup-chat-DgRBZ45A-mjs-1220",
+      "id": "registration.registerTool:feishu:plugins-feishu-crabpot-package-dist-setup-chat-B7ww-zpJ-mjs-1221",
       "fixture": "feishu",
       "kind": "registration",
       "seam": "registerTool",
@@ -8151,7 +8182,7 @@
           "execute"
         ]
       },
-      "source": "plugins/feishu/.crabpot-package/dist/.setup/chat-DgRBZ45A.mjs:1220"
+      "source": "plugins/feishu/.crabpot-package/dist/.setup/chat-B7ww_zpJ.mjs:1221"
     },
     {
       "id": "registration.createChatChannelPlugin:tlon:plugins-tlon-crabpot-package-dist-setup-channel-DGSek-Hk-mjs-162",
@@ -9090,7 +9121,7 @@
       "source": "plugins/codex/.crabpot-package/dist/index.js:4444"
     },
     {
-      "id": "registration.definePluginEntry:diagnostics-prometheus:plugins-diagnostics-prometheus-crabpot-package-dist-index-js-1882",
+      "id": "registration.definePluginEntry:diagnostics-prometheus:plugins-diagnostics-prometheus-crabpot-package-dist-index-js-1960",
       "fixture": "diagnostics-prometheus",
       "kind": "registration",
       "seam": "definePluginEntry",
@@ -9111,10 +9142,41 @@
         "callableProperties": [],
         "reason": "entry wrapper metadata is captured before plugin runtime execution"
       },
-      "source": "plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1882"
+      "source": "plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1960"
     },
     {
-      "id": "registration.registerHttpRoute:diagnostics-prometheus:plugins-diagnostics-prometheus-crabpot-package-dist-index-js-1888",
+      "id": "registration.registerGatewayMethod:diagnostics-prometheus:plugins-diagnostics-prometheus-crabpot-package-dist-index-js-1973",
+      "fixture": "diagnostics-prometheus",
+      "kind": "registration",
+      "seam": "registerGatewayMethod",
+      "status": "ready",
+      "blocker": null,
+      "assertions": [
+        "method name is stable",
+        "request and response schema are captured"
+      ],
+      "syntheticArguments": [
+        {
+          "name": "fixture.gateway.method",
+          "inputSchema": {
+            "type": "object"
+          },
+          "handler": "function"
+        }
+      ],
+      "execution": {
+        "mode": "direct",
+        "callableProperties": [
+          "handler",
+          "run",
+          "execute",
+          "invoke"
+        ]
+      },
+      "source": "plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1973"
+    },
+    {
+      "id": "registration.registerHttpRoute:diagnostics-prometheus:plugins-diagnostics-prometheus-crabpot-package-dist-index-js-1966",
       "fixture": "diagnostics-prometheus",
       "kind": "registration",
       "seam": "registerHttpRoute",
@@ -9140,10 +9202,10 @@
         ],
         "blockedBy": "http-route-descriptor-input"
       },
-      "source": "plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1888"
+      "source": "plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1966"
     },
     {
-      "id": "registration.registerService:diagnostics-prometheus:plugins-diagnostics-prometheus-crabpot-package-dist-index-js-1887",
+      "id": "registration.registerService:diagnostics-prometheus:plugins-diagnostics-prometheus-crabpot-package-dist-index-js-1965",
       "fixture": "diagnostics-prometheus",
       "kind": "registration",
       "seam": "registerService",
@@ -9169,7 +9231,7 @@
         ],
         "option": "includeLifecycle"
       },
-      "source": "plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1887"
+      "source": "plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1965"
     },
     {
       "id": "registration.definePluginEntry:google-meet:plugins-google-meet-crabpot-package-dist-cli-metadata-js-4",
@@ -9642,7 +9704,7 @@
       "source": "plugins/memory-lancedb/.crabpot-package/dist/cli-metadata.js:9"
     },
     {
-      "id": "registration.registerMemoryCapability:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-index-js-163",
+      "id": "registration.registerMemoryCapability:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-index-js-162",
       "fixture": "memory-lancedb",
       "kind": "registration",
       "seam": "registerMemoryCapability",
@@ -9659,10 +9721,10 @@
         "callableProperties": [],
         "reason": "memory capabilities are captured as registration metadata before memory runtime execution"
       },
-      "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:163"
+      "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:162"
     },
     {
-      "id": "registration.registerService:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-index-js-468",
+      "id": "registration.registerService:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-index-js-467",
       "fixture": "memory-lancedb",
       "kind": "registration",
       "seam": "registerService",
@@ -9688,7 +9750,7 @@
         ],
         "option": "includeLifecycle"
       },
-      "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:468"
+      "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:467"
     },
     {
       "id": "registration.registerService:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-index-js-81",
@@ -9720,7 +9782,7 @@
       "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:81"
     },
     {
-      "id": "registration.registerTool:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-index-js-189",
+      "id": "registration.registerTool:memory-lancedb:plugins-memory-lancedb-crabpot-package-dist-index-js-188",
       "fixture": "memory-lancedb",
       "kind": "registration",
       "seam": "registerTool",
@@ -9749,10 +9811,10 @@
           "execute"
         ]
       },
-      "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:189"
+      "source": "plugins/memory-lancedb/.crabpot-package/dist/index.js:188"
     },
     {
-      "id": "registration.createChatChannelPlugin:whatsapp:plugins-whatsapp-crabpot-package-dist-setup-channel-B0kLXY7W-mjs-324",
+      "id": "registration.createChatChannelPlugin:whatsapp:plugins-whatsapp-crabpot-package-dist-setup-channel-DYEUXZ2o-mjs-324",
       "fixture": "whatsapp",
       "kind": "registration",
       "seam": "createChatChannelPlugin",
@@ -9777,7 +9839,7 @@
         "callableProperties": [],
         "reason": "channel plugin factory metadata is captured before channel runtime execution"
       },
-      "source": "plugins/whatsapp/.crabpot-package/dist/.setup/channel-B0kLXY7W.mjs:324"
+      "source": "plugins/whatsapp/.crabpot-package/dist/.setup/channel-DYEUXZ2o.mjs:324"
     },
     {
       "id": "registration.defineBundledChannelEntry:whatsapp:plugins-whatsapp-crabpot-package-dist-index-js-9",
