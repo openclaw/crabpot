@@ -10,17 +10,17 @@ Status: PASS
 | Metric                      | Value                                                                                                                  |
 | --------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | Breakages                   | 0                                                                                                                      |
-| Warnings                    | 92                                                                                                                     |
+| Warnings                    | 93                                                                                                                     |
 | Suggestions                 | 244                                                                                                                    |
-| Issues                      | 336                                                                                                                    |
+| Issues                      | 337                                                                                                                    |
 | P0 issues                   | 7                                                                                                                      |
-| P1 issues                   | 124                                                                                                                    |
+| P1 issues                   | 125                                                                                                                    |
 | Live issues                 | 7                                                                                                                      |
 | Live P0 issues              | 7                                                                                                                      |
 | Compat gaps                 | 105                                                                                                                    |
 | Deprecation warnings        | 20                                                                                                                     |
 | Inspector gaps              | 162                                                                                                                    |
-| Upstream metadata           | 42                                                                                                                     |
+| Upstream metadata           | 43                                                                                                                     |
 | Ref diff failures           | 0                                                                                                                      |
 | Ref diff warnings           | 0                                                                                                                      |
 | Policy failures             | 0                                                                                                                      |
@@ -33,7 +33,7 @@ Status: PASS
 | Windows portability risks   | 17                                                                                                                     |
 | Container portability risks | 17                                                                                                                     |
 | Jiti loader candidates      | 20                                                                                                                     |
-| Import loop                 | p50 4441 ms / p95 4454 ms / plugin delta RSS 0 MB / plugin delta CPU 76 ms / OpenClaw import 50.2 ms / activate 0.8 ms |
+| Import loop                 | p50 4748 ms / p95 4751 ms / plugin delta RSS 0 MB / plugin delta CPU 62 ms / OpenClaw import 51.2 ms / activate 0.8 ms |
 
 ## Top Issues
 

@@ -4,7 +4,7 @@
   "private": true,
   "description": "Crabpot npm fixture shim for Synology Chat channel plugin for OpenClaw.",
   "dependencies": {
-    "@openclaw/synology-chat": "2026.12.12"
+    "@openclaw/synology-chat": "2026.12.14"
   },
   "crabpot": {
     "fixture": "synology-chat",
@@ -12,6 +12,6 @@
     "package": "@openclaw/synology-chat",
     "sourceRepo": "https://github.com/openclaw/openclaw.git",
     "sourcePath": "extensions/synology-chat",
-    "sourceRef": "7ee53dbe2ecd10dd503a769da5d1395b4fa25e36"
+    "sourceRef": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
   }
 }

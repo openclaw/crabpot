@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { readConfiguredManifest, repoRoot } from "./manifest-lib.mjs";
+import { readCrabpotTarget } from "./openclaw-target.mjs";
 import {
   defaultPackageAvailabilityPath,
   packageAvailabilityActionableFailures,
@@ -14,6 +15,7 @@ import {
 import { loadPluginInspectorPublicApi } from "./plugin-inspector-source.mjs";
 import { defaultExecutionResultsJsonPath } from "./summarize-execution-results.mjs";
 import { readResourceCoverage, renderResourceCoverageMarkdown } from "./resource-coverage.mjs";
+import { qualifyReportContracts } from "./report-contracts.mjs";
 import { packageEvidenceRef, qualifySdkHostRanges } from "./report-provenance.mjs";
 
 export const defaultReportDir = path.join(repoRoot, "reports");
@@ -37,7 +39,14 @@ export async function inspectReport(options = {}) {
   const manifest = await readConfiguredManifest({ fixtureSet: options.fixtureSet });
   const executionResults =
     options.executionResults ?? readOptionalExecutionResults(options.executionResultsPath);
+  const targetOpenClaw = await readCrabpotTarget(pluginInspector, {
+    configuredPath: options.openclawPath ?? manifest.openclaw?.defaultCheckoutPath,
+    manifest,
+    rootDir: repoRoot,
+  });
   const inspected = await pluginInspector.inspectCompatibilityFixtureSetConfig({
+    targetOpenClaw,
+    sdkUsageTargetPath: targetOpenClaw.checkoutPath ? path.resolve(repoRoot, targetOpenClaw.checkoutPath) : undefined,
     config: {
       ...manifest,
       rootDir: repoRoot,
@@ -56,7 +65,7 @@ export async function buildReportFromInspection(input, options = {}) {
   const packageAvailability =
     options.packageAvailability ?? readDefaultPackageAvailability(options.packageAvailabilityPath);
   const hostPackage = inspected.targetOpenClaw?.packagePath;
-  const report = qualifySdkHostRanges(inspected, {
+  const report = qualifySdkHostRanges(qualifyReportContracts(inspected, manifest), {
     hostVersion: hostPackage ? readJsonFile(path.resolve(repoRoot, hostPackage))?.version : null,
     satisfies: (targetVersion, range) => pluginInspector.openClawTargets.satisfiesCompatibilityRange({
       targetVersion,

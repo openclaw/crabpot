@@ -4,7 +4,7 @@
   "private": true,
   "description": "Crabpot npm fixture shim for OpenClaw Discord channel plugin.",
   "dependencies": {
-    "@openclaw/discord": "2026.10.9"
+    "@openclaw/discord": "2026.12.15"
   },
   "crabpot": {
     "fixture": "discord",
@@ -12,6 +12,11 @@
     "package": "@openclaw/discord",
     "sourceRepo": "https://github.com/openclaw/openclaw.git",
     "sourcePath": "extensions/discord",
-    "sourceRef": "8b18b5578f66eab1501cba4cef2310d88bfb9a41"
+    "sourceRef": "5a832c27afe8ceb5d5b6b5c215d6f2199bf7d7a8"
+  },
+  "overrides": {
+    "@discord/embedded-app-sdk@2.5.0": {
+      "uuid": "14.0.3"
+    }
   }
 }

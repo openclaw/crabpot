@@ -470,7 +470,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/diagnostics-otel",
-        "ref": "7ee53dbe2ecd10dd503a769da5d1395b4fa25e36"
+        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
       },
       "path": "plugins/diagnostics-otel",
       "priority": "medium",
@@ -498,7 +498,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/discord",
-        "ref": "8b18b5578f66eab1501cba4cef2310d88bfb9a41"
+        "ref": "5a832c27afe8ceb5d5b6b5c215d6f2199bf7d7a8"
       },
       "path": "plugins/discord",
       "priority": "medium",
@@ -520,6 +520,22 @@
       },
       "execution": {
         "blockedFailures": [
+          {
+            "id": "discord-activities-keyed-store-capture",
+            "seam": "capture",
+            "errorIncludes": "registerDiscordActivities",
+            "exitCode": 1,
+            "outputPattern": "^file:///[^\\n]+inspector\\.js:\\d+\\n  const wrapped = new Error\\(details\\.message, \\{ cause: error \\}\\);\\n +\\^\\n\\nError: TypeError: Cannot read properties of undefined \\(reading 'bind'\\)\\n(?:    at [^\\n]+\\n)+  failureClass: 'registration-execution-error',\\n  \\[cause\\]: Error: Mock SDK capture child failed\\n(?:      at [^\\n]+\\n)+    exitCode: 1,\\n    timedOut: false,\\n    cancelled: false,\\n    timeoutMs: \\d+,\\n    signal: null,\\n    pid: \\d+,\\n    stdout: '',\\n    stderr: '\\[plugin-inspector:registration-execution-error\\]\\\\n' \\+\\n      \"TypeError: Cannot read properties of undefined \\(reading 'bind'\\)\\\\n\" \\+\\n      '    at registerDiscordActivities \\(file:///[^\\n]+/\\.crabpot/workspaces/discord/dist/activities-api\\.js:380:102\\)\\\\n' \\+\\n      '    at file:///[^\\n]+/plugin-inspector-mock-sdk-[\\w-]+/node_modules/openclaw/plugin-sdk/channel-entry-contract\\.js:\\d+:\\d+\\\\n',\\n    outputTruncated: false\\n  \\}\\n\\}\\n\\nNode\\.js v\\d+\\.\\d+\\.\\d+\\s*$",
+            "reason": "Discord Activities registration requires runtime.state.openKeyedStoreV2, which the Inspector mock lacks"
+          },
+          {
+            "id": "discord-activities-keyed-store-synthetic-probe",
+            "seam": "synthetic-probe",
+            "errorIncludes": "registerDiscordActivities",
+            "exitCode": 1,
+            "outputPattern": "^(?:\\(node:\\d+\\) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time\\n\\(Use `node --trace-warnings \\.\\.\\.` to show where the warning was created\\)\\n)?file:///[^\\n]+inspector\\.js:\\d+\\n  const wrapped = new Error\\(details\\.message, \\{ cause: error \\}\\);\\n +\\^\\n\\nError: Cannot read properties of undefined \\(reading 'bind'\\)\\n(?:    at [^\\n]+\\n)+  failureClass: 'registration-execution-error',\\n  \\[cause\\]: TypeError: Cannot read properties of undefined \\(reading 'bind'\\)\\n      at registerDiscordActivities \\(file:///[^\\n]+/\\.crabpot/workspaces/discord/dist/activities-api\\.js:380:102\\)\\n      at file:///[^\\n]+/plugin-inspector-synthetic-mock-sdk-[\\w-]+/node_modules/openclaw/plugin-sdk/channel-entry-contract\\.js:\\d+:\\d+\\n\\}\\n\\nNode\\.js v\\d+\\.\\d+\\.\\d+\\s*$",
+            "reason": "Discord Activities registration requires runtime.state.openKeyedStoreV2, which the Inspector mock lacks"
+          },
           {
             "id": "discord-subagent-state-dir-runtime",
             "seam": "subagent_ended",
@@ -569,7 +585,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/matrix",
-        "ref": "7ee53dbe2ecd10dd503a769da5d1395b4fa25e36"
+        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
       },
       "path": "plugins/matrix",
       "priority": "medium",
@@ -606,7 +622,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/msteams",
-        "ref": "7ee53dbe2ecd10dd503a769da5d1395b4fa25e36"
+        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
       },
       "path": "plugins/msteams",
       "priority": "medium",
@@ -634,7 +650,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/nextcloud-talk",
-        "ref": "7ee53dbe2ecd10dd503a769da5d1395b4fa25e36"
+        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
       },
       "path": "plugins/nextcloud-talk",
       "priority": "medium",
@@ -662,7 +678,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/nostr",
-        "ref": "7ee53dbe2ecd10dd503a769da5d1395b4fa25e36"
+        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
       },
       "path": "plugins/nostr",
       "priority": "medium",
@@ -691,7 +707,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/voice-call",
-        "ref": "7ee53dbe2ecd10dd503a769da5d1395b4fa25e36"
+        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
       },
       "path": "plugins/voice-call",
       "priority": "medium",
@@ -736,7 +752,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/zalo",
-        "ref": "7ee53dbe2ecd10dd503a769da5d1395b4fa25e36"
+        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
       },
       "path": "plugins/zalo",
       "priority": "medium",
@@ -822,7 +838,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/tlon",
-        "ref": "7ee53dbe2ecd10dd503a769da5d1395b4fa25e36"
+        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
       },
       "path": "plugins/tlon",
       "priority": "medium",
@@ -850,7 +866,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/twitch",
-        "ref": "7ee53dbe2ecd10dd503a769da5d1395b4fa25e36"
+        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
       },
       "path": "plugins/twitch",
       "priority": "medium",
@@ -879,7 +895,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/mattermost",
-        "ref": "7ee53dbe2ecd10dd503a769da5d1395b4fa25e36"
+        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
       },
       "path": "plugins/mattermost",
       "priority": "medium",
@@ -906,7 +922,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/synology-chat",
-        "ref": "7ee53dbe2ecd10dd503a769da5d1395b4fa25e36"
+        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
       },
       "path": "plugins/synology-chat",
       "priority": "medium",
@@ -934,7 +950,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/brave",
-        "ref": "7ee53dbe2ecd10dd503a769da5d1395b4fa25e36"
+        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
       },
       "path": "plugins/brave-plugin",
       "priority": "medium",
@@ -966,7 +982,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/codex",
-        "ref": "7ee53dbe2ecd10dd503a769da5d1395b4fa25e36"
+        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
       },
       "path": "plugins/codex",
       "priority": "medium",
@@ -1012,7 +1028,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/diagnostics-prometheus",
-        "ref": "7ee53dbe2ecd10dd503a769da5d1395b4fa25e36"
+        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
       },
       "path": "plugins/diagnostics-prometheus",
       "priority": "medium",
@@ -1030,6 +1046,11 @@
           "registerService"
         ]
       },
+      "execution": {
+        "gatewayMethodPrerequisites": {
+          "diagnostics.prometheus.controlUi.interactions": "captured Prometheus interactions require a running exporter with diagnostics enabled"
+        }
+      },
       "why": "Official Prometheus diagnostics package covering service lifecycle, metrics HTTP routes, telemetry export, and monorepo-backed npm packaging."
     },
     {
@@ -1042,7 +1063,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/google-meet",
-        "ref": "7ee53dbe2ecd10dd503a769da5d1395b4fa25e36"
+        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
       },
       "path": "plugins/google-meet",
       "priority": "medium",
@@ -1093,7 +1114,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/diffs",
-        "ref": "7ee53dbe2ecd10dd503a769da5d1395b4fa25e36"
+        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
       },
       "path": "plugins/diffs",
       "priority": "medium",
@@ -1126,7 +1147,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/memory-lancedb",
-        "ref": "7ee53dbe2ecd10dd503a769da5d1395b4fa25e36"
+        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
       },
       "path": "plugins/memory-lancedb",
       "priority": "medium",
@@ -1222,7 +1243,7 @@
       "name": "TencentDB Agent Memory",
       "package": {
         "name": "@tencentdb-agent-memory/memory-tencentdb",
-        "version": "1.0.1"
+        "version": "1.0.2"
       },
       "path": "plugins/memory-tencentdb",
       "priority": "high",

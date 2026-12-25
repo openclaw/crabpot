@@ -5,6 +5,7 @@ import { classifyWorkspaceStepResult } from "../scripts/execute-workspace-plan.m
 import { readManifest } from "../scripts/manifest-lib.mjs";
 
 for (const [fixtureId, blockerId] of [
+  ["discord", "discord-activities-keyed-store-capture"],
   ["hapi-openclaw", "hapi-openclaw-required-config"],
   ["memory-tencentdb", "memory-tencentdb-published-missing-offload-module"],
 ]) {
@@ -86,4 +87,30 @@ test("TencentDB synthetic blocker retains Node's exact TypeScript warning preamb
   assert.equal(classify(output, { timedOut: true }).exitCode, 1);
   assert.equal(classify(output, { exitCode: 2 }).exitCode, 2);
   assert.equal(classify(output, {}, "install").exitCode, 1);
+});
+
+test("Discord blocks only the missing Activities keyed store in the mock SDK", async () => {
+  const manifest = await readManifest();
+  const rules = manifest.fixtures.find((fixture) => fixture.id === "discord").execution.blockedFailures;
+  for (const [kind, name] of [["capture", "capture"], ["synthetic-probe", "synthetic"]]) {
+    const output = await readFile(new URL(`./fixtures/discord-${name}-error.txt`, import.meta.url), "utf8");
+    const classify = (failureOutput, extra = {}, step = kind) =>
+      classifyWorkspaceStepResult({ exitCode: 1, failureOutput, ...extra }, { kind: step }, rules);
+    const result = classify(output);
+    assert.equal(result.blockedBy, `discord-activities-keyed-store-${kind}`);
+    assert.equal(result.rawExitCode, 1);
+    assert.equal(result.exitCode, 0);
+    for (const unexpected of [
+      output.replaceAll("registerDiscordActivities", "registerDiscordCommands"),
+      output.replaceAll("activities-api.js:380:102", "activities-api.js:381:102"),
+      output.replaceAll("channel-entry-contract.js", "unrelated.js"),
+      output.replaceAll("reading 'bind'", "reading 'lookup'"),
+      output.replaceAll("registration-execution-error", "entrypoint-import-error"),
+      `Error: unrelated failure\n${output}`,
+      `${output}Error: unrelated failure\n`,
+    ]) assert.equal(classify(unexpected).exitCode, 1);
+    assert.equal(classify(output, { timedOut: true }).exitCode, 1);
+    assert.equal(classify(output, { exitCode: 2 }).exitCode, 2);
+    assert.equal(classify(output, {}, "install").exitCode, 1);
+  }
 });

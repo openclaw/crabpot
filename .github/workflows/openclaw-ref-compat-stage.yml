@@ -23,6 +23,9 @@ jobs:
         github.event.workflow_run.head_repository.full_name == github.repository
       }}
     runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: write
     steps:
       - name: Download compatibility request
         env:
@@ -73,27 +76,17 @@ jobs:
               all(length > 0 and (test("[[:cntrl:][:space:]]") | not)))
           ' "${request}" >/dev/null
 
-      - name: Create branch dispatch token
-        id: branch-token
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
-        with:
-          client-id: Iv23liOECG0slfuhz093
-          private-key: ${{ secrets.CLAWSWEEPER_APP_PRIVATE_KEY }}
-          owner: ${{ github.repository_owner }}
-          repositories: ${{ github.event.repository.name }}
-          permission-contents: write
-
       - name: Checkout trusted Crabpot source
         uses: actions/checkout@v7
         with:
           ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 1
           path: crabpot
-          token: ${{ steps.branch-token.outputs.token }}
 
-      - name: Push ephemeral compatibility branch
+      - name: Push and dispatch ephemeral compatibility branch
         env:
-          RUN_BRANCH: openclaw-ref-run/${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}
+          GH_TOKEN: ${{ github.token }}
+          RUN_BRANCH: openclaw-ref-run/${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}-${{ github.run_attempt }}
         run: |
           set -euo pipefail
           cp request/openclaw-ref-request.json crabpot/.github/openclaw-ref-request.json
@@ -103,6 +96,20 @@ jobs:
           git -C crabpot add .github/openclaw-ref-request.json
           git -C crabpot commit -m "ci: stage OpenClaw ref compatibility request"
           git -C crabpot push origin "HEAD:refs/heads/${RUN_BRANCH}"
+          workflow="repos/${GITHUB_REPOSITORY}/actions/workflows/openclaw-ref-compat-run.yml"
+          response="$RUNNER_TEMP/openclaw-ref-dispatch-response"
+          if ! gh api --method POST --include --silent "${workflow}/dispatches" -f ref="${RUN_BRANCH}" > "$response"; then
+            status="$(awk 'NR == 1 { print $2 }' "$response")"
+            if [[ "$status" == 4[0-9][0-9] && "$status" != 408 ]]; then
+              git -C crabpot push origin ":refs/heads/${RUN_BRANCH}"
+              exit 1
+            elif [[ "$(gh run list --repo "$GITHUB_REPOSITORY" --workflow openclaw-ref-compat-run.yml --branch "$RUN_BRANCH" --event workflow_dispatch --json databaseId --jq 'length')" -gt 0 ]]; then
+              echo "::notice::GitHub accepted the branch-scoped workflow dispatch."
+            else
+              echo "::error::Dispatch outcome is unknown. Check runs for ${RUN_BRANCH} before removing this branch."
+              exit 1
+            fi
+          fi
           {
             echo "Compatibility execution was staged on \`${RUN_BRANCH}\`."
             echo

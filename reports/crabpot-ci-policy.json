@@ -3,7 +3,7 @@
   "status": "pass",
   "strict": false,
   "policy": {
-    "allowedBlocked": 26,
+    "allowedBlocked": 27,
     "expectedWarnings": 1,
     "fixtureSets": [
       "build",
@@ -245,7 +245,7 @@
     {
       "id": "compatibility-report.p1-issues",
       "action": "pass",
-      "message": "124 P1 issues tracked",
+      "message": "125 P1 issues tracked",
       "evidence": [
         "a2a-gateway:missing-compat-record",
         "agentchat:missing-compat-record",
@@ -299,6 +299,7 @@
         "lightclawbot:missing-compat-record",
         "llm-trace-phoenix:conversation-access-hook",
         "llm-trace-phoenix:missing-compat-record",
+        "lossless-claw:manifest-unknown-contracts",
         "lossless-claw:missing-compat-record",
         "matrix:missing-compat-record",
         "matrix:sdk-export-missing",
