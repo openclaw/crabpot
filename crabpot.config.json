@@ -1328,7 +1328,11 @@
     {
       "id": "dingtalk-connector",
       "name": "DingTalk Connector",
-      "repo": "https://github.com/DingTalk-Real-AI/dingtalk-openclaw-connector.git",
+      "package": {
+        "name": "@dingtalk-real-ai/dingtalk-connector",
+        "version": "0.8.27",
+        "installFromShim": true
+      },
       "path": "plugins/dingtalk-connector",
       "priority": "high",
       "seams": ["channel", "streaming", "account-auth", "interactive-card", "gateway-method"],
