@@ -2,7 +2,7 @@
   "generatedAt": "deterministic",
   "title": "Crabpot CI Summary",
   "mode": "check",
-  "openclawLabel": "openclaw/openclaw@ef64a00a4fc8 (Default Track pin 2026-12-21)",
+  "openclawLabel": "openclaw/openclaw@9aa860bba32f (Default Track pin 2026-12-26)",
   "status": "pass",
   "summary": {
     "breakages": 0,
@@ -29,16 +29,16 @@
     "platformWindowsRisks": 17,
     "platformContainerRisks": 17,
     "loaderJitiCandidates": 20,
-    "importLoopP50Ms": 4244,
-    "importLoopP95Ms": 5046,
+    "importLoopP50Ms": 7246,
+    "importLoopP95Ms": 7267,
     "importLoopOpenClawLifecycleCount": 3,
-    "importLoopOpenClawImportP50Ms": 46.4,
-    "importLoopOpenClawActivationP50Ms": 0.7,
+    "importLoopOpenClawImportP50Ms": 71.2,
+    "importLoopOpenClawActivationP50Ms": 1.4,
     "importLoopMetricBasis": "baseline-adjusted",
-    "importLoopMaxRssMb": 2.5,
-    "importLoopMaxCpuMs": 1154,
-    "importLoopRssSampleCount": 496,
-    "importLoopCpuSampleCount": 496
+    "importLoopMaxRssMb": 9.1,
+    "importLoopMaxCpuMs": 217,
+    "importLoopRssSampleCount": 859,
+    "importLoopCpuSampleCount": 859
   },
   "topIssues": [
     {
