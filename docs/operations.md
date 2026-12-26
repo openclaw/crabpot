@@ -80,6 +80,15 @@ Regenerate reports against the pinned Default Track after changing fixture pins.
 The normal Default Track follows npm `latest`, so its observed package versions
 can advance beyond the shim pins used when tag resolution falls back. Treat
 those reports as evidence for the recorded artifact versions, not the fallback pins.
+Honcho uses its published 1.8.0 npm package. The source checkout expects
+OpenClaw workspace dependencies during a standalone install. The published
+package includes compiled entry points and uses registry dependencies. Keep the
+existing hook and registration expectations when refreshing the Honcho pin.
+Pinned npm fixtures with `package.installFromShim` run `npm ci --ignore-scripts`
+from the fixture shim lock. Capture and synthetic probes use the installed
+package. The audit uses its lock. Honcho's shim pins the SDK's Zod dependency
+to 4.6.7.
+
 TencentDB memory is pinned to 1.0.2. Its top-level entry runs in isolation.
 The nested published plugin still lacks Node types and the offload client
 module. Its three existing build and import blockers remain visible.

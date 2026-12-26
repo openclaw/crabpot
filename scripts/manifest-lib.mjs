@@ -130,6 +130,16 @@ export function validateManifest(manifest) {
       ) {
         errors.push(`${fixture.id}: package.artifactSource must be npm or source-pack when present`);
       }
+      if (fixture.package.installFromShim !== undefined && typeof fixture.package.installFromShim !== "boolean") {
+        errors.push(`${fixture.id}: package.installFromShim must be a boolean`);
+      }
+      if (fixture.package.installFromShim && (
+        !/^\d+\.\d+\.\d+(?:[-+][a-z0-9.+-]+)?$/i.test(fixture.package.version ?? "") ||
+        !/^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/.test(fixture.package.name ?? "") ||
+        fixture.package.artifactSource === "source-pack" || fixture.subdir
+      )) {
+        errors.push(`${fixture.id}: package.installFromShim requires an exact npm package at the fixture root`);
+      }
       if (fixture.package.artifactSource === "source-pack" && fixture.source === undefined) {
         errors.push(`${fixture.id}: package.artifactSource source-pack requires source metadata`);
       }

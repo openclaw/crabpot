@@ -547,3 +547,24 @@ test("workspace executor CLI rejects unknown fixtures before inspecting the corp
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /workspace execution selected unknown fixture: not-a-fixture/);
 });
+
+
+test("locked npm audit reads the frozen shim lock", () => {
+  const operation = parsePortableStep({
+    kind: "audit",
+    command: "npm audit --prefix .crabpot-npm --package-lock-only --omit=dev --json > audit.json || true",
+  });
+  assert.equal(operation.type, "audit");
+  assert.deepEqual(operation.args, [
+    "audit", "--prefix", ".crabpot-npm", "--package-lock-only", "--omit=dev", "--json",
+  ]);
+  assert.equal(operation.outputPath, "audit.json");
+});
+
+test("locked npm probes require successful installation", async () => {
+  await assert.rejects(runStep({
+    kind: "capture",
+    command: "node ./missing-capture.mjs",
+    cwd: ".",
+  }, { ready: false }), /Frozen npm fixture installation did not complete/);
+});

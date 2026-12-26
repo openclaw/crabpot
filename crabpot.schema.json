@@ -68,7 +68,8 @@
               "name": { "type": "string", "minLength": 1 },
               "version": { "type": "string", "minLength": 1 },
               "tag": { "type": "string", "minLength": 1 },
-              "artifactSource": { "enum": ["npm", "source-pack"] }
+              "artifactSource": { "enum": ["npm", "source-pack"] },
+              "installFromShim": { "type": "boolean" }
             }
           },
           "source": {
