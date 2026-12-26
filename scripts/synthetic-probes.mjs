@@ -70,7 +70,8 @@ export async function runReportCommand(argv = process.argv.slice(2), options = {
       throw new Error("synthetic probe execution requires CRABPOT_EXECUTE_ISOLATED=1");
     }
     const result = await runEntrypointSyntheticProbes(args.entrypoint, {
-      cwd: args.cwd,
+      // The Inspector child starts in this directory and receives the same path.
+      cwd: args.cwd ? path.resolve(args.cwd) : undefined,
       mockSdk: args.mockSdk,
       pluginRoot: args.pluginRoot,
     });
