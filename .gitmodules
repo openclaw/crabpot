@@ -58,10 +58,6 @@
 	path = plugins/lossless-claw
 	url = https://github.com/Martian-Engineering/lossless-claw.git
 	shallow = true
-[submodule "plugins/hyperspell"]
-	path = plugins/hyperspell
-	url = https://github.com/hyperspell/hyperspell-openclaw.git
-	shallow = true
 [submodule "plugins/honcho"]
 	path = plugins/honcho
 	url = https://github.com/plastic-labs/openclaw-honcho.git

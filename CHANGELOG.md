@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Qualify Hyperspell from its published 0.28.2 plugin and a frozen registry lock.
 - Use OpenClaw 2026.12.16 as the Default Track host so compatibility checks can exercise official plugins that require its SDK.
 - Refresh 17 official fixture fallbacks to OpenClaw 2026.12.14 and bind each lock to the prepared source used for publication. Thanks @dependabot.
 

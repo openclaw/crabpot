@@ -242,7 +242,10 @@
     {
       "id": "hyperspell",
       "name": "Hyperspell OpenClaw",
-      "repo": "https://github.com/hyperspell/hyperspell-openclaw.git",
+      "package": {
+        "name": "@hyperspell/openclaw-hyperspell",
+        "version": "0.28.2"
+      },
       "path": "plugins/hyperspell",
       "priority": "high",
       "seams": ["dynamic-tool", "external-memory", "cli"],
