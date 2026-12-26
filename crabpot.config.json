@@ -470,7 +470,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/diagnostics-otel",
-        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
+        "ref": "5a832c27afe8ceb5d5b6b5c215d6f2199bf7d7a8"
       },
       "path": "plugins/diagnostics-otel",
       "priority": "medium",
@@ -585,7 +585,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/matrix",
-        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
+        "ref": "5a832c27afe8ceb5d5b6b5c215d6f2199bf7d7a8"
       },
       "path": "plugins/matrix",
       "priority": "medium",
@@ -622,7 +622,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/msteams",
-        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
+        "ref": "5a832c27afe8ceb5d5b6b5c215d6f2199bf7d7a8"
       },
       "path": "plugins/msteams",
       "priority": "medium",
@@ -650,7 +650,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/nextcloud-talk",
-        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
+        "ref": "5a832c27afe8ceb5d5b6b5c215d6f2199bf7d7a8"
       },
       "path": "plugins/nextcloud-talk",
       "priority": "medium",
@@ -678,7 +678,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/nostr",
-        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
+        "ref": "5a832c27afe8ceb5d5b6b5c215d6f2199bf7d7a8"
       },
       "path": "plugins/nostr",
       "priority": "medium",
@@ -707,7 +707,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/voice-call",
-        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
+        "ref": "5a832c27afe8ceb5d5b6b5c215d6f2199bf7d7a8"
       },
       "path": "plugins/voice-call",
       "priority": "medium",
@@ -752,7 +752,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/zalo",
-        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
+        "ref": "5a832c27afe8ceb5d5b6b5c215d6f2199bf7d7a8"
       },
       "path": "plugins/zalo",
       "priority": "medium",
@@ -838,7 +838,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/tlon",
-        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
+        "ref": "5a832c27afe8ceb5d5b6b5c215d6f2199bf7d7a8"
       },
       "path": "plugins/tlon",
       "priority": "medium",
@@ -866,7 +866,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/twitch",
-        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
+        "ref": "5a832c27afe8ceb5d5b6b5c215d6f2199bf7d7a8"
       },
       "path": "plugins/twitch",
       "priority": "medium",
@@ -895,7 +895,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/mattermost",
-        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
+        "ref": "5a832c27afe8ceb5d5b6b5c215d6f2199bf7d7a8"
       },
       "path": "plugins/mattermost",
       "priority": "medium",
@@ -922,7 +922,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/synology-chat",
-        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
+        "ref": "5a832c27afe8ceb5d5b6b5c215d6f2199bf7d7a8"
       },
       "path": "plugins/synology-chat",
       "priority": "medium",
@@ -950,7 +950,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/brave",
-        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
+        "ref": "5a832c27afe8ceb5d5b6b5c215d6f2199bf7d7a8"
       },
       "path": "plugins/brave-plugin",
       "priority": "medium",
@@ -982,7 +982,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/codex",
-        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
+        "ref": "5a832c27afe8ceb5d5b6b5c215d6f2199bf7d7a8"
       },
       "path": "plugins/codex",
       "priority": "medium",
@@ -1028,7 +1028,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/diagnostics-prometheus",
-        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
+        "ref": "5a832c27afe8ceb5d5b6b5c215d6f2199bf7d7a8"
       },
       "path": "plugins/diagnostics-prometheus",
       "priority": "medium",
@@ -1063,7 +1063,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/google-meet",
-        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
+        "ref": "5a832c27afe8ceb5d5b6b5c215d6f2199bf7d7a8"
       },
       "path": "plugins/google-meet",
       "priority": "medium",
@@ -1114,7 +1114,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/diffs",
-        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
+        "ref": "5a832c27afe8ceb5d5b6b5c215d6f2199bf7d7a8"
       },
       "path": "plugins/diffs",
       "priority": "medium",
@@ -1147,7 +1147,7 @@
       "source": {
         "repo": "https://github.com/openclaw/openclaw.git",
         "path": "extensions/memory-lancedb",
-        "ref": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
+        "ref": "5a832c27afe8ceb5d5b6b5c215d6f2199bf7d7a8"
       },
       "path": "plugins/memory-lancedb",
       "priority": "medium",

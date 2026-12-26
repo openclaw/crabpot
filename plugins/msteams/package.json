@@ -4,7 +4,7 @@
   "private": true,
   "description": "Crabpot npm fixture shim for OpenClaw Microsoft Teams channel plugin.",
   "dependencies": {
-    "@openclaw/msteams": "2026.12.14"
+    "@openclaw/msteams": "2026.12.15"
   },
   "crabpot": {
     "fixture": "msteams",
@@ -12,7 +12,7 @@
     "package": "@openclaw/msteams",
     "sourceRepo": "https://github.com/openclaw/openclaw.git",
     "sourcePath": "extensions/msteams",
-    "sourceRef": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
+    "sourceRef": "5a832c27afe8ceb5d5b6b5c215d6f2199bf7d7a8"
   },
   "overrides": {
     "@azure/msal-node": "7.2.4",

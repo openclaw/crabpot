@@ -70,10 +70,10 @@ map and raises the declared host floor without a demonstrated runtime benefit.
 This preserves the [maintainer impact bar](https://github.com/openclaw/crabpot/pull/528#issuecomment-6262078780).
 Moving track selection and the separately qualified Default Track host pin are
 unchanged; the newer packages' declared host compatibility remains visible.
-The OpenClaw 2026.12.14 fixture fallbacks use prepared source
-`2ad2a3b440dc5618bc078e3c1d30f26b43990d70`. The npm tarball digests
+The OpenClaw 2026.12.15 fixture fallbacks use prepared source
+`5a832c27afe8ceb5d5b6b5c215d6f2199bf7d7a8`. The npm tarball digests
 match the attestations from
-[plugin publication run 49990972975](https://github.com/openclaw/openclaw/actions/runs/49990972975).
+[plugin publication run 50250330182](https://github.com/openclaw/openclaw/actions/runs/50250330182).
 The fallback batch retains the reviewed Codex, Twitch, and Teams lock constraints.
 
 Regenerate reports against the pinned Default Track after changing fixture pins.
