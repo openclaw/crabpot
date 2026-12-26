@@ -33,7 +33,7 @@ Status: PASS
 | Windows portability risks   | 17                                                                                                                    |
 | Container portability risks | 17                                                                                                                    |
 | Jiti loader candidates      | 20                                                                                                                    |
-| Import loop                 | p50 5492 ms / p95 5499 ms / plugin delta RSS 0.4 MB / plugin delta CPU 0 ms / OpenClaw import 55.6 ms / activate 1 ms |
+| Import loop                 | p50 7168 ms / p95 7182 ms / plugin delta RSS 7 MB / plugin delta CPU 0 ms / OpenClaw import 71.6 ms / activate 1.4 ms |
 
 ## Top Issues
 

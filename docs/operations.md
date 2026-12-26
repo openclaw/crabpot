@@ -71,7 +71,7 @@ This preserves the [maintainer impact bar](https://github.com/openclaw/crabpot/p
 Moving track selection and the separately qualified Default Track host pin are
 unchanged; the newer packages' declared host compatibility remains visible.
 The OpenClaw 2026.12.15 fixture fallbacks use prepared source
-`d18c59aa15eaf413568ffb49c3044228d39e74f5`. The npm tarball digests
+`5a832c27afe8ceb5d5b6b5c215d6f2199bf7d7a8`. The npm tarball digests
 match the attestations from
 [plugin publication run 50250330182](https://github.com/openclaw/openclaw/actions/runs/50250330182).
 The fallback batch retains the reviewed Codex, Twitch, and Teams lock constraints.
