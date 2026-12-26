@@ -4,7 +4,7 @@
   "private": true,
   "description": "Crabpot npm fixture shim for OpenClaw Google Meet participant plugin.",
   "dependencies": {
-    "@openclaw/google-meet": "2026.12.14"
+    "@openclaw/google-meet": "2026.12.15"
   },
   "crabpot": {
     "fixture": "google-meet",

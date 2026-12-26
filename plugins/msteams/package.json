@@ -4,7 +4,7 @@
   "private": true,
   "description": "Crabpot npm fixture shim for OpenClaw Microsoft Teams channel plugin.",
   "dependencies": {
-    "@openclaw/msteams": "2026.12.14"
+    "@openclaw/msteams": "2026.12.15"
   },
   "crabpot": {
     "fixture": "msteams",

@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Refresh 17 official fixture fallbacks to OpenClaw 2026.12.14 and bind each lock to the prepared source used for publication. Thanks @dependabot.
+- Refresh the same 17 fallbacks to OpenClaw 2026.12.15 and bind their lockfiles to the matching prepared publication revision. Thanks @dependabot.
 
 ## 0.3.0 - 2026-12-24
 
