@@ -17,8 +17,6 @@ function fixture(t) {
   return { root, env };
 }
 
-// These doubles test admission only. Real workload credit requires the native
-// runner's actual Gateway, default compiler/publication and cleanup receipts.
 function gateway(vaultRoot, corrupt) {
   const calls = [];
   let cycle = 0;
