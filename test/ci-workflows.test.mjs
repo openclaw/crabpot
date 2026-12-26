@@ -516,15 +516,19 @@ test("the Dependabot completion workflow merges only verified current heads", as
   const scan = (...checks) => JSON.stringify({ check_runs: checks });
   const dir = await mkdtemp(path.join(tmpdir(), "crabpot-merge-test-"));
   t.after(() => rm(dir, { recursive: true, force: true }));
+  // Run the multiline workflow as a file so Git Bash does not have to parse it from a Windows command-line argument.
+  await writeFile(path.join(dir, "merge-dependabot.sh"), stub + script);
   let runs = 0;
   const run = async (override = {}) => {
-    const output = path.join(dir, "github-output-" + ++runs);
+    const outputName = "github-output-" + ++runs;
+    const output = path.join(dir, outputName);
     await writeFile(output, "");
-    const result = spawnSync(process.platform === "win32" ? "bash" : "/bin/bash", ["-c", stub + script], {
+    const result = spawnSync(process.platform === "win32" ? "bash" : "/bin/bash", ["./merge-dependabot.sh"], {
+      cwd: dir,
       encoding: "utf8",
       timeout: 10_000,
       env: {
-        PATH: process.env.PATH, GITHUB_OUTPUT: output, GITHUB_REPOSITORY: repo,
+        PATH: process.env.PATH, GITHUB_OUTPUT: outputName, GITHUB_REPOSITORY: repo,
         PR_NUMBER: "123", PR_HEAD_SHA: sha, PR_BASE_REF: "main",
         PR: JSON.stringify(pr), BASE_SHA: baseSha, LIVE_BASE_REF: "main",
         HEAD_TREE: baseSha, MERGE_TREE: baseSha, MERGE_REF_SHA: mergeRefSha, LIVE_MERGE_REF_SHA: mergeRefSha,
