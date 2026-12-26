@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { validateManifest } from "../scripts/manifest-lib.mjs";
 import { parseArgs, runResourceWorkload } from "../scripts/run-resource-workload.mjs";
-import { cardCycle } from "../scripts/resource-workloads/workboard.mjs";
+import { cardCycle, run as runWorkboard } from "../scripts/resource-workloads/workboard.mjs";
 
 function fakeStore(corrupt) {
   let card;
@@ -42,6 +42,18 @@ test("Workboard cycle asserts five real-protocol outcomes and never dispatches w
   ]);
   assert.deepEqual(Object.keys(store.calls[0][1]).sort(), ["labels", "notes", "priority", "status", "title"]);
   assert.equal(store.calls[0][1].status, "todo");
+});
+
+test("Workboard rejects a nonempty store before measuring any cards", async () => {
+  const store = fakeStore();
+  await store.rpc("workboard.cards.create", { title: "existing card" });
+  const phases = [];
+  await assert.rejects(
+    runWorkboard({ rpc: store.rpc, measure: (phase) => phases.push(phase) }, { "first-use": 1, "warm-work": 20 }),
+    { code: "ERR_ASSERTION" },
+  );
+  assert.deepEqual(store.calls.slice(1), [["workboard.cards.list", {}]]);
+  assert.deepEqual(phases, []);
 });
 
 for (const corrupt of ["timestamp", "list", "delete", "retained"]) {
