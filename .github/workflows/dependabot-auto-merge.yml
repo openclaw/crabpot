@@ -64,6 +64,45 @@ jobs:
             exit 1
           done <<<"$files"
 
+          read_repo_json() {
+            gh api "repos/$1/contents/$2?ref=$3" --jq '.content | @base64d'
+          }
+
+          # An isolated fixture can be accepted with policy-allowed blocked probes.
+          # Qualify official package fallbacks against the pinned host independently.
+          fixture_dirs="$(sed -nE 's@^(plugins/[[:alnum:]_-]+)/package(-lock)?\.json$@\1@p' <<<"$files" | sort -u)"
+          host_version=""
+          while IFS= read -r fixture; do
+            [[ -n "$fixture" ]] || continue
+            manifest="$(read_repo_json "$GITHUB_REPOSITORY" "$fixture/package.json" "$PR_HEAD_SHA")"
+            package="$(jq -r '
+              select(.crabpot.source == "npm" and .crabpot.sourceRepo == "https://github.com/openclaw/openclaw.git") |
+              .crabpot.package | select(type == "string" and startswith("@openclaw/"))
+            ' <<<"$manifest")"
+            [[ -n "$package" ]] || continue
+            requested="$(jq -er --arg package "$package" '.dependencies[$package] | select(type == "string" and length > 0)' <<<"$manifest")"
+            lock="$(read_repo_json "$GITHUB_REPOSITORY" "$fixture/package-lock.json" "$PR_HEAD_SHA")"
+            peer="$(jq -er --arg package "$package" --arg requested "$requested" '
+              .packages["node_modules/" + $package] | select(.version == $requested) |
+              (.peerDependencies.openclaw // "") | select(type == "string")
+            ' <<<"$lock")"
+            [[ -n "$peer" ]] || continue
+
+            if [[ -z "$host_version" ]]; then
+              pin="$(read_repo_json "$GITHUB_REPOSITORY" .github/openclaw-default-track.json "$base_sha")"
+              host_sha="$(jq -er 'select(.repository == "openclaw/openclaw") | .sha | select(type == "string" and test("^[a-f0-9]{40}$"))' <<<"$pin")"
+              host_version="$(read_repo_json openclaw/openclaw package.json "$host_sha" | jq -er '.version | select(type == "string" and length > 0)')"
+            fi
+            if ! jq -en --arg host "$host_version" --arg peer "$peer" '
+              def release: select(test("^(0|[1-9][0-9]{0,8})(\\.(0|[1-9][0-9]{0,8})){2}$")) | split(".") | map(tonumber);
+              ($peer | capture("^>=[ ]*(?<floor>[0-9.]+)$").floor | release) as $floor |
+              ($host | release) >= $floor
+            ' >/dev/null; then
+              printf 'Default Track host %s cannot qualify %s peer range %s. Maintainer review required.\n' "$host_version" "$package" "$peer"
+              exit 0
+            fi
+          done <<<"$fixture_dirs"
+
           validation_ready=false
           # Checks and Actions job records may appear after a completion event.
           for attempt in {1..18}; do
