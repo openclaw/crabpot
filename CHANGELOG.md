@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Update the pinned CodeQL Action and its default CLI bundle to pick up GitHub's security fixes.
+
 - Refresh 17 official fixture fallbacks to OpenClaw 2026.12.14 and bind each lock to the prepared source used for publication. Thanks @dependabot.
 
 ## 0.3.0 - 2026-12-24
