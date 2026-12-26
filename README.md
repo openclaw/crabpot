@@ -10,14 +10,14 @@
 ## Reporting Data
 
 `main` follows a promoted green OpenClaw source pin plus npm `latest` plugin artifacts, with bundled fixtures source-packed from that pinned checkout. `crab-beta` follows beta npm dist-tags for externalized packages and source-packs bundled fixtures. `crab-development` checks `openclaw/openclaw` main against source-packed official plugin artifacts from that same OpenClaw checkout.
-- **Last dashboard update:** Dec 25, 2026, 20:29 UTC
+- **Last dashboard update:** Dec 26, 2026, 03:22 UTC
 <!-- crabpot-tracks:start -->
 - **Source:** `github-default-pin`
 - **OpenClaw version:** `2026.12.15`
 - **OpenClaw SHA:** `ef64a00a4fc8`
 - **Dashboard target:** `openclaw/openclaw@ef64a00a4fc8 + npm latest plugin artifacts`
 - **Plugin artifacts:** `npm latest fixture set plus bundled source-packed fixtures`
-- **GitHub report run:** [51819210767](https://github.com/openclaw/crabpot/actions/runs/51819210767)
+- **GitHub report run:** [51889530790](https://github.com/openclaw/crabpot/actions/runs/51889530790)
 <!-- crabpot-tracks:end -->
 
 <!-- crabpot-summary:start -->
@@ -48,15 +48,15 @@
 | Workspace plan         | 119 entrypoints / 79 installs / 15 builds                                                                       |
 | Platform risks         | 17 Windows / 17 container                                                                                       |
 | Jiti loader candidates | 20                                                                                                              |
-| Import loop            | p50 5492ms / p95 5499ms / plugin delta RSS 0.4MB / plugin delta CPU 0ms / OpenClaw import 55.6ms / activate 1ms |
+| Import loop            | p50 7168ms / p95 7182ms / plugin delta RSS 7MB / plugin delta CPU 0ms / OpenClaw import 71.6ms / activate 1.4ms |
 | Runtime profile        | p50 0ms / command p95 0ms / max RSS n/a / 1 sample/command                                                      |
 
 ### OpenClaw Lifecycle Probe
 
 | Phase                      | p50    | p95    |
 | -------------------------- | ------ | ------ |
-| Import (`full`)            | 55.6ms | 55.9ms |
-| Activate (`full:register`) | 1ms    | 1.1ms  |
+| Import (`full`)            | 71.6ms | 72.1ms |
+| Activate (`full:register`) | 1.4ms  | 1.5ms  |
 
 ### Top Discovered Issues
 
