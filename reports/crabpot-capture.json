@@ -10,7 +10,7 @@
     "fixtureCount": 59,
     "registrationCount": 384,
     "hookCount": 136,
-    "sdkImportCount": 3179,
+    "sdkImportCount": 3180,
     "packageEntrypointCount": 119,
     "issueProbeCount": 229,
     "inspectorShimRequiredCount": 276,
@@ -13862,6 +13862,17 @@
           ]
         },
         {
+          "id": "sdk.openclaw/plugin-sdk/media-mime:matrix:plugins-matrix-crabpot-package-src-matrix-monitor-handler-ingress-content-ts-4",
+          "fixture": "matrix",
+          "specifier": "openclaw/plugin-sdk/media-mime",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/handler-ingress-content.ts:4",
+          "support": "target-exported",
+          "assertions": [
+            "package export exists",
+            "cold import resolves without plugin credentials"
+          ]
+        },
+        {
           "id": "sdk.openclaw/plugin-sdk/media-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-actions-profile-ts-1",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/media-runtime",
@@ -13895,10 +13906,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/media-understanding-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-monitor-handler-ingress-content-ts-4",
+          "id": "sdk.openclaw/plugin-sdk/media-understanding-runtime:matrix:plugins-matrix-crabpot-package-src-matrix-monitor-handler-ingress-content-ts-5",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/media-understanding-runtime",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/handler-ingress-content.ts:4",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/handler-ingress-content.ts:5",
           "support": "target-exported",
           "assertions": [
             "package export exists",
@@ -14346,10 +14357,10 @@
           ]
         },
         {
-          "id": "sdk.openclaw/plugin-sdk/reply-history:matrix:plugins-matrix-crabpot-package-src-matrix-monitor-handler-ingress-content-ts-5",
+          "id": "sdk.openclaw/plugin-sdk/reply-history:matrix:plugins-matrix-crabpot-package-src-matrix-monitor-handler-ingress-content-ts-6",
           "fixture": "matrix",
           "specifier": "openclaw/plugin-sdk/reply-history",
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/handler-ingress-content.ts:5",
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/handler-ingress-content.ts:6",
           "support": "target-exported",
           "assertions": [
             "package export exists",

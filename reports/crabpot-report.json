@@ -71620,7 +71620,7 @@
       "package": {
         "path": "plugins/matrix/.crabpot-package/package.json",
         "name": "@openclaw/matrix",
-        "version": "2026.12.15",
+        "version": "2026.12.16",
         "type": "module",
         "main": null,
         "npmPack": {
@@ -71652,8 +71652,8 @@
           "runtimeExtensions": [],
           "setupEntry": "./setup-entry.ts",
           "runtimeSetupEntry": null,
-          "compatPluginApi": ">=2026.12.15",
-          "buildOpenClawVersion": "2026.12.15",
+          "compatPluginApi": ">=2026.12.16",
+          "buildOpenClawVersion": "2026.12.16",
           "buildPluginSdkVersion": null,
           "install": {
             "clawhubSpec": "clawhub:@openclaw/matrix",
@@ -71688,7 +71688,7 @@
         {
           "path": "plugins/matrix/.crabpot-package/package.json",
           "name": "@openclaw/matrix",
-          "version": "2026.12.15",
+          "version": "2026.12.16",
           "type": "module",
           "main": null,
           "npmPack": {
@@ -71720,8 +71720,8 @@
             "runtimeExtensions": [],
             "setupEntry": "./setup-entry.ts",
             "runtimeSetupEntry": null,
-            "compatPluginApi": ">=2026.12.15",
-            "buildOpenClawVersion": "2026.12.15",
+            "compatPluginApi": ">=2026.12.16",
+            "buildOpenClawVersion": "2026.12.16",
             "buildPluginSdkVersion": null,
             "install": {
               "clawhubSpec": "clawhub:@openclaw/matrix",
@@ -71841,6 +71841,7 @@
         "openclaw/plugin-sdk/lazy-runtime",
         "openclaw/plugin-sdk/markdown-table-runtime",
         "openclaw/plugin-sdk/media-local-roots",
+        "openclaw/plugin-sdk/media-mime",
         "openclaw/plugin-sdk/media-runtime",
         "openclaw/plugin-sdk/media-understanding-runtime",
         "openclaw/plugin-sdk/node-crypto-runtime",
@@ -73035,6 +73036,12 @@
           "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/handler.ts:14"
         },
         {
+          "specifier": "openclaw/plugin-sdk/media-mime",
+          "file": "plugins/matrix/.crabpot-package/src/matrix/monitor/handler-ingress-content.ts",
+          "line": 4,
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/handler-ingress-content.ts:4"
+        },
+        {
           "specifier": "openclaw/plugin-sdk/media-runtime",
           "file": "plugins/matrix/.crabpot-package/src/matrix/actions/profile.ts",
           "line": 1,
@@ -73055,8 +73062,8 @@
         {
           "specifier": "openclaw/plugin-sdk/media-understanding-runtime",
           "file": "plugins/matrix/.crabpot-package/src/matrix/monitor/handler-ingress-content.ts",
-          "line": 4,
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/handler-ingress-content.ts:4"
+          "line": 5,
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/handler-ingress-content.ts:5"
         },
         {
           "specifier": "openclaw/plugin-sdk/media-understanding-runtime",
@@ -73301,8 +73308,8 @@
         {
           "specifier": "openclaw/plugin-sdk/reply-history",
           "file": "plugins/matrix/.crabpot-package/src/matrix/monitor/handler-ingress-content.ts",
-          "line": 5,
-          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/handler-ingress-content.ts:5"
+          "line": 6,
+          "ref": "plugins/matrix/.crabpot-package/src/matrix/monitor/handler-ingress-content.ts:6"
         },
         {
           "specifier": "openclaw/plugin-sdk/reply-payload",
@@ -75085,7 +75092,7 @@
               },
               {
                 "path": "src/tool-actions.ts",
-                "line": 423,
+                "line": 428,
                 "snippet": "const operations: Record<string, () => Promise<AgentToolResult<unknown>>> = {"
               }
             ],
@@ -76318,12 +76325,12 @@
               },
               {
                 "path": "src/tool-actions.ts",
-                "line": 343,
+                "line": 348,
                 "snippet": "throw new ToolAuthorizationError(\"Matrix profile updates require owner access.\");"
               },
               {
                 "path": "src/tool-actions.ts",
-                "line": 416,
+                "line": 421,
                 "snippet": "throw new ToolAuthorizationError(\"Matrix verification actions require owner access.\");"
               }
             ],
@@ -76366,7 +76373,7 @@
               },
               {
                 "path": "src/tool-actions.ts",
-                "line": 353,
+                "line": 358,
                 "snippet": "const profileEnabled = createActionGate(resolveMatrixAccountConfig({ cfg, accountId }).actions);"
               }
             ],
@@ -76414,32 +76421,32 @@
               },
               {
                 "path": "src/tool-actions.ts",
-                "line": 290,
+                "line": 295,
                 "snippet": "return jsonResult({ ok: true, ...result });"
               },
               {
                 "path": "src/tool-actions.ts",
-                "line": 301,
+                "line": 306,
                 "snippet": "return jsonResult({ ok: true, result });"
               },
               {
                 "path": "src/tool-actions.ts",
-                "line": 314,
+                "line": 319,
                 "snippet": "return jsonResult({ ok: true, deleted: true });"
               },
               {
                 "path": "src/tool-actions.ts",
-                "line": 329,
+                "line": 334,
                 "snippet": "return jsonResult({ ok: true, pinned: result.pinned });"
               },
               {
                 "path": "src/tool-actions.ts",
-                "line": 332,
+                "line": 337,
                 "snippet": "return jsonResult({"
               },
               {
                 "path": "src/tool-actions.ts",
-                "line": 365,
+                "line": 370,
                 "snippet": "return jsonResult({ ok: true, ...result });"
               }
             ],
@@ -76482,12 +76489,12 @@
               },
               {
                 "path": "src/tool-actions.ts",
-                "line": 322,
+                "line": 327,
                 "snippet": "const limit = action === \"list-pins\" ? readPositiveIntegerParam(params, \"limit\") : undefined;"
               },
               {
                 "path": "src/tool-actions.ts",
-                "line": 393,
+                "line": 398,
                 "snippet": "const optionIndex = readPositiveIntegerParam(params, \"pollOptionIndex\", {"
               }
             ],
@@ -76533,7 +76540,7 @@
               },
               {
                 "path": "src/tool-actions.ts",
-                "line": 397,
+                "line": 402,
                 "snippet": "...(readStringArrayParam(params, \"pollOptionIds\") ?? []),"
               }
             ],
@@ -77964,7 +77971,7 @@
               },
               {
                 "path": "src/matrix/monitor/handler-context.ts",
-                "line": 142,
+                "line": 143,
                 "snippet": "const buildEnvelope = await createChannelInboundEnvelopeBuilderAsync({ cfg, route: _route });"
               }
             ],
@@ -78079,7 +78086,7 @@
               },
               {
                 "path": "src/matrix/monitor/handler-ingress-content.ts",
-                "line": 279,
+                "line": 276,
                 "snippet": "logInboundDrop({"
               }
             ],
@@ -78102,7 +78109,7 @@
               },
               {
                 "path": "src/matrix/monitor/handler-ingress-content.ts",
-                "line": 308,
+                "line": 305,
                 "snippet": "const mentionDecision = resolveInboundMentionDecision({"
               }
             ],
@@ -78148,7 +78155,7 @@
               },
               {
                 "path": "src/matrix/monitor/handler-context.ts",
-                "line": 207,
+                "line": 208,
                 "snippet": "media: await toInboundMediaFactsWithMetadata("
               }
             ],
@@ -78302,7 +78309,7 @@
               },
               {
                 "path": "src/matrix/monitor/handler-ingress-content.ts",
-                "line": 303,
+                "line": 300,
                 "snippet": "const { requireMention: shouldRequireMention } = resolveBotThreadMentionPolicy({"
               }
             ],
@@ -78531,12 +78538,12 @@
               },
               {
                 "path": "src/matrix/send.ts",
-                "line": 221,
+                "line": 164,
                 "snippet": "receiptKind: MessageReceiptPartKind,"
               },
               {
                 "path": "src/matrix/send.ts",
-                "line": 276,
+                "line": 217,
                 "snippet": "const receiptKind: MessageReceiptPartKind = useVoice ? \"voice\" : \"media\";"
               },
               {
@@ -79859,12 +79866,12 @@
               },
               {
                 "path": "src/matrix/monitor/handler-context.ts",
-                "line": 109,
+                "line": 110,
                 "snippet": "evaluateSupplementalContextVisibility({"
               },
               {
                 "path": "src/matrix/monitor/handler-context.ts",
-                "line": 168,
+                "line": 169,
                 "snippet": "!evaluateSupplementalContextVisibility({"
               }
             ],
@@ -79887,7 +79894,7 @@
               },
               {
                 "path": "src/matrix/monitor/handler-context.ts",
-                "line": 82,
+                "line": 83,
                 "snippet": "const contextVisibilityMode = resolveChannelContextVisibilityMode({"
               }
             ],
@@ -81545,6 +81552,29 @@
             "deprecationCodes": []
           },
           {
+            "key": "sdk-export:openclaw/plugin-sdk/media-mime#mimeTypeFromFilePath",
+            "kind": "sdk-export",
+            "identity": "openclaw/plugin-sdk/media-mime#mimeTypeFromFilePath",
+            "classification": "runtime",
+            "referenceKinds": [
+              "call",
+              "import"
+            ],
+            "evidence": [
+              {
+                "path": "src/matrix/monitor/handler-ingress-content.ts",
+                "line": 4,
+                "snippet": "import { mimeTypeFromFilePath } from \"openclaw/plugin-sdk/media-mime\";"
+              },
+              {
+                "path": "src/matrix/monitor/handler-ingress-content.ts",
+                "line": 388,
+                "snippet": "? mimeTypeFromFilePath(media.path)"
+              }
+            ],
+            "deprecationCodes": []
+          },
+          {
             "key": "sdk-export:openclaw/plugin-sdk/media-runtime#OutboundMediaAccess",
             "kind": "sdk-export",
             "identity": "openclaw/plugin-sdk/media-runtime#OutboundMediaAccess",
@@ -81617,7 +81647,7 @@
               },
               {
                 "path": "src/matrix/send.ts",
-                "line": 274,
+                "line": 215,
                 "snippet": "const useVoice = opts.audioAsVoice === true && isVoiceMessageCompatibleAudio(media);"
               }
             ],
@@ -81681,18 +81711,18 @@
             "evidence": [
               {
                 "path": "src/matrix/monitor/handler-ingress-content.ts",
-                "line": 4,
+                "line": 5,
                 "snippet": "import { formatAudioTranscriptForAgent } from \"openclaw/plugin-sdk/media-understanding-runtime\";"
               },
               {
                 "path": "src/matrix/monitor/handler-ingress-content.ts",
-                "line": 326,
+                "line": 323,
                 "snippet": "? formatAudioTranscriptForAgent(preflightAudioTranscript)"
               },
               {
                 "path": "src/matrix/monitor/handler-ingress-content.ts",
-                "line": 415,
-                "snippet": "const transcriptBody = formatAudioTranscriptForAgent(preflightAudioTranscript);"
+                "line": 407,
+                "snippet": "bodyText = [audioCaption, formatAudioTranscriptForAgent(preflightAudioTranscript)]"
               }
             ],
             "deprecationCodes": []
@@ -82028,7 +82058,7 @@
               },
               {
                 "path": "src/matrix/send.ts",
-                "line": 240,
+                "line": 183,
                 "snippet": "const media = await loadOutboundMediaFromUrl(opts.mediaUrl, {"
               }
             ],
@@ -82140,12 +82170,12 @@
               },
               {
                 "path": "src/matrix/send.ts",
-                "line": 194,
+                "line": 137,
                 "snippet": "const cfg = requireRuntimeConfig(opts.cfg, \"Matrix send\") as CoreConfig;"
               },
               {
                 "path": "src/matrix/send.ts",
-                "line": 575,
+                "line": 516,
                 "snippet": "const cfg = requireRuntimeConfig(opts.cfg, \"Matrix message edit\") as CoreConfig;"
               },
               {
@@ -82567,7 +82597,7 @@
               },
               {
                 "path": "src/matrix/send.ts",
-                "line": 403,
+                "line": 344,
                 "snippet": "poll: PollInput,"
               }
             ],
@@ -82763,12 +82793,12 @@
             "evidence": [
               {
                 "path": "src/matrix/monitor/handler-ingress-content.ts",
-                "line": 5,
+                "line": 6,
                 "snippet": "import { buildInboundHistoryFromEntries } from \"openclaw/plugin-sdk/reply-history\";"
               },
               {
                 "path": "src/matrix/monitor/handler-ingress-content.ts",
-                "line": 465,
+                "line": 455,
                 "snippet": "? buildInboundHistoryFromEntries({"
               }
             ],
@@ -84435,7 +84465,7 @@
               },
               {
                 "path": "src/matrix/monitor/handler-context.ts",
-                "line": 139,
+                "line": 140,
                 "snippet": "const storePath = resolveStorePath(cfg.session?.store, {"
               },
               {
@@ -85888,12 +85918,12 @@
               },
               {
                 "path": "src/matrix/send.ts",
-                "line": 131,
+                "line": 74,
                 "snippet": "const content = asOptionalObjectRecord(asOptionalObjectRecord(previousEvent)?.content);"
               },
               {
                 "path": "src/matrix/send.ts",
-                "line": 132,
+                "line": 75,
                 "snippet": "const relation = asOptionalObjectRecord(content?.[\"m.relates_to\"]);"
               },
               {
@@ -86261,7 +86291,7 @@
               },
               {
                 "path": "src/tool-actions.ts",
-                "line": 490,
+                "line": 495,
                 "snippet": "const method = normalizeOptionalLowercaseString(readStringParam(params, \"method\"));"
               }
             ],
@@ -89820,6 +89850,23 @@
             "deprecationCodes": []
           },
           {
+            "key": "sdk-module:openclaw/plugin-sdk/media-mime",
+            "kind": "sdk-module",
+            "identity": "openclaw/plugin-sdk/media-mime",
+            "classification": "runtime",
+            "referenceKinds": [
+              "import"
+            ],
+            "evidence": [
+              {
+                "path": "src/matrix/monitor/handler-ingress-content.ts",
+                "line": 4,
+                "snippet": "import { mimeTypeFromFilePath } from \"openclaw/plugin-sdk/media-mime\";"
+              }
+            ],
+            "deprecationCodes": []
+          },
+          {
             "key": "sdk-module:openclaw/plugin-sdk/media-runtime",
             "kind": "sdk-module",
             "identity": "openclaw/plugin-sdk/media-runtime",
@@ -89868,7 +89915,7 @@
             "evidence": [
               {
                 "path": "src/matrix/monitor/handler-ingress-content.ts",
-                "line": 4,
+                "line": 5,
                 "snippet": "import { formatAudioTranscriptForAgent } from \"openclaw/plugin-sdk/media-understanding-runtime\";"
               },
               {
@@ -90326,7 +90373,7 @@
             "evidence": [
               {
                 "path": "src/matrix/monitor/handler-ingress-content.ts",
-                "line": 5,
+                "line": 6,
                 "snippet": "import { buildInboundHistoryFromEntries } from \"openclaw/plugin-sdk/reply-history\";"
               },
               {
@@ -91647,9 +91694,9 @@
         ],
         "unknowns": [
           {
-            "path": "src/onboarding.ts",
-            "line": 215,
-            "expression": "normalizeAccountId",
+            "path": "src/matrix/config-update.ts",
+            "line": 150,
+            "expression": "{",
             "reason": "SDK provenance analysis exceeded its per-plugin limit of 2,000,000 steps; usage inventory may be incomplete"
           }
         ]
@@ -146238,7 +146285,7 @@
       "package": {
         "path": "plugins/mattermost/.crabpot-package/package.json",
         "name": "@openclaw/mattermost",
-        "version": "2026.12.15",
+        "version": "2026.12.16",
         "type": "module",
         "main": null,
         "npmPack": {
@@ -146262,8 +146309,8 @@
           "runtimeExtensions": [],
           "setupEntry": "./setup-entry.ts",
           "runtimeSetupEntry": null,
-          "compatPluginApi": ">=2026.12.15",
-          "buildOpenClawVersion": "2026.12.15",
+          "compatPluginApi": ">=2026.12.16",
+          "buildOpenClawVersion": "2026.12.16",
           "buildPluginSdkVersion": null,
           "install": {
             "clawhubSpec": "clawhub:@openclaw/mattermost",
@@ -146298,7 +146345,7 @@
         {
           "path": "plugins/mattermost/.crabpot-package/package.json",
           "name": "@openclaw/mattermost",
-          "version": "2026.12.15",
+          "version": "2026.12.16",
           "type": "module",
           "main": null,
           "npmPack": {
@@ -146322,8 +146369,8 @@
             "runtimeExtensions": [],
             "setupEntry": "./setup-entry.ts",
             "runtimeSetupEntry": null,
-            "compatPluginApi": ">=2026.12.15",
-            "buildOpenClawVersion": "2026.12.15",
+            "compatPluginApi": ">=2026.12.16",
+            "buildOpenClawVersion": "2026.12.16",
             "buildPluginSdkVersion": null,
             "install": {
               "clawhubSpec": "clawhub:@openclaw/mattermost",
@@ -243731,10 +243778,10 @@
     {
       "fixture": "telnyx-sms",
       "code": "sdk-export-missing",
-      "message": "fixture imports plugin SDK aliases that are not exported by the target OpenClaw package; Host 2026.12.15 does not satisfy the declared plugin API range 2026.4; recheck with an eligible host before assigning a core compatibility repair.",
+      "message": "fixture imports plugin SDK aliases that are not exported by the target OpenClaw package; Host 2026.12.16 does not satisfy the declared plugin API range 2026.4; recheck with an eligible host before assigning a core compatibility repair.",
       "evidence": [
         "openclaw/plugin-sdk/direct-dm @ plugins/telnyx-sms/src/inbound.ts:2",
-        "Host 2026.12.15 does not satisfy the declared plugin API range 2026.4; recheck with an eligible host before assigning a core compatibility repair.",
+        "Host 2026.12.16 does not satisfy the declared plugin API range 2026.4; recheck with an eligible host before assigning a core compatibility repair.",
         "Unassessed SDK compatibility record: plugin-sdk-export-aliases"
       ],
       "compatRecord": null,
@@ -248878,7 +248925,7 @@
       "title": "telnyx-sms: SDK import coverage requires an eligible host",
       "evidence": [
         "openclaw/plugin-sdk/direct-dm @ plugins/telnyx-sms/src/inbound.ts:2",
-        "Host 2026.12.15 does not satisfy the declared plugin API range 2026.4; recheck with an eligible host before assigning a core compatibility repair.",
+        "Host 2026.12.16 does not satisfy the declared plugin API range 2026.4; recheck with an eligible host before assigning a core compatibility repair.",
         "Unassessed SDK compatibility record: plugin-sdk-export-aliases"
       ],
       "compatRecord": null,
@@ -257790,7 +257837,7 @@
       "evidence": [
         "plugins/matrix/.crabpot-package/package.json",
         "@openclaw/matrix",
-        "version:2026.12.15"
+        "version:2026.12.16"
       ]
     },
     {
@@ -258845,7 +258892,7 @@
       "evidence": [
         "plugins/mattermost/.crabpot-package/package.json",
         "@openclaw/mattermost",
-        "version:2026.12.15"
+        "version:2026.12.16"
       ]
     },
     {
@@ -262413,7 +262460,7 @@
       "fixture": "telnyx-sms",
       "decision": "inspector-follow-up",
       "seam": "sdk-alias",
-      "action": "Host 2026.12.15 does not satisfy the declared plugin API range 2026.4; recheck with an eligible host before assigning a core compatibility repair.",
+      "action": "Host 2026.12.16 does not satisfy the declared plugin API range 2026.4; recheck with an eligible host before assigning a core compatibility repair.",
       "evidence": "openclaw/plugin-sdk/direct-dm"
     },
     {
