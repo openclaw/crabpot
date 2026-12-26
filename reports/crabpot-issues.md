@@ -405,16 +405,16 @@ _none_
   - **sdk-export-missing**: matrix: plugin SDK import aliases are missing from target package exports
   - state: open · compat:untracked
   - evidence:
-    - [openclaw/plugin-sdk/channel-test-helpers @ delivery-trace.test-support.ts:7](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/delivery-trace.test-support.ts#L7)
-    - [openclaw/plugin-sdk/plugin-state-test-runtime @ doctor-contract-api.test-support.ts:7](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/doctor-contract-api.test-support.ts#L7)
-    - [openclaw/plugin-sdk/plugin-state-test-runtime @ sync-store.test-support.ts:5](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/client/sync-store.test-support.ts#L5)
-    - [openclaw/plugin-sdk/plugin-state-test-runtime @ crypto-persistence.test-support.ts:5](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/crypto-persistence.test-support.ts#L5)
-    - [openclaw/plugin-sdk/plugin-state-test-runtime @ recovery-persistence.test-support.ts:7](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/recovery-persistence.test-support.ts#L7)
-    - [openclaw/plugin-sdk/plugin-state-test-runtime @ recovery.test-support.ts:9](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/recovery.test-support.ts#L9)
-    - [openclaw/plugin-sdk/sqlite-runtime-testing @ sync-store.test-support.ts:6](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/client/sync-store.test-support.ts#L6)
-    - [openclaw/plugin-sdk/sqlite-runtime-testing @ recovery.test-support.ts:10](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/recovery.test-support.ts#L10)
-    - [openclaw/plugin-sdk/test-env @ retirement.test-support.ts:1](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/monitor/retirement.test-support.ts#L1)
-    - [openclaw/plugin-sdk/test-env @ recovery.test-support.ts:11](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/recovery.test-support.ts#L11)
+    - [openclaw/plugin-sdk/channel-test-helpers @ delivery-trace.test-support.ts:7](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/src/delivery-trace.test-support.ts#L7)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ doctor-contract-api.test-support.ts:7](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/doctor-contract-api.test-support.ts#L7)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ sync-store.test-support.ts:5](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/src/matrix/client/sync-store.test-support.ts#L5)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ crypto-persistence.test-support.ts:5](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/src/matrix/sdk/crypto-persistence.test-support.ts#L5)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ recovery-persistence.test-support.ts:7](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/src/matrix/sdk/recovery-persistence.test-support.ts#L7)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ recovery.test-support.ts:9](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/src/matrix/sdk/recovery.test-support.ts#L9)
+    - [openclaw/plugin-sdk/sqlite-runtime-testing @ sync-store.test-support.ts:6](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/src/matrix/client/sync-store.test-support.ts#L6)
+    - [openclaw/plugin-sdk/sqlite-runtime-testing @ recovery.test-support.ts:10](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/src/matrix/sdk/recovery.test-support.ts#L10)
+    - [openclaw/plugin-sdk/test-env @ retirement.test-support.ts:1](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/src/matrix/monitor/retirement.test-support.ts#L1)
+    - [openclaw/plugin-sdk/test-env @ recovery.test-support.ts:11](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/src/matrix/sdk/recovery.test-support.ts#L11)
 
 - 🟠 P1 **mattermost** `compat-gap` `core-compat-adapter`
   - **missing-compat-record**: mattermost: compat-dependent behavior lacks registry coverage
@@ -432,10 +432,10 @@ _none_
   - **sdk-export-missing**: mattermost: plugin SDK import aliases are missing from target package exports
   - state: open · compat:untracked
   - evidence:
-    - [openclaw/plugin-sdk/channel-ingress-test-runtime @ monitor.ingress-debounce.test-support.ts:6](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L6)
-    - [openclaw/plugin-sdk/sqlite-runtime-testing @ monitor.ingress-debounce.test-support.ts:16](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L16)
-    - [openclaw/plugin-sdk/test-env @ monitor.ingress-debounce.test-support.ts:17](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L17)
-    - [openclaw/plugin-sdk/test-env @ reactions.test-helpers.ts:1](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/reactions.test-helpers.ts#L1)
+    - [openclaw/plugin-sdk/channel-ingress-test-runtime @ monitor.ingress-debounce.test-support.ts:6](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L6)
+    - [openclaw/plugin-sdk/sqlite-runtime-testing @ monitor.ingress-debounce.test-support.ts:16](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L16)
+    - [openclaw/plugin-sdk/test-env @ monitor.ingress-debounce.test-support.ts:17](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L17)
+    - [openclaw/plugin-sdk/test-env @ reactions.test-helpers.ts:1](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/mattermost/src/mattermost/reactions.test-helpers.ts#L1)
 
 - 🟠 P1 **mcp-adapter** `compat-gap` `core-compat-adapter`
   - **missing-compat-record**: mcp-adapter: compat-dependent behavior lacks registry coverage
@@ -1037,13 +1037,13 @@ _none_
   - **before-tool-call-probe**: nemoclaw: before_tool_call needs terminal/block/approval probes
   - state: open · compat:untracked
   - evidence:
-    - [before_tool_call @ index.ts:417](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/src/index.ts#L417)
+    - [before_tool_call @ index.ts:417](https://github.com/NVIDIA/NemoClaw/blob/cc1de0d78696553f31191fc262b0b10277b8a171/nemoclaw/src/index.ts#L417)
 
 - 🟠 P1 **nemoclaw** `inspector-gap` `inspector-follow-up`
   - **conversation-access-hook**: nemoclaw: conversation-access hooks need privacy-boundary probes
   - state: open · compat:untracked
   - evidence:
-    - [agent_end @ index.ts:480](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/src/index.ts#L480)
+    - [agent_end @ index.ts:480](https://github.com/NVIDIA/NemoClaw/blob/cc1de0d78696553f31191fc262b0b10277b8a171/nemoclaw/src/index.ts#L480)
 
 - 🟠 P1 **openclaw-telemetry** `inspector-gap` `inspector-follow-up`
   - **before-tool-call-probe**: openclaw-telemetry: before_tool_call needs terminal/block/approval probes
@@ -1076,7 +1076,7 @@ _none_
   - state: open · compat:untracked
   - evidence:
     - [openclaw/plugin-sdk/direct-dm @ inbound.ts:2](https://github.com/team-telnyx/telnyx-openclaw-sms-channel/blob/6e3956246cd3e0e72af649d2fd75dee6f3e46966/src/inbound.ts#L2)
-    - Host 2026.12.15 does not satisfy the declared plugin API range 2026.4; recheck with an eligible host before assigning a core compatibility repair.
+    - Host 2026.12.16 does not satisfy the declared plugin API range 2026.4; recheck with an eligible host before assigning a core compatibility repair.
     - Unassessed SDK compatibility record: plugin-sdk-export-aliases
 
 - 🟠 P1 **wecom** `inspector-gap` `inspector-follow-up`
@@ -1742,53 +1742,53 @@ _none_
   - **package-dependency-install-required**: matrix: cold import requires dependency installation in an isolated workspace
   - state: open · compat:none
   - evidence:
-    - [@matrix-org/matrix-sdk-crypto-nodejs @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
-    - [@matrix-org/matrix-sdk-crypto-wasm @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
-    - [@openclaw/fs-safe @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
-    - [fake-indexeddb @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
-    - [markdown-it @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
-    - [matrix-js-sdk @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
-    - [music-metadata @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
-    - [typebox @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
-    - [zod @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
+    - [@matrix-org/matrix-sdk-crypto-nodejs @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/package.json)
+    - [@matrix-org/matrix-sdk-crypto-wasm @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/package.json)
+    - [@openclaw/fs-safe @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/package.json)
+    - [fake-indexeddb @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/package.json)
+    - [markdown-it @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/package.json)
+    - [matrix-js-sdk @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/package.json)
+    - [music-metadata @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/package.json)
+    - [typebox @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/package.json)
+    - [zod @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/package.json)
 
 - 🟡 P2 **matrix** `inspector-gap` `inspector-follow-up`
   - **package-typescript-source-entrypoint**: matrix: cold import needs TypeScript source entrypoint support
   - state: open · compat:none
   - evidence:
-    - [extension @ index.ts](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/index.ts)
-    - [setupEntry @ setup-entry.ts](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/setup-entry.ts)
+    - [extension @ index.ts](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/index.ts)
+    - [setupEntry @ setup-entry.ts](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/setup-entry.ts)
 
 - 🟡 P2 **matrix** `inspector-gap` `inspector-follow-up`
   - **registration-capture-gap**: matrix: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - [registerGatewayMethod @ index.ts:24](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/index.ts#L24)
+    - [registerGatewayMethod @ index.ts:24](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/index.ts#L24)
 
 - 🟡 P2 **mattermost** `inspector-gap` `inspector-follow-up`
   - **channel-contract-probe**: mattermost: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - [createChatChannelPlugin @ channel.ts:527](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/channel.ts#L527)
+    - [createChatChannelPlugin @ channel.ts:527](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/mattermost/src/channel.ts#L527)
 
 - 🟡 P2 **mattermost** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: mattermost: cold import requires dependency installation in an isolated workspace
   - state: open · compat:none
   - evidence:
-    - [zod @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/package.json)
+    - [zod @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/mattermost/package.json)
 
 - 🟡 P2 **mattermost** `inspector-gap` `inspector-follow-up`
   - **package-typescript-source-entrypoint**: mattermost: cold import needs TypeScript source entrypoint support
   - state: open · compat:none
   - evidence:
-    - [extension @ index.ts](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/index.ts)
-    - [setupEntry @ setup-entry.ts](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/setup-entry.ts)
+    - [extension @ index.ts](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/mattermost/index.ts)
+    - [setupEntry @ setup-entry.ts](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/mattermost/setup-entry.ts)
 
 - 🟡 P2 **mattermost** `inspector-gap` `inspector-follow-up`
   - **registration-capture-gap**: mattermost: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - [registerHttpRoute @ slash-state.ts:268](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/slash-state.ts#L268)
+    - [registerHttpRoute @ slash-state.ts:268](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/mattermost/src/mattermost/slash-state.ts#L268)
 
 - 🟡 P2 **mcp-adapter** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: mcp-adapter: cold import requires dependency installation in an isolated workspace
@@ -1934,23 +1934,23 @@ _none_
   - **package-build-artifact-entrypoint**: nemoclaw: cold import requires package build output
   - state: open · compat:none
   - evidence:
-    - [extension:./dist/index.js @ index.js](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/dist/index.js)
+    - [extension:./dist/index.js @ index.js](https://github.com/NVIDIA/NemoClaw/blob/cc1de0d78696553f31191fc262b0b10277b8a171/nemoclaw/dist/index.js)
 
 - 🟡 P2 **nemoclaw** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: nemoclaw: cold import requires dependency installation in an isolated workspace
   - state: open · compat:none
   - evidence:
-    - [execa @ package.json](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/package.json)
-    - [json5 @ package.json](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/package.json)
-    - [tar @ package.json](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/package.json)
-    - [yaml @ package.json](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/package.json)
+    - [execa @ package.json](https://github.com/NVIDIA/NemoClaw/blob/cc1de0d78696553f31191fc262b0b10277b8a171/nemoclaw/package.json)
+    - [json5 @ package.json](https://github.com/NVIDIA/NemoClaw/blob/cc1de0d78696553f31191fc262b0b10277b8a171/nemoclaw/package.json)
+    - [tar @ package.json](https://github.com/NVIDIA/NemoClaw/blob/cc1de0d78696553f31191fc262b0b10277b8a171/nemoclaw/package.json)
+    - [yaml @ package.json](https://github.com/NVIDIA/NemoClaw/blob/cc1de0d78696553f31191fc262b0b10277b8a171/nemoclaw/package.json)
 
 - 🟡 P2 **nemoclaw** `inspector-gap` `inspector-follow-up`
   - **registration-capture-gap**: nemoclaw: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - [registerCommand @ index.ts:332](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/src/index.ts#L332)
-    - [registerProvider @ index.ts:357](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/src/index.ts#L357)
+    - [registerCommand @ index.ts:332](https://github.com/NVIDIA/NemoClaw/blob/cc1de0d78696553f31191fc262b0b10277b8a171/nemoclaw/src/index.ts#L332)
+    - [registerProvider @ index.ts:357](https://github.com/NVIDIA/NemoClaw/blob/cc1de0d78696553f31191fc262b0b10277b8a171/nemoclaw/src/index.ts#L357)
 
 - 🟡 P2 **nextcloud-talk** `inspector-gap` `inspector-follow-up`
   - **channel-contract-probe**: nextcloud-talk: channel runtime needs envelope/config probes
@@ -3092,16 +3092,16 @@ _none_
   - **sdk-export-missing**: matrix: plugin SDK import aliases are missing from target package exports
   - state: open · compat:untracked
   - evidence:
-    - [openclaw/plugin-sdk/channel-test-helpers @ delivery-trace.test-support.ts:7](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/delivery-trace.test-support.ts#L7)
-    - [openclaw/plugin-sdk/plugin-state-test-runtime @ doctor-contract-api.test-support.ts:7](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/doctor-contract-api.test-support.ts#L7)
-    - [openclaw/plugin-sdk/plugin-state-test-runtime @ sync-store.test-support.ts:5](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/client/sync-store.test-support.ts#L5)
-    - [openclaw/plugin-sdk/plugin-state-test-runtime @ crypto-persistence.test-support.ts:5](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/crypto-persistence.test-support.ts#L5)
-    - [openclaw/plugin-sdk/plugin-state-test-runtime @ recovery-persistence.test-support.ts:7](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/recovery-persistence.test-support.ts#L7)
-    - [openclaw/plugin-sdk/plugin-state-test-runtime @ recovery.test-support.ts:9](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/recovery.test-support.ts#L9)
-    - [openclaw/plugin-sdk/sqlite-runtime-testing @ sync-store.test-support.ts:6](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/client/sync-store.test-support.ts#L6)
-    - [openclaw/plugin-sdk/sqlite-runtime-testing @ recovery.test-support.ts:10](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/recovery.test-support.ts#L10)
-    - [openclaw/plugin-sdk/test-env @ retirement.test-support.ts:1](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/monitor/retirement.test-support.ts#L1)
-    - [openclaw/plugin-sdk/test-env @ recovery.test-support.ts:11](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/recovery.test-support.ts#L11)
+    - [openclaw/plugin-sdk/channel-test-helpers @ delivery-trace.test-support.ts:7](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/src/delivery-trace.test-support.ts#L7)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ doctor-contract-api.test-support.ts:7](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/doctor-contract-api.test-support.ts#L7)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ sync-store.test-support.ts:5](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/src/matrix/client/sync-store.test-support.ts#L5)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ crypto-persistence.test-support.ts:5](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/src/matrix/sdk/crypto-persistence.test-support.ts#L5)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ recovery-persistence.test-support.ts:7](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/src/matrix/sdk/recovery-persistence.test-support.ts#L7)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ recovery.test-support.ts:9](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/src/matrix/sdk/recovery.test-support.ts#L9)
+    - [openclaw/plugin-sdk/sqlite-runtime-testing @ sync-store.test-support.ts:6](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/src/matrix/client/sync-store.test-support.ts#L6)
+    - [openclaw/plugin-sdk/sqlite-runtime-testing @ recovery.test-support.ts:10](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/src/matrix/sdk/recovery.test-support.ts#L10)
+    - [openclaw/plugin-sdk/test-env @ retirement.test-support.ts:1](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/src/matrix/monitor/retirement.test-support.ts#L1)
+    - [openclaw/plugin-sdk/test-env @ recovery.test-support.ts:11](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/src/matrix/sdk/recovery.test-support.ts#L11)
 
 - 🟠 P1 **mattermost** `compat-gap` `core-compat-adapter`
   - **missing-compat-record**: mattermost: compat-dependent behavior lacks registry coverage
@@ -3119,10 +3119,10 @@ _none_
   - **sdk-export-missing**: mattermost: plugin SDK import aliases are missing from target package exports
   - state: open · compat:untracked
   - evidence:
-    - [openclaw/plugin-sdk/channel-ingress-test-runtime @ monitor.ingress-debounce.test-support.ts:6](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L6)
-    - [openclaw/plugin-sdk/sqlite-runtime-testing @ monitor.ingress-debounce.test-support.ts:16](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L16)
-    - [openclaw/plugin-sdk/test-env @ monitor.ingress-debounce.test-support.ts:17](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L17)
-    - [openclaw/plugin-sdk/test-env @ reactions.test-helpers.ts:1](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/reactions.test-helpers.ts#L1)
+    - [openclaw/plugin-sdk/channel-ingress-test-runtime @ monitor.ingress-debounce.test-support.ts:6](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L6)
+    - [openclaw/plugin-sdk/sqlite-runtime-testing @ monitor.ingress-debounce.test-support.ts:16](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L16)
+    - [openclaw/plugin-sdk/test-env @ monitor.ingress-debounce.test-support.ts:17](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L17)
+    - [openclaw/plugin-sdk/test-env @ reactions.test-helpers.ts:1](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/mattermost/src/mattermost/reactions.test-helpers.ts#L1)
 
 - 🟠 P1 **mcp-adapter** `compat-gap` `core-compat-adapter`
   - **missing-compat-record**: mcp-adapter: compat-dependent behavior lacks registry coverage
@@ -3242,13 +3242,13 @@ _none_
   - **before-tool-call-probe**: nemoclaw: before_tool_call needs terminal/block/approval probes
   - state: open · compat:untracked
   - evidence:
-    - [before_tool_call @ index.ts:417](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/src/index.ts#L417)
+    - [before_tool_call @ index.ts:417](https://github.com/NVIDIA/NemoClaw/blob/cc1de0d78696553f31191fc262b0b10277b8a171/nemoclaw/src/index.ts#L417)
 
 - 🟠 P1 **nemoclaw** `inspector-gap` `inspector-follow-up`
   - **conversation-access-hook**: nemoclaw: conversation-access hooks need privacy-boundary probes
   - state: open · compat:untracked
   - evidence:
-    - [agent_end @ index.ts:480](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/src/index.ts#L480)
+    - [agent_end @ index.ts:480](https://github.com/NVIDIA/NemoClaw/blob/cc1de0d78696553f31191fc262b0b10277b8a171/nemoclaw/src/index.ts#L480)
 
 - 🟠 P1 **nemoclaw** `compat-gap` `core-compat-adapter`
   - **missing-compat-record**: nemoclaw: compat-dependent behavior lacks registry coverage
@@ -3444,7 +3444,7 @@ _none_
   - state: open · compat:untracked
   - evidence:
     - [openclaw/plugin-sdk/direct-dm @ inbound.ts:2](https://github.com/team-telnyx/telnyx-openclaw-sms-channel/blob/6e3956246cd3e0e72af649d2fd75dee6f3e46966/src/inbound.ts#L2)
-    - Host 2026.12.15 does not satisfy the declared plugin API range 2026.4; recheck with an eligible host before assigning a core compatibility repair.
+    - Host 2026.12.16 does not satisfy the declared plugin API range 2026.4; recheck with an eligible host before assigning a core compatibility repair.
     - Unassessed SDK compatibility record: plugin-sdk-export-aliases
 
 - 🟠 P1 **tlon** `compat-gap` `core-compat-adapter`
@@ -4479,53 +4479,53 @@ _none_
   - **package-dependency-install-required**: matrix: cold import requires dependency installation in an isolated workspace
   - state: open · compat:none
   - evidence:
-    - [@matrix-org/matrix-sdk-crypto-nodejs @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
-    - [@matrix-org/matrix-sdk-crypto-wasm @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
-    - [@openclaw/fs-safe @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
-    - [fake-indexeddb @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
-    - [markdown-it @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
-    - [matrix-js-sdk @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
-    - [music-metadata @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
-    - [typebox @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
-    - [zod @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
+    - [@matrix-org/matrix-sdk-crypto-nodejs @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/package.json)
+    - [@matrix-org/matrix-sdk-crypto-wasm @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/package.json)
+    - [@openclaw/fs-safe @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/package.json)
+    - [fake-indexeddb @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/package.json)
+    - [markdown-it @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/package.json)
+    - [matrix-js-sdk @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/package.json)
+    - [music-metadata @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/package.json)
+    - [typebox @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/package.json)
+    - [zod @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/package.json)
 
 - 🟡 P2 **matrix** `inspector-gap` `inspector-follow-up`
   - **package-typescript-source-entrypoint**: matrix: cold import needs TypeScript source entrypoint support
   - state: open · compat:none
   - evidence:
-    - [extension @ index.ts](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/index.ts)
-    - [setupEntry @ setup-entry.ts](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/setup-entry.ts)
+    - [extension @ index.ts](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/index.ts)
+    - [setupEntry @ setup-entry.ts](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/setup-entry.ts)
 
 - 🟡 P2 **matrix** `inspector-gap` `inspector-follow-up`
   - **registration-capture-gap**: matrix: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - [registerGatewayMethod @ index.ts:24](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/index.ts#L24)
+    - [registerGatewayMethod @ index.ts:24](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/index.ts#L24)
 
 - 🟡 P2 **mattermost** `inspector-gap` `inspector-follow-up`
   - **channel-contract-probe**: mattermost: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - [createChatChannelPlugin @ channel.ts:527](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/channel.ts#L527)
+    - [createChatChannelPlugin @ channel.ts:527](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/mattermost/src/channel.ts#L527)
 
 - 🟡 P2 **mattermost** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: mattermost: cold import requires dependency installation in an isolated workspace
   - state: open · compat:none
   - evidence:
-    - [zod @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/package.json)
+    - [zod @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/mattermost/package.json)
 
 - 🟡 P2 **mattermost** `inspector-gap` `inspector-follow-up`
   - **package-typescript-source-entrypoint**: mattermost: cold import needs TypeScript source entrypoint support
   - state: open · compat:none
   - evidence:
-    - [extension @ index.ts](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/index.ts)
-    - [setupEntry @ setup-entry.ts](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/setup-entry.ts)
+    - [extension @ index.ts](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/mattermost/index.ts)
+    - [setupEntry @ setup-entry.ts](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/mattermost/setup-entry.ts)
 
 - 🟡 P2 **mattermost** `inspector-gap` `inspector-follow-up`
   - **registration-capture-gap**: mattermost: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - [registerHttpRoute @ slash-state.ts:268](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/slash-state.ts#L268)
+    - [registerHttpRoute @ slash-state.ts:268](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/mattermost/src/mattermost/slash-state.ts#L268)
 
 - 🟡 P2 **mcp-adapter** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: mcp-adapter: cold import requires dependency installation in an isolated workspace
@@ -4762,23 +4762,23 @@ _none_
   - **package-build-artifact-entrypoint**: nemoclaw: cold import requires package build output
   - state: open · compat:none
   - evidence:
-    - [extension:./dist/index.js @ index.js](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/dist/index.js)
+    - [extension:./dist/index.js @ index.js](https://github.com/NVIDIA/NemoClaw/blob/cc1de0d78696553f31191fc262b0b10277b8a171/nemoclaw/dist/index.js)
 
 - 🟡 P2 **nemoclaw** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: nemoclaw: cold import requires dependency installation in an isolated workspace
   - state: open · compat:none
   - evidence:
-    - [execa @ package.json](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/package.json)
-    - [json5 @ package.json](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/package.json)
-    - [tar @ package.json](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/package.json)
-    - [yaml @ package.json](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/package.json)
+    - [execa @ package.json](https://github.com/NVIDIA/NemoClaw/blob/cc1de0d78696553f31191fc262b0b10277b8a171/nemoclaw/package.json)
+    - [json5 @ package.json](https://github.com/NVIDIA/NemoClaw/blob/cc1de0d78696553f31191fc262b0b10277b8a171/nemoclaw/package.json)
+    - [tar @ package.json](https://github.com/NVIDIA/NemoClaw/blob/cc1de0d78696553f31191fc262b0b10277b8a171/nemoclaw/package.json)
+    - [yaml @ package.json](https://github.com/NVIDIA/NemoClaw/blob/cc1de0d78696553f31191fc262b0b10277b8a171/nemoclaw/package.json)
 
 - 🟡 P2 **nemoclaw** `inspector-gap` `inspector-follow-up`
   - **registration-capture-gap**: nemoclaw: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - [registerCommand @ index.ts:332](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/src/index.ts#L332)
-    - [registerProvider @ index.ts:357](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/src/index.ts#L357)
+    - [registerCommand @ index.ts:332](https://github.com/NVIDIA/NemoClaw/blob/cc1de0d78696553f31191fc262b0b10277b8a171/nemoclaw/src/index.ts#L332)
+    - [registerProvider @ index.ts:357](https://github.com/NVIDIA/NemoClaw/blob/cc1de0d78696553f31191fc262b0b10277b8a171/nemoclaw/src/index.ts#L357)
 
 - 🟡 P2 **nextcloud-talk** `inspector-gap` `inspector-follow-up`
   - **channel-contract-probe**: nextcloud-talk: channel runtime needs envelope/config probes
@@ -5305,7 +5305,7 @@ _none_
   - contract: Hook returns preserve terminal, block, and approval semantics.
   - id: `hook.before_tool_call.terminal-block-approval:nemoclaw`
   - evidence:
-    - [before_tool_call @ index.ts:417](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/src/index.ts#L417)
+    - [before_tool_call @ index.ts:417](https://github.com/NVIDIA/NemoClaw/blob/cc1de0d78696553f31191fc262b0b10277b8a171/nemoclaw/src/index.ts#L417)
 
 - 🟠 P1 **openclaw-telemetry** `hook-runner`
   - contract: Hook returns preserve terminal, block, and approval semantics.
@@ -5382,7 +5382,7 @@ _none_
   - contract: LLM observer hooks receive documented prompt/output fields with expected redaction behavior.
   - id: `hook.llm-observer.privacy-payload:nemoclaw`
   - evidence:
-    - [agent_end @ index.ts:480](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/src/index.ts#L480)
+    - [agent_end @ index.ts:480](https://github.com/NVIDIA/NemoClaw/blob/cc1de0d78696553f31191fc262b0b10277b8a171/nemoclaw/src/index.ts#L480)
 
 - 🟠 P1 **openclaw-telemetry** `hook-runner`
   - contract: LLM observer hooks receive documented prompt/output fields with expected redaction behavior.
@@ -5451,25 +5451,25 @@ _none_
   - contract: Every observed OpenClaw plugin SDK import remains exported by the target OpenClaw package.
   - id: `sdk.import.package-export-cold-import:matrix`
   - evidence:
-    - [openclaw/plugin-sdk/channel-test-helpers @ delivery-trace.test-support.ts:7](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/delivery-trace.test-support.ts#L7)
-    - [openclaw/plugin-sdk/plugin-state-test-runtime @ doctor-contract-api.test-support.ts:7](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/doctor-contract-api.test-support.ts#L7)
-    - [openclaw/plugin-sdk/plugin-state-test-runtime @ sync-store.test-support.ts:5](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/client/sync-store.test-support.ts#L5)
-    - [openclaw/plugin-sdk/plugin-state-test-runtime @ crypto-persistence.test-support.ts:5](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/crypto-persistence.test-support.ts#L5)
-    - [openclaw/plugin-sdk/plugin-state-test-runtime @ recovery-persistence.test-support.ts:7](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/recovery-persistence.test-support.ts#L7)
-    - [openclaw/plugin-sdk/plugin-state-test-runtime @ recovery.test-support.ts:9](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/recovery.test-support.ts#L9)
-    - [openclaw/plugin-sdk/sqlite-runtime-testing @ sync-store.test-support.ts:6](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/client/sync-store.test-support.ts#L6)
-    - [openclaw/plugin-sdk/sqlite-runtime-testing @ recovery.test-support.ts:10](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/recovery.test-support.ts#L10)
-    - [openclaw/plugin-sdk/test-env @ retirement.test-support.ts:1](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/monitor/retirement.test-support.ts#L1)
-    - [openclaw/plugin-sdk/test-env @ recovery.test-support.ts:11](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/src/matrix/sdk/recovery.test-support.ts#L11)
+    - [openclaw/plugin-sdk/channel-test-helpers @ delivery-trace.test-support.ts:7](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/src/delivery-trace.test-support.ts#L7)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ doctor-contract-api.test-support.ts:7](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/doctor-contract-api.test-support.ts#L7)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ sync-store.test-support.ts:5](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/src/matrix/client/sync-store.test-support.ts#L5)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ crypto-persistence.test-support.ts:5](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/src/matrix/sdk/crypto-persistence.test-support.ts#L5)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ recovery-persistence.test-support.ts:7](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/src/matrix/sdk/recovery-persistence.test-support.ts#L7)
+    - [openclaw/plugin-sdk/plugin-state-test-runtime @ recovery.test-support.ts:9](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/src/matrix/sdk/recovery.test-support.ts#L9)
+    - [openclaw/plugin-sdk/sqlite-runtime-testing @ sync-store.test-support.ts:6](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/src/matrix/client/sync-store.test-support.ts#L6)
+    - [openclaw/plugin-sdk/sqlite-runtime-testing @ recovery.test-support.ts:10](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/src/matrix/sdk/recovery.test-support.ts#L10)
+    - [openclaw/plugin-sdk/test-env @ retirement.test-support.ts:1](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/src/matrix/monitor/retirement.test-support.ts#L1)
+    - [openclaw/plugin-sdk/test-env @ recovery.test-support.ts:11](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/src/matrix/sdk/recovery.test-support.ts#L11)
 
 - 🟠 P1 **mattermost** `sdk-alias`
   - contract: Every observed OpenClaw plugin SDK import remains exported by the target OpenClaw package.
   - id: `sdk.import.package-export-cold-import:mattermost`
   - evidence:
-    - [openclaw/plugin-sdk/channel-ingress-test-runtime @ monitor.ingress-debounce.test-support.ts:6](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L6)
-    - [openclaw/plugin-sdk/sqlite-runtime-testing @ monitor.ingress-debounce.test-support.ts:16](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L16)
-    - [openclaw/plugin-sdk/test-env @ monitor.ingress-debounce.test-support.ts:17](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L17)
-    - [openclaw/plugin-sdk/test-env @ reactions.test-helpers.ts:1](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/reactions.test-helpers.ts#L1)
+    - [openclaw/plugin-sdk/channel-ingress-test-runtime @ monitor.ingress-debounce.test-support.ts:6](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L6)
+    - [openclaw/plugin-sdk/sqlite-runtime-testing @ monitor.ingress-debounce.test-support.ts:16](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L16)
+    - [openclaw/plugin-sdk/test-env @ monitor.ingress-debounce.test-support.ts:17](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/mattermost/src/mattermost/monitor.ingress-debounce.test-support.ts#L17)
+    - [openclaw/plugin-sdk/test-env @ reactions.test-helpers.ts:1](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/mattermost/src/mattermost/reactions.test-helpers.ts#L1)
 
 - 🟠 P1 **memory-tencentdb** `sdk-alias`
   - contract: Every observed OpenClaw plugin SDK import remains exported by the target OpenClaw package.
@@ -5693,8 +5693,8 @@ _none_
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
   - id: `api.capture.runtime-registrars:nemoclaw`
   - evidence:
-    - [registerCommand @ index.ts:332](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/src/index.ts#L332)
-    - [registerProvider @ index.ts:357](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/src/index.ts#L357)
+    - [registerCommand @ index.ts:332](https://github.com/NVIDIA/NemoClaw/blob/cc1de0d78696553f31191fc262b0b10277b8a171/nemoclaw/src/index.ts#L332)
+    - [registerProvider @ index.ts:357](https://github.com/NVIDIA/NemoClaw/blob/cc1de0d78696553f31191fc262b0b10277b8a171/nemoclaw/src/index.ts#L357)
 
 - 🟡 P2 **openclaw-telemetry** `inspector-capture-api`
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
@@ -6009,7 +6009,7 @@ _none_
   - contract: Inspector can build or resolve source aliases before cold importing package entrypoints.
   - id: `package.entrypoint.build-before-cold-import:nemoclaw`
   - evidence:
-    - [extension:./dist/index.js @ index.js](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/dist/index.js)
+    - [extension:./dist/index.js @ index.js](https://github.com/NVIDIA/NemoClaw/blob/cc1de0d78696553f31191fc262b0b10277b8a171/nemoclaw/dist/index.js)
 
 - 🟡 P2 **opik-openclaw** `package-loader`
   - contract: Inspector can build or resolve source aliases before cold importing package entrypoints.
@@ -6108,10 +6108,10 @@ _none_
   - contract: Inspector installs package dependencies in an isolated workspace before cold import.
   - id: `package.entrypoint.isolated-dependency-install:nemoclaw`
   - evidence:
-    - [execa @ package.json](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/package.json)
-    - [json5 @ package.json](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/package.json)
-    - [tar @ package.json](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/package.json)
-    - [yaml @ package.json](https://github.com/NVIDIA/NemoClaw/blob/753b48d393eeef9dcb51196545b07bf1ba784352/nemoclaw/package.json)
+    - [execa @ package.json](https://github.com/NVIDIA/NemoClaw/blob/cc1de0d78696553f31191fc262b0b10277b8a171/nemoclaw/package.json)
+    - [json5 @ package.json](https://github.com/NVIDIA/NemoClaw/blob/cc1de0d78696553f31191fc262b0b10277b8a171/nemoclaw/package.json)
+    - [tar @ package.json](https://github.com/NVIDIA/NemoClaw/blob/cc1de0d78696553f31191fc262b0b10277b8a171/nemoclaw/package.json)
+    - [yaml @ package.json](https://github.com/NVIDIA/NemoClaw/blob/cc1de0d78696553f31191fc262b0b10277b8a171/nemoclaw/package.json)
 
 - 🟡 P2 **openclaw-weixin** `package-loader`
   - contract: Inspector installs package dependencies in an isolated workspace before cold import.
@@ -6434,13 +6434,13 @@ _none_
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
   - id: `api.capture.runtime-registrars:matrix`
   - evidence:
-    - [registerGatewayMethod @ index.ts:24](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/index.ts#L24)
+    - [registerGatewayMethod @ index.ts:24](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/index.ts#L24)
 
 - 🟢 P3 **mattermost** `inspector-capture-api`
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
   - id: `api.capture.runtime-registrars:mattermost`
   - evidence:
-    - [registerHttpRoute @ slash-state.ts:268](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/mattermost/slash-state.ts#L268)
+    - [registerHttpRoute @ slash-state.ts:268](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/mattermost/src/mattermost/slash-state.ts#L268)
 
 - 🟢 P3 **memory-lancedb** `inspector-capture-api`
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
@@ -6513,7 +6513,7 @@ _none_
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
   - id: `channel.runtime.envelope-config-metadata:mattermost`
   - evidence:
-    - [createChatChannelPlugin @ channel.ts:527](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/src/channel.ts#L527)
+    - [createChatChannelPlugin @ channel.ts:527](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/mattermost/src/channel.ts#L527)
 
 - 🟢 P3 **msteams** `channel-runtime`
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
@@ -6829,21 +6829,21 @@ _none_
   - contract: Inspector installs package dependencies in an isolated workspace before cold import.
   - id: `package.entrypoint.isolated-dependency-install:matrix`
   - evidence:
-    - [@matrix-org/matrix-sdk-crypto-nodejs @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
-    - [@matrix-org/matrix-sdk-crypto-wasm @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
-    - [@openclaw/fs-safe @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
-    - [fake-indexeddb @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
-    - [markdown-it @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
-    - [matrix-js-sdk @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
-    - [music-metadata @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
-    - [typebox @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
-    - [zod @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/package.json)
+    - [@matrix-org/matrix-sdk-crypto-nodejs @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/package.json)
+    - [@matrix-org/matrix-sdk-crypto-wasm @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/package.json)
+    - [@openclaw/fs-safe @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/package.json)
+    - [fake-indexeddb @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/package.json)
+    - [markdown-it @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/package.json)
+    - [matrix-js-sdk @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/package.json)
+    - [music-metadata @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/package.json)
+    - [typebox @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/package.json)
+    - [zod @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/package.json)
 
 - 🟢 P3 **mattermost** `package-loader`
   - contract: Inspector installs package dependencies in an isolated workspace before cold import.
   - id: `package.entrypoint.isolated-dependency-install:mattermost`
   - evidence:
-    - [zod @ package.json](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/package.json)
+    - [zod @ package.json](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/mattermost/package.json)
 
 - 🟢 P3 **memory-lancedb** `package-loader`
   - contract: Inspector installs package dependencies in an isolated workspace before cold import.
@@ -6978,15 +6978,15 @@ _none_
   - contract: Inspector can compile or load TypeScript source entrypoints before registration capture.
   - id: `package.entrypoint.typescript-loader:matrix`
   - evidence:
-    - [extension @ index.ts](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/index.ts)
-    - [setupEntry @ setup-entry.ts](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/matrix/setup-entry.ts)
+    - [extension @ index.ts](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/index.ts)
+    - [setupEntry @ setup-entry.ts](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/matrix/setup-entry.ts)
 
 - 🟢 P3 **mattermost** `package-loader`
   - contract: Inspector can compile or load TypeScript source entrypoints before registration capture.
   - id: `package.entrypoint.typescript-loader:mattermost`
   - evidence:
-    - [extension @ index.ts](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/index.ts)
-    - [setupEntry @ setup-entry.ts](https://github.com/openclaw/openclaw/blob/ef64a00a4fc8c461b6f1a83f5c8b08393f0154f3/extensions/mattermost/setup-entry.ts)
+    - [extension @ index.ts](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/mattermost/index.ts)
+    - [setupEntry @ setup-entry.ts](https://github.com/openclaw/openclaw/blob/9aa860bba32fd02858afeb58a21350272f8e11df/extensions/mattermost/setup-entry.ts)
 
 - 🟢 P3 **memu-engine** `package-loader`
   - contract: Inspector can compile or load TypeScript source entrypoints before registration capture.
