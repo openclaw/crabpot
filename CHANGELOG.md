@@ -2,8 +2,6 @@
 
 ## Unreleased
 
-- Update the pinned CodeQL Action and its default CLI bundle to pick up GitHub's security fixes.
-
 ## 0.3.0 - 2026-12-24
 
 **Highlights:** Compatibility reports now catch nested session actions, dashboard reports share one plugin inspection, and security fixes cover archive extraction, WebSockets and Windows command execution.
