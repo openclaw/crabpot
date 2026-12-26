@@ -2,8 +2,9 @@
 
 ## Unreleased
 
+- Use OpenClaw 2026.12.16 as the Default Track host so compatibility checks can exercise official plugins that require its SDK.
 - Refresh 17 official fixture fallbacks to OpenClaw 2026.12.14 and bind each lock to the prepared source used for publication. Thanks @dependabot.
-- Refresh 16 more fixture fallbacks to OpenClaw 2026.12.15 and bind all 17 fallbacks, including Diagnostics OTEL, to the matching prepared publication revision. Thanks @dependabot.
+- Align 13 npm fallbacks and the Matrix and Mattermost audit shims with OpenClaw 2026.12.16. Correct the source reference for the existing Diagnostics OTEL fallback. Thanks @dependabot.
 
 ## 0.3.0 - 2026-12-24
 

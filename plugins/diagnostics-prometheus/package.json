@@ -4,7 +4,7 @@
   "private": true,
   "description": "Crabpot npm fixture shim for OpenClaw diagnostics Prometheus exporter.",
   "dependencies": {
-    "@openclaw/diagnostics-prometheus": "2026.12.15"
+    "@openclaw/diagnostics-prometheus": "2026.12.16"
   },
   "crabpot": {
     "fixture": "diagnostics-prometheus",
@@ -12,6 +12,6 @@
     "package": "@openclaw/diagnostics-prometheus",
     "sourceRepo": "https://github.com/openclaw/openclaw.git",
     "sourcePath": "extensions/diagnostics-prometheus",
-    "sourceRef": "5a832c27afe8ceb5d5b6b5c215d6f2199bf7d7a8"
+    "sourceRef": "012a4574c4f1eb233ebdcdf75fc0b4fcd9786c76"
   }
 }

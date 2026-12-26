@@ -4,7 +4,7 @@
   "private": true,
   "description": "Crabpot npm fixture shim for OpenClaw LanceDB-backed long-term memory plugin with auto-recall/capture.",
   "dependencies": {
-    "@openclaw/memory-lancedb": "2026.12.15"
+    "@openclaw/memory-lancedb": "2026.12.16"
   },
   "crabpot": {
     "fixture": "memory-lancedb",
@@ -12,6 +12,6 @@
     "package": "@openclaw/memory-lancedb",
     "sourceRepo": "https://github.com/openclaw/openclaw.git",
     "sourcePath": "extensions/memory-lancedb",
-    "sourceRef": "5a832c27afe8ceb5d5b6b5c215d6f2199bf7d7a8"
+    "sourceRef": "012a4574c4f1eb233ebdcdf75fc0b4fcd9786c76"
   }
 }

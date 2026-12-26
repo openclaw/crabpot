@@ -70,11 +70,17 @@ map and raises the declared host floor without a demonstrated runtime benefit.
 This preserves the [maintainer impact bar](https://github.com/openclaw/crabpot/pull/528#issuecomment-6262078780).
 Moving track selection and the separately qualified Default Track host pin are
 unchanged; the newer packages' declared host compatibility remains visible.
-The OpenClaw 2026.12.15 fixture fallbacks use prepared source
-`5a832c27afe8ceb5d5b6b5c215d6f2199bf7d7a8`. The npm tarball digests
-match the attestations from
-[plugin publication run 50250330182](https://github.com/openclaw/openclaw/actions/runs/50250330182).
-The fallback batch retains the reviewed Codex, Twitch, and Teams lock constraints.
+The thirteen npm fallbacks and the Matrix and Mattermost npm audit shims
+use OpenClaw 2026.12.16 prepared source
+`012a4574c4f1eb233ebdcdf75fc0b4fcd9786c76`, verified against
+[plugin publication run 50460261027](https://github.com/openclaw/openclaw/actions/runs/50460261027)
+and the registry tarball integrities. Matrix and Mattermost materialize from
+the selected OpenClaw checkout. The fallback locks retain the reviewed
+Twitch and Teams transitive versions. The Diagnostics OTEL fallback stays on
+2026.12.15 with prepared source `5a832c27afe8ceb5d5b6b5c215d6f2199bf7d7a8`,
+verified in [plugin publication run 50250330182](https://github.com/openclaw/openclaw/actions/runs/50250330182).
+Its 2026.12.16 artifact raised the host floor with identical executable files
+and bundled dependency versions.
 
 Regenerate reports against the pinned Default Track after changing fixture pins.
 The normal Default Track follows npm `latest`, so its observed package versions
