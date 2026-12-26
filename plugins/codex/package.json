@@ -4,7 +4,7 @@
   "private": true,
   "description": "Crabpot npm fixture shim for OpenClaw Codex harness and model provider plugin.",
   "dependencies": {
-    "@openclaw/codex": "2026.10.9"
+    "@openclaw/codex": "2026.12.14"
   },
   "crabpot": {
     "fixture": "codex",
@@ -12,7 +12,7 @@
     "package": "@openclaw/codex",
     "sourceRepo": "https://github.com/openclaw/openclaw.git",
     "sourcePath": "extensions/codex",
-    "sourceRef": "8b18b5578f66eab1501cba4cef2310d88bfb9a41"
+    "sourceRef": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
   },
   "overrides": {
     "brace-expansion": "5.0.12",

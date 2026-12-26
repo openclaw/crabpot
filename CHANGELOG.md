@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Refresh 17 official fixture fallbacks to OpenClaw 2026.12.14 and bind each lock to the prepared source used for publication. Thanks @dependabot.
+
 ## 0.3.0 - 2026-12-24
 
 **Highlights:** Compatibility reports now catch nested session actions, dashboard reports share one plugin inspection, and security fixes cover archive extraction, WebSockets and Windows command execution.
