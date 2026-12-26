@@ -4,7 +4,7 @@
   "private": true,
   "description": "Crabpot npm fixture shim for OpenClaw Discord channel plugin.",
   "dependencies": {
-    "@openclaw/discord": "2026.12.16"
+    "@openclaw/discord": "2026.12.15"
   },
   "crabpot": {
     "fixture": "discord",

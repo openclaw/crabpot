@@ -479,6 +479,10 @@ test("the Dependabot completion workflow merges only verified current heads", as
     '    if [[ -n "${CHECK_STATE_FIRST:-}" ]] && (( count < ${CHECK_STATE_FIRST_POLLS:-1} )); then',
     '      printf "%s\\n" "$CHECK_STATE_FIRST"; else printf "%s\\n" "$CHECK_STATE"; fi;',
     '  elif [[ "$2" == */files ]]; then printf "%s\\n" "$FILES";',
+    '  elif [[ "$2" == */contents/plugins/example/package.json\\?ref="$PR_HEAD_SHA" ]]; then printf "%s\\n" "$FIXTURE_MANIFEST";',
+    '  elif [[ "$2" == */contents/plugins/example/package-lock.json\\?ref="$PR_HEAD_SHA" ]]; then printf "%s\\n" "$FIXTURE_LOCK";',
+    '  elif [[ "$2" == */contents/.github/openclaw-default-track.json\\?ref="$BASE_SHA" ]]; then printf "%s\\n" "$HOST_PIN";',
+    '  elif [[ "$2" == repos/openclaw/openclaw/contents/package.json\\?ref="$HOST_SHA" ]]; then printf "%s\\n" "$HOST_MANIFEST";',
     '  elif [[ "$2" == */check-runs\\?* ]]; then printf "%s\\n" "$SCAN";',
     '  elif [[ "$2" == */jobs\\?* ]]; then',
     '    if [[ -n "${JOBS_FIRST:-}" && ! -f "$GITHUB_OUTPUT.checked" ]]; then',
@@ -512,19 +516,26 @@ test("the Dependabot completion workflow merges only verified current heads", as
   const scan = (...checks) => JSON.stringify({ check_runs: checks });
   const dir = await mkdtemp(path.join(tmpdir(), "crabpot-merge-test-"));
   t.after(() => rm(dir, { recursive: true, force: true }));
+  // Run the multiline workflow as a file so Git Bash does not have to parse it from a Windows command-line argument.
+  await writeFile(path.join(dir, "merge-dependabot.sh"), stub + script);
   let runs = 0;
   const run = async (override = {}) => {
-    const output = path.join(dir, "github-output-" + ++runs);
+    const outputName = "github-output-" + ++runs;
+    const output = path.join(dir, outputName);
     await writeFile(output, "");
-    const result = spawnSync(process.platform === "win32" ? "bash" : "/bin/bash", ["-c", stub + script], {
+    const result = spawnSync(process.platform === "win32" ? "bash" : "/bin/bash", ["./merge-dependabot.sh"], {
+      cwd: dir,
       encoding: "utf8",
       timeout: 10_000,
       env: {
-        PATH: process.env.PATH, GITHUB_OUTPUT: output, GITHUB_REPOSITORY: repo,
+        PATH: process.env.PATH, GITHUB_OUTPUT: outputName, GITHUB_REPOSITORY: repo,
         PR_NUMBER: "123", PR_HEAD_SHA: sha, PR_BASE_REF: "main",
         PR: JSON.stringify(pr), BASE_SHA: baseSha, LIVE_BASE_REF: "main",
         HEAD_TREE: baseSha, MERGE_TREE: baseSha, MERGE_REF_SHA: mergeRefSha, LIVE_MERGE_REF_SHA: mergeRefSha,
         FILES: "plugins/example/package-lock.json", CHECK_RUNS: checkRuns(runRecord),
+        FIXTURE_MANIFEST: JSON.stringify({}), FIXTURE_LOCK: JSON.stringify({}),
+        HOST_PIN: JSON.stringify({ repository: "openclaw/openclaw", sha: "1".repeat(40) }),
+        HOST_SHA: "1".repeat(40), HOST_MANIFEST: JSON.stringify({ version: "2026.12.15" }),
         JOBS: JSON.stringify(jobs),
         SCAN: scan(codeqlVerdict),
         CHECK_STATE: JSON.stringify(state), MERGED: JSON.stringify({ merged: true, merge_commit_sha: mergeSha, base: { ref: "main" } }),
@@ -564,6 +575,33 @@ test("the Dependabot completion workflow merges only verified current heads", as
   const prohibited = await run({ FILES: ".github/workflows/check.yml" });
   assert.equal(prohibited.status, 1);
   assert.doesNotMatch(prohibited.stdout + prohibited.output, /MERGE |merged-sha=/);
+
+  const officialFixture = {
+    dependencies: { "@openclaw/discord": "2026.12.16" },
+    crabpot: {
+      source: "npm", package: "@openclaw/discord",
+      sourceRepo: "https://github.com/openclaw/openclaw.git",
+    },
+  };
+  const fixtureWithPeer = (range) => ({
+    FIXTURE_MANIFEST: JSON.stringify(officialFixture),
+    FIXTURE_LOCK: JSON.stringify({
+      packages: { "node_modules/@openclaw/discord": { version: "2026.12.16", peerDependencies: { openclaw: range } } },
+    }),
+  });
+  const unsupportedHost = await run(fixtureWithPeer(">=2026.12.16"));
+  assert.equal(unsupportedHost.status, 0, unsupportedHost.stderr);
+  assert.match(unsupportedHost.stdout, /2026\.12\.15.*>=2026\.12\.16/);
+  assert.doesNotMatch(unsupportedHost.stdout + unsupportedHost.output, /MERGE |merged-sha=/);
+  const unknownRange = await run(fixtureWithPeer("^2026.12.15 || ^2027.1.1"));
+  assert.equal(unknownRange.status, 0, unknownRange.stderr);
+  assert.doesNotMatch(unknownRange.stdout + unknownRange.output, /MERGE |merged-sha=/);
+  const compatibleHost = await run({
+    ...fixtureWithPeer(">=2026.12.16"),
+    HOST_MANIFEST: JSON.stringify({ version: "2026.12.20" }),
+  });
+  assert.equal(compatibleHost.status, 0, compatibleHost.stderr);
+  assert.match(compatibleHost.output, /merged-sha=/);
 
   const merged = await run();
   assert.equal(merged.status, 0, merged.stderr);

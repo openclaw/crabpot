@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Hold Dependabot fixture updates for maintainer review when the pinned OpenClaw host does not satisfy an official package's declared peer requirement. Restore the Discord fallback compatible with the pinned host.
 - Refresh 17 official fixture fallbacks to OpenClaw 2026.12.14 and bind each lock to the prepared source used for publication. Thanks @dependabot.
 
 ## 0.3.0 - 2026-12-24
