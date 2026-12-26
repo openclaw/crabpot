@@ -106,7 +106,7 @@ test("generated surface fixture verifies target OpenClaw surface", async () => {
       else process.env.CRABPOT_PLUGIN_INSPECTOR_TIMEOUT_MS = previousTimeout;
     }
   } finally {
-    await rm(tempDir, { recursive: true, force: true });
+    await rm(tempDir, { recursive: true, force: true, maxRetries: 3 });
   }
 });
 

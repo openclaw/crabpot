@@ -89,10 +89,18 @@ export function normalizeWorkspaceInstallSteps(plan) {
       ...fixture,
       entrypoints: (fixture.entrypoints ?? []).map((entrypoint) => ({
         ...entrypoint,
+        ...(outsideWorkspace(entrypoint) ? { lockfile: null } : {}),
         steps: (entrypoint.steps ?? []).map(normalizeWorkspaceStep),
       })),
     })),
   };
+}
+
+// The prepare step copies only the selected package, never a parent shim lock.
+function outsideWorkspace({ lockfile, packagePath }) {
+  if (!lockfile || !packagePath) return false;
+  const directory = (file) => path.posix.dirname(file.replaceAll("\\", "/"));
+  return directory(lockfile) !== directory(packagePath);
 }
 
 function normalizeWorkspaceStep(step) {

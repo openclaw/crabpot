@@ -45,6 +45,13 @@
       "until": "account usage probes have an isolated saved subscription login and Gateway runtime"
     },
     {
+      "id": "prometheus-interactions-prerequisite",
+      "seam": "registerGatewayMethod",
+      "reasonIncludes": "captured Prometheus interactions require a running exporter with diagnostics enabled",
+      "decision": "allowed-blocked",
+      "until": "the isolated probe starts the exporter with diagnostics enabled and supplies interaction input"
+    },
+    {
       "id": "meeting-transport-prerequisite",
       "seam": "registerGatewayMethod",
       "reasonIncludes": "captured meeting action requires a configured meeting and transport",

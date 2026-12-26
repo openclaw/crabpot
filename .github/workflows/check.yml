@@ -4,6 +4,7 @@ on:
   # Keep these events path-unfiltered. Plugin submodule gitlink bumps under
   # plugins/** must retest on Dependabot PRs and again after merge to main.
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main, crab-beta, crab-development]
 
@@ -52,7 +53,7 @@ jobs:
       - uses: actions/setup-node@v7
         if: ${{ steps.scope.outputs.audit == 'true' }}
         with:
-          node-version: 22.23.4
+          node-version: 22.24.0
       - name: Audit fixture locks
         if: ${{ steps.scope.outputs.audit == 'true' }}
         run: npm run check:fixture-security
@@ -67,14 +68,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, xcode-27, windows-latest]
+        # TEMP: xcode-27 removed — crabpot jobs (~2.5h each) were starving the org-shared
+        # macOS pool. Restore after PR CI is made fast. Original:
+        # os: [ubuntu-latest, xcode-27, windows-latest]
+        os: [ubuntu-latest, windows-latest]
     steps:
       - uses: actions/checkout@v7
         with:
           submodules: recursive
       - uses: actions/setup-node@v7
         with:
-          node-version: 24.22.1
+          node-version: 24.24.0
           cache: npm
           cache-dependency-path: |
             plugins/**/package-lock.json
@@ -86,6 +90,17 @@ jobs:
           repository: openclaw/openclaw
           ref: ${{ steps.openclaw-track.outputs.ref }}
           path: openclaw
+      - name: Install pinned OpenClaw lifecycle dependencies
+        if: >-
+          matrix.os == 'ubuntu-latest' &&
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.user.login == 'dependabot[bot]' &&
+          github.event.pull_request.head.repo.full_name == github.repository
+        shell: bash
+        run: |
+          corepack enable
+          corepack prepare "$(node -p "require('./openclaw/package.json').packageManager.split('+')[0]")" --activate
+          pnpm --dir openclaw install --frozen-lockfile --ignore-scripts
       - id: suite
         shell: bash
         # Leave time for Inspector smoke and artifacts after the full-corpus suite.
@@ -151,7 +166,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 240
     container:
-      image: node:24.22.1-bookworm
+      image: node:24.24.0-bookworm
     steps:
       - uses: actions/checkout@v7
         with:
@@ -190,7 +205,7 @@ jobs:
           submodules: recursive
       - uses: actions/setup-node@v7
         with:
-          node-version: 22.23.4
+          node-version: 22.24.0
           cache: npm
           cache-dependency-path: |
             plugins/**/package-lock.json
@@ -253,7 +268,7 @@ jobs:
           submodules: recursive
       - uses: actions/setup-node@v7
         with:
-          node-version: 24.22.1
+          node-version: 24.24.0
           cache: npm
           cache-dependency-path: |
             plugins/**/package-lock.json
@@ -336,6 +351,9 @@ jobs:
     needs: [fixture-security, manifest, container-smoke, changed-fixture-plan, changed-isolated-fixture]
     if: always()
     steps:
+      - name: Dependabot target ${{ github.event.pull_request.base.ref }} @ ${{ github.event.pull_request.base.sha }}
+        if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+        run: echo "Recorded the target for this Default Track run."
       - name: Require every pinned lane
         env:
           FIXTURE_SECURITY_RESULT: ${{ needs.fixture-security.result }}

@@ -113,7 +113,6 @@ export async function resolveFixtureSet(options = {}) {
       : []);
   const selection = describeFixtureSelection({ requested, policy, fixtureIds, manifest, changedPaths });
   if (options.materialize) {
-    // Capability membership needs prepared source; known selections must not acquire unrelated fixtures.
     const ids = [...(selection.ids ?? fixtureIds)].sort();
     if (ids.length > 0) {
       await (options.materializeFixtures ?? materializeFixtures)(ids, options);
@@ -179,7 +178,6 @@ function materializeFixtures(ids, options) {
   }
   const result = spawnSync(process.execPath, args, {
     cwd: repoRoot,
-    // Keep acquisition logs out of the resolver's JSON and GITHUB_OUTPUT protocols.
     stdio: ["ignore", process.stderr, process.stderr],
   });
   if (result.error) {

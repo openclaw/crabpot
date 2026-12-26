@@ -544,7 +544,8 @@ function extractPackageTarball(tarballPath, payloadDir) {
 }
 
 function gitHead(cwd) {
-  const result = spawnSync("git", ["-C", cwd, "rev-parse", "HEAD"], {
+  // An unpacked source tree may sit inside an unrelated checkout.
+  const result = spawnSync("git", ["-C", cwd, "--git-dir=.git", "rev-parse", "HEAD"], {
     encoding: "utf8",
     env: process.env,
     timeout: configuredTimeoutMs("CRABPOT_GIT_TIMEOUT_MS", defaultGitTimeoutMs),

@@ -23,7 +23,7 @@
     "tsLoaderEntrypointCount": 20,
     "jitiAlternativeCount": 20,
     "missingBuildScriptCount": 0,
-    "sdkAliasRequiredCount": 26
+    "sdkAliasRequiredCount": 22
   },
   "fixtures": [
     {
@@ -73,7 +73,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/agentchat",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -156,7 +156,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/agentchat",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -243,7 +243,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/wecom",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -330,7 +330,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/qqbot",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -507,7 +507,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/hasdata",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -635,7 +635,7 @@
           "entrypoint": "plugins/aiwerk-mcp-bridge/.crabpot-package/index.ts",
           "status": "ts-loader-required",
           "packageManager": "npm",
-          "lockfile": "plugins/aiwerk-mcp-bridge/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "typescript-source",
             "primary": "tsx",
@@ -832,7 +832,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/opik-openclaw",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -920,7 +920,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/opik-openclaw",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -1077,7 +1077,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/lossless-claw",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -1129,7 +1129,7 @@
           "entrypoint": "plugins/connectclaw/packages/plugin/index.ts",
           "status": "sdk-alias-required",
           "packageManager": "pnpm",
-          "lockfile": "plugins/connectclaw/pnpm-lock.yaml",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "typescript-source",
             "primary": "tsx",
@@ -1172,7 +1172,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/connectclaw",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -1241,7 +1241,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/hyperspell",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -1329,7 +1329,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/honcho",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -1472,7 +1472,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/kitchen-sink",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -1528,7 +1528,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/kitchen-sink",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -1584,7 +1584,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/kitchen-sink",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -1617,7 +1617,7 @@
           "entrypoint": "plugins/bluebubbles/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/bluebubbles/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -1707,7 +1707,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/bluebubbles",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -1735,7 +1735,7 @@
           "entrypoint": "plugins/bluebubbles/.crabpot-package/dist/index.js",
           "status": "sdk-alias-required",
           "packageManager": "npm",
-          "lockfile": "plugins/bluebubbles/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -1820,7 +1820,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/bluebubbles",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -1848,7 +1848,7 @@
           "entrypoint": "plugins/bluebubbles/.crabpot-package/setup-entry.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/bluebubbles/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -1938,7 +1938,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/bluebubbles",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -1966,7 +1966,7 @@
           "entrypoint": "plugins/bluebubbles/.crabpot-package/dist/setup-entry.js",
           "status": "sdk-alias-required",
           "packageManager": "npm",
-          "lockfile": "plugins/bluebubbles/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -2051,7 +2051,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/bluebubbles",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -2084,7 +2084,7 @@
           "entrypoint": "plugins/diagnostics-otel/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/diagnostics-otel/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -2118,7 +2118,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/diagnostics-otel",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -2146,7 +2146,7 @@
           "entrypoint": "plugins/diagnostics-otel/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/diagnostics-otel/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -2163,7 +2163,7 @@
             {
               "code": "dependency-install-required",
               "message": "package declares runtime dependencies that must be installed before cold import",
-              "evidence": "@opentelemetry/api, @opentelemetry/api-logs, @opentelemetry/context-async-hooks, @opentelemetry/core, @opentelemetry/exporter-logs-otlp-proto, @opentelemetry/exporter-metrics-otlp-proto, @opentelemetry/exporter-trace-otlp-proto, @opentelemetry/propagator-b3, @opentelemetry/propagator-jaeger, @opentelemetry/resources, @opentelemetry/sdk-logs, @opentelemetry/sdk-metrics, @opentelemetry/sdk-trace-base, @opentelemetry/semantic-conventions"
+              "evidence": "@opentelemetry/api, @opentelemetry/api-logs, @opentelemetry/context-async-hooks, @opentelemetry/core, @opentelemetry/exporter-logs-otlp-proto, @opentelemetry/exporter-metrics-otlp-proto, @opentelemetry/exporter-trace-otlp-proto, @opentelemetry/propagator-b3, @opentelemetry/propagator-jaeger, @opentelemetry/resources, @opentelemetry/sdk-logs, @opentelemetry/sdk-metrics, @opentelemetry/sdk-trace, @opentelemetry/semantic-conventions"
             }
           ],
           "steps": [
@@ -2181,7 +2181,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/diagnostics-otel",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -2227,7 +2227,7 @@
           "entrypoint": "plugins/discord/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/discord/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -2261,7 +2261,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/discord",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -2289,7 +2289,7 @@
           "entrypoint": "plugins/discord/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/discord/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -2306,7 +2306,7 @@
             {
               "code": "dependency-install-required",
               "message": "package declares runtime dependencies that must be installed before cold import",
-              "evidence": "@discord/embedded-app-sdk, @discordjs/voice, discord-api-types, libopus-wasm, mdast-util-from-markdown, typebox, undici, ws, zod"
+              "evidence": "@discordjs/voice, discord-api-types, libopus-wasm, mdast-util-from-markdown, typebox, undici, ws, zod"
             }
           ],
           "steps": [
@@ -2324,7 +2324,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/discord",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -2365,7 +2365,7 @@
           "entrypoint": "plugins/discord/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/discord/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -2382,7 +2382,7 @@
             {
               "code": "dependency-install-required",
               "message": "package declares runtime dependencies that must be installed before cold import",
-              "evidence": "@discord/embedded-app-sdk, @discordjs/voice, discord-api-types, libopus-wasm, mdast-util-from-markdown, typebox, undici, ws, zod"
+              "evidence": "@discordjs/voice, discord-api-types, libopus-wasm, mdast-util-from-markdown, typebox, undici, ws, zod"
             }
           ],
           "steps": [
@@ -2400,7 +2400,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/discord",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -2441,7 +2441,7 @@
           "entrypoint": "plugins/discord/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/discord/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -2458,7 +2458,7 @@
             {
               "code": "dependency-install-required",
               "message": "package declares runtime dependencies that must be installed before cold import",
-              "evidence": "@discord/embedded-app-sdk, @discordjs/voice, discord-api-types, libopus-wasm, mdast-util-from-markdown, typebox, undici, ws, zod"
+              "evidence": "@discordjs/voice, discord-api-types, libopus-wasm, mdast-util-from-markdown, typebox, undici, ws, zod"
             }
           ],
           "steps": [
@@ -2476,7 +2476,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/discord",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -2522,7 +2522,7 @@
           "entrypoint": "plugins/lobster/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/lobster/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -2531,7 +2531,6 @@
           },
           "requiredCapabilities": [
             "capture-shim",
-            "sdk-alias-compat",
             "synthetic-probes",
             "target-openclaw-link"
           ],
@@ -2540,16 +2539,6 @@
               "code": "missing-entrypoint",
               "message": "entrypoint path is missing in the fixture checkout",
               "evidence": "plugins/lobster/.crabpot-package/index.ts"
-            },
-            {
-              "code": "sdk-alias-required",
-              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
-              "evidence": "openclaw/plugin-sdk/json-schema-validator @ plugins/lobster/.crabpot-package/dist/.setup/lobster-schema-compiler-T2XZzavY.mjs:1"
-            },
-            {
-              "code": "sdk-alias-required",
-              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
-              "evidence": "openclaw/plugin-sdk/runtime-profile @ plugins/lobster/.crabpot-package/dist/index.js:74"
             }
           ],
           "steps": [
@@ -2567,7 +2556,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/lobster",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -2593,9 +2582,9 @@
           "packagePath": "plugins/lobster/.crabpot-package/package.json",
           "packageName": "@openclaw/lobster",
           "entrypoint": "plugins/lobster/.crabpot-package/dist/index.js",
-          "status": "sdk-alias-required",
+          "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/lobster/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -2605,7 +2594,6 @@
           "requiredCapabilities": [
             "capture-shim",
             "dependency-install",
-            "sdk-alias-compat",
             "side-effect-sandbox",
             "synthetic-probes",
             "target-openclaw-link"
@@ -2620,16 +2608,6 @@
               "code": "dependency-install-required",
               "message": "package declares runtime dependencies that must be installed before cold import",
               "evidence": "@clawdbot/lobster, typebox"
-            },
-            {
-              "code": "sdk-alias-required",
-              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
-              "evidence": "openclaw/plugin-sdk/json-schema-validator @ plugins/lobster/.crabpot-package/dist/.setup/lobster-schema-compiler-T2XZzavY.mjs:1"
-            },
-            {
-              "code": "sdk-alias-required",
-              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
-              "evidence": "openclaw/plugin-sdk/runtime-profile @ plugins/lobster/.crabpot-package/dist/index.js:74"
             }
           ],
           "steps": [
@@ -2647,7 +2625,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/lobster",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -2693,7 +2671,7 @@
           "entrypoint": "plugins/matrix/.crabpot-package/index.ts",
           "status": "sdk-alias-required",
           "packageManager": "npm",
-          "lockfile": "plugins/matrix/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "typescript-source",
             "primary": "tsx",
@@ -2724,6 +2702,11 @@
             {
               "code": "sdk-alias-required",
               "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
+              "evidence": "openclaw/plugin-sdk/channel-test-helpers @ plugins/matrix/.crabpot-package/src/delivery-trace.test-support.ts:7"
+            },
+            {
+              "code": "sdk-alias-required",
+              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
               "evidence": "openclaw/plugin-sdk/plugin-state-test-runtime @ plugins/matrix/.crabpot-package/doctor-contract-api.test-support.ts:7"
             },
             {
@@ -2744,12 +2727,27 @@
             {
               "code": "sdk-alias-required",
               "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
+              "evidence": "openclaw/plugin-sdk/plugin-state-test-runtime @ plugins/matrix/.crabpot-package/src/matrix/sdk/recovery.test-support.ts:9"
+            },
+            {
+              "code": "sdk-alias-required",
+              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
               "evidence": "openclaw/plugin-sdk/sqlite-runtime-testing @ plugins/matrix/.crabpot-package/src/matrix/client/sync-store.test-support.ts:6"
             },
             {
               "code": "sdk-alias-required",
               "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
-              "evidence": "openclaw/plugin-sdk/test-env @ plugins/matrix/.crabpot-package/test-support.ts:2"
+              "evidence": "openclaw/plugin-sdk/sqlite-runtime-testing @ plugins/matrix/.crabpot-package/src/matrix/sdk/recovery.test-support.ts:10"
+            },
+            {
+              "code": "sdk-alias-required",
+              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
+              "evidence": "openclaw/plugin-sdk/test-env @ plugins/matrix/.crabpot-package/src/matrix/monitor/retirement.test-support.ts:1"
+            },
+            {
+              "code": "sdk-alias-required",
+              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
+              "evidence": "openclaw/plugin-sdk/test-env @ plugins/matrix/.crabpot-package/src/matrix/sdk/recovery.test-support.ts:11"
             }
           ],
           "steps": [
@@ -2767,13 +2765,13 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/matrix",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
             {
               "kind": "prune-dev-workspace-deps",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/prune-workspace-dev-deps-cli.js",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/prune-workspace-dev-deps-cli.js",
               "cwd": ".crabpot/workspaces/matrix",
               "reason": "remove workspace: devDependencies from the isolated runtime install; the mock SDK supplies OpenClaw host imports"
             },
@@ -2814,7 +2812,7 @@
           "entrypoint": "plugins/matrix/.crabpot-package/setup-entry.ts",
           "status": "sdk-alias-required",
           "packageManager": "npm",
-          "lockfile": "plugins/matrix/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "typescript-source",
             "primary": "tsx",
@@ -2845,6 +2843,11 @@
             {
               "code": "sdk-alias-required",
               "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
+              "evidence": "openclaw/plugin-sdk/channel-test-helpers @ plugins/matrix/.crabpot-package/src/delivery-trace.test-support.ts:7"
+            },
+            {
+              "code": "sdk-alias-required",
+              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
               "evidence": "openclaw/plugin-sdk/plugin-state-test-runtime @ plugins/matrix/.crabpot-package/doctor-contract-api.test-support.ts:7"
             },
             {
@@ -2865,12 +2868,27 @@
             {
               "code": "sdk-alias-required",
               "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
+              "evidence": "openclaw/plugin-sdk/plugin-state-test-runtime @ plugins/matrix/.crabpot-package/src/matrix/sdk/recovery.test-support.ts:9"
+            },
+            {
+              "code": "sdk-alias-required",
+              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
               "evidence": "openclaw/plugin-sdk/sqlite-runtime-testing @ plugins/matrix/.crabpot-package/src/matrix/client/sync-store.test-support.ts:6"
             },
             {
               "code": "sdk-alias-required",
               "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
-              "evidence": "openclaw/plugin-sdk/test-env @ plugins/matrix/.crabpot-package/test-support.ts:2"
+              "evidence": "openclaw/plugin-sdk/sqlite-runtime-testing @ plugins/matrix/.crabpot-package/src/matrix/sdk/recovery.test-support.ts:10"
+            },
+            {
+              "code": "sdk-alias-required",
+              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
+              "evidence": "openclaw/plugin-sdk/test-env @ plugins/matrix/.crabpot-package/src/matrix/monitor/retirement.test-support.ts:1"
+            },
+            {
+              "code": "sdk-alias-required",
+              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
+              "evidence": "openclaw/plugin-sdk/test-env @ plugins/matrix/.crabpot-package/src/matrix/sdk/recovery.test-support.ts:11"
             }
           ],
           "steps": [
@@ -2888,13 +2906,13 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/matrix",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
             {
               "kind": "prune-dev-workspace-deps",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/prune-workspace-dev-deps-cli.js",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/prune-workspace-dev-deps-cli.js",
               "cwd": ".crabpot/workspaces/matrix",
               "reason": "remove workspace: devDependencies from the isolated runtime install; the mock SDK supplies OpenClaw host imports"
             },
@@ -2940,7 +2958,7 @@
           "entrypoint": "plugins/msteams/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/msteams/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -2974,7 +2992,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/msteams",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -3002,7 +3020,7 @@
           "entrypoint": "plugins/msteams/.crabpot-package/dist/index.cjs",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/msteams/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -3037,13 +3055,13 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/msteams",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
             {
               "kind": "prune-dev-workspace-deps",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/prune-workspace-dev-deps-cli.js",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/prune-workspace-dev-deps-cli.js",
               "cwd": ".crabpot/workspaces/msteams",
               "reason": "remove workspace: devDependencies from the isolated runtime install; the mock SDK supplies OpenClaw host imports"
             },
@@ -3084,7 +3102,7 @@
           "entrypoint": "plugins/msteams/.crabpot-package/dist/setup-entry.cjs",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/msteams/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -3119,13 +3137,13 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/msteams",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
             {
               "kind": "prune-dev-workspace-deps",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/prune-workspace-dev-deps-cli.js",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/prune-workspace-dev-deps-cli.js",
               "cwd": ".crabpot/workspaces/msteams",
               "reason": "remove workspace: devDependencies from the isolated runtime install; the mock SDK supplies OpenClaw host imports"
             },
@@ -3166,7 +3184,7 @@
           "entrypoint": "plugins/msteams/.crabpot-package/dist/setup-entry.cjs",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/msteams/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -3201,13 +3219,13 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/msteams",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
             {
               "kind": "prune-dev-workspace-deps",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/prune-workspace-dev-deps-cli.js",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/prune-workspace-dev-deps-cli.js",
               "cwd": ".crabpot/workspaces/msteams",
               "reason": "remove workspace: devDependencies from the isolated runtime install; the mock SDK supplies OpenClaw host imports"
             },
@@ -3253,7 +3271,7 @@
           "entrypoint": "plugins/nextcloud-talk/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/nextcloud-talk/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -3287,7 +3305,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/nextcloud-talk",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -3315,7 +3333,7 @@
           "entrypoint": "plugins/nextcloud-talk/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/nextcloud-talk/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -3350,7 +3368,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/nextcloud-talk",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -3391,7 +3409,7 @@
           "entrypoint": "plugins/nextcloud-talk/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/nextcloud-talk/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -3426,7 +3444,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/nextcloud-talk",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -3467,7 +3485,7 @@
           "entrypoint": "plugins/nextcloud-talk/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/nextcloud-talk/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -3502,7 +3520,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/nextcloud-talk",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -3548,7 +3566,7 @@
           "entrypoint": "plugins/nostr/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/nostr/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -3582,7 +3600,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/nostr",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -3610,7 +3628,7 @@
           "entrypoint": "plugins/nostr/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/nostr/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -3645,7 +3663,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/nostr",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -3686,7 +3704,7 @@
           "entrypoint": "plugins/nostr/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/nostr/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -3721,7 +3739,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/nostr",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -3762,7 +3780,7 @@
           "entrypoint": "plugins/nostr/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/nostr/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -3797,7 +3815,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/nostr",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -3843,7 +3861,7 @@
           "entrypoint": "plugins/voice-call/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/voice-call/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -3877,7 +3895,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/voice-call",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -3905,7 +3923,7 @@
           "entrypoint": "plugins/voice-call/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/voice-call/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -3946,7 +3964,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/voice-call",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -3987,7 +4005,7 @@
           "entrypoint": "plugins/voice-call/.crabpot-package/dist/setup-api.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/voice-call/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -4022,7 +4040,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/voice-call",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -4063,7 +4081,7 @@
           "entrypoint": "plugins/voice-call/.crabpot-package/dist/setup-api.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/voice-call/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -4098,7 +4116,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/voice-call",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -4144,7 +4162,7 @@
           "entrypoint": "plugins/zalo/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/zalo/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -4178,7 +4196,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/zalo",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -4206,7 +4224,7 @@
           "entrypoint": "plugins/zalo/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/zalo/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -4241,7 +4259,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/zalo",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -4282,7 +4300,7 @@
           "entrypoint": "plugins/zalo/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/zalo/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -4317,7 +4335,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/zalo",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -4358,7 +4376,7 @@
           "entrypoint": "plugins/zalo/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/zalo/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -4393,7 +4411,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/zalo",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -4439,7 +4457,7 @@
           "entrypoint": "plugins/zalouser/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/zalouser/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -4473,7 +4491,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/zalouser",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -4501,7 +4519,7 @@
           "entrypoint": "plugins/zalouser/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/zalouser/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -4536,7 +4554,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/zalouser",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -4577,7 +4595,7 @@
           "entrypoint": "plugins/zalouser/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/zalouser/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -4612,7 +4630,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/zalouser",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -4653,7 +4671,7 @@
           "entrypoint": "plugins/zalouser/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/zalouser/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -4688,7 +4706,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/zalouser",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -4734,7 +4752,7 @@
           "entrypoint": "plugins/feishu/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/feishu/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -4768,7 +4786,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/feishu",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -4796,7 +4814,7 @@
           "entrypoint": "plugins/feishu/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/feishu/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -4831,7 +4849,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/feishu",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -4872,7 +4890,7 @@
           "entrypoint": "plugins/feishu/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/feishu/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -4907,7 +4925,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/feishu",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -4948,7 +4966,7 @@
           "entrypoint": "plugins/feishu/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/feishu/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -4983,7 +5001,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/feishu",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -5029,7 +5047,7 @@
           "entrypoint": "plugins/tlon/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/tlon/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -5063,7 +5081,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/tlon",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -5091,7 +5109,7 @@
           "entrypoint": "plugins/tlon/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/tlon/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -5126,13 +5144,13 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/tlon",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
             {
               "kind": "prune-dev-workspace-deps",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/prune-workspace-dev-deps-cli.js",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/prune-workspace-dev-deps-cli.js",
               "cwd": ".crabpot/workspaces/tlon",
               "reason": "remove workspace: devDependencies from the isolated runtime install; the mock SDK supplies OpenClaw host imports"
             },
@@ -5173,7 +5191,7 @@
           "entrypoint": "plugins/tlon/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/tlon/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -5208,13 +5226,13 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/tlon",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
             {
               "kind": "prune-dev-workspace-deps",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/prune-workspace-dev-deps-cli.js",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/prune-workspace-dev-deps-cli.js",
               "cwd": ".crabpot/workspaces/tlon",
               "reason": "remove workspace: devDependencies from the isolated runtime install; the mock SDK supplies OpenClaw host imports"
             },
@@ -5255,7 +5273,7 @@
           "entrypoint": "plugins/tlon/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/tlon/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -5290,13 +5308,13 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/tlon",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
             {
               "kind": "prune-dev-workspace-deps",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/prune-workspace-dev-deps-cli.js",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/prune-workspace-dev-deps-cli.js",
               "cwd": ".crabpot/workspaces/tlon",
               "reason": "remove workspace: devDependencies from the isolated runtime install; the mock SDK supplies OpenClaw host imports"
             },
@@ -5342,7 +5360,7 @@
           "entrypoint": "plugins/twitch/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/twitch/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -5376,7 +5394,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/twitch",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -5404,7 +5422,7 @@
           "entrypoint": "plugins/twitch/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/twitch/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -5439,13 +5457,13 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/twitch",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
             {
               "kind": "prune-dev-workspace-deps",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/prune-workspace-dev-deps-cli.js",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/prune-workspace-dev-deps-cli.js",
               "cwd": ".crabpot/workspaces/twitch",
               "reason": "remove workspace: devDependencies from the isolated runtime install; the mock SDK supplies OpenClaw host imports"
             },
@@ -5486,7 +5504,7 @@
           "entrypoint": "plugins/twitch/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/twitch/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -5521,13 +5539,13 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/twitch",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
             {
               "kind": "prune-dev-workspace-deps",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/prune-workspace-dev-deps-cli.js",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/prune-workspace-dev-deps-cli.js",
               "cwd": ".crabpot/workspaces/twitch",
               "reason": "remove workspace: devDependencies from the isolated runtime install; the mock SDK supplies OpenClaw host imports"
             },
@@ -5568,7 +5586,7 @@
           "entrypoint": "plugins/twitch/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/twitch/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -5603,13 +5621,13 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/twitch",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
             {
               "kind": "prune-dev-workspace-deps",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/prune-workspace-dev-deps-cli.js",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/prune-workspace-dev-deps-cli.js",
               "cwd": ".crabpot/workspaces/twitch",
               "reason": "remove workspace: devDependencies from the isolated runtime install; the mock SDK supplies OpenClaw host imports"
             },
@@ -5655,7 +5673,7 @@
           "entrypoint": "plugins/mattermost/.crabpot-package/index.ts",
           "status": "sdk-alias-required",
           "packageManager": "npm",
-          "lockfile": "plugins/mattermost/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "typescript-source",
             "primary": "tsx",
@@ -5686,12 +5704,17 @@
             {
               "code": "sdk-alias-required",
               "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
-              "evidence": "openclaw/plugin-sdk/channel-ingress-test-runtime @ plugins/mattermost/.crabpot-package/src/mattermost/monitor.ingress-debounce.test-support.ts:5"
+              "evidence": "openclaw/plugin-sdk/channel-ingress-test-runtime @ plugins/mattermost/.crabpot-package/src/mattermost/monitor.ingress-debounce.test-support.ts:6"
             },
             {
               "code": "sdk-alias-required",
               "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
-              "evidence": "openclaw/plugin-sdk/test-env @ plugins/mattermost/.crabpot-package/src/mattermost/monitor.ingress-debounce.test-support.ts:16"
+              "evidence": "openclaw/plugin-sdk/sqlite-runtime-testing @ plugins/mattermost/.crabpot-package/src/mattermost/monitor.ingress-debounce.test-support.ts:16"
+            },
+            {
+              "code": "sdk-alias-required",
+              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
+              "evidence": "openclaw/plugin-sdk/test-env @ plugins/mattermost/.crabpot-package/src/mattermost/monitor.ingress-debounce.test-support.ts:17"
             },
             {
               "code": "sdk-alias-required",
@@ -5714,13 +5737,13 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/mattermost",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
             {
               "kind": "prune-dev-workspace-deps",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/prune-workspace-dev-deps-cli.js",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/prune-workspace-dev-deps-cli.js",
               "cwd": ".crabpot/workspaces/mattermost",
               "reason": "remove workspace: devDependencies from the isolated runtime install; the mock SDK supplies OpenClaw host imports"
             },
@@ -5761,7 +5784,7 @@
           "entrypoint": "plugins/mattermost/.crabpot-package/setup-entry.ts",
           "status": "sdk-alias-required",
           "packageManager": "npm",
-          "lockfile": "plugins/mattermost/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "typescript-source",
             "primary": "tsx",
@@ -5792,12 +5815,17 @@
             {
               "code": "sdk-alias-required",
               "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
-              "evidence": "openclaw/plugin-sdk/channel-ingress-test-runtime @ plugins/mattermost/.crabpot-package/src/mattermost/monitor.ingress-debounce.test-support.ts:5"
+              "evidence": "openclaw/plugin-sdk/channel-ingress-test-runtime @ plugins/mattermost/.crabpot-package/src/mattermost/monitor.ingress-debounce.test-support.ts:6"
             },
             {
               "code": "sdk-alias-required",
               "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
-              "evidence": "openclaw/plugin-sdk/test-env @ plugins/mattermost/.crabpot-package/src/mattermost/monitor.ingress-debounce.test-support.ts:16"
+              "evidence": "openclaw/plugin-sdk/sqlite-runtime-testing @ plugins/mattermost/.crabpot-package/src/mattermost/monitor.ingress-debounce.test-support.ts:16"
+            },
+            {
+              "code": "sdk-alias-required",
+              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
+              "evidence": "openclaw/plugin-sdk/test-env @ plugins/mattermost/.crabpot-package/src/mattermost/monitor.ingress-debounce.test-support.ts:17"
             },
             {
               "code": "sdk-alias-required",
@@ -5820,13 +5848,13 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/mattermost",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
             {
               "kind": "prune-dev-workspace-deps",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/prune-workspace-dev-deps-cli.js",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/prune-workspace-dev-deps-cli.js",
               "cwd": ".crabpot/workspaces/mattermost",
               "reason": "remove workspace: devDependencies from the isolated runtime install; the mock SDK supplies OpenClaw host imports"
             },
@@ -5872,7 +5900,7 @@
           "entrypoint": "plugins/synology-chat/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/synology-chat/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -5906,7 +5934,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/synology-chat",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -5934,7 +5962,7 @@
           "entrypoint": "plugins/synology-chat/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/synology-chat/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -5969,7 +5997,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/synology-chat",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -6010,7 +6038,7 @@
           "entrypoint": "plugins/synology-chat/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/synology-chat/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -6045,7 +6073,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/synology-chat",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -6086,7 +6114,7 @@
           "entrypoint": "plugins/synology-chat/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/synology-chat/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -6121,7 +6149,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/synology-chat",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -6167,7 +6195,7 @@
           "entrypoint": "plugins/brave-plugin/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/brave-plugin/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -6201,7 +6229,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/brave-plugin",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -6229,7 +6257,7 @@
           "entrypoint": "plugins/brave-plugin/.crabpot-package/dist/index.js",
           "status": "ready",
           "packageManager": "npm",
-          "lockfile": "plugins/brave-plugin/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -6257,7 +6285,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/brave-plugin",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -6290,7 +6318,7 @@
           "entrypoint": "plugins/codex/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/codex/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -6324,7 +6352,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/codex",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -6352,7 +6380,7 @@
           "entrypoint": "plugins/codex/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/codex/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -6393,7 +6421,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/codex",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -6439,7 +6467,7 @@
           "entrypoint": "plugins/diagnostics-prometheus/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/diagnostics-prometheus/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -6473,7 +6501,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/diagnostics-prometheus",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -6501,7 +6529,7 @@
           "entrypoint": "plugins/diagnostics-prometheus/.crabpot-package/dist/index.js",
           "status": "ready",
           "packageManager": "npm",
-          "lockfile": "plugins/diagnostics-prometheus/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -6529,7 +6557,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/diagnostics-prometheus",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -6562,7 +6590,7 @@
           "entrypoint": "plugins/google-meet/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/google-meet/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -6571,7 +6599,6 @@
           },
           "requiredCapabilities": [
             "capture-shim",
-            "sdk-alias-compat",
             "synthetic-probes",
             "target-openclaw-link"
           ],
@@ -6580,16 +6607,6 @@
               "code": "missing-entrypoint",
               "message": "entrypoint path is missing in the fixture checkout",
               "evidence": "plugins/google-meet/.crabpot-package/index.ts"
-            },
-            {
-              "code": "sdk-alias-required",
-              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
-              "evidence": "openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/.setup/plugin-registration-DMTWZlqi.mjs:5"
-            },
-            {
-              "code": "sdk-alias-required",
-              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
-              "evidence": "openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/index.js:7"
             }
           ],
           "steps": [
@@ -6607,7 +6624,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/google-meet",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -6633,9 +6650,9 @@
           "packagePath": "plugins/google-meet/.crabpot-package/package.json",
           "packageName": "@openclaw/google-meet",
           "entrypoint": "plugins/google-meet/.crabpot-package/dist/index.js",
-          "status": "sdk-alias-required",
+          "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/google-meet/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -6645,7 +6662,6 @@
           "requiredCapabilities": [
             "capture-shim",
             "dependency-install",
-            "sdk-alias-compat",
             "synthetic-probes",
             "target-openclaw-link"
           ],
@@ -6654,16 +6670,6 @@
               "code": "dependency-install-required",
               "message": "package declares runtime dependencies that must be installed before cold import",
               "evidence": "jszip, typebox"
-            },
-            {
-              "code": "sdk-alias-required",
-              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
-              "evidence": "openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/.setup/plugin-registration-DMTWZlqi.mjs:5"
-            },
-            {
-              "code": "sdk-alias-required",
-              "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
-              "evidence": "openclaw/plugin-sdk/meeting-plugin-entry @ plugins/google-meet/.crabpot-package/dist/index.js:7"
             }
           ],
           "steps": [
@@ -6681,7 +6687,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/google-meet",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -6727,7 +6733,7 @@
           "entrypoint": "plugins/diffs/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/diffs/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -6761,7 +6767,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/diffs",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -6789,7 +6795,7 @@
           "entrypoint": "plugins/diffs/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/diffs/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -6824,7 +6830,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/diffs",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -6870,7 +6876,7 @@
           "entrypoint": "plugins/memory-lancedb/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/memory-lancedb/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -6904,7 +6910,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/memory-lancedb",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -6932,7 +6938,7 @@
           "entrypoint": "plugins/memory-lancedb/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/memory-lancedb/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -6967,13 +6973,13 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/memory-lancedb",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
             {
               "kind": "prune-dev-workspace-deps",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/prune-workspace-dev-deps-cli.js",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/prune-workspace-dev-deps-cli.js",
               "cwd": ".crabpot/workspaces/memory-lancedb",
               "reason": "remove workspace: devDependencies from the isolated runtime install; the mock SDK supplies OpenClaw host imports"
             },
@@ -7019,7 +7025,7 @@
           "entrypoint": "plugins/whatsapp/.crabpot-package/index.ts",
           "status": "missing",
           "packageManager": "npm",
-          "lockfile": "plugins/whatsapp/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -7053,7 +7059,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/whatsapp",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -7081,7 +7087,7 @@
           "entrypoint": "plugins/whatsapp/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/whatsapp/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -7116,7 +7122,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/whatsapp",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -7157,7 +7163,7 @@
           "entrypoint": "plugins/whatsapp/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/whatsapp/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -7192,7 +7198,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/whatsapp",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -7233,7 +7239,7 @@
           "entrypoint": "plugins/whatsapp/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/whatsapp/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -7268,7 +7274,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/whatsapp",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -7395,7 +7401,7 @@
           "entrypoint": "plugins/memory-tencentdb/.crabpot-package/openclaw-plugin/dist/index.js",
           "status": "build-required",
           "packageManager": "npm",
-          "lockfile": "plugins/memory-tencentdb/.crabpot-package/openclaw-plugin/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -7418,7 +7424,7 @@
             {
               "code": "sdk-alias-required",
               "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
-              "evidence": "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8466"
+              "evidence": "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8522"
             },
             {
               "code": "sdk-alias-required",
@@ -7482,7 +7488,7 @@
           "entrypoint": "plugins/memory-tencentdb/.crabpot-package/index.ts",
           "status": "sdk-alias-required",
           "packageManager": "npm",
-          "lockfile": "plugins/memory-tencentdb/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "typescript-source",
             "primary": "tsx",
@@ -7513,7 +7519,7 @@
             {
               "code": "sdk-alias-required",
               "message": "fixture imports an SDK alias missing from target OpenClaw package exports",
-              "evidence": "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8466"
+              "evidence": "openclaw/plugin-sdk @ plugins/memory-tencentdb/.crabpot-package/dist/index.mjs:8522"
             },
             {
               "code": "sdk-alias-required",
@@ -7536,7 +7542,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/memory-tencentdb",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -7618,7 +7624,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/ddingtalk",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -7787,7 +7793,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/dingtalk-connector",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -7881,7 +7887,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/dingtalk-doc",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -7933,7 +7939,7 @@
           "entrypoint": "plugins/hapi-openclaw/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/hapi-openclaw/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -7974,7 +7980,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/hapi-openclaw",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -8069,7 +8075,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/mocrane-wecom",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -8115,7 +8121,7 @@
           "entrypoint": "plugins/yuanbao/.crabpot-package/dist/index.js",
           "status": "sdk-alias-required",
           "packageManager": "npm",
-          "lockfile": "plugins/yuanbao/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -8200,7 +8206,7 @@
           "entrypoint": "plugins/yuanbao/.crabpot-package/dist/setup-entry.js",
           "status": "sdk-alias-required",
           "packageManager": "npm",
-          "lockfile": "plugins/yuanbao/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -8290,7 +8296,7 @@
           "entrypoint": "plugins/openclaw-weixin/.crabpot-package/index.ts",
           "status": "ts-loader-required",
           "packageManager": "npm",
-          "lockfile": "plugins/openclaw-weixin/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "typescript-source",
             "primary": "tsx",
@@ -8333,7 +8339,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/openclaw-weixin",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -8374,7 +8380,7 @@
           "entrypoint": "plugins/openclaw-weixin/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/openclaw-weixin/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -8409,7 +8415,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/openclaw-weixin",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -8455,7 +8461,7 @@
           "entrypoint": "plugins/lightclawbot/.crabpot-package/dist/index.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/lightclawbot/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -8490,7 +8496,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/lightclawbot",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -8531,7 +8537,7 @@
           "entrypoint": "plugins/lightclawbot/.crabpot-package/dist/setup-entry.js",
           "status": "dependency-install-required",
           "packageManager": "npm",
-          "lockfile": "plugins/lightclawbot/package-lock.json",
+          "lockfile": null,
           "loaderStrategy": {
             "source": "native-node",
             "primary": "node",
@@ -8566,7 +8572,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/lightclawbot",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -8822,7 +8828,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/clawrouter",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -8973,7 +8979,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/secureclaw",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -9123,7 +9129,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/clawmetry",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -9179,7 +9185,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/clawmetry",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -9255,7 +9261,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/codex-app-server",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -9338,7 +9344,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/web-search-plus",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -9401,7 +9407,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/web-search-plus",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -9470,7 +9476,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/apify",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },
@@ -9559,7 +9565,7 @@
             },
             {
               "kind": "link-openclaw",
-              "command": "node ../../plugin-inspector/47d11e30f08e952dab79bbda9b684672f504ccf8/src/link-openclaw-workspace-cli.js file:../../../openclaw",
+              "command": "node ../../plugin-inspector/8f672dce779e9746a0c3357011087b7f45312202/src/link-openclaw-workspace-cli.js file:../../../openclaw",
               "cwd": ".crabpot/workspaces/inworld-tts",
               "reason": "link the plugin's openclaw peer dependency to the target checkout under test"
             },

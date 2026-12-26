@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { once } from "node:events";
 import { createServer } from "node:http";
 import { test } from "node:test";
-import { receiverCycle } from "../scripts/resource-workloads/beam.mjs";
+import { receiverCycle, run } from "../scripts/resource-workloads/beam.mjs";
 
 async function receiver(t, corrupt) {
   let snapshot;
@@ -66,3 +66,16 @@ for (const corrupt of ["receipt", "missing-write", "catalog-error", "transcript"
     await assert.rejects(receiverCycle(await receiver(t, corrupt), 0));
   });
 }
+
+test("Beam checks the combined upload budget before measuring either phase", async (t) => {
+  const context = await receiver(t);
+  const phases = [];
+  context.measure = async (name, count) => { phases.push([name, count]); };
+
+  await assert.rejects(run(context, { "first-use": 1, "warm-work": 60 }), { code: "ERR_ASSERTION" });
+  assert.deepEqual(context.calls, []);
+
+  await run(context, { "first-use": 1, "warm-work": 59 });
+  assert.deepEqual(context.calls, ["sessions.catalog.list"]);
+  assert.deepEqual(phases, [["first-use", 1], ["warm-work", 59]]);
+});

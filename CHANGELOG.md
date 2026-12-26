@@ -2,38 +2,44 @@
 
 ## Unreleased
 
-- Apply a seven-day Dependabot cooldown to routine fixture updates and document coordinated OpenClaw release refreshes. Refresh 18 fixtures together from OpenClaw 2026.12.10 using the reviewed Dependabot updates. Thanks @dependabot.
+## 0.3.0 - 2026-12-24
 
-- Reuse one fresh fixture inspection across dashboard publication reports, preserving the six existing producers, caller-owned resource budget, failure evidence, and separate profiling runs.
+**Highlights:** Compatibility reports now catch nested session actions, dashboard reports share one plugin inspection, and security fixes cover archive extraction, WebSockets and Windows command execution.
 
-- Update Plugin Inspector source to isolate module lookups across plugins, bound memory use in corpus scans, recognize the separate model hook registry, and validate required CLI values. The published package remains at 0.5.0.
+### Compatibility reports
 
-- Adopt Plugin Inspector 0.5.0 for inspection phase timing callbacks, reliable workflow initialization, batch fixes, and archive extraction/PAX security fixes.
+- Show session actions registered through nested API calls in capture plans. Reports now distinguish a supported registration from an unsupported manifest key, so the Lossless Claw `sessionActions` warning remains visible.
+- Read the list of supported manifest keys even when OpenClaw re-exports it from another file. Compatibility reports and generated API checks now agree on which keys the host accepts.
+- Use OpenClaw 2026.12.15 as the reference host for the Default Track compatibility tests, covering its newer plugin API.
+- Use Plugin Inspector 0.5.2 for both source and npm checks. Batch inspections isolate plugin state and module lookups, limit memory use across large scans and let Codex register in isolation. The inspector recognizes the separate model hook registry and reads plugin metadata with a UTF-8 byte order mark.
+- Plugin Inspector now reports how long each inspection phase takes through timing callbacks, starts workflows more reliably and checks required command-line values. Asking for workspace help leaves files untouched.
+- Show only the lockfile actually copied into each isolated workspace. When OpenClaw source is unpacked inside another repository, plugin packages and test reports no longer inherit the enclosing repository’s commit.
+- Catch missing WhatsApp channel registrations in both published packages and the pinned source fallback.
+- Restore development dashboard checks for Diffs after it moved agent guidance from a prompt hook to its tool. Checks still require the tool, HTTP route, plugin entry point and manifest.
+- Mark the Prometheus Control UI test as blocked until its exporter runs with diagnostics enabled. Other Gateway tests still run.
+- Mark Discord Activities registration as blocked when the test environment lacks the keyed store supplied by OpenClaw. Both Discord setup tests still run.
+- Check the exact errors A2A Gateway returns for empty requests. Its corrected manifest also clears the old version mismatch warning. Thanks @dependabot.
 
-- Allow maintainers to decline an obsolete dashboard PR without permanently blocking fresh reports, retaining the old payload and requiring an exact-head resolution.
-- Trace propagated npm audit findings to their source nodes so publisher-bundled vulnerabilities are not misreported as lock-refreshable, while preserving direct, mutable and incomplete findings.
+### Security and plugin updates
 
-- Patch mutable HAPI tar, minimatch, cross-spawn (including the Windows command-injection fix in 7.1.2) and WebSocket dependencies and the Twitch WebSocket lock, retaining qualified host and plugin pins and documenting unresolved npm-bundled advisories.
+- Fix security issues in how Plugin Inspector extracts archives and reads PAX headers.
+- Update the Discord fallback to 2026.12.15 with bundled `ws` 8.23.0 and pin `ws` 8.23.4 for Codex, HAPI, Twitch and Yuanbao.
+- Fix Windows command injection in the HAPI test dependencies with `cross-spawn` 7.1.2. Update Hono to 4.13.26, its Node adapter to 2.1.11, and patch `tar`, `minimatch`, `css-what` and both copies of `domutils`. The HAPI plugin, host and npm bundle versions stay pinned.
+- Trace npm audit warnings to the dependency that caused them. Crabpot now distinguishes fixes that require a new publisher bundle from those a lockfile refresh can apply. Direct findings, editable dependencies and incomplete evidence still receive the same checks.
+- Refresh 18 official plugin test packages. Seventeen now use OpenClaw 2026.12.10 and OpenTelemetry diagnostics uses 2026.12.12. Thanks @dependabot.
+- Refresh AgentChat and Clawmetry (`2d80024`, #1259), Lossless Claw (#268), TencentDB memory (#307) and the supported v0 plugin for NemoClaw (#1304). Thanks @dependabot.
+- Update `semver` to 7.8.6 for HAPI, Microsoft Teams and Yuanbao, and `qs` to 6.17.2 for Teams and TencentDB.
 
-- Use the shared Crabbox skill for maintainer proof instead of a vendored workflow copy; document installation and preserve repository approval rules.
+### Dashboards and release checks
 
-- Publish main dashboard updates through verified pull-request merges, retaining blocked reports and reserving the main writer for selected updates.
-
-- Stage weekly and PR CodeQL workflow coverage for Actions and JavaScript/TypeScript, with manual scans and native caching, for the managed security-setup cutover.
-
-- Refresh A2A Gateway's corrected manifest metadata and verify its exact empty-request rejection contracts without requiring the resolved version-drift warning. Thanks @dependabot.
-
-- Patch HAPI's mutable Hono and Node adapter dependencies to 4.13.16 and 2.1.6, retaining the qualified plugin, host, and npm bundle pins.
-
-- Require the WhatsApp fixture to retain its channel registration when inspecting published packages or the pinned source fallback.
-
-- Accept Diffs' tool-owned agent guidance while retaining required tool, HTTP route, plugin entry, and manifest contracts, restoring development dashboard inspection after the legacy prompt hook migration.
-
-- Pin the shared source-release workflow to a reviewed commit, enabling exact-byte draft continuation and read-only verification of matching published releases.
-
-- Enforce strict CI policy when the static suite selects the release gate, including manual ref checks with strict contracts enabled.
-
-- Remove OpenClaw lifecycle capture directories in the profiling parent after child exit, avoiding Windows deletion failures while native handles remain open. Report retained or failed cleanup separately from capture results.
+- Generate all six dashboard reports from one fresh inspection with `--publication-reports`. Each run keeps its configured resource limits and failure details. Profiling still runs separately.
+- Publish dashboard updates to `main` through verified pull requests. Only jobs selected to update that branch reserve the publishing slot. Maintainers can close an obsolete report to let new reports through without losing the old results. The decision applies only to the reviewed commit.
+- Avoid Windows file deletion failures by waiting for profiling processes to exit before removing temporary files. Profiles report retained directories and cleanup failures separately from capture results. The internal capture command now requires a parent directory supplied through `--capture-root`.
+- Enforce strict checks when the static suite selects the release policy, including manual checks of a Git revision with strict contracts enabled.
+- Wait seven days before routine Dependabot updates and document how to refresh several plugins together for an OpenClaw release. Eligible updates merge only after the read-only Default Track checks finish for the proposed revision. Thanks @dependabot.
+- Prepare weekly, pull request and manual CodeQL scans for GitHub Actions, JavaScript and TypeScript with built-in caching.
+- Document how to install the shared Crabbox skill for maintainer testing. Repository approval rules stay in effect.
+- Pin the shared source release workflow to a reviewed revision. It can resume a draft when existing files match byte for byte and verify an already published release without changing it.
 
 ## 0.2.2 - 2026-11-06
 
@@ -41,7 +47,6 @@
 
 - Patch HAPI's host-linked npm bundle to 12.2.2 for Undici TLS validation, renegotiation and WebSocket buffering fixes while retaining the qualified host and plugin pins.
 
-- Patch the Teams and TencentDB fixture qs overrides and locks to 6.16.1, resolving the mutable dependency advisory while retaining plugin and host pins.
 - Wait for asynchronous OpenClaw registry activation before reading lifecycle results, preserving synchronous loader support and cleanup after rejected activation.
 - Refresh 21 official plugin fallback pins to 2026.10.9 with verified publication-source references, retaining the reviewed Brave fallback, track selectors, the qualified host pin, and explicit compatibility gaps. Thanks @dependabot.
 - Patch the Teams fixture's mutable follow-redirects dependency to 1.16.2, clearing the committed-lock audit blocker.
