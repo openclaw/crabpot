@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Run the DingTalk fixture from the published 0.8.27 package and a frozen dependency lock, with Inspector support for its inline SDK import.
+
 - Qualify Honcho using its published 1.8.0 plugin and locked registry dependencies.
 - Use OpenClaw 2026.12.16 as the Default Track host so compatibility checks can exercise official plugins that require its SDK.
 - Refresh 17 official fixture fallbacks to OpenClaw 2026.12.14 and bind each lock to the prepared source used for publication. Thanks @dependabot.

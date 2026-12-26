@@ -403,3 +403,16 @@ updates:
     commit-message:
       prefix: "chore"
       include: "scope"
+
+  - package-ecosystem: "npm"
+    directory: "/plugins/dingtalk-connector"
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: "cron"
+      cronjob: "25 9 * * *"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore"
+      include: "scope"

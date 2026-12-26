@@ -1,0 +1,20 @@
+{
+  "name": "crabpot-fixture-dingtalk-connector",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "@dingtalk-real-ai/dingtalk-connector": "0.8.27"
+  },
+  "overrides": {
+    "@dingtalk-real-ai/dingtalk-connector": {
+      "axios": "1.22.0",
+      "form-data": "4.0.7",
+      "zod": "4.6.7"
+    }
+  },
+  "crabpot": {
+    "fixture": "dingtalk-connector",
+    "source": "npm",
+    "package": "@dingtalk-real-ai/dingtalk-connector"
+  }
+}
