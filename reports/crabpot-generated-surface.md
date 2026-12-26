@@ -1,22 +1,22 @@
 # Crabpot Generated Surface Fixture
 
-Generated: 2026-09-08T12:49:08.068Z
+Generated: 2026-12-26T14:38:14.204Z
 Status: PASS
 
 ## Summary
 
 | Metric                      | Value |
 | --------------------------- | ----- |
-| Expected hooks              | 42    |
+| Expected hooks              | 45    |
 | Expected registrars         | 57    |
 | Expected direct callbacks   | 0     |
-| Expected SDK exports        | 315   |
-| Expected manifest contracts | 22    |
-| Static hooks                | 42    |
+| Expected SDK exports        | 374   |
+| Expected manifest contracts | 32    |
+| Static hooks                | 45    |
 | Static registrars           | 57    |
-| Static SDK imports          | 315   |
-| Static manifest contracts   | 22    |
-| Runtime hooks               | 42    |
+| Static SDK imports          | 374   |
+| Static manifest contracts   | 32    |
+| Runtime hooks               | 45    |
 | Runtime registrars          | 57    |
 | Runtime direct callbacks    | 0     |
 | Missing static surface      | 0     |

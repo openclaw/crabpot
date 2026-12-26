@@ -1,180 +1,52 @@
 {
   "generatedAt": "deterministic",
   "title": "Crabpot CI Summary",
-  "mode": "check",
-  "openclawLabel": "openclaw/openclaw@ef64a00a4fc8 (Default Track pin 2026-12-21)",
+  "mode": "track:development",
+  "openclawLabel": "openclaw/openclaw@main (2026.12.21, f50fcc72fbab)",
   "status": "pass",
   "summary": {
     "breakages": 0,
-    "warnings": 93,
-    "suggestions": 244,
-    "issues": 337,
-    "p0Issues": 7,
-    "p1Issues": 125,
-    "liveIssues": 7,
-    "liveP0Issues": 7,
-    "compatGaps": 105,
-    "deprecationWarnings": 20,
-    "inspectorGaps": 162,
-    "upstreamIssues": 43,
+    "warnings": 6,
+    "suggestions": 25,
+    "issues": 31,
+    "p0Issues": 0,
+    "p1Issues": 13,
+    "liveIssues": 0,
+    "liveP0Issues": 0,
+    "compatGaps": 12,
+    "deprecationWarnings": 0,
+    "inspectorGaps": 19,
+    "upstreamIssues": 0,
     "refDiffFailures": 0,
     "refDiffWarnings": 0,
     "policyFailures": 0,
-    "policyWarnings": 1,
+    "policyWarnings": 41,
     "profileFailures": 0,
-    "profileWarnings": 2,
-    "executionPass": 0,
+    "profileWarnings": 0,
+    "executionPass": 37,
     "executionFail": 0,
-    "executionBlocked": 0,
-    "platformWindowsRisks": 17,
-    "platformContainerRisks": 17,
-    "loaderJitiCandidates": 20,
-    "importLoopP50Ms": 4244,
-    "importLoopP95Ms": 5046,
+    "executionBlocked": 40,
+    "platformWindowsRisks": 0,
+    "platformContainerRisks": 0,
+    "loaderJitiCandidates": 8,
+    "importLoopP50Ms": 5605,
+    "importLoopP95Ms": 5626,
     "importLoopOpenClawLifecycleCount": 3,
-    "importLoopOpenClawImportP50Ms": 46.4,
-    "importLoopOpenClawActivationP50Ms": 0.7,
+    "importLoopOpenClawImportP50Ms": 56,
+    "importLoopOpenClawActivationP50Ms": 1,
     "importLoopMetricBasis": "baseline-adjusted",
-    "importLoopMaxRssMb": 2.5,
-    "importLoopMaxCpuMs": 1154,
-    "importLoopRssSampleCount": 496,
-    "importLoopCpuSampleCount": 496
+    "importLoopMaxRssMb": 4.5,
+    "importLoopMaxCpuMs": 0,
+    "importLoopRssSampleCount": 665,
+    "importLoopCpuSampleCount": 665
   },
   "topIssues": [
-    {
-      "severity": "P0",
-      "issueClass": "live-issue",
-      "fixture": "aiwerk-mcp-bridge",
-      "code": "unknown-hook-name",
-      "title": "aiwerk-mcp-bridge: fixture uses a hook missing from target OpenClaw",
-      "decision": "core-compat-adapter"
-    },
-    {
-      "severity": "P0",
-      "issueClass": "live-issue",
-      "fixture": "connectclaw",
-      "code": "unknown-hook-name",
-      "title": "connectclaw: fixture uses a hook missing from target OpenClaw",
-      "decision": "core-compat-adapter"
-    },
-    {
-      "severity": "P0",
-      "issueClass": "live-issue",
-      "fixture": "kitchen-sink",
-      "code": "unknown-hook-name",
-      "title": "kitchen-sink: fixture uses a hook missing from target OpenClaw",
-      "decision": "core-compat-adapter"
-    },
-    {
-      "severity": "P0",
-      "issueClass": "live-issue",
-      "fixture": "kitchen-sink",
-      "code": "unknown-registration-name",
-      "title": "kitchen-sink: fixture calls a registrar missing from target OpenClaw",
-      "decision": "core-compat-adapter"
-    },
-    {
-      "severity": "P0",
-      "issueClass": "live-issue",
-      "fixture": "memos-cloud",
-      "code": "unknown-hook-name",
-      "title": "memos-cloud: fixture uses a hook missing from target OpenClaw",
-      "decision": "core-compat-adapter"
-    },
-    {
-      "severity": "P0",
-      "issueClass": "live-issue",
-      "fixture": "openclaw-telemetry",
-      "code": "unknown-hook-name",
-      "title": "openclaw-telemetry: fixture uses a hook missing from target OpenClaw",
-      "decision": "core-compat-adapter"
-    },
-    {
-      "severity": "P0",
-      "issueClass": "live-issue",
-      "fixture": "opik-openclaw",
-      "code": "unknown-hook-name",
-      "title": "opik-openclaw: fixture uses a hook missing from target OpenClaw",
-      "decision": "core-compat-adapter"
-    },
-    {
-      "severity": "P1",
-      "issueClass": "compat-gap",
-      "fixture": "a2a-gateway",
-      "code": "missing-compat-record",
-      "title": "a2a-gateway: compat-dependent behavior lacks registry coverage",
-      "decision": "core-compat-adapter"
-    },
-    {
-      "severity": "P1",
-      "issueClass": "compat-gap",
-      "fixture": "agentchat",
-      "code": "missing-compat-record",
-      "title": "agentchat: compat-dependent behavior lacks registry coverage",
-      "decision": "core-compat-adapter"
-    },
-    {
-      "severity": "P1",
-      "issueClass": "compat-gap",
-      "fixture": "agentchat",
-      "code": "missing-compat-record",
-      "title": "agentchat: compat-dependent behavior lacks registry coverage",
-      "decision": "core-compat-adapter"
-    },
-    {
-      "severity": "P1",
-      "issueClass": "compat-gap",
-      "fixture": "bluebubbles",
-      "code": "missing-compat-record",
-      "title": "bluebubbles: compat-dependent behavior lacks registry coverage",
-      "decision": "core-compat-adapter"
-    },
-    {
-      "severity": "P1",
-      "issueClass": "compat-gap",
-      "fixture": "bluebubbles",
-      "code": "sdk-export-missing",
-      "title": "bluebubbles: plugin SDK import aliases are missing from target package exports",
-      "decision": "core-compat-adapter"
-    },
     {
       "severity": "P1",
       "issueClass": "compat-gap",
       "fixture": "brave-plugin",
       "code": "missing-compat-record",
       "title": "brave-plugin: compat-dependent behavior lacks registry coverage",
-      "decision": "core-compat-adapter"
-    },
-    {
-      "severity": "P1",
-      "issueClass": "inspector-gap",
-      "fixture": "clawmetry",
-      "code": "conversation-access-hook",
-      "title": "clawmetry: conversation-access hooks need privacy-boundary probes",
-      "decision": "inspector-follow-up"
-    },
-    {
-      "severity": "P1",
-      "issueClass": "compat-gap",
-      "fixture": "clawmetry",
-      "code": "missing-compat-record",
-      "title": "clawmetry: compat-dependent behavior lacks registry coverage",
-      "decision": "core-compat-adapter"
-    },
-    {
-      "severity": "P1",
-      "issueClass": "compat-gap",
-      "fixture": "clawmetry",
-      "code": "missing-compat-record",
-      "title": "clawmetry: compat-dependent behavior lacks registry coverage",
-      "decision": "core-compat-adapter"
-    },
-    {
-      "severity": "P1",
-      "issueClass": "compat-gap",
-      "fixture": "clawrouter",
-      "code": "missing-compat-record",
-      "title": "clawrouter: compat-dependent behavior lacks registry coverage",
       "decision": "core-compat-adapter"
     },
     {
@@ -188,58 +60,313 @@
     {
       "severity": "P1",
       "issueClass": "compat-gap",
-      "fixture": "codex-app-server",
-      "code": "missing-compat-record",
-      "title": "codex-app-server: compat-dependent behavior lacks registry coverage",
+      "fixture": "codex",
+      "code": "sdk-export-missing",
+      "title": "codex: plugin SDK import aliases are missing from target package exports",
       "decision": "core-compat-adapter"
     },
     {
       "severity": "P1",
       "issueClass": "compat-gap",
-      "fixture": "connectclaw",
+      "fixture": "diagnostics-prometheus",
       "code": "missing-compat-record",
-      "title": "connectclaw: compat-dependent behavior lacks registry coverage",
+      "title": "diagnostics-prometheus: compat-dependent behavior lacks registry coverage",
+      "decision": "core-compat-adapter"
+    },
+    {
+      "severity": "P1",
+      "issueClass": "compat-gap",
+      "fixture": "diagnostics-prometheus",
+      "code": "sdk-export-missing",
+      "title": "diagnostics-prometheus: plugin SDK import aliases are missing from target package exports",
+      "decision": "core-compat-adapter"
+    },
+    {
+      "severity": "P1",
+      "issueClass": "compat-gap",
+      "fixture": "diffs",
+      "code": "missing-compat-record",
+      "title": "diffs: compat-dependent behavior lacks registry coverage",
+      "decision": "core-compat-adapter"
+    },
+    {
+      "severity": "P1",
+      "issueClass": "compat-gap",
+      "fixture": "diffs",
+      "code": "sdk-export-missing",
+      "title": "diffs: plugin SDK import aliases are missing from target package exports",
+      "decision": "core-compat-adapter"
+    },
+    {
+      "severity": "P1",
+      "issueClass": "compat-gap",
+      "fixture": "google-meet",
+      "code": "missing-compat-record",
+      "title": "google-meet: compat-dependent behavior lacks registry coverage",
+      "decision": "core-compat-adapter"
+    },
+    {
+      "severity": "P1",
+      "issueClass": "compat-gap",
+      "fixture": "google-meet",
+      "code": "sdk-export-missing",
+      "title": "google-meet: plugin SDK import aliases are missing from target package exports",
+      "decision": "core-compat-adapter"
+    },
+    {
+      "severity": "P1",
+      "issueClass": "inspector-gap",
+      "fixture": "memory-lancedb",
+      "code": "conversation-access-hook",
+      "title": "memory-lancedb: conversation-access hooks need privacy-boundary probes",
+      "decision": "inspector-follow-up"
+    },
+    {
+      "severity": "P1",
+      "issueClass": "compat-gap",
+      "fixture": "memory-lancedb",
+      "code": "missing-compat-record",
+      "title": "memory-lancedb: compat-dependent behavior lacks registry coverage",
+      "decision": "core-compat-adapter"
+    },
+    {
+      "severity": "P1",
+      "issueClass": "compat-gap",
+      "fixture": "memory-lancedb",
+      "code": "missing-compat-record",
+      "title": "memory-lancedb: compat-dependent behavior lacks registry coverage",
+      "decision": "core-compat-adapter"
+    },
+    {
+      "severity": "P1",
+      "issueClass": "compat-gap",
+      "fixture": "whatsapp",
+      "code": "sdk-export-missing",
+      "title": "whatsapp: plugin SDK import aliases are missing from target package exports",
       "decision": "core-compat-adapter"
     }
   ],
   "refRegressions": [],
   "policyFindings": [
     {
-      "id": "compatibility-report.live-p0-issues",
+      "id": "execution-results.audit-findings",
       "action": "warn",
-      "message": "7 live P0 issues tracked",
+      "message": "4 package audit findings",
       "evidence": [
-        "aiwerk-mcp-bridge:unknown-hook-name:none",
-        "connectclaw:unknown-hook-name:none",
-        "kitchen-sink:unknown-hook-name:none",
-        "kitchen-sink:unknown-registration-name:none",
-        "memos-cloud:unknown-hook-name:none",
-        "openclaw-telemetry:unknown-hook-name:none",
-        "opik-openclaw:unknown-hook-name:none"
+        "memory-lancedb:4"
+      ]
+    },
+    {
+      "id": "execution-results.blocked.codex.registerCli.5",
+      "action": "warn",
+      "message": "allowed-blocked: captured registration has no supported callable probe",
+      "evidence": [
+        ".crabpot/results/codex/cold-import-extension-codex-plugins-codex-crabpot-package-index-ts.synthetic.json",
+        "registerCli",
+        "captured registration has no supported callable probe",
+        "generated-surface-registration-stubs"
+      ]
+    },
+    {
+      "id": "execution-results.blocked.codex.registerGatewayMethod.0",
+      "action": "warn",
+      "message": "allowed-blocked: captured account usage requires a saved subscription login and Gateway runtime",
+      "evidence": [
+        ".crabpot/results/codex/cold-import-extension-codex-plugins-codex-crabpot-package-index-ts.synthetic.json",
+        "registerGatewayMethod",
+        "captured account usage requires a saved subscription login and Gateway runtime",
+        "account-usage-runtime-prerequisite"
+      ]
+    },
+    {
+      "id": "execution-results.blocked.codex.registerService.1",
+      "action": "warn",
+      "message": "allowed-blocked: captured registration requires includeLifecycle=true",
+      "evidence": [
+        ".crabpot/results/codex/cold-import-extension-codex-plugins-codex-crabpot-package-index-ts.synthetic.json",
+        "registerService",
+        "captured registration requires includeLifecycle=true",
+        "service-lifecycle-harness"
+      ]
+    },
+    {
+      "id": "execution-results.blocked.codex.registerService.3",
+      "action": "warn",
+      "message": "allowed-blocked: captured registration requires includeLifecycle=true",
+      "evidence": [
+        ".crabpot/results/codex/cold-import-extension-codex-plugins-codex-crabpot-package-index-ts.synthetic.json",
+        "registerService",
+        "captured registration requires includeLifecycle=true",
+        "service-lifecycle-harness"
+      ]
+    },
+    {
+      "id": "execution-results.blocked.codex.registerService.4",
+      "action": "warn",
+      "message": "allowed-blocked: captured registration requires includeLifecycle=true",
+      "evidence": [
+        ".crabpot/results/codex/cold-import-extension-codex-plugins-codex-crabpot-package-index-ts.synthetic.json",
+        "registerService",
+        "captured registration requires includeLifecycle=true",
+        "service-lifecycle-harness"
+      ]
+    },
+    {
+      "id": "execution-results.blocked.codex.registerService.6",
+      "action": "warn",
+      "message": "allowed-blocked: captured registration requires includeLifecycle=true",
+      "evidence": [
+        ".crabpot/results/codex/cold-import-extension-codex-plugins-codex-crabpot-package-index-ts.synthetic.json",
+        "registerService",
+        "captured registration requires includeLifecycle=true",
+        "service-lifecycle-harness"
+      ]
+    },
+    {
+      "id": "execution-results.blocked.codex.registerTool.19",
+      "action": "warn",
+      "message": "allowed-blocked: captured registration has no supported callable probe",
+      "evidence": [
+        ".crabpot/results/codex/cold-import-extension-codex-plugins-codex-crabpot-package-index-ts.synthetic.json",
+        "registerTool",
+        "captured registration has no supported callable probe",
+        "generated-surface-registration-stubs"
+      ]
+    },
+    {
+      "id": "execution-results.blocked.codex.registerTool.21",
+      "action": "warn",
+      "message": "allowed-blocked: captured registration has no supported callable probe",
+      "evidence": [
+        ".crabpot/results/codex/cold-import-extension-codex-plugins-codex-crabpot-package-index-ts.synthetic.json",
+        "registerTool",
+        "captured registration has no supported callable probe",
+        "generated-surface-registration-stubs"
+      ]
+    },
+    {
+      "id": "execution-results.blocked.diagnostics-prometheus.registerGatewayMethod.2",
+      "action": "warn",
+      "message": "allowed-blocked: captured Prometheus interactions require a running exporter with diagnostics enabled",
+      "evidence": [
+        ".crabpot/results/diagnostics-prometheus/cold-import-extension-diagnostics-prometheus-plugins-diagnostics-prometheus-crabpot-package-index-ts.synthetic.json",
+        "registerGatewayMethod",
+        "captured Prometheus interactions require a running exporter with diagnostics enabled",
+        "prometheus-interactions-prerequisite"
+      ]
+    },
+    {
+      "id": "execution-results.blocked.diagnostics-prometheus.registerHttpRoute.1",
+      "action": "warn",
+      "message": "allowed-blocked: captured HTTP route probe requires route descriptor input",
+      "evidence": [
+        ".crabpot/results/diagnostics-prometheus/cold-import-extension-diagnostics-prometheus-plugins-diagnostics-prometheus-crabpot-package-index-ts.synthetic.json",
+        "registerHttpRoute",
+        "captured HTTP route probe requires route descriptor input",
+        "http-route-descriptor-input"
+      ]
+    },
+    {
+      "id": "execution-results.blocked.diagnostics-prometheus.registerService.0",
+      "action": "warn",
+      "message": "allowed-blocked: captured registration requires includeLifecycle=true",
+      "evidence": [
+        ".crabpot/results/diagnostics-prometheus/cold-import-extension-diagnostics-prometheus-plugins-diagnostics-prometheus-crabpot-package-index-ts.synthetic.json",
+        "registerService",
+        "captured registration requires includeLifecycle=true",
+        "service-lifecycle-harness"
+      ]
+    },
+    {
+      "id": "execution-results.blocked.diffs.registerHttpRoute.2",
+      "action": "warn",
+      "message": "allowed-blocked: captured HTTP route probe requires route descriptor input",
+      "evidence": [
+        ".crabpot/results/diffs/cold-import-extension-diffs-plugins-diffs-crabpot-package-index-ts.synthetic.json",
+        "registerHttpRoute",
+        "captured HTTP route probe requires route descriptor input",
+        "http-route-descriptor-input"
+      ]
+    },
+    {
+      "id": "execution-results.blocked.diffs.registerService.0",
+      "action": "warn",
+      "message": "allowed-blocked: captured registration requires includeLifecycle=true",
+      "evidence": [
+        ".crabpot/results/diffs/cold-import-extension-diffs-plugins-diffs-crabpot-package-index-ts.synthetic.json",
+        "registerService",
+        "captured registration requires includeLifecycle=true",
+        "service-lifecycle-harness"
+      ]
+    },
+    {
+      "id": "execution-results.blocked.diffs.registerTool.1",
+      "action": "warn",
+      "message": "allowed-blocked: captured registration has no supported callable probe",
+      "evidence": [
+        ".crabpot/results/diffs/cold-import-extension-diffs-plugins-diffs-crabpot-package-index-ts.synthetic.json",
+        "registerTool",
+        "captured registration has no supported callable probe",
+        "generated-surface-registration-stubs"
+      ]
+    },
+    {
+      "id": "execution-results.blocked.google-meet.registerCli.22",
+      "action": "warn",
+      "message": "allowed-blocked: captured registration has no supported callable probe",
+      "evidence": [
+        ".crabpot/results/google-meet/cold-import-extension-google-meet-plugins-google-meet-crabpot-package-index-ts.synthetic.json",
+        "registerCli",
+        "captured registration has no supported callable probe",
+        "generated-surface-registration-stubs"
+      ]
+    },
+    {
+      "id": "execution-results.blocked.google-meet.registerGatewayMethod.0",
+      "action": "warn",
+      "message": "allowed-blocked: captured meeting action requires a configured meeting and transport",
+      "evidence": [
+        ".crabpot/results/google-meet/cold-import-extension-google-meet-plugins-google-meet-crabpot-package-index-ts.synthetic.json",
+        "registerGatewayMethod",
+        "captured meeting action requires a configured meeting and transport",
+        "meeting-transport-prerequisite"
+      ]
+    },
+    {
+      "id": "execution-results.blocked.google-meet.registerGatewayMethod.1",
+      "action": "warn",
+      "message": "allowed-blocked: captured room creation requires configured OAuth or a live browser transport",
+      "evidence": [
+        ".crabpot/results/google-meet/cold-import-extension-google-meet-plugins-google-meet-crabpot-package-index-ts.synthetic.json",
+        "registerGatewayMethod",
+        "captured room creation requires configured OAuth or a live browser transport",
+        "meeting-creation-prerequisite"
+      ]
+    },
+    {
+      "id": "execution-results.blocked.google-meet.registerGatewayMethod.10",
+      "action": "warn",
+      "message": "allowed-blocked: captured meeting query requires Google Meet OAuth credentials",
+      "evidence": [
+        ".crabpot/results/google-meet/cold-import-extension-google-meet-plugins-google-meet-crabpot-package-index-ts.synthetic.json",
+        "registerGatewayMethod",
+        "captured meeting query requires Google Meet OAuth credentials",
+        "meeting-oauth-prerequisite"
+      ]
+    },
+    {
+      "id": "execution-results.blocked.google-meet.registerGatewayMethod.11",
+      "action": "warn",
+      "message": "allowed-blocked: captured meeting query requires Google Meet OAuth credentials",
+      "evidence": [
+        ".crabpot/results/google-meet/cold-import-extension-google-meet-plugins-google-meet-crabpot-package-index-ts.synthetic.json",
+        "registerGatewayMethod",
+        "captured meeting query requires Google Meet OAuth credentials",
+        "meeting-oauth-prerequisite"
       ]
     }
   ],
-  "profileFindings": [
-    {
-      "id": "profile.wall-p95",
-      "action": "warn",
-      "metric": "p95WallMs",
-      "message": "p95WallMs regressed 563.8% over baseline",
-      "baseline": 1273,
-      "current": 8450,
-      "delta": 7177,
-      "percent": 563.8
-    },
-    {
-      "id": "profile.peak-rss",
-      "action": "warn",
-      "metric": "maxPeakRssMb",
-      "message": "maxPeakRssMb regressed 696 over baseline",
-      "baseline": 65.1,
-      "current": 761.1,
-      "delta": 696
-    }
-  ],
+  "profileFindings": [],
   "artifacts": {
     "compatibility": "reports/crabpot-report.json",
     "capture": "reports/crabpot-capture.json",
@@ -251,9 +378,9 @@
     "execution": "reports/crabpot-execution-results.json",
     "runtimeProfile": null,
     "refDiff": null,
-    "profileDiff": "reports/crabpot-profile-diff.json",
+    "profileDiff": null,
     "ciPolicy": "reports/crabpot-ci-policy.json",
     "generatedSurface": "reports/crabpot-generated-surface.json",
-    "packageAvailability": "reports/crabpot-package-availability.json"
+    "packageAvailability": null
   }
 }

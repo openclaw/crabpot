@@ -1,56 +1,56 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T11:51:07Z",
-  "runUrl": "https://github.com/openclaw/crabpot/actions/runs/51943346843",
-  "mode": "check",
-  "openclawLabel": "openclaw/openclaw@ef64a00a4fc8 (Default Track pin 2026-12-21)",
+  "generatedAt": "2026-12-26T14:29:49Z",
+  "runUrl": "https://github.com/openclaw/crabpot/actions/runs/51955418243",
+  "mode": "track:development",
+  "openclawLabel": "openclaw/openclaw@main (2026.12.21, f50fcc72fbab)",
   "status": "pass",
   "metrics": {
-    "fixtures": 59,
+    "fixtures": 7,
     "hardBreakages": 0,
-    "warnings": 93,
-    "suggestions": 244,
-    "issues": 337,
-    "p0Issues": 7,
-    "p1Issues": 125,
-    "liveIssues": 7,
-    "liveP0Issues": 7,
-    "compatGaps": 105,
-    "deprecationWarnings": 20,
-    "inspectorGaps": 162,
-    "upstreamIssues": 43,
-    "contractProbes": 229,
+    "warnings": 6,
+    "suggestions": 25,
+    "issues": 31,
+    "p0Issues": 0,
+    "p1Issues": 13,
+    "liveIssues": 0,
+    "liveP0Issues": 0,
+    "compatGaps": 12,
+    "deprecationWarnings": 0,
+    "inspectorGaps": 19,
+    "upstreamIssues": 0,
+    "contractProbes": 24,
     "policyFailures": 0,
-    "policyWarnings": 1,
+    "policyWarnings": 41,
     "refDiffFailures": 0,
     "profileFailures": 0,
-    "executionPass": 0,
+    "executionPass": 37,
     "executionFail": 0,
-    "executionBlocked": 0,
-    "syntheticReady": 510,
-    "syntheticBlocked": 10,
-    "syntheticTotal": 520,
-    "coldReady": 6,
-    "coldBlocked": 113,
-    "coldTotal": 119,
-    "workspaceEntrypoints": 119,
-    "workspaceInstalls": 79,
-    "workspaceBuilds": 15,
-    "platformWindowsRisks": 17,
-    "platformContainerRisks": 17,
-    "loaderJitiCandidates": 20,
-    "importLoopP50Ms": 4244,
-    "importLoopP95Ms": 5046,
+    "executionBlocked": 40,
+    "syntheticReady": 62,
+    "syntheticBlocked": 2,
+    "syntheticTotal": 64,
+    "coldReady": 0,
+    "coldBlocked": 8,
+    "coldTotal": 8,
+    "workspaceEntrypoints": 8,
+    "workspaceInstalls": 6,
+    "workspaceBuilds": 0,
+    "platformWindowsRisks": 0,
+    "platformContainerRisks": 0,
+    "loaderJitiCandidates": 8,
+    "importLoopP50Ms": 5605,
+    "importLoopP95Ms": 5626,
     "importLoopOpenClawLifecycleCount": 3,
-    "importLoopOpenClawImportP50Ms": 46.4,
-    "importLoopOpenClawImportP95Ms": 49.1,
-    "importLoopOpenClawActivationP50Ms": 0.7,
-    "importLoopOpenClawActivationP95Ms": 0.8,
+    "importLoopOpenClawImportP50Ms": 56,
+    "importLoopOpenClawImportP95Ms": 78.3,
+    "importLoopOpenClawActivationP50Ms": 1,
+    "importLoopOpenClawActivationP95Ms": 1.1,
     "importLoopMetricBasis": "baseline-adjusted",
-    "importLoopMaxRssMb": 2.5,
-    "importLoopMaxCpuMs": 1154,
-    "importLoopRssSampleCount": 496,
-    "importLoopCpuSampleCount": 496,
+    "importLoopMaxRssMb": 4.5,
+    "importLoopMaxCpuMs": 0,
+    "importLoopRssSampleCount": 665,
+    "importLoopCpuSampleCount": 665,
     "runtimeP50Ms": 0,
     "runtimeP95Ms": 0,
     "runtimeMaxRssMb": 0,
@@ -59,97 +59,408 @@
     "runtimeSamplesPerCommand": 0,
     "runtimeWallTimeBasis": "command-median-p95"
   },
-  "baseline": null,
+  "baseline": {
+    "label": "main",
+    "generatedAt": "2026-12-26T11:51:07Z",
+    "openclawLabel": "openclaw/openclaw@ef64a00a4fc8 (Default Track pin 2026-12-21)",
+    "runUrl": "https://github.com/openclaw/crabpot/actions/runs/51943346843",
+    "metrics": {
+      "fixtures": 59,
+      "hardBreakages": 0,
+      "warnings": 93,
+      "suggestions": 244,
+      "issues": 337,
+      "p0Issues": 7,
+      "p1Issues": 125,
+      "liveIssues": 7,
+      "liveP0Issues": 7,
+      "compatGaps": 105,
+      "deprecationWarnings": 20,
+      "inspectorGaps": 162,
+      "upstreamIssues": 43,
+      "contractProbes": 229,
+      "policyFailures": 0,
+      "policyWarnings": 1,
+      "refDiffFailures": 0,
+      "profileFailures": 0,
+      "executionPass": 0,
+      "executionFail": 0,
+      "executionBlocked": 0,
+      "syntheticReady": 510,
+      "syntheticBlocked": 10,
+      "syntheticTotal": 520,
+      "coldReady": 6,
+      "coldBlocked": 113,
+      "coldTotal": 119,
+      "workspaceEntrypoints": 119,
+      "workspaceInstalls": 79,
+      "workspaceBuilds": 15,
+      "platformWindowsRisks": 17,
+      "platformContainerRisks": 17,
+      "loaderJitiCandidates": 20,
+      "importLoopP50Ms": 4244,
+      "importLoopP95Ms": 5046,
+      "importLoopOpenClawLifecycleCount": 3,
+      "importLoopOpenClawImportP50Ms": 46.4,
+      "importLoopOpenClawImportP95Ms": 49.1,
+      "importLoopOpenClawActivationP50Ms": 0.7,
+      "importLoopOpenClawActivationP95Ms": 0.8,
+      "importLoopMetricBasis": "baseline-adjusted",
+      "importLoopMaxRssMb": 2.5,
+      "importLoopMaxCpuMs": 1154,
+      "importLoopRssSampleCount": 496,
+      "importLoopCpuSampleCount": 496,
+      "runtimeP50Ms": 0,
+      "runtimeP95Ms": 0,
+      "runtimeMaxRssMb": 0,
+      "runtimeRssSampleCount": 0,
+      "runtimeCpuSampleCount": 0,
+      "runtimeSamplesPerCommand": 0,
+      "runtimeWallTimeBasis": "command-median-p95"
+    },
+    "deltas": {
+      "fixtures": {
+        "current": 7,
+        "baseline": 59,
+        "value": -52
+      },
+      "hardBreakages": {
+        "current": 0,
+        "baseline": 0,
+        "value": 0
+      },
+      "warnings": {
+        "current": 6,
+        "baseline": 93,
+        "value": -87
+      },
+      "suggestions": {
+        "current": 25,
+        "baseline": 244,
+        "value": -219
+      },
+      "issues": {
+        "current": 31,
+        "baseline": 337,
+        "value": -306
+      },
+      "p0Issues": {
+        "current": 0,
+        "baseline": 7,
+        "value": -7
+      },
+      "p1Issues": {
+        "current": 13,
+        "baseline": 125,
+        "value": -112
+      },
+      "liveIssues": {
+        "current": 0,
+        "baseline": 7,
+        "value": -7
+      },
+      "liveP0Issues": {
+        "current": 0,
+        "baseline": 7,
+        "value": -7
+      },
+      "compatGaps": {
+        "current": 12,
+        "baseline": 105,
+        "value": -93
+      },
+      "deprecationWarnings": {
+        "current": 0,
+        "baseline": 20,
+        "value": -20
+      },
+      "inspectorGaps": {
+        "current": 19,
+        "baseline": 162,
+        "value": -143
+      },
+      "upstreamIssues": {
+        "current": 0,
+        "baseline": 43,
+        "value": -43
+      },
+      "contractProbes": {
+        "current": 24,
+        "baseline": 229,
+        "value": -205
+      },
+      "policyFailures": {
+        "current": 0,
+        "baseline": 0,
+        "value": 0
+      },
+      "policyWarnings": {
+        "current": 41,
+        "baseline": 1,
+        "value": 40
+      },
+      "refDiffFailures": {
+        "current": 0,
+        "baseline": 0,
+        "value": 0
+      },
+      "profileFailures": {
+        "current": 0,
+        "baseline": 0,
+        "value": 0
+      },
+      "executionPass": {
+        "current": 37,
+        "baseline": 0,
+        "value": 37
+      },
+      "executionFail": {
+        "current": 0,
+        "baseline": 0,
+        "value": 0
+      },
+      "executionBlocked": {
+        "current": 40,
+        "baseline": 0,
+        "value": 40
+      },
+      "syntheticReady": {
+        "current": 62,
+        "baseline": 510,
+        "value": -448
+      },
+      "syntheticBlocked": {
+        "current": 2,
+        "baseline": 10,
+        "value": -8
+      },
+      "syntheticTotal": {
+        "current": 64,
+        "baseline": 520,
+        "value": -456
+      },
+      "coldReady": {
+        "current": 0,
+        "baseline": 6,
+        "value": -6
+      },
+      "coldBlocked": {
+        "current": 8,
+        "baseline": 113,
+        "value": -105
+      },
+      "coldTotal": {
+        "current": 8,
+        "baseline": 119,
+        "value": -111
+      },
+      "workspaceEntrypoints": {
+        "current": 8,
+        "baseline": 119,
+        "value": -111
+      },
+      "workspaceInstalls": {
+        "current": 6,
+        "baseline": 79,
+        "value": -73
+      },
+      "workspaceBuilds": {
+        "current": 0,
+        "baseline": 15,
+        "value": -15
+      },
+      "platformWindowsRisks": {
+        "current": 0,
+        "baseline": 17,
+        "value": -17
+      },
+      "platformContainerRisks": {
+        "current": 0,
+        "baseline": 17,
+        "value": -17
+      },
+      "loaderJitiCandidates": {
+        "current": 8,
+        "baseline": 20,
+        "value": -12
+      },
+      "importLoopP50Ms": {
+        "current": 5605,
+        "baseline": 4244,
+        "value": 1361
+      },
+      "importLoopP95Ms": {
+        "current": 5626,
+        "baseline": 5046,
+        "value": 580
+      },
+      "importLoopOpenClawLifecycleCount": {
+        "current": 3,
+        "baseline": 3,
+        "value": 0
+      },
+      "importLoopOpenClawImportP50Ms": {
+        "current": 56,
+        "baseline": 46.4,
+        "value": 9.6
+      },
+      "importLoopOpenClawImportP95Ms": {
+        "current": 78.3,
+        "baseline": 49.1,
+        "value": 29.2
+      },
+      "importLoopOpenClawActivationP50Ms": {
+        "current": 1,
+        "baseline": 0.7,
+        "value": 0.3
+      },
+      "importLoopOpenClawActivationP95Ms": {
+        "current": 1.1,
+        "baseline": 0.8,
+        "value": 0.3
+      },
+      "importLoopMaxRssMb": {
+        "current": 4.5,
+        "baseline": 2.5,
+        "value": 2
+      },
+      "importLoopMaxCpuMs": {
+        "current": 0,
+        "baseline": 1154,
+        "value": -1154
+      },
+      "importLoopRssSampleCount": {
+        "current": 665,
+        "baseline": 496,
+        "value": 169
+      },
+      "importLoopCpuSampleCount": {
+        "current": 665,
+        "baseline": 496,
+        "value": 169
+      },
+      "runtimeP50Ms": {
+        "current": 0,
+        "baseline": 0,
+        "value": 0
+      },
+      "runtimeP95Ms": {
+        "current": 0,
+        "baseline": 0,
+        "value": 0
+      },
+      "runtimeMaxRssMb": {
+        "current": 0,
+        "baseline": 0,
+        "value": 0
+      },
+      "runtimeRssSampleCount": {
+        "current": 0,
+        "baseline": 0,
+        "value": 0
+      },
+      "runtimeCpuSampleCount": {
+        "current": 0,
+        "baseline": 0,
+        "value": 0
+      },
+      "runtimeSamplesPerCommand": {
+        "current": 0,
+        "baseline": 0,
+        "value": 0
+      }
+    }
+  },
   "topIssues": [
     {
-      "id": "CRABPOT-DA7E30E9",
-      "severity": "P0",
-      "issueClass": "live-issue",
-      "fixture": "aiwerk-mcp-bridge",
-      "code": "unknown-hook-name",
-      "decision": "core-compat-adapter",
-      "title": "aiwerk-mcp-bridge: fixture uses a hook missing from target OpenClaw"
-    },
-    {
-      "id": "CRABPOT-6ECF4CB1",
-      "severity": "P0",
-      "issueClass": "live-issue",
-      "fixture": "connectclaw",
-      "code": "unknown-hook-name",
-      "decision": "core-compat-adapter",
-      "title": "connectclaw: fixture uses a hook missing from target OpenClaw"
-    },
-    {
-      "id": "CRABPOT-2E94DB03",
-      "severity": "P0",
-      "issueClass": "live-issue",
-      "fixture": "kitchen-sink",
-      "code": "unknown-hook-name",
-      "decision": "core-compat-adapter",
-      "title": "kitchen-sink: fixture uses a hook missing from target OpenClaw"
-    },
-    {
-      "id": "CRABPOT-A144805F",
-      "severity": "P0",
-      "issueClass": "live-issue",
-      "fixture": "kitchen-sink",
-      "code": "unknown-registration-name",
-      "decision": "core-compat-adapter",
-      "title": "kitchen-sink: fixture calls a registrar missing from target OpenClaw"
-    },
-    {
-      "id": "CRABPOT-D923E411",
-      "severity": "P0",
-      "issueClass": "live-issue",
-      "fixture": "memos-cloud",
-      "code": "unknown-hook-name",
-      "decision": "core-compat-adapter",
-      "title": "memos-cloud: fixture uses a hook missing from target OpenClaw"
-    },
-    {
-      "id": "CRABPOT-24360AC4",
-      "severity": "P0",
-      "issueClass": "live-issue",
-      "fixture": "openclaw-telemetry",
-      "code": "unknown-hook-name",
-      "decision": "core-compat-adapter",
-      "title": "openclaw-telemetry: fixture uses a hook missing from target OpenClaw"
-    },
-    {
-      "id": "CRABPOT-34B52D64",
-      "severity": "P0",
-      "issueClass": "live-issue",
-      "fixture": "opik-openclaw",
-      "code": "unknown-hook-name",
-      "decision": "core-compat-adapter",
-      "title": "opik-openclaw: fixture uses a hook missing from target OpenClaw"
-    },
-    {
-      "id": "CRABPOT-DC39E00B",
+      "id": "CRABPOT-D8635680",
       "severity": "P1",
       "issueClass": "compat-gap",
-      "fixture": "a2a-gateway",
+      "fixture": "brave-plugin",
       "code": "missing-compat-record",
       "decision": "core-compat-adapter",
-      "title": "a2a-gateway: compat-dependent behavior lacks registry coverage"
+      "title": "brave-plugin: compat-dependent behavior lacks registry coverage"
     },
     {
-      "id": "CRABPOT-2296FAEF",
+      "id": "CRABPOT-01CB33C1",
       "severity": "P1",
       "issueClass": "compat-gap",
-      "fixture": "agentchat",
+      "fixture": "codex",
       "code": "missing-compat-record",
       "decision": "core-compat-adapter",
-      "title": "agentchat: compat-dependent behavior lacks registry coverage"
+      "title": "codex: compat-dependent behavior lacks registry coverage"
     },
     {
-      "id": "CRABPOT-B6F9FB5F",
+      "id": "CRABPOT-C7897209",
       "severity": "P1",
       "issueClass": "compat-gap",
-      "fixture": "agentchat",
+      "fixture": "codex",
+      "code": "sdk-export-missing",
+      "decision": "core-compat-adapter",
+      "title": "codex: plugin SDK import aliases are missing from target package exports"
+    },
+    {
+      "id": "CRABPOT-207B9D9D",
+      "severity": "P1",
+      "issueClass": "compat-gap",
+      "fixture": "diagnostics-prometheus",
       "code": "missing-compat-record",
       "decision": "core-compat-adapter",
-      "title": "agentchat: compat-dependent behavior lacks registry coverage"
+      "title": "diagnostics-prometheus: compat-dependent behavior lacks registry coverage"
+    },
+    {
+      "id": "CRABPOT-3A756ACE",
+      "severity": "P1",
+      "issueClass": "compat-gap",
+      "fixture": "diagnostics-prometheus",
+      "code": "sdk-export-missing",
+      "decision": "core-compat-adapter",
+      "title": "diagnostics-prometheus: plugin SDK import aliases are missing from target package exports"
+    },
+    {
+      "id": "CRABPOT-78272BC3",
+      "severity": "P1",
+      "issueClass": "compat-gap",
+      "fixture": "diffs",
+      "code": "missing-compat-record",
+      "decision": "core-compat-adapter",
+      "title": "diffs: compat-dependent behavior lacks registry coverage"
+    },
+    {
+      "id": "CRABPOT-66E50283",
+      "severity": "P1",
+      "issueClass": "compat-gap",
+      "fixture": "diffs",
+      "code": "sdk-export-missing",
+      "decision": "core-compat-adapter",
+      "title": "diffs: plugin SDK import aliases are missing from target package exports"
+    },
+    {
+      "id": "CRABPOT-7328E246",
+      "severity": "P1",
+      "issueClass": "compat-gap",
+      "fixture": "google-meet",
+      "code": "missing-compat-record",
+      "decision": "core-compat-adapter",
+      "title": "google-meet: compat-dependent behavior lacks registry coverage"
+    },
+    {
+      "id": "CRABPOT-783FDAB0",
+      "severity": "P1",
+      "issueClass": "compat-gap",
+      "fixture": "google-meet",
+      "code": "sdk-export-missing",
+      "decision": "core-compat-adapter",
+      "title": "google-meet: plugin SDK import aliases are missing from target package exports"
+    },
+    {
+      "id": "CRABPOT-E8DAFDFF",
+      "severity": "P1",
+      "issueClass": "inspector-gap",
+      "fixture": "memory-lancedb",
+      "code": "conversation-access-hook",
+      "decision": "inspector-follow-up",
+      "title": "memory-lancedb: conversation-access hooks need privacy-boundary probes"
     }
   ],
   "artifactPaths": {
@@ -163,7 +474,7 @@
     "execution": "reports/crabpot-execution-results.json",
     "runtimeProfile": null,
     "refDiff": null,
-    "profileDiff": "reports/crabpot-profile-diff.json",
+    "profileDiff": null,
     "ciPolicy": "reports/crabpot-ci-policy.json"
   }
 }
