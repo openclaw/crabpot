@@ -4,7 +4,7 @@
   "private": true,
   "description": "Crabpot npm fixture shim for OpenClaw diff viewer plugin.",
   "dependencies": {
-    "@openclaw/diffs": "2026.12.14"
+    "@openclaw/diffs": "2026.12.15"
   },
   "crabpot": {
     "fixture": "diffs",
