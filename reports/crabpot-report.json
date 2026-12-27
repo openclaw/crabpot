@@ -237832,6 +237832,8 @@
         "plugins/clawmetry/clawmetry/static/js/physical_ai.js",
         "plugins/clawmetry/clawmetry/static/js/price-book.js",
         "plugins/clawmetry/clawmetry/static/js/provenance.js",
+        "plugins/clawmetry/clawmetry/static/js/quality-protocol.js",
+        "plugins/clawmetry/clawmetry/static/js/quality-workspace.js",
         "plugins/clawmetry/clawmetry/static/js/runtime-logos.js",
         "plugins/clawmetry/clawmetry/static/js/setup.js",
         "plugins/clawmetry/clawmetry/static/js/time-range-picker.js",
@@ -238136,9 +238138,9 @@
         "inputKind": "source",
         "status": "partial",
         "coverage": {
-          "filesDiscovered": 3004,
-          "filesAnalyzed": 79,
-          "filesExcluded": 2925
+          "filesDiscovered": 3084,
+          "filesAnalyzed": 81,
+          "filesExcluded": 3003
         },
         "entries": [
           {
@@ -238217,7 +238219,7 @@
         "unknowns": [
           {
             "path": "clawmetry/static/js/app.js",
-            "line": 27739,
+            "line": 27815,
             "expression": "s",
             "reason": "SDK provenance analysis exceeded its per-plugin limit of 2,000,000 steps; usage inventory may be incomplete"
           }
