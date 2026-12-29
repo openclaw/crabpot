@@ -4,7 +4,7 @@
   "private": true,
   "description": "Crabpot npm fixture shim for OpenClaw Tlon/Urbit channel plugin.",
   "dependencies": {
-    "@openclaw/tlon": "2026.12.14"
+    "@openclaw/tlon": "2026.12.16"
   },
   "crabpot": {
     "fixture": "tlon",
@@ -12,7 +12,7 @@
     "package": "@openclaw/tlon",
     "sourceRepo": "https://github.com/openclaw/openclaw.git",
     "sourcePath": "extensions/tlon",
-    "sourceRef": "2ad2a3b440dc5618bc078e3c1d30f26b43990d70"
+    "sourceRef": "012a4574c4f1eb233ebdcdf75fc0b4fcd9786c76"
   },
   "overrides": {
     "zod": "4.6.7"
