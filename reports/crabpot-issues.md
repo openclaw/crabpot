@@ -14,8 +14,8 @@ Status: PASS
 
 | Metric                     | Value |
 | -------------------------- | ----- |
-| Issue findings             | 337   |
-| Open issue findings        | 337   |
+| Issue findings             | 348   |
+| Open issue findings        | 348   |
 | Runtime-covered findings   | 0     |
 | Runtime-partial findings   | 0     |
 | 🔴 P0                      | 7     |
@@ -29,8 +29,8 @@ Status: PASS
 | Inspector gaps             | 162   |
 | Open inspector gaps        | 162   |
 | Runtime coverage artifacts | 0     |
-| Upstream metadata          | 43    |
-| Contract probes            | 229   |
+| Upstream metadata          | 54    |
+| Contract probes            | 240   |
 
 ## Triage Overview
 
@@ -40,7 +40,7 @@ Status: PASS
 | compat-gap          | 105   | -  | Compatibility behavior is needed but missing from the target OpenClaw compat registry.                                                                   |
 | deprecation-warning | 20    | -  | Plugin uses a supported but deprecated compatibility seam; keep it wired while migration exists.                                                         |
 | inspector-gap       | 162   | -  | Plugin Inspector needs stronger capture/probe evidence before making contract judgments. Runtime-covered rows are proof-backed and not open report work. |
-| upstream-metadata   | 43    | -  | Plugin package or manifest metadata should improve upstream; not a target OpenClaw live break by itself.                                                 |
+| upstream-metadata   | 54    | -  | Plugin package or manifest metadata should improve upstream; not a target OpenClaw live break by itself.                                                 |
 | fixture-regression  | 0     | -  | Fixture no longer exposes an expected seam; investigate fixture pin or scanner drift.                                                                    |
 
 ## P0 Live Issues
@@ -966,7 +966,7 @@ _none_
   - **conversation-access-hook**: clawmetry: conversation-access hooks need privacy-boundary probes
   - state: open · compat:untracked
   - evidence:
-    - [llm_output @ service.ts:117](https://github.com/vivekchand/clawmetry/blob/0377f8906adf4d50ffcd52e4d6746d35f6f05126/clawhub-plugin/src/service.ts#L117)
+    - [llm_output @ service.ts:117](https://github.com/vivekchand/clawmetry/blob/9733737f9b6a9c37ba8cb85ff6dcb24957fb9bbe/clawhub-plugin/src/service.ts#L117)
 
 - 🟠 P1 **dingtalk-doc** `inspector-gap` `inspector-follow-up`
   - **before-tool-call-probe**: dingtalk-doc: before_tool_call needs terminal/block/approval probes
@@ -1189,13 +1189,13 @@ _none_
   - **package-typescript-source-entrypoint**: clawmetry: cold import needs TypeScript source entrypoint support
   - state: open · compat:none
   - evidence:
-    - [extension @ index.ts](https://github.com/vivekchand/clawmetry/blob/0377f8906adf4d50ffcd52e4d6746d35f6f05126/clawhub-plugin/index.ts)
+    - [extension @ index.ts](https://github.com/vivekchand/clawmetry/blob/9733737f9b6a9c37ba8cb85ff6dcb24957fb9bbe/clawhub-plugin/index.ts)
 
 - 🟡 P2 **clawmetry** `inspector-gap` `inspector-follow-up`
   - **registration-capture-gap**: clawmetry: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - [registerService @ index.ts:20](https://github.com/vivekchand/clawmetry/blob/0377f8906adf4d50ffcd52e4d6746d35f6f05126/clawhub-plugin/index.ts#L20)
+    - [registerService @ index.ts:20](https://github.com/vivekchand/clawmetry/blob/9733737f9b6a9c37ba8cb85ff6dcb24957fb9bbe/clawhub-plugin/index.ts#L20)
 
 - 🟡 P2 **clawrouter** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: clawrouter: cold import requires dependency installation in an isolated workspace
@@ -1385,9 +1385,9 @@ _none_
   - **registration-capture-gap**: diagnostics-prometheus: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - registerGatewayMethod @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1973
-    - registerHttpRoute @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1966
-    - registerService @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1965
+    - registerGatewayMethod @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:2066
+    - registerHttpRoute @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:2059
+    - registerService @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:2058
 
 - 🟡 P2 **diffs** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: diffs: cold import requires dependency installation in an isolated workspace
@@ -1472,7 +1472,7 @@ _none_
   - **channel-contract-probe**: discord: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/discord/.crabpot-package/dist/.setup/channel-BUsjXa0L.mjs:408
+    - createChatChannelPlugin @ plugins/discord/.crabpot-package/dist/.setup/channel-DaDfSaoP.mjs:408
 
 - 🟡 P2 **discord** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: discord: cold import requires dependency installation in an isolated workspace
@@ -1499,7 +1499,7 @@ _none_
   - **channel-contract-probe**: feishu: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-9UBjHy3v.mjs:2265
+    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-oIeK8CKC.mjs:2265
 
 - 🟡 P2 **feishu** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: feishu: cold import requires dependency installation in an isolated workspace
@@ -1956,7 +1956,7 @@ _none_
   - **channel-contract-probe**: nextcloud-talk: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/nextcloud-talk/.crabpot-package/dist/.setup/channel-CgCb6ZTI.mjs:2681
+    - createChatChannelPlugin @ plugins/nextcloud-talk/.crabpot-package/dist/.setup/channel-Cru6-xFr.mjs:2685
 
 - 🟡 P2 **nextcloud-talk** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: nextcloud-talk: cold import requires dependency installation in an isolated workspace
@@ -2202,7 +2202,7 @@ _none_
   - **channel-contract-probe**: whatsapp: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-n33NItej.mjs:324
+    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-NSbN7ruF.mjs:324
 
 - 🟡 P2 **whatsapp** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: whatsapp: cold import requires dependency installation in an isolated workspace
@@ -2341,6 +2341,17 @@ _none_
     - Complete the OpenClaw install metadata so ClawHub can identify the install target.
     - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#package-install-metadata-incomplete
 
+- 🟡 P2 **brave-plugin** `upstream-metadata` `plugin-upstream-fix`
+  - **manifest-unknown-fields**: brave-plugin: manifest uses unsupported top-level fields
+  - state: open · compat:none
+  - evidence:
+    - homepage @ plugins/brave-plugin/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/brave-plugin/.crabpot-package/openclaw.plugin.json
+    - termsOfServiceUrl @ plugins/brave-plugin/.crabpot-package/openclaw.plugin.json
+  - author remediation:
+    - Move unsupported top-level manifest fields into supported package metadata or remove them.
+    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
+
 - 🟡 P2 **clawmetry** `upstream-metadata` `plugin-upstream-fix`
   - **package-install-metadata-incomplete**: clawmetry: OpenClaw package install metadata is incomplete
   - state: open · compat:none
@@ -2359,6 +2370,17 @@ _none_
   - author remediation:
     - Declare the OpenClaw plugin API range this package supports.
     - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#package-plugin-api-compat-missing
+
+- 🟡 P2 **codex** `upstream-metadata` `plugin-upstream-fix`
+  - **manifest-unknown-fields**: codex: manifest uses unsupported top-level fields
+  - state: open · compat:none
+  - evidence:
+    - homepage @ plugins/codex/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/codex/.crabpot-package/openclaw.plugin.json
+    - termsOfServiceUrl @ plugins/codex/.crabpot-package/openclaw.plugin.json
+  - author remediation:
+    - Move unsupported top-level manifest fields into supported package metadata or remove them.
+    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
 
 - 🟡 P2 **composio** `upstream-metadata` `plugin-upstream-fix`
   - **package-plugin-api-compat-missing**: composio: plugin API compatibility range is missing
@@ -2432,6 +2454,39 @@ _none_
   - author remediation:
     - Declare the OpenClaw plugin API range this package supports.
     - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#package-plugin-api-compat-missing
+
+- 🟡 P2 **discord** `upstream-metadata` `plugin-upstream-fix`
+  - **manifest-unknown-fields**: discord: manifest uses unsupported top-level fields
+  - state: open · compat:none
+  - evidence:
+    - homepage @ plugins/discord/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/discord/.crabpot-package/openclaw.plugin.json
+    - termsOfServiceUrl @ plugins/discord/.crabpot-package/openclaw.plugin.json
+  - author remediation:
+    - Move unsupported top-level manifest fields into supported package metadata or remove them.
+    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
+
+- 🟡 P2 **feishu** `upstream-metadata` `plugin-upstream-fix`
+  - **manifest-unknown-fields**: feishu: manifest uses unsupported top-level fields
+  - state: open · compat:none
+  - evidence:
+    - homepage @ plugins/feishu/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/feishu/.crabpot-package/openclaw.plugin.json
+    - termsOfServiceUrl @ plugins/feishu/.crabpot-package/openclaw.plugin.json
+  - author remediation:
+    - Move unsupported top-level manifest fields into supported package metadata or remove them.
+    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
+
+- 🟡 P2 **google-meet** `upstream-metadata` `plugin-upstream-fix`
+  - **manifest-unknown-fields**: google-meet: manifest uses unsupported top-level fields
+  - state: open · compat:none
+  - evidence:
+    - homepage @ plugins/google-meet/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/google-meet/.crabpot-package/openclaw.plugin.json
+    - termsOfServiceUrl @ plugins/google-meet/.crabpot-package/openclaw.plugin.json
+  - author remediation:
+    - Move unsupported top-level manifest fields into supported package metadata or remove them.
+    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
 
 - 🟡 P2 **hasdata** `upstream-metadata` `plugin-upstream-fix`
   - **manifest-unknown-fields**: hasdata: manifest uses unsupported top-level fields
@@ -2543,6 +2598,17 @@ _none_
     - Declare the OpenClaw plugin API range this package supports.
     - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#package-plugin-api-compat-missing
 
+- 🟡 P2 **msteams** `upstream-metadata` `plugin-upstream-fix`
+  - **manifest-unknown-fields**: msteams: manifest uses unsupported top-level fields
+  - state: open · compat:none
+  - evidence:
+    - homepage @ plugins/msteams/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/msteams/.crabpot-package/openclaw.plugin.json
+    - termsOfServiceUrl @ plugins/msteams/.crabpot-package/openclaw.plugin.json
+  - author remediation:
+    - Move unsupported top-level manifest fields into supported package metadata or remove them.
+    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
+
 - 🟡 P2 **openclaw-telemetry** `upstream-metadata` `plugin-upstream-fix`
   - **manifest-name-missing**: openclaw-telemetry: manifest display name is missing
   - state: open · compat:none
@@ -2616,6 +2682,28 @@ _none_
     - Move unsupported top-level manifest fields into supported package metadata or remove them.
     - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
 
+- 🟡 P2 **tlon** `upstream-metadata` `plugin-upstream-fix`
+  - **manifest-unknown-fields**: tlon: manifest uses unsupported top-level fields
+  - state: open · compat:none
+  - evidence:
+    - homepage @ plugins/tlon/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/tlon/.crabpot-package/openclaw.plugin.json
+    - termsOfServiceUrl @ plugins/tlon/.crabpot-package/openclaw.plugin.json
+  - author remediation:
+    - Move unsupported top-level manifest fields into supported package metadata or remove them.
+    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
+
+- 🟡 P2 **twitch** `upstream-metadata` `plugin-upstream-fix`
+  - **manifest-unknown-fields**: twitch: manifest uses unsupported top-level fields
+  - state: open · compat:none
+  - evidence:
+    - homepage @ plugins/twitch/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/twitch/.crabpot-package/openclaw.plugin.json
+    - termsOfServiceUrl @ plugins/twitch/.crabpot-package/openclaw.plugin.json
+  - author remediation:
+    - Move unsupported top-level manifest fields into supported package metadata or remove them.
+    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
+
 - 🟡 P2 **wecom** `upstream-metadata` `plugin-upstream-fix`
   - **package-plugin-api-compat-missing**: wecom: plugin API compatibility range is missing
   - state: open · compat:none
@@ -2624,6 +2712,17 @@ _none_
   - author remediation:
     - Declare the OpenClaw plugin API range this package supports.
     - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#package-plugin-api-compat-missing
+
+- 🟡 P2 **whatsapp** `upstream-metadata` `plugin-upstream-fix`
+  - **manifest-unknown-fields**: whatsapp: manifest uses unsupported top-level fields
+  - state: open · compat:none
+  - evidence:
+    - homepage @ plugins/whatsapp/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/whatsapp/.crabpot-package/openclaw.plugin.json
+    - termsOfServiceUrl @ plugins/whatsapp/.crabpot-package/openclaw.plugin.json
+  - author remediation:
+    - Move unsupported top-level manifest fields into supported package metadata or remove them.
+    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
 
 - 🟡 P2 **yuanbao** `upstream-metadata` `plugin-upstream-fix`
   - **manifest-unknown-fields**: yuanbao: manifest uses unsupported top-level fields
@@ -2651,6 +2750,25 @@ _none_
   - author remediation:
     - Declare the OpenClaw plugin API range this package supports.
     - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#package-plugin-api-compat-missing
+
+- 🟡 P2 **zalo** `upstream-metadata` `plugin-upstream-fix`
+  - **manifest-unknown-fields**: zalo: manifest uses unsupported top-level fields
+  - state: open · compat:none
+  - evidence:
+    - homepage @ plugins/zalo/.crabpot-package/openclaw.plugin.json
+  - author remediation:
+    - Move unsupported top-level manifest fields into supported package metadata or remove them.
+    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
+
+- 🟡 P2 **zalouser** `upstream-metadata` `plugin-upstream-fix`
+  - **manifest-unknown-fields**: zalouser: manifest uses unsupported top-level fields
+  - state: open · compat:none
+  - evidence:
+    - homepage @ plugins/zalouser/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/zalouser/.crabpot-package/openclaw.plugin.json
+  - author remediation:
+    - Move unsupported top-level manifest fields into supported package metadata or remove them.
+    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
 
 - 🟢 P3 **clawrouter** `upstream-metadata` `plugin-upstream-fix`
   - **security-manifest-schema-unavailable**: clawrouter: plugin security manifest references an unavailable schema
@@ -2771,7 +2889,7 @@ _none_
   - **conversation-access-hook**: clawmetry: conversation-access hooks need privacy-boundary probes
   - state: open · compat:untracked
   - evidence:
-    - [llm_output @ service.ts:117](https://github.com/vivekchand/clawmetry/blob/0377f8906adf4d50ffcd52e4d6746d35f6f05126/clawhub-plugin/src/service.ts#L117)
+    - [llm_output @ service.ts:117](https://github.com/vivekchand/clawmetry/blob/9733737f9b6a9c37ba8cb85ff6dcb24957fb9bbe/clawhub-plugin/src/service.ts#L117)
 
 - 🟠 P1 **clawmetry** `compat-gap` `core-compat-adapter`
   - **missing-compat-record**: clawmetry: compat-dependent behavior lacks registry coverage
@@ -3673,6 +3791,17 @@ _none_
     - Complete the OpenClaw install metadata so ClawHub can identify the install target.
     - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#package-install-metadata-incomplete
 
+- 🟡 P2 **brave-plugin** `upstream-metadata` `plugin-upstream-fix`
+  - **manifest-unknown-fields**: brave-plugin: manifest uses unsupported top-level fields
+  - state: open · compat:none
+  - evidence:
+    - homepage @ plugins/brave-plugin/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/brave-plugin/.crabpot-package/openclaw.plugin.json
+    - termsOfServiceUrl @ plugins/brave-plugin/.crabpot-package/openclaw.plugin.json
+  - author remediation:
+    - Move unsupported top-level manifest fields into supported package metadata or remove them.
+    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
+
 - 🟡 P2 **brave-plugin** `inspector-gap` `inspector-follow-up`
   - **registration-capture-gap**: brave-plugin: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
@@ -3693,13 +3822,13 @@ _none_
   - **package-typescript-source-entrypoint**: clawmetry: cold import needs TypeScript source entrypoint support
   - state: open · compat:none
   - evidence:
-    - [extension @ index.ts](https://github.com/vivekchand/clawmetry/blob/0377f8906adf4d50ffcd52e4d6746d35f6f05126/clawhub-plugin/index.ts)
+    - [extension @ index.ts](https://github.com/vivekchand/clawmetry/blob/9733737f9b6a9c37ba8cb85ff6dcb24957fb9bbe/clawhub-plugin/index.ts)
 
 - 🟡 P2 **clawmetry** `inspector-gap` `inspector-follow-up`
   - **registration-capture-gap**: clawmetry: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - [registerService @ index.ts:20](https://github.com/vivekchand/clawmetry/blob/0377f8906adf4d50ffcd52e4d6746d35f6f05126/clawhub-plugin/index.ts#L20)
+    - [registerService @ index.ts:20](https://github.com/vivekchand/clawmetry/blob/9733737f9b6a9c37ba8cb85ff6dcb24957fb9bbe/clawhub-plugin/index.ts#L20)
 
 - 🟡 P2 **clawrouter** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: clawrouter: cold import requires dependency installation in an isolated workspace
@@ -3760,6 +3889,17 @@ _none_
     - [registerService @ index.ts:2050](https://github.com/BlockRunAI/ClawRouter/blob/e3187611940d4f59a12b8ea017d001900590f2ff/src/index.ts#L2050)
     - [registerVideoGenerationProvider @ index.ts:1696](https://github.com/BlockRunAI/ClawRouter/blob/e3187611940d4f59a12b8ea017d001900590f2ff/src/index.ts#L1696)
     - [registerWebSearchProvider @ index.ts:1705](https://github.com/BlockRunAI/ClawRouter/blob/e3187611940d4f59a12b8ea017d001900590f2ff/src/index.ts#L1705)
+
+- 🟡 P2 **codex** `upstream-metadata` `plugin-upstream-fix`
+  - **manifest-unknown-fields**: codex: manifest uses unsupported top-level fields
+  - state: open · compat:none
+  - evidence:
+    - homepage @ plugins/codex/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/codex/.crabpot-package/openclaw.plugin.json
+    - termsOfServiceUrl @ plugins/codex/.crabpot-package/openclaw.plugin.json
+  - author remediation:
+    - Move unsupported top-level manifest fields into supported package metadata or remove them.
+    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
 
 - 🟡 P2 **codex** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: codex: cold import requires dependency installation in an isolated workspace
@@ -3961,9 +4101,9 @@ _none_
   - **registration-capture-gap**: diagnostics-prometheus: runtime registrations need capture evidence before final contract judgment
   - state: open · compat:untracked
   - evidence:
-    - registerGatewayMethod @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1973
-    - registerHttpRoute @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1966
-    - registerService @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1965
+    - registerGatewayMethod @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:2066
+    - registerHttpRoute @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:2059
+    - registerService @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:2058
 
 - 🟡 P2 **diffs** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: diffs: cold import requires dependency installation in an isolated workspace
@@ -4094,7 +4234,18 @@ _none_
   - **channel-contract-probe**: discord: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/discord/.crabpot-package/dist/.setup/channel-BUsjXa0L.mjs:408
+    - createChatChannelPlugin @ plugins/discord/.crabpot-package/dist/.setup/channel-DaDfSaoP.mjs:408
+
+- 🟡 P2 **discord** `upstream-metadata` `plugin-upstream-fix`
+  - **manifest-unknown-fields**: discord: manifest uses unsupported top-level fields
+  - state: open · compat:none
+  - evidence:
+    - homepage @ plugins/discord/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/discord/.crabpot-package/openclaw.plugin.json
+    - termsOfServiceUrl @ plugins/discord/.crabpot-package/openclaw.plugin.json
+  - author remediation:
+    - Move unsupported top-level manifest fields into supported package metadata or remove them.
+    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
 
 - 🟡 P2 **discord** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: discord: cold import requires dependency installation in an isolated workspace
@@ -4121,7 +4272,18 @@ _none_
   - **channel-contract-probe**: feishu: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-9UBjHy3v.mjs:2265
+    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-oIeK8CKC.mjs:2265
+
+- 🟡 P2 **feishu** `upstream-metadata` `plugin-upstream-fix`
+  - **manifest-unknown-fields**: feishu: manifest uses unsupported top-level fields
+  - state: open · compat:none
+  - evidence:
+    - homepage @ plugins/feishu/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/feishu/.crabpot-package/openclaw.plugin.json
+    - termsOfServiceUrl @ plugins/feishu/.crabpot-package/openclaw.plugin.json
+  - author remediation:
+    - Move unsupported top-level manifest fields into supported package metadata or remove them.
+    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
 
 - 🟡 P2 **feishu** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: feishu: cold import requires dependency installation in an isolated workspace
@@ -4133,6 +4295,17 @@ _none_
     - micromark-extension-gfm-table @ plugins/feishu/.crabpot-package/package.json
     - typebox @ plugins/feishu/.crabpot-package/package.json
     - zod @ plugins/feishu/.crabpot-package/package.json
+
+- 🟡 P2 **google-meet** `upstream-metadata` `plugin-upstream-fix`
+  - **manifest-unknown-fields**: google-meet: manifest uses unsupported top-level fields
+  - state: open · compat:none
+  - evidence:
+    - homepage @ plugins/google-meet/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/google-meet/.crabpot-package/openclaw.plugin.json
+    - termsOfServiceUrl @ plugins/google-meet/.crabpot-package/openclaw.plugin.json
+  - author remediation:
+    - Move unsupported top-level manifest fields into supported package metadata or remove them.
+    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
 
 - 🟡 P2 **google-meet** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: google-meet: cold import requires dependency installation in an isolated workspace
@@ -4747,6 +4920,17 @@ _none_
   - evidence:
     - createChatChannelPlugin @ plugins/msteams/.crabpot-package/dist/.setup/channel-DV7lTkeX.cjs:909
 
+- 🟡 P2 **msteams** `upstream-metadata` `plugin-upstream-fix`
+  - **manifest-unknown-fields**: msteams: manifest uses unsupported top-level fields
+  - state: open · compat:none
+  - evidence:
+    - homepage @ plugins/msteams/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/msteams/.crabpot-package/openclaw.plugin.json
+    - termsOfServiceUrl @ plugins/msteams/.crabpot-package/openclaw.plugin.json
+  - author remediation:
+    - Move unsupported top-level manifest fields into supported package metadata or remove them.
+    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
+
 - 🟡 P2 **msteams** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: msteams: cold import requires dependency installation in an isolated workspace
   - state: open · compat:none
@@ -4784,7 +4968,7 @@ _none_
   - **channel-contract-probe**: nextcloud-talk: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/nextcloud-talk/.crabpot-package/dist/.setup/channel-CgCb6ZTI.mjs:2681
+    - createChatChannelPlugin @ plugins/nextcloud-talk/.crabpot-package/dist/.setup/channel-Cru6-xFr.mjs:2685
 
 - 🟡 P2 **nextcloud-talk** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: nextcloud-talk: cold import requires dependency installation in an isolated workspace
@@ -5077,6 +5261,17 @@ _none_
   - evidence:
     - createChatChannelPlugin @ plugins/tlon/.crabpot-package/dist/.setup/channel-DGSek_Hk.mjs:162
 
+- 🟡 P2 **tlon** `upstream-metadata` `plugin-upstream-fix`
+  - **manifest-unknown-fields**: tlon: manifest uses unsupported top-level fields
+  - state: open · compat:none
+  - evidence:
+    - homepage @ plugins/tlon/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/tlon/.crabpot-package/openclaw.plugin.json
+    - termsOfServiceUrl @ plugins/tlon/.crabpot-package/openclaw.plugin.json
+  - author remediation:
+    - Move unsupported top-level manifest fields into supported package metadata or remove them.
+    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
+
 - 🟡 P2 **tlon** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: tlon: cold import requires dependency installation in an isolated workspace
   - state: open · compat:none
@@ -5092,6 +5287,17 @@ _none_
   - state: open · compat:untracked
   - evidence:
     - createChatChannelPlugin @ plugins/twitch/.crabpot-package/dist/.setup/plugin-BQlFSjMO.mjs:794
+
+- 🟡 P2 **twitch** `upstream-metadata` `plugin-upstream-fix`
+  - **manifest-unknown-fields**: twitch: manifest uses unsupported top-level fields
+  - state: open · compat:none
+  - evidence:
+    - homepage @ plugins/twitch/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/twitch/.crabpot-package/openclaw.plugin.json
+    - termsOfServiceUrl @ plugins/twitch/.crabpot-package/openclaw.plugin.json
+  - author remediation:
+    - Move unsupported top-level manifest fields into supported package metadata or remove them.
+    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
 
 - 🟡 P2 **twitch** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: twitch: cold import requires dependency installation in an isolated workspace
@@ -5158,7 +5364,18 @@ _none_
   - **channel-contract-probe**: whatsapp: channel runtime needs envelope/config probes
   - state: open · compat:untracked
   - evidence:
-    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-n33NItej.mjs:324
+    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-NSbN7ruF.mjs:324
+
+- 🟡 P2 **whatsapp** `upstream-metadata` `plugin-upstream-fix`
+  - **manifest-unknown-fields**: whatsapp: manifest uses unsupported top-level fields
+  - state: open · compat:none
+  - evidence:
+    - homepage @ plugins/whatsapp/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/whatsapp/.crabpot-package/openclaw.plugin.json
+    - termsOfServiceUrl @ plugins/whatsapp/.crabpot-package/openclaw.plugin.json
+  - author remediation:
+    - Move unsupported top-level manifest fields into supported package metadata or remove them.
+    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
 
 - 🟡 P2 **whatsapp** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: whatsapp: cold import requires dependency installation in an isolated workspace
@@ -5243,6 +5460,15 @@ _none_
   - evidence:
     - createChatChannelPlugin @ plugins/zalo/.crabpot-package/dist/.setup/channel-BvD3-jK0.mjs:171
 
+- 🟡 P2 **zalo** `upstream-metadata` `plugin-upstream-fix`
+  - **manifest-unknown-fields**: zalo: manifest uses unsupported top-level fields
+  - state: open · compat:none
+  - evidence:
+    - homepage @ plugins/zalo/.crabpot-package/openclaw.plugin.json
+  - author remediation:
+    - Move unsupported top-level manifest fields into supported package metadata or remove them.
+    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
+
 - 🟡 P2 **zalo** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: zalo: cold import requires dependency installation in an isolated workspace
   - state: open · compat:none
@@ -5254,6 +5480,16 @@ _none_
   - state: open · compat:untracked
   - evidence:
     - createChatChannelPlugin @ plugins/zalouser/.crabpot-package/dist/.setup/channel-Ds4_AY9b.mjs:253
+
+- 🟡 P2 **zalouser** `upstream-metadata` `plugin-upstream-fix`
+  - **manifest-unknown-fields**: zalouser: manifest uses unsupported top-level fields
+  - state: open · compat:none
+  - evidence:
+    - homepage @ plugins/zalouser/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/zalouser/.crabpot-package/openclaw.plugin.json
+  - author remediation:
+    - Move unsupported top-level manifest fields into supported package metadata or remove them.
+    - docs: https://docs.openclaw.ai/clawhub/plugin-validation-fixes#manifest-unknown-fields
 
 - 🟡 P2 **zalouser** `inspector-gap` `inspector-follow-up`
   - **package-dependency-install-required**: zalouser: cold import requires dependency installation in an isolated workspace
@@ -5329,7 +5565,7 @@ _none_
   - contract: LLM observer hooks receive documented prompt/output fields with expected redaction behavior.
   - id: `hook.llm-observer.privacy-payload:clawmetry`
   - evidence:
-    - [llm_output @ service.ts:117](https://github.com/vivekchand/clawmetry/blob/0377f8906adf4d50ffcd52e4d6746d35f6f05126/clawhub-plugin/src/service.ts#L117)
+    - [llm_output @ service.ts:117](https://github.com/vivekchand/clawmetry/blob/9733737f9b6a9c37ba8cb85ff6dcb24957fb9bbe/clawhub-plugin/src/service.ts#L117)
 
 - 🟠 P1 **honcho** `hook-runner`
   - contract: LLM observer hooks receive documented prompt/output fields with expected redaction behavior.
@@ -6303,7 +6539,7 @@ _none_
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
   - id: `api.capture.runtime-registrars:clawmetry`
   - evidence:
-    - [registerService @ index.ts:20](https://github.com/vivekchand/clawmetry/blob/0377f8906adf4d50ffcd52e4d6746d35f6f05126/clawhub-plugin/index.ts#L20)
+    - [registerService @ index.ts:20](https://github.com/vivekchand/clawmetry/blob/9733737f9b6a9c37ba8cb85ff6dcb24957fb9bbe/clawhub-plugin/index.ts#L20)
 
 - 🟢 P3 **clawrouter** `inspector-capture-api`
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
@@ -6389,9 +6625,9 @@ _none_
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
   - id: `api.capture.runtime-registrars:diagnostics-prometheus`
   - evidence:
-    - registerGatewayMethod @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1973
-    - registerHttpRoute @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1966
-    - registerService @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:1965
+    - registerGatewayMethod @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:2066
+    - registerHttpRoute @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:2059
+    - registerService @ plugins/diagnostics-prometheus/.crabpot-package/dist/index.js:2058
 
 - 🟢 P3 **diffs** `inspector-capture-api`
   - contract: External inspector capture records service, route, gateway, command, and interactive registrations.
@@ -6494,13 +6730,13 @@ _none_
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
   - id: `channel.runtime.envelope-config-metadata:discord`
   - evidence:
-    - createChatChannelPlugin @ plugins/discord/.crabpot-package/dist/.setup/channel-BUsjXa0L.mjs:408
+    - createChatChannelPlugin @ plugins/discord/.crabpot-package/dist/.setup/channel-DaDfSaoP.mjs:408
 
 - 🟢 P3 **feishu** `channel-runtime`
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
   - id: `channel.runtime.envelope-config-metadata:feishu`
   - evidence:
-    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-9UBjHy3v.mjs:2265
+    - createChatChannelPlugin @ plugins/feishu/.crabpot-package/dist/.setup/channel-oIeK8CKC.mjs:2265
 
 - 🟢 P3 **lightclawbot** `channel-runtime`
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
@@ -6525,7 +6761,7 @@ _none_
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
   - id: `channel.runtime.envelope-config-metadata:nextcloud-talk`
   - evidence:
-    - createChatChannelPlugin @ plugins/nextcloud-talk/.crabpot-package/dist/.setup/channel-CgCb6ZTI.mjs:2681
+    - createChatChannelPlugin @ plugins/nextcloud-talk/.crabpot-package/dist/.setup/channel-Cru6-xFr.mjs:2685
 
 - 🟢 P3 **nostr** `channel-runtime`
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
@@ -6555,7 +6791,7 @@ _none_
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
   - id: `channel.runtime.envelope-config-metadata:whatsapp`
   - evidence:
-    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-n33NItej.mjs:324
+    - createChatChannelPlugin @ plugins/whatsapp/.crabpot-package/dist/.setup/channel-NSbN7ruF.mjs:324
 
 - 🟢 P3 **zalo** `channel-runtime`
   - contract: Channel setup, message envelope, sender metadata, and config schema remain stable.
@@ -6606,6 +6842,46 @@ _none_
     - entryPoint @ plugins/aiwerk-mcp-bridge/.crabpot-package/openclaw.plugin.json
     - required @ plugins/aiwerk-mcp-bridge/.crabpot-package/openclaw.plugin.json
 
+- 🟢 P3 **brave-plugin** `manifest-loader`
+  - contract: Manifest top-level fields are represented in target OpenClaw PluginManifest.
+  - id: `manifest.schema.top-level-fields:brave-plugin`
+  - evidence:
+    - homepage @ plugins/brave-plugin/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/brave-plugin/.crabpot-package/openclaw.plugin.json
+    - termsOfServiceUrl @ plugins/brave-plugin/.crabpot-package/openclaw.plugin.json
+
+- 🟢 P3 **codex** `manifest-loader`
+  - contract: Manifest top-level fields are represented in target OpenClaw PluginManifest.
+  - id: `manifest.schema.top-level-fields:codex`
+  - evidence:
+    - homepage @ plugins/codex/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/codex/.crabpot-package/openclaw.plugin.json
+    - termsOfServiceUrl @ plugins/codex/.crabpot-package/openclaw.plugin.json
+
+- 🟢 P3 **discord** `manifest-loader`
+  - contract: Manifest top-level fields are represented in target OpenClaw PluginManifest.
+  - id: `manifest.schema.top-level-fields:discord`
+  - evidence:
+    - homepage @ plugins/discord/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/discord/.crabpot-package/openclaw.plugin.json
+    - termsOfServiceUrl @ plugins/discord/.crabpot-package/openclaw.plugin.json
+
+- 🟢 P3 **feishu** `manifest-loader`
+  - contract: Manifest top-level fields are represented in target OpenClaw PluginManifest.
+  - id: `manifest.schema.top-level-fields:feishu`
+  - evidence:
+    - homepage @ plugins/feishu/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/feishu/.crabpot-package/openclaw.plugin.json
+    - termsOfServiceUrl @ plugins/feishu/.crabpot-package/openclaw.plugin.json
+
+- 🟢 P3 **google-meet** `manifest-loader`
+  - contract: Manifest top-level fields are represented in target OpenClaw PluginManifest.
+  - id: `manifest.schema.top-level-fields:google-meet`
+  - evidence:
+    - homepage @ plugins/google-meet/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/google-meet/.crabpot-package/openclaw.plugin.json
+    - termsOfServiceUrl @ plugins/google-meet/.crabpot-package/openclaw.plugin.json
+
 - 🟢 P3 **inworld-tts** `manifest-loader`
   - contract: Manifest top-level fields are represented in target OpenClaw PluginManifest.
   - id: `manifest.schema.top-level-fields:inworld-tts`
@@ -6618,11 +6894,56 @@ _none_
   - evidence:
     - [main @ openclaw.plugin.json](https://github.com/MemTensor/MemOS-Cloud-OpenClaw-Plugin/blob/a317661691bda94054d3d35f8c226e8bfe0018f7/openclaw.plugin.json)
 
+- 🟢 P3 **msteams** `manifest-loader`
+  - contract: Manifest top-level fields are represented in target OpenClaw PluginManifest.
+  - id: `manifest.schema.top-level-fields:msteams`
+  - evidence:
+    - homepage @ plugins/msteams/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/msteams/.crabpot-package/openclaw.plugin.json
+    - termsOfServiceUrl @ plugins/msteams/.crabpot-package/openclaw.plugin.json
+
 - 🟢 P3 **telnyx-sms** `manifest-loader`
   - contract: Manifest top-level fields are represented in target OpenClaw PluginManifest.
   - id: `manifest.schema.top-level-fields:telnyx-sms`
   - evidence:
     - [channelEnvVars @ openclaw.plugin.json](https://github.com/team-telnyx/telnyx-openclaw-sms-channel/blob/6e3956246cd3e0e72af649d2fd75dee6f3e46966/openclaw.plugin.json)
+
+- 🟢 P3 **tlon** `manifest-loader`
+  - contract: Manifest top-level fields are represented in target OpenClaw PluginManifest.
+  - id: `manifest.schema.top-level-fields:tlon`
+  - evidence:
+    - homepage @ plugins/tlon/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/tlon/.crabpot-package/openclaw.plugin.json
+    - termsOfServiceUrl @ plugins/tlon/.crabpot-package/openclaw.plugin.json
+
+- 🟢 P3 **twitch** `manifest-loader`
+  - contract: Manifest top-level fields are represented in target OpenClaw PluginManifest.
+  - id: `manifest.schema.top-level-fields:twitch`
+  - evidence:
+    - homepage @ plugins/twitch/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/twitch/.crabpot-package/openclaw.plugin.json
+    - termsOfServiceUrl @ plugins/twitch/.crabpot-package/openclaw.plugin.json
+
+- 🟢 P3 **whatsapp** `manifest-loader`
+  - contract: Manifest top-level fields are represented in target OpenClaw PluginManifest.
+  - id: `manifest.schema.top-level-fields:whatsapp`
+  - evidence:
+    - homepage @ plugins/whatsapp/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/whatsapp/.crabpot-package/openclaw.plugin.json
+    - termsOfServiceUrl @ plugins/whatsapp/.crabpot-package/openclaw.plugin.json
+
+- 🟢 P3 **zalo** `manifest-loader`
+  - contract: Manifest top-level fields are represented in target OpenClaw PluginManifest.
+  - id: `manifest.schema.top-level-fields:zalo`
+  - evidence:
+    - homepage @ plugins/zalo/.crabpot-package/openclaw.plugin.json
+
+- 🟢 P3 **zalouser** `manifest-loader`
+  - contract: Manifest top-level fields are represented in target OpenClaw PluginManifest.
+  - id: `manifest.schema.top-level-fields:zalouser`
+  - evidence:
+    - homepage @ plugins/zalouser/.crabpot-package/openclaw.plugin.json
+    - privacyPolicyUrl @ plugins/zalouser/.crabpot-package/openclaw.plugin.json
 
 - 🟢 P3 **aiwerk-mcp-bridge** `package-loader`
   - contract: Package metadata declares the OpenClaw plugin API range used by the plugin.
@@ -6960,7 +7281,7 @@ _none_
   - contract: Inspector can compile or load TypeScript source entrypoints before registration capture.
   - id: `package.entrypoint.typescript-loader:clawmetry`
   - evidence:
-    - [extension @ index.ts](https://github.com/vivekchand/clawmetry/blob/0377f8906adf4d50ffcd52e4d6746d35f6f05126/clawhub-plugin/index.ts)
+    - [extension @ index.ts](https://github.com/vivekchand/clawmetry/blob/9733737f9b6a9c37ba8cb85ff6dcb24957fb9bbe/clawhub-plugin/index.ts)
 
 - 🟢 P3 **codex-app-server** `package-loader`
   - contract: Inspector can compile or load TypeScript source entrypoints before registration capture.
