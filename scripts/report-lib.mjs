@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { readInspectionSnapshot } from "./inspection-snapshot.mjs";
 import { readConfiguredManifest, repoRoot } from "./manifest-lib.mjs";
 import { readCrabpotTarget } from "./openclaw-target.mjs";
 import {
@@ -35,6 +36,8 @@ export async function buildReport(options = {}) {
 
 /** Inspect the selected immutable inputs once; callers may compose several reports. */
 export async function inspectReport(options = {}) {
+  const snapshot = options.useSnapshot === false ? null : readInspectionSnapshot(options);
+  if (snapshot) return snapshot;
   const generatedAt = options.generatedAt ?? process.env.CRABPOT_REPORT_GENERATED_AT ?? "deterministic";
   const manifest = await readConfiguredManifest({ fixtureSet: options.fixtureSet });
   const executionResults =

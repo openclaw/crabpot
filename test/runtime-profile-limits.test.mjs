@@ -11,12 +11,15 @@ test("only the aggregate profiler receives a budget for every metadata input and
   const previous = process.env.CRABPOT_STATIC_STEP_TIMEOUT_MS;
   delete process.env.CRABPOT_STATIC_STEP_TIMEOUT_MS;
   try {
-    assert.equal(profileCommands.length, 9);
+    // Whole-corpus inspections run once; every other command samples per run.
+    assert.equal(profileCommands.length, 10);
+    assert.deepEqual(profileCommands.filter((command) => command.once).map((command) => command.id),
+      ["fixture-inspection", "compat-inspection"]);
     assert.equal(staticCommandTimeoutMs(["scripts/generate-report.mjs"]), 600_000);
     assert.equal(staticCommandTimeoutMs(["--test", "test/corpus/host.test.mjs"]), 600_000);
     assert.equal(staticCommandTimeoutMs(["scripts/profile-contract-runtime.mjs", "--runs", "3"]),
-      (2 + 9 * 3) * 600_000);
-    assert.equal(staticCommandTimeoutMs(["scripts/profile-contract-runtime.mjs"]), (2 + 9) * 600_000);
+      (2 + 8 * 3) * 600_000);
+    assert.equal(staticCommandTimeoutMs(["scripts/profile-contract-runtime.mjs"]), 10 * 600_000);
     assert.throws(() => staticCommandTimeoutMs(["scripts/profile-contract-runtime.mjs", "--runs", "0"]), /--runs/);
     process.env.CRABPOT_STATIC_STEP_TIMEOUT_MS = "2147483647";
     assert.throws(() => staticCommandTimeoutMs(["scripts/profile-contract-runtime.mjs"]), /timer limit/);
