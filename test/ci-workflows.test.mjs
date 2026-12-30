@@ -66,6 +66,128 @@ test("cancelled checks keep existing artifacts without regenerating reports", as
   assert.match(aggregate, /test "\$\{CONTAINER_RESULT\}" = success/);
 });
 
+function readShellStep(workflow, name) {
+  const step = workflow.split("\n      - name: " + name + "\n")[1]?.split("\n      - ")[0];
+  const script = step?.match(/^        run: \|\n((?:^ {10}[^\n]*(?:\n|$)|^\n)+)/m)?.[1];
+  assert.ok(script, "missing shell step " + name);
+  return { step, script: script.replace(/^ {10}/gm, "") };
+}
+
+test("Default Track classifies only a verified regular shared guide edit", async (t) => {
+  const check = await readWorkflow(".github/workflows/check.yml");
+  const { step, script } = readShellStep(check, "Validate an isolated shared skill guide edit");
+  assert.match(step, /if: \$\{\{ github\.event_name == 'pull_request' && github\.event\.pull_request\.base\.ref == 'main' && github\.event\.pull_request\.user\.login != 'dependabot\[bot\]' \}\}/);
+  assert.match(check, /guide-only: \$\{\{ steps\.guide\.outputs\.guide-only \}\}/);
+  for (const job of ["manifest", "container-smoke", "changed-fixture-plan"]) {
+    const jobBlock = check.split("\n  " + job + ":\n")[1].split(/\n  \S/)[0];
+    assert.match(jobBlock, /^\s+needs: fixture-security$/m);
+    assert.match(jobBlock, /^\s+if: \$\{\{ needs\.fixture-security\.outputs\.guide-only != 'true'/m);
+    assert.doesNotMatch(jobBlock.split("\n    if: ")[1].split("\n")[0], /always\(\)|!cancelled\(\)|failure\(\)/);
+  }
+
+  const cwd = await mkdtemp(path.join(tmpdir(), "crabpot-guide-scope-"));
+  t.after(() => rm(cwd, { recursive: true, force: true }));
+  const git = (args, input) => {
+    const result = spawnSync("git", [
+      "-c", "user.name=Crabpot Test",
+      "-c", "user.email=crabpot@example.invalid",
+      "-c", "commit.gpgSign=false",
+      "-c", "core.hooksPath=/dev/null",
+      ...args,
+    ], { cwd, encoding: "utf8", input });
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout.trim();
+  };
+  const setFile = (file, content, mode = "100644") => {
+    const oid = git(["hash-object", "-w", "--stdin"], content);
+    git(["update-index", "--add", "--cacheinfo", mode + "," + oid + "," + file]);
+  };
+  const guide = ".agents/skills/AGENTS.md";
+  const output = path.join(cwd, "scope-output");
+  git(["init", "--quiet"]);
+  git(["config", "diff.ignoreSubmodules", "all"]);
+  setFile(guide, "# Original guide\n");
+  setFile("README.md", "README\n");
+  const fixture = git(["commit-tree", git(["write-tree"]), "-m", "Fixture pin"]);
+  git(["update-index", "--add", "--cacheinfo", "160000," + fixture + ",plugins/example"]);
+  const base = git(["commit-tree", git(["write-tree"]), "-m", "Base"]);
+
+  for (const [name, edit, result, mismatch] of [
+    ["guide edit", () => setFile(guide, "# Updated guide\n"), "guide"],
+    ["root docs", () => setFile("AGENTS.md", "# Other guidance\n"), "full"],
+    ["mixed", () => { setFile(guide, "# Updated guide\n"); setFile("README.md", "Changed\n"); }, "full"],
+    ["workflow edit", () => setFile(".github/workflows/check.yml", "name: Check\n"), "full"],
+    ["gitlink update", () => {
+      setFile(guide, "# Updated guide\n");
+      git(["update-index", "--add", "--cacheinfo", "160000," + base + ",plugins/example"]);
+    }, "full"],
+    ["deletion", () => git(["update-index", "--force-remove", "--", guide]), "full"],
+    ["rename", () => {
+      git(["update-index", "--force-remove", "--", guide]);
+      setFile(".agents/skills/RULES.md", "# Original guide\n");
+    }, "full"],
+    ["mode change", () => setFile(guide, "# Updated guide\n", "100755"), "full"],
+    ["symlink", () => setFile(guide, "../../README.md", "120000"), "full"],
+    ["no change", () => {}, "full"],
+    ["mismatched checkout", () => setFile(guide, "# Updated guide\n"), "full", true],
+    ["bad whitespace", () => setFile(guide, "# Updated guide  \n"), "invalid"],
+    ["binary guide", () => setFile(guide, "\x00\x01"), "invalid"],
+    ["empty guide", () => setFile(guide, ""), "invalid"],
+  ]) {
+    git(["read-tree", base]);
+    edit();
+    const tree = git(["write-tree"]);
+    const head = git(["commit-tree", tree, "-p", base, "-m", name]);
+    const merge = git(["commit-tree", tree, "-p", base, "-p", head, "-m", "Merge " + name]);
+    git(["update-ref", "HEAD", merge]);
+    await writeFile(path.join(cwd, ".git", "shallow"), merge + "\n");
+    await writeFile(output, "");
+    const run = spawnSync("bash", ["-c", script], {
+      cwd,
+      encoding: "utf8",
+      env: { ...process.env, BASE_SHA: base, HEAD_SHA: mismatch ? fixture : head, GITHUB_OUTPUT: output },
+    });
+    if (result === "invalid") assert.notEqual(run.status, 0, name);
+    else assert.equal(run.status, 0, name + "\n" + run.stderr);
+    assert.equal(await readFile(output, "utf8"), result === "guide" ? "guide-only=true\n" : "", name);
+  }
+});
+
+test("required Default Track succeeds only when the selected validation succeeds", async () => {
+  const check = await readWorkflow(".github/workflows/check.yml");
+  const { script } = readShellStep(check, "Require the selected validation");
+  const outcomes = {
+    FIXTURE_SECURITY_RESULT: "success",
+    GUIDE_ONLY: "",
+    MANIFEST_RESULT: "success",
+    CONTAINER_RESULT: "success",
+    PLAN_RESULT: "success",
+    ISOLATED_RESULT: "skipped",
+  };
+  const guide = {
+    GUIDE_ONLY: "true",
+    MANIFEST_RESULT: "skipped",
+    CONTAINER_RESULT: "skipped",
+    PLAN_RESULT: "skipped",
+  };
+  for (const [name, changes, expected] of [
+    ["validated guide", guide, true],
+    ["failed guide", { ...guide, FIXTURE_SECURITY_RESULT: "failure" }, false],
+    ["unexpected lane on guide", { ...guide, PLAN_RESULT: "success" }, false],
+    ["skipped full lanes without guide proof", { ...guide, GUIDE_ONLY: "" }, false],
+    ["passing full suite", {}, true],
+    ["full suite with an isolated fixture", { ISOLATED_RESULT: "success" }, true],
+    ["failed matrix", { MANIFEST_RESULT: "failure" }, false],
+    ["failed container", { CONTAINER_RESULT: "failure" }, false],
+    ["failed fixture plan", { PLAN_RESULT: "failure" }, false],
+    ["failed isolated fixture", { ISOLATED_RESULT: "failure" }, false],
+  ]) {
+    const run = spawnSync("bash", ["-c", script], { env: { ...process.env, ...outcomes, ...changes } });
+    assert.ok(Number.isInteger(run.status), String(run.error ?? run.signal));
+    assert.equal(run.status === 0, expected, name);
+  }
+});
+
 test("manual OpenClaw ref workflow accepts branch tag or SHA inputs", async () => {
   const workflow = await readOpenClawRefWorkflows();
   const staticBlock = workflow.slice(workflow.indexOf("  static-contract:"), workflow.indexOf("  ref-diff:"));
