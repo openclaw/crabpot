@@ -66,6 +66,139 @@ test("cancelled checks keep existing artifacts without regenerating reports", as
   assert.match(aggregate, /test "\$\{CONTAINER_RESULT\}" = success/);
 });
 
+function readShellStep(workflow, name) {
+  const step = workflow.split("\n      - name: " + name + "\n")[1]?.split("\n      - ")[0];
+  const script = step?.match(/^        run: \|\n((?:^ {10}[^\n]*(?:\n|$)|^\n)+)/m)?.[1];
+  assert.ok(script, "missing shell step " + name);
+  return script.replace(/^ {10}/gm, "");
+}
+
+test("Default Track classifies only a verified regular shared guide edit", async (t) => {
+  const check = await readWorkflow(".github/workflows/check.yml");
+  const script = readShellStep(check, "Validate an isolated shared skill guide edit");
+  const guideJob = check.split("\n  guide-check:\n")[1].split(/\n  \S/)[0];
+  assert.match(guideJob, /if: \$\{\{ github\.event_name == 'pull_request' && github\.event\.pull_request\.base\.ref == 'main' && github\.event\.pull_request\.user\.login != 'dependabot\[bot\]' \}\}/);
+  assert.match(guideJob, /fetch-depth: 2/);
+  assert.doesNotMatch(guideJob, /needs:|fixture-security/);
+  assert.match(check, /guide-only: \$\{\{ steps\.guide\.outputs\.guide-only \}\}/);
+  for (const job of ["manifest", "container-smoke", "changed-fixture-plan"]) {
+    const jobBlock = check.split("\n  " + job + ":\n")[1].split(/\n  \S/)[0];
+    assert.match(jobBlock, /^\s+needs: guide-check$/m);
+    assert.match(jobBlock, /^\s+if: \$\{\{ !cancelled\(\) && needs\.guide-check\.result != 'failure' && needs\.guide-check\.outputs\.guide-only != 'true'/m);
+    assert.doesNotMatch(jobBlock, /fixture-security/);
+  }
+  const isolatedJob = check.split("\n  changed-isolated-fixture:\n")[1].split(/\n  \S/)[0];
+  assert.match(isolatedJob, /needs: changed-fixture-plan/);
+  assert.match(isolatedJob, /!cancelled\(\) && needs\.changed-fixture-plan\.result == 'success' && needs\.changed-fixture-plan\.outputs\.count != '0'/);
+
+  const cwd = await mkdtemp(path.join(tmpdir(), "crabpot-guide-scope-"));
+  t.after(() => rm(cwd, { recursive: true, force: true }));
+  const git = (args, input) => {
+    const result = spawnSync("git", [
+      "-c", "user.name=Crabpot Test",
+      "-c", "user.email=crabpot@example.invalid",
+      "-c", "commit.gpgSign=false",
+      "-c", "core.hooksPath=/dev/null",
+      ...args,
+    ], { cwd, encoding: "utf8", input });
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout.trim();
+  };
+  const setFile = (file, content, mode = "100644") => {
+    const oid = git(["hash-object", "-w", "--stdin"], content);
+    git(["update-index", "--add", "--cacheinfo", mode + "," + oid + "," + file]);
+  };
+  const guide = ".agents/skills/AGENTS.md";
+  const output = path.join(cwd, "scope-output");
+  git(["init", "--quiet"]);
+  git(["config", "diff.ignoreSubmodules", "all"]);
+  setFile(guide, "# Original guide\n");
+  setFile("README.md", "README\n");
+  const fixture = git(["commit-tree", git(["write-tree"]), "-m", "Fixture pin"]);
+  git(["update-index", "--add", "--cacheinfo", "160000," + fixture + ",plugins/example"]);
+  const base = git(["commit-tree", git(["write-tree"]), "-m", "Base"]);
+
+  for (const [name, edit, result, mismatch] of [
+    ["guide edit", () => setFile(guide, "# Updated guide\n"), "guide"],
+    ["root docs", () => setFile("AGENTS.md", "# Other guidance\n"), "full"],
+    ["mixed", () => { setFile(guide, "# Updated guide\n"); setFile("README.md", "Changed\n"); }, "full"],
+    ["workflow edit", () => setFile(".github/workflows/check.yml", "name: Check\n"), "full"],
+    ["gitlink update", () => {
+      setFile(guide, "# Updated guide\n");
+      git(["update-index", "--add", "--cacheinfo", "160000," + base + ",plugins/example"]);
+    }, "full"],
+    ["deletion", () => git(["update-index", "--force-remove", "--", guide]), "full"],
+    ["rename", () => {
+      git(["update-index", "--force-remove", "--", guide]);
+      setFile(".agents/skills/RULES.md", "# Original guide\n");
+    }, "full"],
+    ["mode change", () => setFile(guide, "# Updated guide\n", "100755"), "full"],
+    ["symlink", () => setFile(guide, "../../README.md", "120000"), "full"],
+    ["no change", () => {}, "full"],
+    ["mismatched checkout", () => setFile(guide, "# Updated guide\n"), "full", true],
+    ["bad whitespace", () => setFile(guide, "# Updated guide  \n"), "invalid"],
+    ["binary guide", () => setFile(guide, "\x00\x01"), "invalid"],
+    ["empty guide", () => setFile(guide, ""), "invalid"],
+  ]) {
+    git(["read-tree", base]);
+    edit();
+    const tree = git(["write-tree"]);
+    const head = git(["commit-tree", tree, "-p", base, "-m", name]);
+    const merge = git(["commit-tree", tree, "-p", base, "-p", head, "-m", "Merge " + name]);
+    git(["update-ref", "HEAD", merge]);
+    await writeFile(path.join(cwd, ".git", "shallow"), merge + "\n");
+    await writeFile(output, "");
+    const run = spawnSync("bash", ["-c", script], {
+      cwd,
+      encoding: "utf8",
+      env: { ...process.env, BASE_SHA: base, HEAD_SHA: mismatch ? fixture : head, GITHUB_OUTPUT: output },
+    });
+    if (result === "invalid") assert.notEqual(run.status, 0, name);
+    else assert.equal(run.status, 0, name + "\n" + run.stderr);
+    assert.equal(await readFile(output, "utf8"), result === "guide" ? "guide-only=true\n" : "", name);
+  }
+});
+
+test("required Default Track succeeds only when the selected validation succeeds", async () => {
+  const check = await readWorkflow(".github/workflows/check.yml");
+  const script = readShellStep(check, "Require the selected validation");
+  const outcomes = {
+    FIXTURE_SECURITY_RESULT: "success",
+    GUIDE_RESULT: "success",
+    GUIDE_ONLY: "",
+    MANIFEST_RESULT: "success",
+    CONTAINER_RESULT: "success",
+    PLAN_RESULT: "success",
+    ISOLATED_RESULT: "skipped",
+  };
+  const guide = {
+    GUIDE_ONLY: "true",
+    MANIFEST_RESULT: "skipped",
+    CONTAINER_RESULT: "skipped",
+    PLAN_RESULT: "skipped",
+  };
+  for (const [name, changes, expected] of [
+    ["validated guide", guide, true],
+    ["failed guide check", { ...guide, GUIDE_RESULT: "failure" }, false],
+    ["missing guide check", { ...guide, GUIDE_RESULT: "skipped" }, false],
+    ["unexpected lane on guide", { ...guide, PLAN_RESULT: "success" }, false],
+    ["skipped full lanes without guide proof", { ...guide, GUIDE_ONLY: "" }, false],
+    ["passing full suite", {}, true],
+    ["passing full suite when guide check is inapplicable", { GUIDE_RESULT: "skipped" }, true],
+    ["failing fixture audit with full diagnostics", { FIXTURE_SECURITY_RESULT: "failure" }, false],
+    ["failed guide check cannot pass with successful fixture results", { GUIDE_RESULT: "failure" }, false],
+    ["full suite with an isolated fixture", { ISOLATED_RESULT: "success" }, true],
+    ["failed matrix", { MANIFEST_RESULT: "failure" }, false],
+    ["failed container", { CONTAINER_RESULT: "failure" }, false],
+    ["failed fixture plan", { PLAN_RESULT: "failure" }, false],
+    ["failed isolated fixture", { ISOLATED_RESULT: "failure" }, false],
+  ]) {
+    const run = spawnSync("bash", ["-c", script], { env: { ...process.env, ...outcomes, ...changes } });
+    assert.ok(Number.isInteger(run.status), String(run.error ?? run.signal));
+    assert.equal(run.status === 0, expected, name);
+  }
+});
+
 test("manual OpenClaw ref workflow accepts branch tag or SHA inputs", async () => {
   const workflow = await readOpenClawRefWorkflows();
   const staticBlock = workflow.slice(workflow.indexOf("  static-contract:"), workflow.indexOf("  ref-diff:"));
@@ -284,7 +417,7 @@ test("default check workflow runs OS and container static lanes", async () => {
   assert.match(workflow, /--fixture-set openclaw-beta --plugin-track source-pack/);
   assert.match(workflow, /crabpot-default-track-reports-\$\{\{ matrix\.os \}\}/);
   assert.match(workflow, /name: Default Track \(pinned OpenClaw\)/);
-  assert.match(workflow, /needs: \[fixture-security, manifest, container-smoke, changed-fixture-plan, changed-isolated-fixture\]/);
+  assert.match(workflow, /needs: \[fixture-security, guide-check, manifest, container-smoke, changed-fixture-plan, changed-isolated-fixture\]/);
 });
 
 test("fixture security runs on relevant changes and a daily schedule", async () => {
@@ -512,11 +645,15 @@ test("the Dependabot completion workflow merges only verified current heads", as
   const scan = (...checks) => JSON.stringify({ check_runs: checks });
   const dir = await mkdtemp(path.join(tmpdir(), "crabpot-merge-test-"));
   t.after(() => rm(dir, { recursive: true, force: true }));
+  const scriptFile = "merge-dependabot-pr.sh";
+  await writeFile(path.join(dir, scriptFile), stub + script);
   let runs = 0;
-  const run = async (override = {}) => {
-    const output = path.join(dir, "github-output-" + ++runs);
-    await writeFile(output, "");
-    const result = spawnSync(process.platform === "win32" ? "bash" : "/bin/bash", ["-c", stub + script], {
+  const run = async (name, override = {}) => {
+    const output = "github-output-" + ++runs;
+    await writeFile(path.join(dir, output), "");
+    const start = performance.now();
+    const result = spawnSync(process.platform === "win32" ? "bash" : "/bin/bash", [scriptFile], {
+      cwd: dir,
       encoding: "utf8",
       timeout: 10_000,
       env: {
@@ -531,53 +668,56 @@ test("the Dependabot completion workflow merges only verified current heads", as
         ...override,
       },
     });
-    assert.ifError(result.error);
-    return { ...result, output: await readFile(output, "utf8") };
+    if (result.error) {
+      const elapsed = Math.round(performance.now() - start);
+      throw new Error(name + " failed after " + elapsed + "ms", { cause: result.error });
+    }
+    return { ...result, output: await readFile(path.join(dir, output), "utf8") };
   };
 
-  for (const override of [
-    { PR: JSON.stringify({ ...pr, head: { ...pr.head, sha: "c".repeat(40) } }) },
-    { PR: JSON.stringify({ ...pr, user: { login: "another-user" } }) },
-    { PR_BASE_REF: "crab-beta" },
-    { CHECK_RUNS: checkRuns() },
-    { CHECK_RUNS: checkRuns({ ...runRecord, conclusion: "failure" }, runRecord) },
-    { CHECK_RUNS: checkRuns({ ...runRecord, head_sha: "c".repeat(40) }) },
-    { JOBS: JSON.stringify({ jobs: [] }) },
-    { JOBS: JSON.stringify({ jobs: jobs.jobs.map((job) => ({ ...job, steps: [{ ...steps[0], name: "Dependabot target crab-beta @ " + baseSha }] })) }) },
-    { BASE_SHA: "e".repeat(40) },
-    { LIVE_BASE_REF: "crab-beta" },
-    { SCAN: scan() },
-    { SCAN: scan({ ...codeqlVerdict, conclusion: "failure" }) },
-    { SCAN: scan({ ...codeqlVerdict, app: { slug: "github-actions" } }) },
-    { SCAN: scan({ ...codeqlVerdict, head_sha: mergeRefSha, conclusion: null }, codeqlVerdict) },
-    { MERGE_TREE: mergeSha },
-    { LIVE_MERGE_REF_SHA: mergeSha },
-    { CHECK_STATE: JSON.stringify({ ...state, statusCheckRollup: codeql.slice(0, 1) }) },
-    { CHECK_STATE: JSON.stringify({ ...state, mergeStateStatus: "BEHIND" }) },
-    { CHECK_STATE: JSON.stringify({ ...state, statusCheckRollup: [{ __typename: "CheckRun", status: "COMPLETED", conclusion: "FAILURE" }] }) },
-    { CHECK_STATE: JSON.stringify({ ...state, statusCheckRollup: [{ __typename: "CheckRun", status: "IN_PROGRESS" }] }) },
+  for (const [name, override] of [
+    ["head moved", { PR: JSON.stringify({ ...pr, head: { ...pr.head, sha: "c".repeat(40) } }) }],
+    ["different author", { PR: JSON.stringify({ ...pr, user: { login: "another-user" } }) }],
+    ["different target", { PR_BASE_REF: "crab-beta" }],
+    ["missing Check run", { CHECK_RUNS: checkRuns() }],
+    ["failed latest Check run", { CHECK_RUNS: checkRuns({ ...runRecord, conclusion: "failure" }, runRecord) }],
+    ["Check run on another head", { CHECK_RUNS: checkRuns({ ...runRecord, head_sha: "c".repeat(40) }) }],
+    ["missing jobs", { JOBS: JSON.stringify({ jobs: [] }) }],
+    ["Default Track on another target", { JOBS: JSON.stringify({ jobs: jobs.jobs.map((job) => ({ ...job, steps: [{ ...steps[0], name: "Dependabot target crab-beta @ " + baseSha }] })) }) }],
+    ["base moved", { BASE_SHA: "e".repeat(40) }],
+    ["target moved", { LIVE_BASE_REF: "crab-beta" }],
+    ["missing CodeQL verdict", { SCAN: scan() }],
+    ["failed CodeQL verdict", { SCAN: scan({ ...codeqlVerdict, conclusion: "failure" }) }],
+    ["CodeQL verdict from another app", { SCAN: scan({ ...codeqlVerdict, app: { slug: "github-actions" } }) }],
+    ["pending merge CodeQL verdict", { SCAN: scan({ ...codeqlVerdict, head_sha: mergeRefSha, conclusion: null }, codeqlVerdict) }],
+    ["different merge tree", { MERGE_TREE: mergeSha }],
+    ["merge ref moved", { LIVE_MERGE_REF_SHA: mergeSha }],
+    ["incomplete CodeQL checks", { CHECK_STATE: JSON.stringify({ ...state, statusCheckRollup: codeql.slice(0, 1) }) }],
+    ["head behind base", { CHECK_STATE: JSON.stringify({ ...state, mergeStateStatus: "BEHIND" }) }],
+    ["failed check", { CHECK_STATE: JSON.stringify({ ...state, statusCheckRollup: [{ __typename: "CheckRun", status: "COMPLETED", conclusion: "FAILURE" }] }) }],
+    ["running check", { CHECK_STATE: JSON.stringify({ ...state, statusCheckRollup: [{ __typename: "CheckRun", status: "IN_PROGRESS" }] }) }],
   ]) {
-    const skipped = await run(override);
+    const skipped = await run(name, override);
     assert.equal(skipped.status, 0, skipped.stderr);
     assert.doesNotMatch(skipped.stdout + skipped.output, /MERGE |merged-sha=/);
   }
-  const prohibited = await run({ FILES: ".github/workflows/check.yml" });
+  const prohibited = await run("prohibited workflow edit", { FILES: ".github/workflows/check.yml" });
   assert.equal(prohibited.status, 1);
   assert.doesNotMatch(prohibited.stdout + prohibited.output, /MERGE |merged-sha=/);
 
-  const merged = await run();
+  const merged = await run("verified current head");
   assert.equal(merged.status, 0, merged.stderr);
   assert.ok(merged.stdout.includes("--match-head-commit " + sha));
   assert.equal(merged.output, "merged-sha=" + mergeSha + "\nbase-ref=main\n");
 
-  const mergedRefScan = await run({
+  const mergedRefScan = await run("verified merge ref", {
     MERGE_TREE: mergeSha,
     SCAN: scan({ ...codeqlVerdict, head_sha: mergeRefSha }),
   });
   assert.equal(mergedRefScan.status, 0, mergedRefScan.stderr);
   assert.equal(mergedRefScan.output, merged.output);
 
-  const otherTarget = await run({
+  const otherTarget = await run("irrelevant Check runs", {
     CHECK_RUNS: checkRuns(
       { ...runRecord, id: 102, pull_requests: [{ number: 123, base: { ref: "crab-beta" } }] },
       { ...runRecord, id: 101, pull_requests: [{ number: 124, base: { ref: "main" } }] },
@@ -587,13 +727,13 @@ test("the Dependabot completion workflow merges only verified current heads", as
   assert.equal(otherTarget.status, 0, otherTarget.stderr);
   assert.equal(otherTarget.output, merged.output);
 
-  const reconciled = await run({
+  const reconciled = await run("mergeability reconciles", {
     CHECK_STATE_FIRST: JSON.stringify({ ...state, mergeable: "UNKNOWN", mergeStateStatus: "UNKNOWN" }),
   });
   assert.equal(reconciled.status, 0, reconciled.stderr);
   assert.equal(reconciled.output, merged.output);
 
-  const delayedStatus = await run({
+  const delayedStatus = await run("pending status resolves", {
     CHECK_STATE_FIRST: JSON.stringify({ ...state, statusCheckRollup: [
       ...state.statusCheckRollup,
       { __typename: "StatusContext", state: "PENDING" },
@@ -603,14 +743,14 @@ test("the Dependabot completion workflow merges only verified current heads", as
   assert.equal(delayedStatus.status, 0, delayedStatus.stderr);
   assert.equal(delayedStatus.output, merged.output);
 
-  const delayedValidation = await run({
+  const delayedValidation = await run("validation becomes visible", {
     JOBS_FIRST: JSON.stringify({ jobs: [] }),
     CHECK_STATE_FIRST: JSON.stringify({ ...state, statusCheckRollup: [] }),
   });
   assert.equal(delayedValidation.status, 0, delayedValidation.stderr);
   assert.equal(delayedValidation.output, merged.output);
 
-  const advisoryFailure = await run({
+  const advisoryFailure = await run("advisory failure", {
     CHECK_STATE: JSON.stringify({ ...state, statusCheckRollup: [
       ...state.statusCheckRollup,
       { __typename: "CheckRun", workflowName: "OpenClaw HEAD Canary (Advisory)", status: "COMPLETED", conclusion: "FAILURE" },
@@ -619,7 +759,7 @@ test("the Dependabot completion workflow merges only verified current heads", as
   assert.equal(advisoryFailure.status, 0, advisoryFailure.stderr);
   assert.equal(advisoryFailure.output, merged.output);
 
-  const unconfirmed = await run({ MERGED: JSON.stringify({ merged: false }) });
+  const unconfirmed = await run("merge unconfirmed", { MERGED: JSON.stringify({ merged: false }) });
   assert.equal(unconfirmed.status, 1);
   assert.doesNotMatch(unconfirmed.output, /merged-sha=/);
 });

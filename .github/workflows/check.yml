@@ -61,8 +61,44 @@ jobs:
         if: ${{ steps.scope.outputs.audit != 'true' }}
         run: echo "No fixture lock or security-checker changes; scheduled audit owns drift detection."
 
+  guide-check:
+    name: Default Track / Shared skill guide
+    if: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' && github.event.pull_request.user.login != 'dependabot[bot]' }}
+    runs-on: ubuntu-latest
+    outputs:
+      guide-only: ${{ steps.guide.outputs.guide-only }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Validate an isolated shared skill guide edit
+        id: guide
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          merge_parents="$(git cat-file commit HEAD | sed -n '/^$/,$d; s/^parent //p')"
+          if [ "$merge_parents" != "$BASE_SHA"$'\n'"$HEAD_SHA" ]; then
+            exit 0
+          fi
+          guide=.agents/skills/AGENTS.md
+          changes="$(git diff --raw --no-renames --ignore-submodules=none "$BASE_SHA" HEAD --)"
+          if [[ "$changes" =~ ^:100644\ 100644\ [0-9a-f]+\ [0-9a-f]+\ M$'\t'"$guide"$ ]]; then
+            guide_stats="$(git diff --numstat "$BASE_SHA" HEAD -- "$guide")"
+            [[ "$guide_stats" =~ ^[0-9]+$'\t'[0-9]+$'\t' ]]
+            git diff --check "$BASE_SHA" HEAD -- "$guide"
+            test "$(git cat-file -s "HEAD:$guide")" -gt 0
+            echo "Validated the shared skill guide edit."
+            echo "guide-only=true" >> "$GITHUB_OUTPUT"
+          fi
+
   manifest:
     name: Default Track / Static checks (${{ matrix.os }})
+    needs: guide-check
+    if: ${{ !cancelled() && needs.guide-check.result != 'failure' && needs.guide-check.outputs.guide-only != 'true' }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 240
     strategy:
@@ -163,6 +199,8 @@ jobs:
 
   container-smoke:
     name: Default Track / Container static checks
+    needs: guide-check
+    if: ${{ !cancelled() && needs.guide-check.result != 'failure' && needs.guide-check.outputs.guide-only != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 240
     container:
@@ -193,7 +231,8 @@ jobs:
   changed-fixture-plan:
     name: Default Track / Resolve changed fixture matrix
     runs-on: ubuntu-latest
-    if: ${{ github.event_name == 'pull_request' || github.event_name == 'push' }}
+    needs: guide-check
+    if: ${{ !cancelled() && needs.guide-check.result != 'failure' && needs.guide-check.outputs.guide-only != 'true' && (github.event_name == 'pull_request' || github.event_name == 'push') }}
     outputs:
       matrix: ${{ steps.resolve.outputs.matrix }}
       count: ${{ steps.resolve.outputs.count }}
@@ -258,7 +297,7 @@ jobs:
     name: Default Track / Isolated changed fixture ${{ matrix.id }}
     runs-on: ubuntu-latest
     needs: changed-fixture-plan
-    if: ${{ needs.changed-fixture-plan.outputs.count != '0' }}
+    if: ${{ !cancelled() && needs.changed-fixture-plan.result == 'success' && needs.changed-fixture-plan.outputs.count != '0' }}
     strategy:
       fail-fast: false
       matrix: ${{ fromJson(needs.changed-fixture-plan.outputs.matrix) }}
@@ -348,22 +387,31 @@ jobs:
   default-track:
     name: Default Track (pinned OpenClaw)
     runs-on: ubuntu-latest
-    needs: [fixture-security, manifest, container-smoke, changed-fixture-plan, changed-isolated-fixture]
+    needs: [fixture-security, guide-check, manifest, container-smoke, changed-fixture-plan, changed-isolated-fixture]
     if: always()
     steps:
       - name: Dependabot target ${{ github.event.pull_request.base.ref }} @ ${{ github.event.pull_request.base.sha }}
         if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
         run: echo "Recorded the target for this Default Track run."
-      - name: Require every pinned lane
+      - name: Require the selected validation
         env:
           FIXTURE_SECURITY_RESULT: ${{ needs.fixture-security.result }}
+          GUIDE_RESULT: ${{ needs.guide-check.result }}
+          GUIDE_ONLY: ${{ needs.guide-check.outputs.guide-only }}
           MANIFEST_RESULT: ${{ needs.manifest.result }}
           CONTAINER_RESULT: ${{ needs.container-smoke.result }}
           PLAN_RESULT: ${{ needs.changed-fixture-plan.result }}
           ISOLATED_RESULT: ${{ needs.changed-isolated-fixture.result }}
         shell: bash
         run: |
+          set -euo pipefail
           test "${FIXTURE_SECURITY_RESULT}" = success
+          if [ "$GUIDE_ONLY" = true ]; then
+            test "$GUIDE_RESULT" = success
+            test "$MANIFEST_RESULT/$CONTAINER_RESULT/$PLAN_RESULT/$ISOLATED_RESULT" = skipped/skipped/skipped/skipped
+            exit 0
+          fi
+          test "$GUIDE_RESULT" = success || test "$GUIDE_RESULT" = skipped
           test "${MANIFEST_RESULT}" = success
           test "${CONTAINER_RESULT}" = success
           if [ "${PLAN_RESULT}" != success ] && [ "${PLAN_RESULT}" != skipped ]; then
