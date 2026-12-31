@@ -11,22 +11,22 @@ Entrypoint: test/fixtures/lazy-import-plugin.mjs
 | runs                           | 3        |
 | baselineRuns                   | 3        |
 | baselineFailCount              | 0        |
-| p50WallMs                      | 7120     |
-| p95WallMs                      | 7301     |
+| p50WallMs                      | 7198     |
+| p95WallMs                      | 8226     |
 | p50PluginWallDeltaMs           | 0        |
-| p95PluginWallDeltaMs           | 102      |
+| p95PluginWallDeltaMs           | 944      |
 | maxPluginPeakRssDeltaMb        | 0 MB     |
-| maxPluginCpuDeltaMsEstimate    | 0 ms     |
+| maxPluginCpuDeltaMsEstimate    | 1342 ms  |
 | openClawLifecycleCount         | 3        |
-| p50OpenClawImportMs            | 74.5 ms  |
-| p95OpenClawImportMs            | 74.7 ms  |
-| p50OpenClawActivationMs        | 1.3 ms   |
-| p95OpenClawActivationMs        | 1.3 ms   |
-| maxPeakRssMb                   | 806.8 MB |
-| maxCpuMsEstimate               | 9639 ms  |
-| baselineReferenceWallMs        | 7199 ms  |
-| baselineReferencePeakRssMb     | 807.2 MB |
-| baselineReferenceCpuMsEstimate | 9740 ms  |
+| p50OpenClawImportMs            | 70.1 ms  |
+| p95OpenClawImportMs            | 72.3 ms  |
+| p50OpenClawActivationMs        | 1.4 ms   |
+| p95OpenClawActivationMs        | 1.4 ms   |
+| maxPeakRssMb                   | 808.3 MB |
+| maxCpuMsEstimate               | 11136 ms |
+| baselineReferenceWallMs        | 7282 ms  |
+| baselineReferencePeakRssMb     | 809.5 MB |
+| baselineReferenceCpuMsEstimate | 9794 ms  |
 | statSampleCount                | 854      |
 | rssSampleCount                 | 854      |
 | cpuSampleCount                 | 854      |
@@ -40,23 +40,23 @@ Entrypoint: test/fixtures/lazy-import-plugin.mjs
 | mode                   | minimal-plugin-capture                   |
 | runs                   | 3                                        |
 | entrypoint             | .crabpot/import-loop/baseline-plugin.mjs |
-| referenceWallMs        | 7199 ms                                  |
-| referencePeakRssMb     | 807.2 MB                                 |
-| referenceCpuMsEstimate | 9740 ms                                  |
-| maxWallMs              | 14568 ms                                 |
-| maxPeakRssMb           | 969.8 MB                                 |
-| maxCpuMsEstimate       | 12843 ms                                 |
-| statSampleCount        | 1149                                     |
+| referenceWallMs        | 7282 ms                                  |
+| referencePeakRssMb     | 809.5 MB                                 |
+| referenceCpuMsEstimate | 9794 ms                                  |
+| maxWallMs              | 14550 ms                                 |
+| maxPeakRssMb           | 850.1 MB                                 |
+| maxCpuMsEstimate       | 12909 ms                                 |
+| statSampleCount        | 1151                                     |
 | failCount              | 0                                        |
 
 ## Samples
 
 | Run | Status   | Captured | OpenClaw Import | OpenClaw Activate | Plugin Wall Delta | Plugin RSS Delta | Plugin CPU Delta | Raw Wall | Raw Peak RSS | Raw CPU Estimate | RSS/CPU samples | Exit |
 | --- | -------- | -------- | --------------- | ----------------- | ----------------- | ---------------- | ---------------- | -------- | ------------ | ---------------- | --------------- | ---- |
-| 0   | captured | 2        | 74.5 ms         | 1.3 ms            | 102 ms            | 0 MB             | 0 ms             | 7301 ms  | 806.8 MB     | 9639 ms          | 291/291         | 0    |
-| 1   | captured | 2        | 74.7 ms         | 1.3 ms            | 0 ms              | 0 MB             | 0 ms             | 7120 ms  | 799.5 MB     | 9585 ms          | 283/283         | 0    |
-| 2   | captured | 2        | 69.2 ms         | 1.3 ms            | 0 ms              | 0 MB             | 0 ms             | 7072 ms  | 799.7 MB     | 9509 ms          | 280/280         | 0    |
+| 0   | captured | 2        | 70.1 ms         | 1.3 ms            | 0 ms              | 0 MB             | 0 ms             | 7186 ms  | 808.3 MB     | 9662 ms          | 284/284         | 0    |
+| 1   | captured | 2        | 69.5 ms         | 1.4 ms            | 0 ms              | 0 MB             | 0 ms             | 7198 ms  | 808 MB       | 9660 ms          | 284/284         | 0    |
+| 2   | captured | 2        | 72.3 ms         | 1.4 ms            | 944 ms            | 0 MB             | 1342 ms          | 8226 ms  | 808.2 MB     | 11136 ms         | 286/286         | 0    |
 
 ## Capture cleanup
 
-removed: `crabpot-lifecycle-capture-3ZtQ5t` in the system temp directory.
+removed: `crabpot-lifecycle-capture-3FuOZ4` in the system temp directory.
