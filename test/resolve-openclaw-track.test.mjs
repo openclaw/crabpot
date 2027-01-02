@@ -99,8 +99,6 @@ for (const track of ["latest", "development"]) {
     assert.equal(result.status, 1, result.output);
     assert.match(result.output, /git ls-remote timed out after 4000ms/);
     assert.doesNotMatch(result.output, /::warning::|MissingOpenClawTagError|command cleanup was not confirmed/);
-    // The command deadline starts at native admission, before HTTP readiness.
-    // Only an observed request can establish the stalled-transport branch.
     const request = fixture.requests.find(({ pathname }) => pathname === "/git/info/refs");
     if (request) {
       assert.match(request.userAgent, /^git\//);
@@ -260,8 +258,6 @@ async function createFixture(t, options = {}) {
   }
   if (options.emptyMain) await git("-C", remote, "update-ref", "-d", "refs/heads/main");
 
-  // The CLI may block its event loop in the synchronous Git owner. Keep HTTP in
-  // this parent process and await the child asynchronously so the fixture can respond.
   server = createServer((request, response) => {
     const pathname = new URL(request.url, "http://fixture.invalid").pathname;
     const record = {
@@ -296,8 +292,6 @@ async function createFixture(t, options = {}) {
           record.rescued = true;
         });
       } else {
-        // Headers consume half the budget. The tail arrives after the original
-        // deadline but before a wrongly restarted full body deadline would expire.
         later(options.stall.budget / 2, () => { sendHeaders(); response.write(json.slice(0, 2)); });
         later(options.stall.budget * 1.25, () => {
           response.end(json.slice(2));
