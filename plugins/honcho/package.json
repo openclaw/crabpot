@@ -1,0 +1,21 @@
+{
+  "name": "crabpot-fixture-honcho",
+  "private": true,
+  "version": "0.0.0",
+  "dependencies": {
+    "@honcho-ai/openclaw-honcho": "1.8.0"
+  },
+  "crabpot": {
+    "fixture": "honcho",
+    "source": "npm",
+    "package": "@honcho-ai/openclaw-honcho",
+    "sourceRepo": "https://github.com/plastic-labs/openclaw-honcho.git",
+    "sourcePath": ".",
+    "sourceRef": "d386ca667c132176edd9efe030a3bdf8d87bcd94"
+  },
+  "overrides": {
+    "@honcho-ai/sdk": {
+      "zod": "4.6.7"
+    }
+  }
+}

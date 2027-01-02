@@ -10,6 +10,12 @@ import { pathToFileURL } from "node:url";
 import { buildWorkspacePlan } from "./workspace-plan.mjs";
 import { readConfiguredManifest, readManifest, repoRoot } from "./manifest-lib.mjs";
 import { portableCommand } from "./portable-command.mjs";
+import {
+  finishLockedNpmInstall,
+  lockedNpmDirectory,
+  lockedNpmSteps,
+  prepareLockedNpmInstall,
+} from "./locked-npm-fixture.mjs";
 import { resolveFixtureSet } from "./resolve-fixture-set.mjs";
 
 const MAX_FAILURE_OUTPUT_CHARS = 32768;
@@ -35,7 +41,14 @@ async function main() {
   }
   const plan = await buildWorkspacePlan({ openclawPath: args.openclawPath, config });
   const selectedFixtureIds = await resolveSelectedFixtureIds(plan, args);
+  const fixturesById = new Map(manifest.fixtures.map((fixture) => [fixture.id, fixture]));
   const selected = selectWorkspaceSteps(plan, { ...args, fixtureIds: selectedFixtureIds });
+  for (const item of selected) {
+    const fixture = fixturesById.get(item.fixture);
+    if (fixture?.package?.installFromShim) {
+      item.steps = lockedNpmSteps(item.steps, fixture.package);
+    }
+  }
   const errors = validateExecutionRequest({
     args,
     selected,
@@ -62,10 +75,14 @@ async function main() {
   const failures = [];
   const profileId = args.fixture ?? args.fixtureSet;
   for (const item of selected) {
+    const fixture = fixturesById.get(item.fixture);
+    const lockedNpm = fixture?.package?.installFromShim
+      ? { fixture, ready: false }
+      : undefined;
     for (const step of item.steps) {
       let result;
       try {
-        result = await runStep(step);
+        result = await runStep(step, lockedNpm);
       } catch (error) {
         if (!args.continueOnError) {
           throw error;
@@ -269,8 +286,30 @@ async function resolveSelectedFixtureIds(plan, args) {
   return args.fixture ? new Set([args.fixture]) : new Set();
 }
 
-export async function runStep(step) {
+export async function runStep(step, lockedNpm) {
   const operation = parsePortableStep(step);
+  if (lockedNpm && step.kind === "link-openclaw") {
+    const result = await measureProcessStep(step, operation);
+    if (result.exitCode === 0) lockedNpm.hostSpecifier = operation.args.at(-1);
+    else lockedNpm.hostLinkFailed = true;
+    return result;
+  }
+  if (lockedNpm && step.kind === "install") {
+    if (lockedNpm.hostLinkFailed) {
+      throw new Error("Frozen npm fixture requires the planned OpenClaw host link");
+    }
+    const workspace = repoPath(step.cwd);
+    await prepareLockedNpmInstall(workspace, repoPath(lockedNpm.fixture.path), lockedNpm.fixture.package);
+    const result = await measureProcessStep(step, operation);
+    if (result.exitCode === 0) {
+      await finishLockedNpmInstall(workspace, lockedNpm.fixture.package, lockedNpm.hostSpecifier);
+      lockedNpm.ready = true;
+    }
+    return result;
+  }
+  if (lockedNpm && ["audit", "capture", "synthetic-probe"].includes(step.kind) && !lockedNpm.ready) {
+    throw new Error("Frozen npm fixture installation did not complete");
+  }
   if (operation.type === "copy-workspace") {
     return measureLocalStep(step, async () => {
       await rm(repoPath(operation.destination), { force: true, recursive: true });
@@ -318,11 +357,15 @@ export function parsePortableStep(step) {
   }
 
   const auditMatch = step.command.match(
-    /^(?<command>\S+) audit --json > (?<outputPath>\S+) \|\| true$/,
+    /^(?<command>\S+) audit(?<locked> --prefix \.crabpot-npm --package-lock-only --omit=dev)? --json > (?<outputPath>\S+) \|\| true$/,
   );
   if (step.kind === "audit" && auditMatch?.groups) {
     return {
-      args: ["audit", "--json"],
+      args: [
+        "audit",
+        ...(auditMatch.groups.locked ? ["--prefix", lockedNpmDirectory, "--package-lock-only", "--omit=dev"] : []),
+        "--json",
+      ],
       command: auditMatch.groups.command,
       env: {},
       outputPath: auditMatch.groups.outputPath,

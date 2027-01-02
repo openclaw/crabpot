@@ -62,10 +62,6 @@
 	path = plugins/hyperspell
 	url = https://github.com/hyperspell/hyperspell-openclaw.git
 	shallow = true
-[submodule "plugins/honcho"]
-	path = plugins/honcho
-	url = https://github.com/plastic-labs/openclaw-honcho.git
-	shallow = true
 [submodule "plugins/composio"]
 	path = plugins/composio
 	url = https://github.com/ComposioHQ/openclaw-composio-plugin.git

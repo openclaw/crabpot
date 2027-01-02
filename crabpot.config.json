@@ -254,7 +254,16 @@
     {
       "id": "honcho",
       "name": "Honcho OpenClaw",
-      "repo": "https://github.com/plastic-labs/openclaw-honcho.git",
+      "package": {
+        "name": "@honcho-ai/openclaw-honcho",
+        "version": "1.8.0",
+        "installFromShim": true
+      },
+      "source": {
+        "repo": "https://github.com/plastic-labs/openclaw-honcho.git",
+        "path": ".",
+        "ref": "d386ca667c132176edd9efe030a3bdf8d87bcd94"
+      },
       "path": "plugins/honcho",
       "priority": "high",
       "seams": ["external-memory", "prompt-mutation", "llm-observer", "gateway-lifecycle", "subagent-routing", "sdk-compat"],

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { writeJsonResult } from "./json-output.mjs";
 import { loadPluginInspectorPublicApi } from "./plugin-inspector-source.mjs";
@@ -22,7 +23,8 @@ async function main() {
   }
 
   const result = await captureEntrypoint(entrypoint, {
-    cwd: args.cwd,
+    // The Inspector child starts in this directory and receives the same path.
+    cwd: args.cwd ? path.resolve(args.cwd) : undefined,
     mockSdk: args.mockSdk,
     pluginRoot: args.pluginRoot,
   });
