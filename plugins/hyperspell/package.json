@@ -1,0 +1,8 @@
+{
+  "name": "crabpot-fixture-hyperspell",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "@hyperspell/openclaw-hyperspell": "0.28.2"
+  }
+}
