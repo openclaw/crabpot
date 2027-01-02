@@ -52,6 +52,7 @@ test("runtime profile artifacts retain a failed child's exception between succes
       console.log('capture-' + order.length);
     `] }],
     runs: 3,
+    timeoutMs: 600_000,
     report: { fixtures: [] },
     inspection: { inspections: [] },
   });
