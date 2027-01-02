@@ -55,8 +55,6 @@ export function runStaticSuite(steps, { writeReports = false, root = process.cwd
       let failure;
       try { status = callback(); } catch (error) { failure = error; }
       finally {
-        // The child owns individual report outcomes, including partial failure.
-        // Reload even after a timeout before any later parent step saves state.
         if (report) {
           try { report = readCiRun(root); } catch (error) {
             if (failure) throw new AggregateError([failure, error], "Report suite and handoff reload both failed");

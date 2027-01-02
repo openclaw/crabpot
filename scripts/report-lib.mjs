@@ -33,7 +33,6 @@ export async function buildReport(options = {}) {
   return buildReportFromInspection(await inspectReport(options), options);
 }
 
-/** Inspect the selected immutable inputs once; callers may compose several reports. */
 export async function inspectReport(options = {}) {
   const generatedAt = options.generatedAt ?? process.env.CRABPOT_REPORT_GENERATED_AT ?? "deterministic";
   const manifest = await readConfiguredManifest({ fixtureSet: options.fixtureSet });
@@ -59,7 +58,6 @@ export async function inspectReport(options = {}) {
   return { inspected, manifest, executionResults, executionResultsPath: options.executionResultsPath, openclawPath: options.openclawPath };
 }
 
-/** Add Crabpot metadata and resource coverage without repeating source inspection. */
 export async function buildReportFromInspection(input, options = {}) {
   const { inspected, manifest, executionResults, executionResultsPath, openclawPath } = input;
   const packageAvailability =

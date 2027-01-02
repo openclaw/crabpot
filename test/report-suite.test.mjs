@@ -19,6 +19,9 @@ function fixture(t, failure = "", publicationReports = false) {
   put("manifest-lib", `export const repoRoot = ${JSON.stringify(root)};`);
   put("owned-command", "export const configuredTimeoutMs = (key, fallback) => Number(process.env[key] ?? fallback);");
   put("report-lib", `import {readFileSync,appendFileSync} from 'node:fs';
+    import assert from 'node:assert/strict';
+    import { readCiRun } from './ci-report-handoff.mjs';
+    assert.equal(readCiRun().steps[0].state, 'running');
     export async function inspectReport() {
       appendFileSync('inspections', '1');
       if (${JSON.stringify(failure)} === 'inspect') throw Error('inspection failed');
