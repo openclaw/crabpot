@@ -44,6 +44,29 @@ test("static suite preserves absent, empty, and valid step timeout settings", ()
   }
 });
 
+test("test lanes keep child output stable when the caller forces terminal color", () => {
+  const env = { ...process.env, FORCE_COLOR: "1" };
+  delete env.NO_COLOR;
+  const program = `
+    import { buildTestSteps } from ${JSON.stringify(new URL("../scripts/run-tests.mjs", import.meta.url).href)};
+    import { runStaticStep } from ${JSON.stringify(new URL("../scripts/static-step.mjs", import.meta.url).href)};
+    process.env.NO_COLOR = "1";
+    const [command, , laneEnv] = buildTestSteps()[0];
+    const fixture = [
+      "const depth = require('node:tty').WriteStream.prototype.getColorDepth();",
+      "console.log('fixture color depth: ' + depth);",
+    ].join(" ");
+    process.exitCode = runStaticStep(command, ["-e", fixture], laneEnv);
+  `;
+  const result = spawnSync(process.execPath, ["--input-type=module", "-e", program], {
+    env, encoding: "utf8", timeout: 10_000,
+  });
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr, "");
+  assert.match(result.stdout, /^fixture color depth: 1$/m);
+});
+
 test("static suite rejects missing option values before starting any step", () => {
   for (const flag of ["--openclaw", "--fixture-set", "--openclaw-track", "--plugin-track", "--policy", "--profile-runs"]) {
     for (const trailing of [[], [""], ["--write-reports"]]) {

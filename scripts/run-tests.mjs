@@ -5,6 +5,7 @@ import { runStaticStep, boundedNodeOptions } from "./static-step.mjs";
 // Test lanes run sequentially with separate deadlines and a 2 GiB heap budget.
 export function buildTestSteps() {
   const env = {
+    FORCE_COLOR: undefined,
     NODE_OPTIONS: boundedNodeOptions(),
   };
   return [
