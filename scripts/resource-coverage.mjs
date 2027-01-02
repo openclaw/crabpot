@@ -12,8 +12,6 @@ function requireValue(condition, message) {
   if (!condition) throw new Error(`resource coverage: ${message}`);
 }
 
-// This is the producer's JSON-only stable serialization contract: sorted object
-// keys, original array order. Do not replace it with insertion-order stringify.
 function stableJson(value) {
   if (Array.isArray(value)) return `[${value.map(stableJson).join(",")}]`;
   if (record(value)) {
@@ -57,8 +55,6 @@ function cleanShutdown(shutdown) {
 function validateSuccessfulPhase(phase, requireActiveResources = true) {
   requireValue(phase.status === "exercised" && phase.operations.failed === 0 && record(phase.before) && record(phase.after) && record(phase.cpu) && record(phase.memoryChangeBytes), "successful workload has an incomplete phase observation");
   const { before, after, cpu } = phase;
-  // Earlier Kitchen Sink v1 producers omit this entire observation. Partial
-  // observations still fail; new workload receipts require the complete trio.
   const hasActiveResources = requireActiveResources || [before.activeResources, after.activeResources, phase.activeResourceChanges].some((value) => value !== undefined);
   const nonnegative = (value) => Number.isFinite(value) && value >= 0;
   const memoryFields = ["rss", "heapTotal", "heapUsed", "external", "arrayBuffers"];
@@ -76,8 +72,6 @@ function validateSuccessfulPhase(phase, requireActiveResources = true) {
   }
   requireValue(before.pid === after.pid && cpu.pid === after.pid && stableJson(before.runtime) === stableJson(after.runtime) && stableJson(before.cpuEnvironment) === stableJson(after.cpuEnvironment) && stableJson(cpu.cpuEnvironment) === stableJson(before.cpuEnvironment), "phase changed Gateway identity or CPU environment");
   requireValue(after.atMonotonicMicros > before.atMonotonicMicros && cpu.startMonotonicMicros === before.atMonotonicMicros && cpu.endMonotonicMicros === after.atMonotonicMicros && cpu.wallMs === (after.atMonotonicMicros - before.atMonotonicMicros) / 1000, "phase wall time differs from snapshots");
-  // Credit requires raw observations and matching derived values. A summary
-  // copied from another run must not turn missing measurements into coverage.
   for (const scope of ["process", "mainThread"]) {
     const userMs = (after[scope].user - before[scope].user) / 1000;
     const systemMs = (after[scope].system - before[scope].system) / 1000;
@@ -94,8 +88,6 @@ function validateSuccessfulPhase(phase, requireActiveResources = true) {
 function validateCalibrationSplit(report) {
   const present = report.cases.some(({ phases }) => phases.some((phase) => phase.name === "session-create" || phase.breakdown !== undefined));
   if (!present) return false;
-  // This is the Kitchen Sink caller's fixed workload, not the measurement
-  // helper's generic split API. Legacy v1 reports keep aggregate-only credit.
   requireValue(report.measurement.pluginToolOperations === 20, "session/tool split needs the declared 20-call workload");
   for (const item of report.cases) {
     const expected = ["startup", "idle", "neutral-rpc", "post-neutral", ...(item.name === "conformance" ? ["session-create", "plugin-tool", "post-tool"] : [])];
@@ -129,8 +121,6 @@ function readCalibration(report, inventory) {
   requireValue(record(report) && report.schemaVersion === 1 && ["failed", "exercised"].includes(report.status) && Array.isArray(report.cases), "expected Kitchen Sink resource report v1; collector/import reports are not workload receipts");
   const provenance = report.provenance;
   requireValue(sha.test(provenance?.gateway?.commit) && digest.test(provenance?.entrySha256) && digest.test(provenance?.fixture?.sha256), "Kitchen Sink report lacks source/artifact identities");
-  // The real Gateway producer uses this synthetic fixture identity. It is not
-  // an inventory plugin and must never earn workload credit for another row.
   requireValue(provenance.fixture.personality === "conformance" && provenance.fixture.pluginId === "openclaw-kitchen-sink-fixture", "unexpected Kitchen Sink fixture identity");
   requireValue(record(provenance.harnessSha256) && Object.keys(provenance.harnessSha256).length > 0 && Object.values(provenance.harnessSha256).every((value) => digest.test(value)), "Kitchen Sink report lacks harness identities");
   requireValue(record(report.measurement) && record(report.postDisposalResidual), "Kitchen Sink report lacks measurement limits");
@@ -160,13 +150,10 @@ function readCalibration(report, inventory) {
     }
   }
   const matchesInventory = provenance.gateway.commit === inventory.source.commit;
-  // Failed producers retain partial observations verbatim, never split credit.
   const splitValidated = report.status === "exercised" && validateCalibrationSplit(report);
   return {
     status: matchesInventory ? report.status : "blocked",
     reason: matchesInventory ? (report.status === "exercised" ? "measured-kitchen-sink-workload" : "producer-failure") : "inventory-source-mismatch",
-    // These hashes identify producer-reported artifacts; this reader has not
-    // independently re-hashed the Gateway, fixture, or harness artifact bytes.
     provenance,
     measurement: report.measurement,
     producerStatus: report.status,
@@ -187,8 +174,6 @@ export function validateResourceWorkloadReport(report, inventory, definitions) {
   const definition = definitions.find(({ id }) => id === report.scenario?.id);
   requireValue(definition && definition.pluginId === report.scenario.pluginId, "unknown workload or plugin identity");
   const plans = resourceWorkloadPlan(definition);
-  // Published v1 receipts describe an empty-host control and startup activation.
-  // They cannot attest a later scenario requiring dependencies or paired work.
   requireValue(report.schemaVersion !== 1 || definition.pairedWorkload === undefined, "v1 cannot attest paired workload requirements");
   if (report.schemaVersion === 2) {
     requireValue(stableJson(report.scenario.pairedWorkload) === stableJson(definition.pairedWorkload), "workload comparison contract differs from configured scenario");
@@ -217,8 +202,6 @@ export function validateResourceWorkloadReport(report, inventory, definitions) {
           typeof fixture.archive === "string" && /^[^/\\]+\.tgz$/.test(fixture.archive) && digest.test(fixture.sha256)),
         "paired workload lacks valid installed fixture receipts");
       }
-      // Compare installed bytes, including multiplicity, not only plugin IDs or
-      // caller-supplied pins. Empty arrays are valid for host-bundled plugins.
       requireValue(stableJson(report.cases[0].fixtures.map(({ sha256 }) => sha256).sort()) ===
         stableJson(report.cases[1].fixtures.map(({ sha256 }) => sha256).sort()), "paired workload installed fixture hashes differ");
     }
@@ -316,7 +299,6 @@ export function readResourceCoverage({ pluginInventoryPath, kitchenSinkResourceR
 
 export function renderResourceCoverageMarkdown(coverage) {
   if (!coverage) return "";
-  // Entities render as text without reactivating Markdown links/images or HTML.
   const cell = (value) => String(value).replace(/[!-/:-@[-`{-~]/g, (character) => `&#${character.charCodeAt(0)};`).replace(/[\r\n]/g, " ");
   return [
     "## Plugin Resource Coverage", "",

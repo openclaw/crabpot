@@ -14,7 +14,6 @@ export function assertResourceRuntime(runtime = process) {
     "Resource input preparation requires Linux Node with process.threadCpuUsage");
 }
 
-// Assembly is host-free; it reads prepared bytes without importing plugins or the host.
 export function prepareResourceInputs({ inventoryPath, hostRoot, archives = [], coldImportReportPaths = [] }, consumerRoot = repoRoot) {
   const inventory = validatePluginInventory(JSON.parse(readFileSync(inventoryPath, "utf8")));
   const manifest = JSON.parse(readFileSync(path.join(consumerRoot, "crabpot.config.json"), "utf8"));
@@ -44,7 +43,6 @@ export function prepareResourceInputs({ inventoryPath, hostRoot, archives = [], 
 }
 
 export function writeResourceInputPins(out, pins) {
-  // Exclusive creation preserves earlier attempts, including symlink destinations.
   writeFileSync(out, `${JSON.stringify(pins, null, 2)}\n`, { flag: "wx", mode: 0o600 });
 }
 

@@ -7,8 +7,6 @@ const commit = "a".repeat(40);
 const artifact = "b".repeat(64);
 
 function inventory() {
-  // Keys are deliberately written in canonical order so this fixture does not
-  // reuse the implementation's serializer to calculate its expected digest.
   const plugins = Array.from({ length: 160 }, (_, index) => ({
     declaredSurfaces: {},
     distribution: index < 63 ? "core" : index < 157 ? "external" : "source",
@@ -48,8 +46,6 @@ function calibration() {
     cases: ["empty", "conformance"].map((name) => ({
       name, status: "exercised", activePlugins: name === "empty" ? [] : ["openclaw-kitchen-sink-fixture"],
       phases: [phase("startup"), phase("idle"), phase("neutral-rpc", 20), phase("post-neutral"), ...(name === "conformance" ? [phase("plugin-tool", 20), phase("post-tool")] : [])].map((observation, index) => {
-        // Real phases are sequential cumulative observations, not overlapping
-        // copies of the same ten-millisecond interval.
         const offset = index * 20000;
         for (const sample of [observation.before, observation.after]) {
           sample.atMonotonicMicros += offset;
@@ -194,7 +190,6 @@ test("session/tool split validates child counters, raw arithmetic, identities an
   ];
   for (const change of changes) {
     const report = splitCalibration();
-    // Break shared JS references: the on-disk producer receipt is plain JSON.
     const copy = JSON.parse(JSON.stringify(report));
     change(copy.cases[1].phases[5].breakdown[1]);
     assert.throws(() => coverage(copy), /resource coverage:/);
@@ -261,8 +256,6 @@ function omitActiveResources(phase) {
 
 test("Kitchen Sink v1 accepts the original producer without active-resource observations", () => {
   const report = calibration();
-  // OpenClaw 50ea1795 emitted these CPU/memory fields before adding resource
-  // histograms to the same v1 report. Missing observations must stay missing.
   for (const item of report.cases) item.phases.forEach(omitActiveResources);
   const result = coverage(report);
   assert.equal(result.calibration.status, "exercised");
@@ -320,6 +313,16 @@ test("report cells render plugin IDs and disposal reasons as inert text", () => 
   assert.match(markdown, /&#33;&#91;image&#93;&#40;https&#58;&#47;&#47;example&#46;invalid&#47;image&#41;&#124;&#60;tag&#62; &#42;&#42;bold&#42;&#42;/);
   assert.match(markdown, /&#91;link&#93;&#40;https&#58;&#47;&#47;example&#46;invalid&#47;&#41; &#38; &#96;code&#96;/);
   assert.doesNotMatch(markdown, /!\[image\]|\[link\]\(|<tag>|\*\*bold\*\*/);
+});
+
+test("inventory digests ignore object key order and preserve plugin order", () => {
+  const source = inventory();
+  const { commit, kind, tree } = source.source;
+  source.source = { tree, kind, commit };
+  assert.equal(validatePluginInventory(source), source);
+
+  source.plugins.reverse();
+  assert.throws(() => validatePluginInventory(source), /inventory digest mismatch/);
 });
 
 test("invalid inventory digests, identities, paths and duplicate rows fail admission", () => {
@@ -405,8 +408,6 @@ test("configured workloads without receipts are blocked within the source invent
     assert.equal(result.plugins[index].reason, "workload-report-not-supplied");
     assert.equal(result.plugins[index].scenario, undefined);
   }
-  // A declared dependency is not an adapter, and multiple scenarios do not
-  // duplicate their plugin's row or create an observation that was not supplied.
   assert.equal(result.plugins[1].status, "unsupported");
   assert.equal(result.plugins[1].reason, "no-workload-adapter");
   const markdown = renderResourceCoverageMarkdown(result);
